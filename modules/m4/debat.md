@@ -11,7 +11,7 @@ updated: 2026-12-23
 
 # M4, débat
 
-Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur, puis, après les répliques et le second contrôle, ses [verdicts définitifs](#verdicts-définitifs-2026-12-23). L'application des corrections et le recontrôle restent à faire.
+Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur, puis, après les répliques et le second contrôle, ses [verdicts définitifs](#verdicts-définitifs-2026-12-23). Les corrections sont [appliquées](#corrections-d-1-à-d-31-appliquées-2026-12-23) ; le recontrôle du vérificateur reste à faire.
 
 ## Verdicts provisoires (2026-12-23)
 
@@ -929,3 +929,63 @@ Aucun de ces points ne change un verdict de la partie 2. Ils conditionnent des l
 - **R12.** Après application : chaque texte des D, mot pour mot, contre les définitions et les statuts ; le compte des routes de l'index ; les citations de D-30 contre le journal.
 
 **Ce que cette section n'établit pas.** Elle ne dit pas si `G` est vraie, ni si un être nécessaire serait personnel ou unique. Elle dit de quelles prémisses chaque réponse a besoin, qui les prend, et à quel prix.
+
+## Corrections D-1 à D-31 appliquées (2026-12-23)
+
+Par le formalisateur, sous les options des [décisions provisoires](../../methode/decisions-provisoires.md), section M4. Commits : `6fd53c9` (M3), `f577aaf` (M1 et une fiche), `61c9d12` (M4). Rien de ce qui suit n'est recontrôlé par le vérificateur ; le module n'est pas clos.
+
+### Une ligne par correction
+
+- **D-1.** Appliquée autrement. M4-10 (b) sort les limites des définitions : « si ces limites sont admises », non « par définition ». T52 en sort en trois parts : (b), sans les limites, ni GP_L ni GI_L ; (c), avec elles, la condition exacte (R3), étendue à KC. T54 (g), (h) et la dernière phrase de T59 : au mot près.
+- **D-2.** Appliquée, option (a′). Pers_V et V retirées ; D28 dit que varier n'est pas choisir. Les textes prévus pour le cas où V resterait n'ont pas d'emploi.
+- **D-3.** Appliquée. T49 (f), (g), titre, D34, compte de l'index : sept et deux.
+- **D-4.** Appliquée autrement. Ni Reg ni Reg_i n'est donnée « d'après » l'utilisateur : lectures possibles, écrites par le formalisateur et par le sceptique ; suite écrite sous (a), (b), (c) (M4-12). TP : motif du renvoi, hors des mots cités.
+- **D-5.** Appliquée. Mot nu « unique » hors de toute inférence.
+- **D-6.** Appliquée. Ancien sens de `k` en T57 (f), avec Lim_P2, que le texte ne nommait pas ; sens de D36 en T57 (g), à contrôler (R8).
+- **D-7.** Appliquée ; statut des limites selon M4-10 (b).
+- **D-8.** Appliquée ; la phrase sur la limite 1 dit « si Lim_F1 est admise ».
+- **D-9.** Appliquée. `Connaît(g, c)` ajoutée à 𝔑⁺.
+- **D-10.** Appliquée ; Lim_C1 et Lim_C2 au statut.
+- **D-11.** Appliquée. (b_ens) avec Or_Q : à contrôler (R4) ; (c) : R5.
+- **D-12.** Appliquée.
+- **D-13.** Appliquée. Limites d'existence ajoutées aux routes par `¬`Kdep, `¬`Cdep, `¬`Fdep.
+- **D-14.** Appliquée ; même ajout pour les équivalences.
+- **D-15.** Appliquée ; équivalences à contrôler (R5, R7).
+- **D-16.** Appliquée.
+- **D-17.** Appliquée ; (e) n'est plus comptée ; limites nommées ; R1, R2, R4 visibles.
+- **D-18.** Appliquée ; témoins à parties préférés ; une chose seule reste un monde-chose, à vide (M4-6 (a)).
+- **D-19.** Appliquée autrement. Tables A à D, datées. La ligne « Cnst_i sert `G` » (partie 3.A) était fausse telle quelle si Pr_c et (b) ne valent que dans `r` : `{a} / {a, w}`, `w → a` dans `s2` ; `{a} / {a, v, w}`, `v` et `w` causes l'une de l'autre, `w → a`, dans `s2`. Elle est écrite avec Pr_c, Pc et (b) **dans toute situation** (T51 (f)). Deux ajouts aux lignes des limites : Lim_K1, Lim_C1, Lim_F1 avec `¬`Kdep, `¬`Cdep, `¬`Fdep ; Lim_P2 avec l'ancien sens de `k`.
+- **D-20.** Appliquée au mot près ; une phrase à part rappelle que l'« autre écriture » du nécessitariste demande aussi les limites d'existence.
+- **D-21.** Appliquée.
+- **D-22.** Appliquée autrement. La clause est portée au statut (« SOUS la clause M4-2 (a) ») et écrite en tête des notes de M4 ; rien n'est écrit à D18 ni au §1. La suite sous (b) est en tête des [résultats](resultats.md) (R9).
+- **D-23.** Appliquée. T58 (b), pour quoi D-23 ne donnait pas de texte : modèles 𝔑⁺ et 𝔑⁻, `g` daté des deux façons.
+- **D-24.** Appliquée ; phrase sur le fondement à contrôler (R6).
+- **D-25.** Appliquée, M4-7 (c).
+- **D-26.** Appliquée sous (a) (R10) ; le tableau de Na-3 est en note, pour (c).
+- **D-27.** Appliquée ; la route par Cnst_i selon D-19.
+- **D-28.** Appliquée : MC_v et sa ligne au tableau ; T45, statut ; les trois candidats, n13 et n14 en T44, (f) en T45, avec leur statut.
+- **D-29.** Appliquée autrement : T19 est en M1, non en M2. Extension à `modules/m1/resultats.md`, fiche corrigée à la l. 83.
+- **D-30.** Appliquée ; citations entières, relues contre le journal.
+- **D-31.** Appliquée sous (b) : sept hypothèses, Lim_C1, Lim_C2, Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3, avec refus et camps.
+
+Aucune correction n'est laissée de côté. Hors de la liste, non fait : les reports aux fiches des membres pour n12 et pour « aucun coût propre ».
+
+### Résultats dont le statut ou l'énoncé a changé
+
+- **Une ou plusieurs limites entrent au statut** : T47 (première phrase), T50 (c), T53 (c), T54 (c), T56, T57 (a).
+- **La clause M4-2 (a) entre au statut** : L15, L16 (a) et (c), T50 (a), T52, T53 (b) et (c), T57 (d), modèles à mots nouveaux.
+- **Prémisse affaiblie** : T53 (b), (c) et T55 (a), Or au lieu de Tr ; T53 (a), ChV et H2_d dans `r` ; T57 (d), Ptc dans `r`.
+- **Lignes nouvelles** : L16 (c) ; T49 (f), (g), (h) ; T50 (e) ; T51 (e), (f), (g) ; T52 (c) ; T53 (a) seconde forme, (e) à (h) ; T54 (e) à (h) ; T55 (b) pour C et F, (f) à (i) ; T57 (d) corollaire, (e) quatre groupes, (f), (g).
+- **Retirés** : T52 (d), et toute ligne sur V.
+
+Numérotation inchangée : D28 à D37, L14 à L16, T46 à T59.
+
+### Ce que le vérificateur doit recontrôler
+
+1. **Pas modifiés.** L16 (a) avec Or_Q, et (c) avec sa condition d'existence ; T49 (f), (g), (h) ; T50 (d), (e) ; T51 (e), (f), (g) ; T52 (b), dont les extensions violent les limites et ne valent que sans elles, et (c) ; T56 ; T57 (e), en particulier la ligne H2_s, qui se passe de Pc par FE.
+2. **Routes nouvelles.** Vers `G` : T51 (f), (g), T53 (e), (f), (g), T57 (f), (g). Vers `¬G` : T49 (h), T55 (b) pour C et F, (f) à (i), T57 (e). Vers « personnel » : T53 (a) avec ChT, (f) à (h), et H3_C par H2_u directe. Vers « non personnel » : T54 (e) à (h).
+3. **Témoins et modèles communs** des tables de T49, T50 (e), T51 (f), (g), T53 à T57. Le formalisateur en a évalué par script la part finie et non datée (355 contrôles, aucun écart) ; restent entièrement à faire : les datés (T53 (d), T54 (b), (h), T55 (c), (f)) et les infinis ((b), (b_L4), Ptc, T54 (g), T55 (g)).
+4. **Rôle de chaque limite**, tous les contrôles MÉC du second tour ayant été faits avec les limites dans les définitions : Lim_C1 et Lim_C2 en T47, T54 (c), (g), T55 (g), (h), (i), T56 ; Lim_C1 ou Lim_F1 en T54 (h), T55 (f) ; Lim_F1 en T53 (c), (e) ; Lim_K1, Lim_C1, Lim_F1 en T53 (f) et dans les équivalences de T54 ; Lim_P2 en T50 (c), T57 (f) ; Lim_P2 et Lim_P3 en T57 (a). Et l'absence de toute limite ailleurs, L16, T51, T53 (a), (b), (g), (h), T55 (b) à (d) compris.
+5. **Clause M4-2 (a).** Qu'elle soit nommée partout où T12 (e) porte sur un modèle à mots nouveaux ; la suite écrite sous (b).
+6. **R1 à R12**, là où ils sont marqués : R1, T54 (g), (h), T55 (f), (g) ; R2, T55 (i) ; R3, T52 (c) ; R4, L16, T55 (a) ; R5, L16 (c), T53, hypothèses ; R6, T53, T54 ; R7, table C des hypothèses ; R8, T57 (g), et le miroir à chercher ; R9, point 4 et point 5 ; R10, D32 ; R11, T56, T57 (e), positions de T59 ; R12, tous les textes, le compte de l'index, les citations.
+7. **Hors de M4.** M3 : MC_v dans g4, n3, n6, n8 ; n13, n14, T45 (f) ; « sous Pc, n12 est un cas de n5 ». M1 : T19 (a) sans les choix successifs, dans sa forme écrite.
