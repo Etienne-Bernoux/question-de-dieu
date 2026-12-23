@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Question ([sommaire](../../sommaire.md)) : le fondement est-il personnel, unique ? (H3)
 
-**État : brouillon, premier tour à faire.** Écrit par le formalisateur en l'absence de l'utilisateur (2026-12-23). Aucun membre ne l'a attaqué, le vérificateur ne l'a pas contrôlé. Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « personnel » élue.
+**État : deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées (2026-12-23) ; le recontrôle du vérificateur reste à faire.** Le module n'est pas clos. Écrit en l'absence de l'utilisateur : treize décisions sont provisoires ([décisions provisoires](../../methode/decisions-provisoires.md), section M4). Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « personnel » élue.
 
 Point de départ : ce que les modules précédents transmettent.
 
@@ -29,26 +29,30 @@ Point de départ : ce que les modules précédents transmettent.
 3. Est-il personnel, en l'un des sens fixés ? Est-il démontré qu'il ne l'est pas ?
 4. Que change au débat le monde pris comme une chose, ou une cause hors du temps ?
 
-## Ce que le brouillon établit, si ses définitions sont admises
+## Ce que le module établit, si ses définitions sont admises
 
-- Les mots nouveaux ne donnent ni `G` ni `¬G` (L15) ; l'unicité ne dépend pas de la situation (L14).
-- H3 et sa contraire sont vraies toutes deux si `G` est faux ; qui affirme `G` doit une charge pour l'une comme pour l'autre (T46). Les lectures de « personnel » sont séparées (T47).
-- Ni `G`, ni les prémisses de L7, ni H2 ne donnent l'unicité ou la pluralité (T48) ; quatre routes mènent à un seul (T49), une à plusieurs (T50). Regrouper des êtres nécessaires n'en donne un que si un tout ne dépend pas de ses parties (T50).
-- Un être nécessaire cause directe d'un contingent est cause variable ; par intermédiaires, seul un inévitable l'est (T51).
-- **Aucune prémisse de M0 à M3 ne mène à « personnel », ni à « non personnel », au sens du choix, de la connaissance ou de la fin** : le même modèle porte les deux positions (T52).
-- Quatre routes vers un fondement personnel (T53), quatre vers un fondement non personnel (T54), chacune avec une prémisse qui porte la lecture ; quatre routes vers `¬G` par la personne, une incompatibilité (T55) ; le prix du choix « par nature » (T56).
-- Le monde pris comme une chose n'a, sous Pc, de cause que parmi ses parties ; une route vers `G` et son miroir (T57). Perm (T58).
+Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et sous la clause M4-2 (a).
 
-Le brouillon n'établit ni qu'un fondement existe, ni qu'il est unique, ni qu'il est personnel, ni qu'il ne l'est pas.
+- Les mots nouveaux ne donnent ni `G` ni `¬G` (L15) ; le nombre des êtres nécessaires ne dépend pas de la situation (L14).
+- H3 et sa contraire sont vraies toutes deux si `G` est faux ; qui affirme `G` et l'une des deux en doit la charge (T46). Les lectures de « personnel » sont séparées (T47).
+- Ni `G`, ni les prémisses de L7, ni H2 ne donnent « au plus un » ou « plusieurs » (T48). Sept routes mènent à au plus un être nécessaire (T49 (a) à (d), (f), qui en compte deux, et (g)), donc à un seul si `G` ; deux à plusieurs (T50), dont `G` est une prémisse ou une conséquence. Reg et TP ne tiennent ensemble que s'il y a au plus un être nécessaire (T50).
+- Un être nécessaire cause directe d'un contingent est cause variable ; par intermédiaires, on n'en tire qu'un inévitable cause variable (T51).
+- **Aucun ensemble d'énoncés sans `Choisit`, `Connaît` ni `Vise`, s'il a un modèle, ne mène à « personnel ». Parmi les énoncés de M0 à M3, deux conjonctions au moins mènent à « non personnel » au sens du choix, l'une aussi au sens de la fin, si les limites Lim_C1, Lim_C2 et Lim_F1 sont admises, parce que choisir et viser demandent alors d'être cause (T52, T54 (g), (h)).** Jointes à ces limites, de telles prémisses mènent à GI_C si et seulement si elles donnent `G` et Cnst ; à GI_F ou GI_KV, si et seulement si elles donnent `G` et « aucun être nécessaire n'est cause » ; à GI_K, jamais (à contrôler, R3). L'écart vient des limites, non d'un fait sur un être nécessaire. Sans elles, ni « personnel » ni « non personnel » ne suit.
+- Des routes vers « un être nécessaire est personnel » (T53) et vers « aucun ne l'est » (T54), chacune avec une prémisse que rien n'appuie dans M0 à M3 ; des routes vers `¬G` par la personne (T55, où (e), `¬G` récrite, n'est pas comptée) ; le prix du choix exercé partout (T56).
+- Pris comme une chose, le monde n'a, sous Pc, de cause que parmi ses parties ; Mo entre dans une route vers `G` et dans cinq vers `¬G` (T57). Perm (T58).
+
+Le module n'établit ni qu'un être nécessaire existe, ni qu'il est seul, ni qu'il est personnel, ni qu'il ne l'est pas.
+
+**Ce qui répond à la question du sommaire.** « Au plus un être nécessaire » : T48 à T50, pour les êtres nécessaires (Uniq), et D34, pour les fondements (Uniq_f), que Uniq entraîne sans réciproque. « Personnel » : T52 à T54, qui parlent des êtres nécessaires, non de ce qu'ils fondent : GP_L et GI_L ne disent pas que l'être nécessaire est un fondement. Pour en parler, il faut H2 de plus.
 
 ## Plan
 
 1. [Définitions](definitions.md) : D28 à D37.
-2. [Hypothèses](hypotheses.md) : tableau des camps, refus et coût de chacune.
+2. [Hypothèses](hypotheses.md) : tables des camps, limites sorties des définitions, refus et coût de chacune.
 3. [Prémisses](premisses.md) : provenance, lectures suivies.
 4. [Résultats](resultats.md) : L14 à L16, T46 à T59 ; pas fragiles ; contrôle mécanique.
-5. [Débat](debat.md) : vide.
-6. [Bilan](bilan.md) : squelette, décisions à soumettre.
+5. [Débat](debat.md) : deux tours, verdicts provisoires puis définitifs, corrections appliquées.
+6. [Bilan](bilan.md) : ce qui est démontré et sous quoi, décisions provisoires, ce qui reste à contrôler.
 
 ## Renvoyé à plus tard
 
@@ -58,4 +62,4 @@ Le brouillon n'établit ni qu'un fondement existe, ni qu'il est unique, ni qu'il
 | interlocuteur, parole, promesse | M7 | sens de « personnel » que D32 laisse dehors |
 | choses qui ne sont pas des corps ; connaissance d'énoncés ou de possibles | M6 | demande de quantifier sur les énoncés |
 | comment d'une causalité qui varie (T30) ; accidents et variation dans le temps d'un être nécessaire | M8 | propriétés datées, laissées dehors par M3-1 ter ; D28 ne parle que de situations |
-| comparaison des coûts de ChV, Tr_K, Kdep, Pt, Prov, Has | M9 | M4 donne les coûts, il ne les pèse pas |
+| comparaison des coûts de ChV, ChT, Or, Tr, Kdep, Cdep, Fdep, Pt, Prov, Has, et des limites | M9 | M4 donne les coûts, il ne les pèse pas |
