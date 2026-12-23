@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, population, contradicteurs, orchestration]
 status: draft
-updated: 2026-11-05
+updated: 2026-11-08
 ---
 
 # Population d'agents
@@ -62,7 +62,7 @@ Chaque membre se définit par des thèses explicites, jamais par un nom ou un co
 
 | Membre | Un être nécessaire existe-t-il ? | Est-il personnel ? | Ce qui fonde une connaissance | Profil |
 |---|---|---|---|---|
-| Le théiste | oui | oui | ce qui est établi sans observation peut établir une nécessité et les possibilités qui en découlent, aucune possibilité existentielle sans prémisse modale admise ; tout contingent qui existe a une cause ; un être nécessaire a sa raison dans sa nature, si M1 l'admet | [ph-theiste](ph-theiste.md) |
+| Le théiste | oui | oui | ce qui est établi sans observation peut établir une nécessité et les possibilités qui en découlent, aucune possibilité existentielle sans prémisse modale admise ; tout contingent qui existe a une cause ; un être nécessaire, s'il existe, n'a ni cause ni raison d'exister : un fait brut quant à son existence (D6), qui ne peut pas ne pas exister (D20) | [ph-theiste](ph-theiste.md) |
 | Le nécessitariste impersonnel | oui | non : aucun être nécessaire n'a la propriété H3 | ce qui est établi sans observation établit des nécessités sans contenu existentiel ; une possibilité existentielle, seulement par une prémisse modale admise | [ph-necessitariste](ph-necessitariste.md) |
 | Le naturaliste | non, comme hypothèse assumée | sans objet | ce qui est établi sans observation ne conclut, pris isolément, à aucun énoncé de la forme `∃x F(x)`, `◇∃x F(x)`, `□∃x F(x)`, ni à leur négation, hors la nécessité d'une vérité logique ; il peut conclure à des conditionnels et à des disjonctions entre eux (P1, T3e) ; une observation parmi les prémisses est nécessaire, non suffisante | [ph-naturaliste](ph-naturaliste.md) |
 | Le sceptique | suspend | suspend | rien n'est acquis sans démonstration, hors axiomes et définitions admis, et observations admises sous réserve (AO) | [ph-sceptique](ph-sceptique.md) |
