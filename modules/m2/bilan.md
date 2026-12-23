@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, contingent, existence, decisions]
 status: draft
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 # M2, bilan, décisions et reports
@@ -45,6 +45,8 @@ Treize points, les points 2 à 14, à soumettre un par un, dans cet ordre ; aucu
 **Point 1. Lecture R1 de (b_s).** « Qu'on ne peut plus prolonger » se lit : par aucun être qui existe dans `s`. C'est la seule lecture compatible avec le registre : sous la lecture sur tous les objets, (b_s) équivaut à (b) sous FE, et la ligne (b_s) du registre, la remarque de M1 après T19 et T27 (a) seraient fausses ([résultats](resultats.md), T27, lemme ; [hypothèses](hypotheses.md), (b)). Elle est écrite ([prémisses](premisses.md), « Lectures suivies » ; T27 ; [hypothèses](hypotheses.md), (b)), et se consigne au journal comme lecture déjà suivie, sans choix soumis. Choisir l'autre lecture serait une décision nouvelle, qui rouvrirait la remarque de M1 après T19 et la ligne (b_s) du registre.
 
 ### Définition et axiome demandés à l'étape 6
+
+**Décision 7 retenue en provisoire le 2026-12-23 : option (a), forme (i) du mot « chose »** (décrire son emploi sans le définir ; les objets d'un modèle comptent parmi les choses). À ratifier : [décisions provisoires](../../methode/decisions-provisoires.md). Les options restent écrites telles qu'elles ont été soumises.
 
 **Point 2. Décision 7 : définir « être » ?** Texte, forme, sens non retenus, cohérence avec les emplois existants : [définitions](definitions.md), « Être ». Éprouvée par la population le 2026-11-12 ([débat](debat.md)).
 

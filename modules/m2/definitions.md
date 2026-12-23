@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, cause, definitions, propositions]
 status: draft
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 # Définitions et axiome proposés en M2
@@ -41,6 +41,8 @@ Clauses, et leur paragraphe de refus.
 Sous Acyc (ci-dessous), la relation est irréflexive dans tout modèle du socle, la clause des termes distincts en devient une conséquence, et le modèle du cycle de la première section n'est plus un modèle du socle ; le témoin de la clause 1 se refait sans cycle (« Acyc », témoin 8).
 
 ## Être
+
+**Décision 7 retenue en provisoire le 2026-12-23 : option (a), forme (i) du mot « chose »** (décrire son emploi sans le définir ; les objets d'un modèle comptent parmi les choses). À ratifier : [décisions provisoires](../../methode/decisions-provisoires.md). Le texte qui suit reste celui qui a été soumis.
 
 Énoncé : `x` est un **être** si `◇E(x)` : il existe au moins une situation possible où `x` existe (D8). « Chose » reste le mot général : ce que désigne un nom, y compris un objet qui n'appartient au domaine d'aucune situation (T9, T11, Nb, une cause sans Pc). Tout être est une chose ; une chose est un être si et seulement si elle existe dans au moins une situation possible. Aucun emploi de « chose » n'est remplacé par « être ».
 

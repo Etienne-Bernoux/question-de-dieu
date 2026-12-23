@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, lexique]
 status: draft
-updated: 2026-11-08
+updated: 2026-12-23
 ---
 
 # Lexique
@@ -95,6 +95,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [D19](socle/cadre/4-definitions.md) | dépendre pour exister : avoir, dans une situation, une cause ou une raison en autre chose que soi | définition |
 | [D20](socle/cadre/4-definitions.md) | inévitable : qui existe dans toute situation possible | définition |
 | [Inévitable dépendant](socle/cadre/4-definitions.md) | inévitable qui dépend de quelque chose dans au moins une situation : ni nécessaire ni contingent (D20) | définition |
+| [Être](socle/cadre/4-definitions.md) | le nom : ce qui existe dans au moins une situation possible ; provisoire (2026-12-23), à ratifier ([décisions provisoires](methode/decisions-provisoires.md)) | définition |
 | [Socle](socle/cadre/4-definitions.md) | les axiomes, les définitions et les termes premiers du cadre, sans E1 | définition |
 | [Modèle](socle/cadre/1-notation.md) | construction de situations et d'objets qui sert à tester un raisonnement ; n'affirme rien du réel | définition |
 | [Interprétation](socle/cadre/1-notation.md) | modèle à une seule situation | définition (partie de Modèle, §1) |
@@ -227,7 +228,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Pc](modules/m0/hypotheses.md) | une cause ou une raison existe là où elle est cause ou raison | hypothèse, signalée (sert G) |
 | [Pc comme axiome](modules/m0/hypotheses.md) | supposition non admise : si Pc entrait au socle, toute cause dépendrait de son effet ; Pc reste une hypothèse ; voir le paragraphe | aucun (supposition) ; Pc : hypothèse, signalée (sert G) |
 | [Pc_r](population/ph-naturaliste.md) | la part « cause » de Pc, dans la seule situation réelle ; retirée par le naturaliste | |
-| [(b)](modules/m0/hypotheses.md) | dans chaque situation, toute suite d'êtres dont chacun dépend du suivant, qu'on ne peut plus prolonger, s'arrête sur un être qui ne dépend de rien dans cette situation : ni cycle ni régression infinie ; les termes sont des objets, sans condition d'existence (lecture consignée en M1) | hypothèse, signalée (sert G) |
+| [(b)](modules/m0/hypotheses.md) | dans chaque situation, toute suite de choses dont chacune dépend de la suivante, qu'on ne peut plus prolonger, s'arrête sur une chose qui ne dépend de rien dans cette situation : ni cycle ni régression infinie ; les termes sont des objets, sans condition d'existence (lecture consignée en M1) | hypothèse, signalée (sert G) |
 | [(b_∃)](modules/m1/resultats.md) | variante de (b) où les termes existent dans au moins une situation possible | hypothèse, signalée (sert G) |
 | [(b_s)](modules/m1/resultats.md) | variante de (b) où les termes existent dans la situation considérée | hypothèse, signalée (sert G) |
 | [(b_L4)](modules/m0/hypotheses.md) | forme plus faible de (b), pour les seuls inévitables ; seule employée par L4 | hypothèse, signalée (sert G) |
