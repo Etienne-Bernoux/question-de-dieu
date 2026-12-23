@@ -9952,3 +9952,1601 @@ exit=1 fails [camps: the table and the routes of T44 agree | Deb_i_to_G]
 exit=1 fails [camps: the table and the routes of T44 agree | n4_dropped]
 mutants: 40 ; checks without a mutant: []
 ```
+
+## M4, premier tour (2026-12-23)
+
+Contrôles du vérificateur sur le brouillon de M4 (commit 693514f) et sur trois restes de M3. Verdicts : [vérificateur, premier tour de M4](../modules/m4/tour1/verificateur.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `count` est l'effectif de l'antécédent, ou le nombre de modèles écrits ; un contrôle échoue si ce nombre est nul. Pour les conjonctions incompatibles (« no model »), `count` est le nombre de modèles parcourus, les prémisses n'en ayant aucun. Chaque mutant retire une prémisse, altère une clause ou inverse une valeur attendue ; il tourne dans son propre processus sur un seul contrôle, s'arrête au premier contre-modèle, et doit sortir en 1 sur un effectif non nul.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m4.py` | 0 | 80 contrôles, 0 échec |
+| `python3 -I check_m4.py --all-mutants` | 0 | 270 mutants, tous en 1 |
+| `python3 -I check_m4.py --explore` | 0 | 57 ensembles minimaux de prémisses, à trier à la main |
+| `python3 -I check_m4_dated.py` | 0 | 32 contrôles, 0 échec |
+| `python3 -I check_m4_dated.py --all-mutants` | 0 | 137 mutants, tous en 1 |
+
+Classes non datées. A : trois objets, deux situations. B : deux objets, trois situations. E : deux objets, deux situations. Cycles permis, causes hors de tout domaine permises. D : quatre objets, deux situations, sans cycle, toute cause existant. `Choisit`, `Connaît`, `Vise`, `Partie` reçoivent toute extension que leurs limites permettent ; `Vise(x, y, z)` y est réduit à la paire (`x`, `y`). Classe datée : deux choses, deux situations, une suite de zéro à deux blocs (trois pour n3) ; `P`, un instant ; `W`, une copie des `1/n`, sans premier instant.
+
+Au fini, (b) veut dire « aucun cycle », et les choix successifs n'ont pas d'emploi. Là où le texte donne une chaîne infinie pour témoin de (b), le script emploie un cycle.
+
+Échecs avant ces résultats, corrigés dans les scripts, sans changer un énoncé contrôlé. 1. Un témoin de ma main était faux : `{g, h, c} / {g, h}`, `g → c`, ne rend pas Fond fausse ; il y faut deux contingents. 2. Six mutants de `check_m4.py` survivaient, faute d'objets : T49 (e) a reçu la classe D, T53 (c) la classe A. 3. Un mutant de `check_m4_dated.py` survivait (n3, sans Cnt_2) : il demande trois blocs. 4. Deux lancements trop longs ont été arrêtés ; les bornes de `Vise` et du volet daté ont été réduites à celles dites ici.
+
+`--explore` cherche les ensembles minimaux d'au plus six énoncés qui donnent `G`, ou `¬G`, dans A et B. Il propose, il ne prouve pas : plusieurs lignes ne tiennent qu'à la petitesse de la classe (H2_d et Sép, par exemple, tombe avec quatre objets : `{g, h, c, d} / {g, h}`, `g → c`, `h → d`). Seules les lignes redémontrées à la main sont au verdict ; elles y ont leurs témoins, contrôlés ici.
+
+Non contrôlé ici : L14, L15, T49 (c), T52 (b) ; T58 (d), contrôlée en M3 (n9) ; les suites infinies, les choix successifs, un nombre quelconque de choses ; Fin, D18 et les bases ; MC_v en n8 ; l'inscription des prémisses et les refus.
+
+### `check_m4.py` : résultats non datés, routes ajoutées, témoins (vérificateur)
+
+```python
+"""M4, first round: undated results, by enumeration and by written models.
+
+Classes: A, three objects and two situations; B, two objects and three
+situations; D, four objects and two situations, no cycle, every cause
+exists; E, two objects and two situations. An object in no domain may be
+a cause. Cycles are allowed in A, B and E: there, "no regress" is "no
+cycle". Situation 0 is the real one. Checks on F use B and E, or E
+alone, where "no cycle" is not a premise.
+Words: K[s], the things that know something; C[s], pairs (x, y), x
+chooses y; F[s], pairs (x, y), x produces y in view of something; P[s],
+pairs (y, x), y is a part of x.
+
+Usage: check_m4.py [--mutant CHECK NAME | --all-mutants | --explore]
+"""
+import concurrent.futures
+import itertools
+import subprocess
+import sys
+
+
+def subsets(items):
+    items = list(items)
+    for n in range(len(items) + 1):
+        for c in itertools.combinations(items, n):
+            yield frozenset(c)
+
+
+def closure(pairs):
+    reach = set(pairs)
+    while True:
+        more = {(a, d) for a, b in reach for c, d in reach if b == c} - reach
+        if not more:
+            return frozenset(reach)
+        reach |= more
+
+
+class Model:
+    def __init__(self, n, doms, causes, words=None):
+        self.n, self.doms, self.causes = n, doms, causes
+        self.k = range(len(doms))
+        self.inev = frozenset.intersection(*doms)
+        self.some = frozenset.union(*doms)
+        self.eff = [frozenset(x for _, x in c) for c in causes]
+        self.reach = [CLOSED(c) for c in causes]
+        self.nec = self.inev - frozenset.union(*self.eff)
+        self.G = bool(self.nec)
+        self.words = words or {}
+
+    def with_words(self, words):
+        other = object.__new__(Model)
+        other.__dict__.update(self.__dict__)
+        other.words = words
+        return other
+
+    def cont(self, s):
+        return self.doms[s] - self.inev
+
+    def show(self):
+        parts = [f"{sorted(self.doms[s])} {sorted(self.causes[s])}" for s in self.k]
+        return " / ".join(parts) + "".join(f" {w}={[sorted(v) for v in e]}" for w, e in self.words.items())
+
+
+CACHE = {}
+
+
+def CLOSED(pairs):
+    if pairs not in CACHE:
+        CACHE[pairs] = closure(pairs)
+    return CACHE[pairs]
+
+
+def situations(n):
+    out = []
+    for dom in subsets(range(n)):
+        pairs = [(y, x) for x in dom for y in range(n) if y != x]
+        out += [(dom, c) for c in subsets(pairs)]
+    return out
+
+
+def models(name):
+    n, k = {"A": (3, 2), "B": (2, 3), "D": (4, 2), "E": (2, 2)}[name]
+    sits = situations(n)
+    if name == "D":
+        sits = [(d, c) for d, c in sits if all(y in d for y, _ in c) and not any(a == b for a, b in CLOSED(c))]
+    for combo in itertools.product(sits, repeat=k):
+        yield Model(n, [d for d, _ in combo], [c for _, c in combo])
+
+
+def strict_orders(dom):
+    pairs = [(a, b) for a in dom for b in dom if a != b]
+    for c in subsets(pairs):
+        if not any((b, a) in c for a, b in c) and all((a, d) in c for a, b in c for e, d in c if b == e):
+            yield c
+
+
+ORDERS, LIMITS = {}, {"other outcome": True}
+
+
+def options(m, word, s):
+    if word == "K":
+        return subsets(m.doms[s])
+    if word == "C":
+        return subsets((x, y) for x, y in m.causes[s] if x in m.doms[s]
+                       and (not LIMITS["other outcome"]
+                            or any(x in m.doms[t] and (x, y) not in m.causes[t] for t in m.k)))
+    if word == "F":
+        return subsets((x, y) for x, y in m.reach[s] if x in m.doms[s])
+    if m.doms[s] not in ORDERS:
+        ORDERS[m.doms[s]] = list(strict_orders(m.doms[s]))
+    return ORDERS[m.doms[s]]
+
+
+def extensions(m, words):
+    per = [[list(options(m, w, s)) for s in m.k] for w in words]
+    for combo in itertools.product(*[itertools.product(*p) for p in per]):
+        yield m.with_words(dict(zip(words, combo)))
+
+
+H, WORDS = {}, {}
+
+
+def hyp(name, words=""):
+    def put(f):
+        H[name], WORDS[name] = f, words
+        return f
+    return put
+
+
+def plain(name, f, words=""):
+    H[name], WORDS[name] = f, words
+
+
+plain("G", lambda m: m.G)
+plain("not G", lambda m: not m.G)
+plain("E1", lambda m: bool(m.doms[0]))
+plain("contingent", lambda m: bool(m.cont(0)))
+plain("Pr_c", lambda m: all(m.cont(s) <= m.eff[s] for s in m.k))
+plain("Pc", lambda m: all(y in m.doms[s] for s in m.k for y, _ in m.causes[s]))
+plain("(b)", lambda m: not any(a == b for s in m.k for a, b in m.reach[s]))
+plain("(b_L4)", lambda m: all(any(z not in m.eff[s] for z, y in m.reach[s] if y == x)
+                              for s in m.k for x in m.inev & m.eff[s]))
+plain("Pn_i", lambda m: all((y, x) in m.causes[t] for s in m.k for y, x in m.causes[s]
+                            if x in m.inev and y in m.some for t in m.k))
+plain("Nec", lambda m: m.some == m.inev)
+plain("H2_d", lambda m: not m.G or all(any((g, c) in m.causes[s] for g in m.nec) for s in m.k for c in m.cont(s)))
+plain("H2_s", lambda m: not m.G or all(any((g, c) in m.reach[s] for g in m.nec) for s in m.k for c in m.cont(s)))
+plain("H2_u,d", lambda m: all((g, c) in m.causes[s] for s in m.k for c in m.cont(s) for g in m.nec))
+plain("H2_u,s", lambda m: all((g, c) in m.reach[s] for s in m.k for c in m.cont(s) for g in m.nec))
+plain("Uc", lambda m: all(sum(1 for _, y in m.causes[s] if y == x) <= 1 for s in m.k for x in m.doms[s]))
+plain("Cnst", lambda m: all((g, x) in m.causes[t] for s in m.k for g, x in m.causes[s] if g in m.nec for t in m.k))
+plain("Cnst_i", lambda m: all((g, x) in m.causes[t] for s in m.k for g, x in m.causes[s] if g in m.inev for t in m.k))
+plain("Uniq", lambda m: len(m.nec) <= 1)
+plain("Plur", lambda m: len(m.nec) >= 2)
+plain("Fond", lambda m: all(any(all((g, c) in m.reach[s] for c in m.cont(s)) for g in m.nec) for s in m.k))
+plain("inevitable variable cause", lambda m: any(varies(m, x) for x in m.inev))
+plain("a contingent everywhere", lambda m: all(m.cont(s) for s in m.k))
+plain("some situation without contingent", lambda m: any(not m.cont(s) for s in m.k))
+plain("no contingent anywhere", lambda m: not any(m.cont(s) for s in m.k))
+
+
+def joined(m, s, x, y):
+    r = m.reach[s]
+    return (x, y) in r or (y, x) in r or any((z, x) in r and (z, y) in r for z in range(m.n) if z not in (x, y))
+
+
+plain("Conn", lambda m: all(joined(m, s, x, y) for s in m.k for x, y in itertools.combinations(m.doms[s], 2)))
+plain("Sep", lambda m: any(not joined(m, 0, x, y) for x, y in itertools.combinations(m.cont(0), 2)))
+
+
+def contact(m, s):
+    links = closure({p for a, b in m.causes[s] for p in ((a, b), (b, a))})
+    return all((x, y) in links for x, y in itertools.combinations(m.doms[s], 2))
+
+
+plain("Contact in r", lambda m: contact(m, 0))
+plain("Contact", lambda m: all(contact(m, s) for s in m.k))
+plain("TP", lambda m: all((y, x) in m.causes[s] for s in m.k for y, x in m.words["P"][s]), "P")
+plain("PdT", lambda m: all((x, y) in m.causes[s] for s in m.k for y, x in m.words["P"][s]), "P")
+plain("Ptc", lambda m: not any((y, x) in m.causes[s] for s in m.k for y, x in m.words["P"][s]), "P")
+
+
+def worlds(m, s):
+    return [x for x in m.doms[s] if all((y, x) in m.words["P"][s] for y in m.doms[s] if y != x)]
+
+
+def tops(m):
+    return [g for g in m.nec if not any((g, h) in m.words["P"][0] for h in m.nec)]
+
+
+plain("Mo", lambda m: bool(worlds(m, 0)), "P")
+plain("Mct", lambda m: all(x not in m.inev for x in worlds(m, 0)), "P")
+plain("Reg", lambda m: not m.G or any(all((h, t) in m.words["P"][0] for h in m.nec if h != t) for t in m.nec), "P")
+plain("Uniq_max", lambda m: len(tops(m)) <= 1, "P")
+plain("one world-thing at most", lambda m: all(len(worlds(m, s)) <= 1 for s in m.k), "P")
+plain("one thing with a part at most", lambda m: all(len({x for _, x in m.words["P"][s]}) <= 1 for s in m.k), "P")
+plain("causes of the world-thing are parts",
+      lambda m: all((y, x) in m.words["P"][s] for s in m.k for x in worlds(m, s) for y, z in m.causes[s] if z == x), "P")
+plain("nothing composite is necessary", lambda m: not any(x in m.nec for s in m.k for _, x in m.words["P"][s]), "P")
+plain("a necessary part of a necessary being",
+      lambda m: any(y in m.nec and x in m.nec for s in m.k for y, x in m.words["P"][s]), "P")
+plain("world-thing of r necessary", lambda m: any(x in m.nec for x in worlds(m, 0)), "P")
+plain("Sav", lambda m: bool(m.words["K"][0]), "K")
+plain("Tr_K", lambda m: all(y in m.words["K"][s] for s in m.k for y, x in m.causes[s] if x in m.words["K"][s]), "K")
+plain("Kdep", lambda m: all(m.words["K"][s] <= m.eff[s] for s in m.k), "K")
+plain("ChV", lambda m: all((g, y) in m.words["C"][s] for s in m.k for g, y in m.causes[s] if g in m.nec
+                           and any((g, y) not in m.causes[t] for t in m.k)), "C")
+plain("H3_C by nature", lambda m: all(any(x == g for x, _ in m.words["C"][s]) for g in m.nec for s in m.k), "C")
+
+
+def aims(m, s):
+    return {x for x, _ in m.words["F"][s]}
+
+
+plain("Prov", lambda m: all(any(y == c for _, y in m.words["F"][s]) for s in m.k for c in m.cont(s)), "F")
+plain("Has", lambda m: not any(m.words["F"]), "F")
+plain("Has_c", lambda m: not any(x in m.nec and y in m.cont(s) for s in m.k for x, y in m.words["F"][s]), "F")
+plain("Tr_F", lambda m: all(y in aims(m, s) for s in m.k for y, x in m.causes[s] if x in aims(m, s)), "F")
+
+
+def varies(m, x):
+    return any(x in m.doms[s] and x in m.doms[t] and a == x and (a, y) not in m.causes[t]
+               for s in m.k for a, y in m.causes[s] for t in m.k)
+
+
+PERS = {"V": (varies, ""),
+        "C": (lambda m, x: any(a == x for c in m.words["C"] for a, _ in c), "C"),
+        "K": (lambda m, x: any(x in k for k in m.words["K"]), "K"),
+        "F": (lambda m, x: any(a == x for f in m.words["F"] for a, _ in f), "F")}
+PERS["KV"] = (lambda m, x: PERS["K"][0](m, x) and (PERS["C"][0](m, x) or PERS["F"][0](m, x)), "KCF")
+for L, (p, w) in PERS.items():
+    plain(f"H3_{L}", lambda m, p=p: all(p(m, x) for x in m.nec), w)
+    plain(f"non-H3_{L}", lambda m, p=p: not any(p(m, x) for x in m.nec), w)
+    plain(f"GP_{L}", lambda m, p=p: any(p(m, x) for x in m.nec), w)
+    plain(f"GI_{L}", lambda m, p=p: m.G and not any(p(m, x) for x in m.nec), w)
+plain("C gives V", lambda m: all(PERS["V"][0](m, x) for x in range(m.n) if PERS["C"][0](m, x)), "C")
+
+CHECKS, MUTANTS = {}, {}
+
+
+def run_implication(classes, premises, conclusion, first=False):
+    count, bad, example = 0, 0, ""
+    words = "".join(sorted(set("".join(WORDS[p] for p in premises + [conclusion]))))
+    core = [H[p] for p in premises if not WORDS[p]]
+    late = [H[p] for p in premises if WORDS[p]]
+    goal = H[conclusion]
+    for c in classes:
+        for m in models(c):
+            if not all(f(m) for f in core):
+                continue
+            for e in (extensions(m, words) if words else [m]):
+                if all(f(e) for f in late):
+                    count += 1
+                    if not goal(e):
+                        bad, example = bad + 1, example or e.show()
+                        if first:
+                            return count, bad, example
+    return count, bad, example
+
+
+def implication(name, classes, premises, conclusion, superfluous=()):
+    CHECKS[name] = lambda: run_implication(classes, premises, conclusion)
+    MUTANTS[name] = {p: (lambda p=p: run_implication(classes, [q for q in premises if q != p], conclusion, True))
+                     for p in premises if p not in superfluous}
+
+
+FIN = ["Pr_c", "Pc", "(b)", "Pn_i"]
+implication("L16 (a), T53 (b): GP_K", "AB", ["Sav", "Tr_K"] + FIN, "GP_K")
+implication("L16 (b), T54 (a): GI_K", "AB", ["G", "Kdep"], "GI_K")
+
+
+def without_other_outcome():
+    LIMITS["other outcome"] = False
+    return run_implication("AB", ["G"], "C gives V", True)
+
+
+implication("T47: C gives V", "AB", ["G"], "C gives V", ("G",))
+MUTANTS["T47: C gives V"] = {"D29, limit 2": without_other_outcome}
+implication("T49 (a): Uniq", "AB", ["Conn"], "Uniq")
+implication("T49 (b), H2_u direct: Uniq", "AB", ["H2_u,d", "Uc", "contingent"], "Uniq")
+implication("T49 (b), H2_u by a chain: Uniq", "AB", ["H2_u,s", "Uc", "contingent"], "Uniq")
+implication("T49 (d): Uniq", "A", ["Mo", "PdT"], "Uniq")
+implication("T49 (e): H2_u, without G", "AB", ["H2_s", "Uniq"], "H2_u,s")
+implication("T49 (e): Fond", "ABD", ["G", "H2_s", "Uniq"], "Fond")
+implication("T50 (a): Plur, four things", "D", ["Sep", "Pr_c", "Pn_i"], "Plur")
+implication("T50 (b): nothing composite is necessary", "A", ["TP"], "nothing composite is necessary")
+implication("T50 (c): Plur", "A", ["a necessary part of a necessary being"], "Plur")
+implication("T50 (d): Uniq_max", "A", ["Reg"], "Uniq_max")
+implication("T50 (d): Reg and TP give Uniq", "A", ["Reg", "TP"], "Uniq")
+implication("T51 (a): GP_V", "AB", ["G", "H2_d", "contingent"], "GP_V")
+implication("T51 (b), first: an inevitable varies", "AB", ["G", "H2_s", "contingent"], "inevitable variable cause")
+implication("T51 (b), second: an inevitable varies", "AB", ["Pr_c", "Pc", "(b)", "contingent"], "inevitable variable cause")
+implication("T51 (c): not G", "AB", ["Cnst", "H2_d", "contingent"], "not G")
+implication("T51 (d): not G", "AB", ["Cnst_i", "H2_s", "contingent"], "not G")
+implication("against T52: G, Nec, Pn_i give GI_V", "AB", ["G", "Nec", "Pn_i"], "GI_V")
+implication("against T52: G, Nec, Pn_i give GI_C", "AB", ["G", "Nec", "Pn_i"], "GI_C")
+implication("T53 (a): GP_C", "AB", ["G", "H2_d", "contingent", "ChV"], "GP_C")
+implication("T53 (c): Prov gives Pr_c", "E", ["Prov"], "Pr_c")
+implication("T53 (c): GP_F", "AB", ["Prov", "contingent", "Tr_F", "Pc", "(b)", "Pn_i"], "GP_F")
+implication("T53 (c) towards G: Tr_F is superfluous", "AB", ["Prov", "contingent", "Pc", "(b)", "Pn_i"], "G")
+implication("T53 (c) towards G: E1 is enough", "AB", ["Prov", "E1", "Pc", "(b)", "Pn_i"], "G")
+implication("T54 (c): GI_V", "AB", ["G", "Cnst"], "GI_V")
+implication("T54 (c): GI_C", "AB", ["G", "Cnst"], "GI_C")
+implication("T54 (d): GI_F", "BE", ["G", "Has"], "GI_F")
+implication("T55 (b): not G", "AB", ["H3_K", "Kdep"], "not G")
+implication("T55 (d): not G", "BE", ["H3_F", "Has"], "not G")
+for L in "VCKF":
+    implication(f"T55 (e), {L}: not G", "E" if L == "F" else "AB", [f"H3_{L}", f"non-H3_{L}"], "not G")
+implication("T56: a contingent everywhere", "AB", ["G", "H3_C by nature", "Pn_i"], "a contingent everywhere")
+implication("T57 (a): one world-thing at most", "A", [], "one world-thing at most")
+MUTANTS["T57 (a): one world-thing at most"] = {
+    "one part is enough": lambda: run_implication("A", [], "one thing with a part at most", True)}
+implication("T57 (b): causes are parts", "A", ["Pc"], "causes of the world-thing are parts")
+implication("T57 (d): the world-thing is necessary", "A", ["Mo", "Ptc", "Pr_c", "Pc", "Pn_i"], "world-thing of r necessary")
+implication("T57 (e): not G", "A", ["Mo", "PdT", "Mct"], "not G")
+implication("new: Cnst_i gives G", "AB", ["Cnst_i", "E1", "Pr_c", "Pc", "(b)"], "G")
+implication("new: Cnst gives non-H3_V", "AB", ["Cnst"], "non-H3_V")
+implication("new: non-H3_V gives Cnst", "AB", ["non-H3_V"], "Cnst")
+implication("new: Conn gives H2_u", "AB", ["Conn"], "H2_u,s")
+implication("new: Conn, Cnst_i give not G", "AB", ["Conn", "Cnst_i", "contingent"], "not G")
+implication("new: H2_s, Mo, Ptc, Mct give not G", "A", ["H2_s", "Mo", "Ptc", "Mct"], "not G")
+implication("new: Cnst, Mo, TP, Mct give not G", "A", ["Cnst", "Mo", "TP", "Mct"], "not G")
+implication("new: Cnst, Mo, PdT give not G", "A", ["Cnst", "Mo", "PdT", "contingent"], "not G")
+implication("new: Sep, H2_u give not G", "D", ["Sep", "H2_u,s"], "not G")
+implication("new: G, Conn, Sav, Tr_K give GP_K", "AB", ["G", "Conn", "Sav", "Tr_K"], "GP_K")
+implication("new: H3_V, Cnst give not G", "AB", ["H3_V", "Cnst"], "not G")
+implication("new: H3_C, Cnst give not G", "AB", ["H3_C", "Cnst"], "not G")
+
+
+def not_g_vacuous(keep=lambda m: not m.G):
+    count = bad = 0
+    for m in models("A"):
+        if keep(m):
+            for L in "VCKF":
+                for e in itertools.islice(extensions(m, PERS[L][1]), 40):
+                    count += 1
+                    bad += not (H[f"H3_{L}"](e) and H[f"non-H3_{L}"](e) and not H[f"GP_{L}"](e) and not H[f"GI_{L}"](e))
+    return count, bad, ""
+
+
+CHECKS["T46 (a), (b): both hold without G"] = not_g_vacuous
+MUTANTS["T46 (a), (b): both hold without G"] = {"with G instead": lambda: not_g_vacuous(lambda m: m.G)}
+
+
+def with_g_not_vacuous(keep=lambda m: m.G):
+    count = bad = 0
+    for m in models("A"):
+        if keep(m):
+            for L in "VCKF":
+                count += 1
+                e = next(extensions(m, PERS[L][1]))
+                bad += H[f"H3_{L}"](e) and H[f"non-H3_{L}"](e)
+    return count, bad, ""
+
+
+CHECKS["T46 (c): never both with G"] = with_g_not_vacuous
+MUTANTS["T46 (c): never both with G"] = {"without G instead": lambda: with_g_not_vacuous(lambda m: not m.G)}
+
+
+def incompatible(premises):
+    def run():
+        words = "".join(sorted(set("".join(WORDS[p] for p in premises))))
+        count = bad = 0
+        example = ""
+        for c in "AB":
+            for m in models(c):
+                for e in extensions(m, words):
+                    count += 1
+                    if all(H[p](e) for p in premises):
+                        bad, example = bad + 1, example or e.show()
+        return count, bad, example
+    return run
+
+
+INC = ["Sav", "Tr_K", "Kdep", "(b)"]
+CHECKS["T55 (a): no model"] = incompatible(INC)
+MUTANTS["T55 (a): no model"] = {p: incompatible([q for q in INC if q != p]) for p in INC}
+
+
+def read(text):
+    fields = [f.strip() for f in text.split(";")]
+    names, doms = [], [frozenset(d.split()) for d in fields[0].split("/")]
+    k = len(doms)
+    raw = {}
+    for f in fields[1:]:
+        tag, body = f.split(":", 1)
+        raw[tag.strip()] = [tuple(tuple(p.split(">")) for p in b.split()) for b in (body.split("/") + [""] * k)[:k]]
+    for d in doms:
+        names += sorted(d)
+    for e in raw.values():
+        for b in e:
+            for p in b:
+                names += p
+    names = list(dict.fromkeys(names))
+    num = {a: i for i, a in enumerate(names)}
+    code = lambda e: tuple(frozenset(tuple(num[a] for a in p) for p in b) for b in e)
+    empty = [()] * k
+    m = Model(len(names), [frozenset(num[a] for a in d) for d in doms], list(code(raw.get("cause", empty))))
+    words = {w: code(raw.get(w, empty)) for w in "CFP"}
+    words["K"] = tuple(frozenset(p[0] for p in b) for b in code(raw.get("K", empty)))
+    for s in m.k:
+        for w in "CF":
+            assert words[w][s] <= frozenset().union(*options(m, w, s)), text
+        order = words["P"][s]
+        assert words["K"][s] <= m.doms[s] and all(y in m.doms[s] and x in m.doms[s] for y, x in order), text
+        assert CLOSED(order) == order and all(y != x for y, x in order), text
+    return m.with_words(words)
+
+
+def value(m, wanted):
+    return not H[wanted[1:]](m) if wanted[0] == "~" else H[wanted](m)
+
+
+def written(name, rows):
+    def run(spoil=None):
+        bad = []
+        for i, (text, wanted) in enumerate(rows):
+            m = read(text)
+            wanted = wanted.split(", ")
+            if spoil == i:
+                last = wanted[-1]
+                wanted = wanted[:-1] + [last[1:] if last[0] == "~" else "~" + last]
+            bad += [(text, w) for w in wanted if not value(m, w)]
+        return len(rows), len(bad), str(bad[:2]) if bad else ""
+    CHECKS[name] = run
+    MUTANTS[name] = {f"line {i}": (lambda i=i: run(i)) for i in range(len(rows))}
+
+
+N = "g c / g ; cause: g>c"
+SEVEN = "E1, Pr_c, Pc, (b), Pn_i"
+written("models of the note", [
+    ("a", "G, ~contingent"), ("a /", "contingent, ~G"),
+    (N, SEVEN + ", contingent, H2_d, H2_s, H2_u,d, H2_u,s, Uniq, G")])
+written("T47, separations", [
+    (N, "GP_V, ~GP_C, ~GP_K, ~GP_F"), (N + " ; C: g>c", "GP_C, GP_V, ~GP_K, ~GP_F"),
+    ("a ; K: a", "GP_K, ~GP_V, ~GP_C, ~GP_F"),
+    ("g w / g w ; cause: g>w / g>w ; F: g>w", "GP_F, ~GP_V, ~GP_C, ~GP_K")])
+BASE = "G, contingent, " + SEVEN + ", H2_d, "
+written("T48, as written", [
+    (N, BASE + "Contact, Uniq"),
+    ("g h c / g h ; cause: g>c", BASE + "~H2_u,s, Plur"),
+    ("g h c / g h ; cause: g>c h>c", BASE + "H2_u,d, Contact in r, Plur")])
+written("T48, contact fails in the second situation", [
+    ("g h c / g h ; cause: g>c h>c", BASE + "H2_u,d, Plur, ~Contact"),
+    ("g h c / g h d ; cause: g>c h>c / g>d h>d", BASE + "H2_u,d, Plur, Contact")])
+written("T49, common models and witnesses", [
+    (N, "Conn, H2_u,d, Uc, contingent, Uniq"), ("m a / m ; cause: m>a ; P: a>m", "Mo, PdT, Uniq, G"),
+    ("g h c / g h ; cause: g>c h>c", "~Conn, ~Uniq"), ("g h / g h", "~contingent, H2_u,d, Uc, ~Uniq"),
+    ("g h c / g h ; cause: g>c", "Uc, contingent, ~H2_u,d, ~H2_u,s, ~Uniq"),
+    ("g h c / g h ; cause: g>c h>c", "H2_u,d, contingent, ~Uc, ~Uniq"),
+    ("g h / g h", "PdT, ~Mo, ~Uniq"), ("m g / m g ; P: g>m / g>m", "Mo, ~PdT, ~Uniq"),
+    ("g h c / g h ; cause: g>c", "G, H2_s, ~Uniq, ~H2_u,s"),
+    ("g h c d / g h ; cause: g>c h>d", "G, H2_s, ~Uniq, ~Fond"),
+    ("g c / g", "G, Uniq, ~H2_s, ~H2_u,s, ~Fond"), ("a /", "H2_s, Uniq, ~G, ~Fond")])
+P50 = "Pc, (b), Pn_i, "
+written("T50 (a), common model and witnesses", [
+    ("g h c d / g h ; cause: g>c h>d", "Sep, Pr_c, " + P50 + "Plur"),
+    ("g c d / g ; cause: g>c g>d", "Pr_c, " + P50 + "~Sep, ~Plur"),
+    ("c d /", "Sep, " + P50 + "~Pr_c, ~Plur"),
+    ("c d / ; cause: u>c v>d", "Sep, Pr_c, (b), Pn_i, ~Pc, ~Plur"),
+    ("z u c y v d / z u y v ; cause: z>u u>c y>v v>d / u>z v>y", "Sep, Pr_c, Pc, (b), ~Pn_i, ~Plur")])
+written("T50 (d) and the route Reg, TP", [
+    ("g m / g m ; P: g>m / g>m", "Reg, ~TP, Uniq_max, ~Uniq"),
+    ("g h / g h", "TP, ~Reg, ~Uniq"), (N, "Reg, TP, G, Uniq")])
+written("T51, models and witnesses", [
+    ("g w c / g w ; cause: g>w w>c / g>w", "G, H2_s, contingent, ~H2_d, inevitable variable cause, Cnst, ~GP_V"),
+    ("a /", "Cnst, Cnst_i, H2_d, H2_s, contingent, ~G"), (N, "H2_d, contingent, ~Cnst, ~Cnst_i, G"),
+    ("g v / g", "Cnst, Cnst_i, contingent, ~H2_d, ~H2_s, G"), ("a", "Cnst, Cnst_i, H2_d, ~contingent, G")])
+SMALL = BASE + "Uniq, H2_u,d, "
+written("T52 (a), (d)", [
+    (N, SMALL + "GI_C, GI_K, GI_F, GI_KV"),
+    (N + " ; C: g>c ; K: g ; F: g>c", SMALL + "GP_C, GP_K, GP_F, GP_KV"),
+    (N, "contingent, " + SEVEN + ", GP_V"),
+    ("g w c / g w ; cause: g>w w>c / g>w", "contingent, " + SEVEN + ", GI_V")])
+written("against T52: witnesses of G, Nec, Pn_i", [
+    ("a", "G, Nec, Pn_i, GI_V, GI_C"), ("a b ; cause: a>b b>a", "Nec, Pn_i, ~G, ~GI_C"),
+    (N + " ; C: g>c", "G, Pn_i, ~Nec, ~GI_C"),
+    ("g w u / g w u ; cause: g>w / g>u ; C: g>w / g>u", "G, Nec, ~Pn_i, ~GI_C")])
+written("T53 (a)", [
+    (N + " ; C: g>c", "G, H2_d, contingent, ChV, GP_C"), ("a /", "H2_d, contingent, ChV, ~G, ~GP_C"),
+    ("g v / g", "G, contingent, ChV, ~H2_d, ~GP_C"), ("a", "G, H2_d, ChV, ~contingent, ~GP_C"),
+    (N, "G, H2_d, contingent, ~ChV, ~GP_C")])
+written("T53 (b)", [
+    (N + " ; K: g c", "Sav, Tr_K, " + SEVEN + ", GP_K"), (N, "Tr_K, " + SEVEN + ", ~Sav, ~GP_K"),
+    (N + " ; K: c", "Sav, " + SEVEN + ", ~Tr_K, ~GP_K"), ("c / ; K: c", "Sav, Tr_K, Pc, (b), Pn_i, ~Pr_c, ~GP_K"),
+    ("z / z ; cause: / y>z ; K: z", "Sav, Tr_K, Pr_c, (b), Pn_i, ~Pc, ~GP_K"),
+    ("z u / z u ; cause: z>u / u>z ; K: z u / z u", "Sav, Tr_K, Pr_c, Pc, (b), ~Pn_i, ~GP_K")])
+P53 = "contingent, Tr_F, "
+written("T53 (c)", [
+    (N + " ; F: g>c", "Prov, " + P53 + SEVEN + ", GP_F"), (N, P53 + SEVEN + ", ~Prov, ~GP_F"),
+    ("a", "Prov, Tr_F, " + SEVEN + ", ~contingent, ~GP_F"),
+    ("g w c / g w ; cause: g>w w>c / g>w ; F: w>c", "Prov, contingent, " + SEVEN + ", ~Tr_F, ~GP_F"),
+    ("z c / z ; cause: z>c / y>z ; F: z>c", "Prov, " + P53 + "(b), Pn_i, ~Pc, ~GP_F"),
+    ("z u c / z u ; cause: z>u u>c / u>z ; F: z>c u>c", "Prov, " + P53 + "Pc, (b), ~Pn_i, ~GP_F")])
+written("T54 (a), (c), (d)", [
+    (N + " ; K: c", "G, Kdep, GI_K, GI_KV"), ("a /", "Kdep, Cnst, Has, ~G"), ("a ; K: a", "G, ~Kdep, ~GI_K"),
+    ("a", "G, Cnst, GI_V, GI_C"), (N + " ; C: g>c", "G, ~Cnst, ~GI_V, ~GI_C"),
+    (N, "G, Has, GI_F"), (N + " ; F: g>c", "G, ~Has, ~GI_F")])
+written("T55 (b), (d), (e)", [
+    ("a /", "H3_K, Kdep, H3_F, Has, H3_V, non-H3_V, H3_C, non-H3_C, H3_KV, non-H3_KV, ~G"),
+    (N, "Kdep, Has, ~H3_K, ~H3_F, G"), ("a ; K: a", "H3_K, ~Kdep, G"), (N + " ; F: g>c", "H3_F, ~Has, G"),
+    (N, "non-H3_C, non-H3_K, non-H3_F, non-H3_KV, ~H3_C, ~H3_K, ~H3_F, ~H3_KV, G"),
+    (N + " ; C: g>c ; K: g ; F: g>c", "H3_C, H3_K, H3_F, H3_KV, ~non-H3_C, ~non-H3_K, ~non-H3_F, ~non-H3_KV, G")])
+written("T55 (e) and T59, reading V: the bare model does not do", [
+    (N, "G, ~non-H3_V"), ("a", "G, ~H3_V, non-H3_V")])
+written("T55 (a), a witness for each premise", [
+    (N, "Tr_K, Kdep, (b), ~Sav"), (N + " ; K: c", "Sav, Kdep, (b), ~Tr_K"), ("a ; K: a", "Sav, Tr_K, (b), ~Kdep"),
+    ("a b / ; cause: a>b b>a ; K: a b", "Sav, Tr_K, Kdep, ~(b)")])
+written("T56", [
+    ("g c / g d ; cause: g>c / g>d ; C: g>c / g>d", "G, H3_C by nature, Pn_i, a contingent everywhere"),
+    ("a /", "H3_C by nature, Pn_i, ~G, ~a contingent everywhere"),
+    (N + " ; C: g>c", "G, Pn_i, ~H3_C by nature, H3_C, ~a contingent everywhere"),
+    ("g w u / g w u ; cause: g>w / g>u ; C: g>w / g>u", "G, H3_C by nature, ~Pn_i, ~a contingent everywhere"),
+    ("g c e / g d ; cause: g>c g>e / g>d ; C: g>c / g>d", "G, H3_C by nature, Pn_i, ~ChV")])
+written("T57 (d), (e)", [
+    ("a", "Mo, Ptc, Pr_c, Pc, Pn_i, G"), ("a /", "Mo, Ptc, Pc, Pn_i, ~Pr_c, ~G"),
+    ("x / ; cause: u>x", "Mo, Ptc, Pr_c, Pn_i, ~Pc, ~G"),
+    ("z u / z u ; cause: z>u / u>z ; P: u>z / z>u", "Mo, Ptc, Pr_c, Pc, ~Pn_i, ~G"),
+    ("m a / ; cause: m>a ; P: a>m", "Mo, PdT, Mct, ~G"), ("g v / g", "PdT, Mct, ~Mo, G"),
+    ("g m / g ; P: g>m", "Mo, Mct, ~PdT, G"), ("a", "Mo, PdT, ~Mct, G")])
+written("T57 (c), four invalid inferences", [
+    ("m c / m ; cause: m>c ; P: c>m", "Mo, world-thing of r necessary, contingent"),
+    ("g m / g ; cause: g>m ; P: g>m", "Mo, Mct, G, contingent")])
+written("sentences outside the results", [
+    ("g w c / g w ; cause: g>w w>c / g>w ; F: w>c", "Prov, (b), Pc, H2_s, GI_F"),
+    ("g w / g w ; cause: g>w / g>w ; F: g>w", "Has_c, G, ~GI_F"),
+    ("/ ", "Prov, Pc, (b), Pn_i, ~G")])
+written("new: Cnst_i towards G, witnesses", [
+    ("a", "Cnst_i, E1, Pr_c, Pc, (b), G"), ("z u / z u ; cause: z>u / u>z", "E1, Pr_c, Pc, (b), ~Cnst_i, ~G"),
+    ("/ ", "Cnst_i, Pr_c, Pc, (b), ~E1, ~G"), ("a /", "Cnst_i, E1, Pc, (b), ~Pr_c, ~G"),
+    ("z / z ; cause: / y>z", "Cnst_i, E1, Pr_c, (b), ~Pc, ~G"),
+    ("a b / ; cause: a>b b>a", "Cnst_i, E1, Pr_c, Pc, ~(b), ~G")])
+PART = "g m / g ; P: g>m"
+written("new routes towards not G, models and witnesses", [
+    ("a /", "Conn, Cnst_i, Cnst, contingent, H2_s, Mo, Ptc, TP, PdT, Mct, ~G"),
+    ("a", "Conn, Cnst_i, Cnst, H2_s, Mo, Ptc, TP, PdT, ~contingent, ~Mct, G"),
+    ("g v / g", "Cnst_i, Cnst, contingent, TP, PdT, Mct, ~Conn, ~Mo, G"), (N, "Conn, contingent, ~Cnst_i, G"),
+    (PART, "Mo, Ptc, Mct, Cnst, ~H2_s, ~TP, G"), (PART + " ; cause: g>m", "H2_s, Mo, Mct, TP, ~Ptc, ~Cnst, G"),
+    (N, "H2_s, Ptc, Mct, ~Mo, G"), ("m a / m ; P: a>m", "Cnst, Mo, contingent, ~PdT, G"),
+    ("m a / m ; P: a>m ; cause: m>a", "Mo, PdT, contingent, ~Cnst, G"),
+    ("c d /", "Sep, H2_u,s, H2_u,d, ~G"), (N, "H2_u,s, ~Sep, G"), ("g c d / g", "Sep, ~H2_u,s, G")])
+written("new: G, Conn, Sav, Tr_K, witnesses", [
+    (N + " ; K: g c", "G, Conn, Sav, Tr_K, GP_K"), ("a / ; K: a", "Conn, Sav, Tr_K, ~G, ~GP_K"),
+    ("g v / g ; K: v", "G, Sav, Tr_K, ~Conn, ~GP_K"), (N, "G, Conn, Tr_K, ~Sav, ~GP_K"),
+    (N + " ; K: c", "G, Conn, Sav, ~Tr_K, ~GP_K")])
+written("each reading: with G, held and not held", [
+    (N, "GP_V, H3_V"), ("a", "GI_V, non-H3_V"),
+    ("g h ; K: g", "GP_K, ~H3_K, ~non-H3_K"),
+    ("g h c / g h ; cause: g>c", "GP_V, ~H3_V, ~non-H3_V")])
+
+
+def report(name, result):
+    count, bad, example = result
+    ok = count > 0 and bad == 0
+    print(f"{'ok  ' if ok else 'FAIL'} {name} | count {count} | failures {bad}" + (f" | {example}" if example else ""))
+    return ok
+
+
+def explore():
+    core = ["E1", "contingent", "Pr_c", "Pc", "(b)", "Pn_i", "H2_d", "H2_s", "Conn", "Uc", "Cnst", "Cnst_i", "Sep"]
+    families = {"core": ([], ""), "part": (["TP", "PdT", "Ptc", "Mo", "Mct", "Reg"], "P"),
+                "know": (["Sav", "Tr_K", "Kdep", "H3_K", "non-H3_K"], "K"), "choose": (["ChV", "H3_C", "non-H3_C"], "C")}
+    for family, (extra, word) in families.items():
+        names = core + extra
+        masks = {True: set(), False: set()}
+        for c in "AB":
+            for m in models(c):
+                low = sum(1 << i for i, p in enumerate(core) if H[p](m))
+                for e in (extensions(m, word) if word else [m]):
+                    masks[m.G].add(low | sum(1 << i + len(core) for i, p in enumerate(extra) if H[p](e)))
+        for goal in (True, False):
+            other = masks[not goal]
+            top = [a for a in other if not any(a != b and a & b == a for b in other)]
+            routes = []
+            for size in range(1, 7):
+                for combo in itertools.combinations(range(len(names)), size):
+                    bits = sum(1 << i for i in combo)
+                    if any(bits & r == r for r in routes) or any(bits & t == bits for t in top):
+                        continue
+                    routes.append(bits)
+                    if any(bits & g == bits for g in masks[goal]) and (not extra or bits >> len(core)):
+                        print(family, "G" if goal else "not G", ":", ", ".join(names[i] for i in combo))
+
+
+def main(argv):
+    if argv[:1] == ["--explore"]:
+        explore()
+        return 0
+    if argv[:1] == ["--mutant"]:
+        return 0 if report(f"{argv[1]} | {argv[2]}", MUTANTS[argv[1]][argv[2]]()) else 1
+    if argv[:1] == ["--all-mutants"]:
+        jobs = [(c, n) for c in MUTANTS for n in MUTANTS[c]]
+        call = lambda j: subprocess.run([sys.executable, "-I", __file__, "--mutant", *j], capture_output=True, text=True)
+        wrong = 0
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            for job, done in zip(jobs, pool.map(call, jobs)):
+                killed = done.returncode == 1 and done.stdout.startswith("FAIL") and "count 0 " not in done.stdout
+                wrong += not killed
+                print(f"exit={done.returncode} {'fails' if killed else 'WRONG'} [{job[0]} | {job[1]}]")
+        print("mutants:", len(jobs), "; not killed:", wrong, "; checks without a mutant:", [c for c in CHECKS if not MUTANTS.get(c)])
+        return 1 if wrong else 0
+    failed = sum(not report(n, f()) for n, f in CHECKS.items())
+    print("checks:", len(CHECKS), "; checks failed:", failed)
+    return 1 if failed else 0
+
+
+sys.exit(main(sys.argv[1:]))
+```
+
+```text
+ok   L16 (a), T53 (b): GP_K | count 1670 | failures 0
+ok   L16 (b), T54 (a): GI_K | count 12224 | failures 0
+ok   T47: C gives V | count 7080 | failures 0
+ok   T49 (a): Uniq | count 11121 | failures 0
+ok   T49 (b), H2_u direct: Uniq | count 2136 | failures 0
+ok   T49 (b), H2_u by a chain: Uniq | count 2160 | failures 0
+ok   T49 (d): Uniq | count 79404 | failures 0
+ok   T49 (e): H2_u, without G | count 15848 | failures 0
+ok   T49 (e): Fond | count 175156 | failures 0
+ok   T50 (a): Plur, four things | count 12 | failures 0
+ok   T50 (b): nothing composite is necessary | count 259081 | failures 0
+ok   T50 (c): Plur | count 15624 | failures 0
+ok   T50 (d): Uniq_max | count 1878465 | failures 0
+ok   T50 (d): Reg and TP give Uniq | count 258783 | failures 0
+ok   T51 (a): GP_V | count 243 | failures 0
+ok   T51 (b), first: an inevitable varies | count 303 | failures 0
+ok   T51 (b), second: an inevitable varies | count 150 | failures 0
+ok   T51 (c): not G | count 6244 | failures 0
+ok   T51 (d): not G | count 1793 | failures 0
+ok   against T52: G, Nec, Pn_i give GI_V | count 90 | failures 0
+ok   against T52: G, Nec, Pn_i give GI_C | count 90 | failures 0
+ok   T53 (a): GP_C | count 333 | failures 0
+ok   T53 (c): Prov gives Pr_c | count 572 | failures 0
+ok   T53 (c): GP_F | count 216 | failures 0
+ok   T53 (c) towards G: Tr_F is superfluous | count 240 | failures 0
+ok   T53 (c) towards G: E1 is enough | count 1412 | failures 0
+ok   T54 (c): GI_V | count 468 | failures 0
+ok   T54 (c): GI_C | count 768 | failures 0
+ok   T54 (d): GI_F | count 70 | failures 0
+ok   T55 (b): not G | count 254016 | failures 0
+ok   T55 (d): not G | count 740 | failures 0
+ok   T55 (e), V: not G | count 14500 | failures 0
+ok   T55 (e), C: not G | count 83046 | failures 0
+ok   T55 (e), K: not G | count 470222 | failures 0
+ok   T55 (e), F: not G | count 645 | failures 0
+ok   T56: a contingent everywhere | count 24 | failures 0
+ok   T57 (a): one world-thing at most | count 1885129 | failures 0
+ok   T57 (b): causes are parts | count 1577536 | failures 0
+ok   T57 (d): the world-thing is necessary | count 1881 | failures 0
+ok   T57 (e): not G | count 6396 | failures 0
+ok   new: Cnst_i gives G | count 42 | failures 0
+ok   new: Cnst gives non-H3_V | count 14968 | failures 0
+ok   new: non-H3_V gives Cnst | count 14968 | failures 0
+ok   new: Conn gives H2_u | count 11121 | failures 0
+ok   new: Conn, Cnst_i give not G | count 1216 | failures 0
+ok   new: H2_s, Mo, Ptc, Mct give not G | count 5631 | failures 0
+ok   new: Cnst, Mo, TP, Mct give not G | count 6063 | failures 0
+ok   new: Cnst, Mo, PdT give not G | count 14256 | failures 0
+ok   new: Sep, H2_u give not G | count 1841 | failures 0
+ok   new: G, Conn, Sav, Tr_K give GP_K | count 3804 | failures 0
+ok   new: H3_V, Cnst give not G | count 14500 | failures 0
+ok   new: H3_C, Cnst give not G | count 83046 | failures 0
+ok   T46 (a), (b): both hold without G | count 855754 | failures 0
+ok   T46 (c): never both with G | count 7204 | failures 0
+ok   T55 (a): no model | count 547066 | failures 0
+ok   models of the note | count 3 | failures 0
+ok   T47, separations | count 4 | failures 0
+ok   T48, as written | count 3 | failures 0
+ok   T48, contact fails in the second situation | count 2 | failures 0
+ok   T49, common models and witnesses | count 12 | failures 0
+ok   T50 (a), common model and witnesses | count 5 | failures 0
+ok   T50 (d) and the route Reg, TP | count 3 | failures 0
+ok   T51, models and witnesses | count 5 | failures 0
+ok   T52 (a), (d) | count 4 | failures 0
+ok   against T52: witnesses of G, Nec, Pn_i | count 4 | failures 0
+ok   T53 (a) | count 5 | failures 0
+ok   T53 (b) | count 6 | failures 0
+ok   T53 (c) | count 6 | failures 0
+ok   T54 (a), (c), (d) | count 7 | failures 0
+ok   T55 (b), (d), (e) | count 6 | failures 0
+ok   T55 (e) and T59, reading V: the bare model does not do | count 2 | failures 0
+ok   T55 (a), a witness for each premise | count 4 | failures 0
+ok   T56 | count 5 | failures 0
+ok   T57 (d), (e) | count 8 | failures 0
+ok   T57 (c), four invalid inferences | count 2 | failures 0
+ok   sentences outside the results | count 3 | failures 0
+ok   new: Cnst_i towards G, witnesses | count 6 | failures 0
+ok   new routes towards not G, models and witnesses | count 12 | failures 0
+ok   new: G, Conn, Sav, Tr_K, witnesses | count 5 | failures 0
+ok   each reading: with G, held and not held | count 4 | failures 0
+checks: 80 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 fails [L16 (a), T53 (b): GP_K | Sav]
+exit=1 fails [L16 (a), T53 (b): GP_K | Tr_K]
+exit=1 fails [L16 (a), T53 (b): GP_K | Pr_c]
+exit=1 fails [L16 (a), T53 (b): GP_K | Pc]
+exit=1 fails [L16 (a), T53 (b): GP_K | (b)]
+exit=1 fails [L16 (a), T53 (b): GP_K | Pn_i]
+exit=1 fails [L16 (b), T54 (a): GI_K | G]
+exit=1 fails [L16 (b), T54 (a): GI_K | Kdep]
+exit=1 fails [T47: C gives V | D29, limit 2]
+exit=1 fails [T49 (a): Uniq | Conn]
+exit=1 fails [T49 (b), H2_u direct: Uniq | H2_u,d]
+exit=1 fails [T49 (b), H2_u direct: Uniq | Uc]
+exit=1 fails [T49 (b), H2_u direct: Uniq | contingent]
+exit=1 fails [T49 (b), H2_u by a chain: Uniq | H2_u,s]
+exit=1 fails [T49 (b), H2_u by a chain: Uniq | Uc]
+exit=1 fails [T49 (b), H2_u by a chain: Uniq | contingent]
+exit=1 fails [T49 (d): Uniq | Mo]
+exit=1 fails [T49 (d): Uniq | PdT]
+exit=1 fails [T49 (e): H2_u, without G | H2_s]
+exit=1 fails [T49 (e): H2_u, without G | Uniq]
+exit=1 fails [T49 (e): Fond | G]
+exit=1 fails [T49 (e): Fond | H2_s]
+exit=1 fails [T49 (e): Fond | Uniq]
+exit=1 fails [T50 (a): Plur, four things | Sep]
+exit=1 fails [T50 (a): Plur, four things | Pr_c]
+exit=1 fails [T50 (a): Plur, four things | Pn_i]
+exit=1 fails [T50 (b): nothing composite is necessary | TP]
+exit=1 fails [T50 (c): Plur | a necessary part of a necessary being]
+exit=1 fails [T50 (d): Uniq_max | Reg]
+exit=1 fails [T50 (d): Reg and TP give Uniq | Reg]
+exit=1 fails [T50 (d): Reg and TP give Uniq | TP]
+exit=1 fails [T51 (a): GP_V | G]
+exit=1 fails [T51 (a): GP_V | H2_d]
+exit=1 fails [T51 (a): GP_V | contingent]
+exit=1 fails [T51 (b), first: an inevitable varies | G]
+exit=1 fails [T51 (b), first: an inevitable varies | H2_s]
+exit=1 fails [T51 (b), first: an inevitable varies | contingent]
+exit=1 fails [T51 (b), second: an inevitable varies | Pr_c]
+exit=1 fails [T51 (b), second: an inevitable varies | Pc]
+exit=1 fails [T51 (b), second: an inevitable varies | (b)]
+exit=1 fails [T51 (b), second: an inevitable varies | contingent]
+exit=1 fails [T51 (c): not G | Cnst]
+exit=1 fails [T51 (c): not G | H2_d]
+exit=1 fails [T51 (c): not G | contingent]
+exit=1 fails [T51 (d): not G | Cnst_i]
+exit=1 fails [T51 (d): not G | H2_s]
+exit=1 fails [T51 (d): not G | contingent]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_V | G]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_V | Nec]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_V | Pn_i]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_C | G]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_C | Nec]
+exit=1 fails [against T52: G, Nec, Pn_i give GI_C | Pn_i]
+exit=1 fails [T53 (a): GP_C | G]
+exit=1 fails [T53 (a): GP_C | H2_d]
+exit=1 fails [T53 (a): GP_C | contingent]
+exit=1 fails [T53 (a): GP_C | ChV]
+exit=1 fails [T53 (c): Prov gives Pr_c | Prov]
+exit=1 fails [T53 (c): GP_F | Prov]
+exit=1 fails [T53 (c): GP_F | contingent]
+exit=1 fails [T53 (c): GP_F | Tr_F]
+exit=1 fails [T53 (c): GP_F | Pc]
+exit=1 fails [T53 (c): GP_F | (b)]
+exit=1 fails [T53 (c): GP_F | Pn_i]
+exit=1 fails [T53 (c) towards G: Tr_F is superfluous | Prov]
+exit=1 fails [T53 (c) towards G: Tr_F is superfluous | contingent]
+exit=1 fails [T53 (c) towards G: Tr_F is superfluous | Pc]
+exit=1 fails [T53 (c) towards G: Tr_F is superfluous | (b)]
+exit=1 fails [T53 (c) towards G: Tr_F is superfluous | Pn_i]
+exit=1 fails [T53 (c) towards G: E1 is enough | Prov]
+exit=1 fails [T53 (c) towards G: E1 is enough | E1]
+exit=1 fails [T53 (c) towards G: E1 is enough | Pc]
+exit=1 fails [T53 (c) towards G: E1 is enough | (b)]
+exit=1 fails [T53 (c) towards G: E1 is enough | Pn_i]
+exit=1 fails [T54 (c): GI_V | G]
+exit=1 fails [T54 (c): GI_V | Cnst]
+exit=1 fails [T54 (c): GI_C | G]
+exit=1 fails [T54 (c): GI_C | Cnst]
+exit=1 fails [T54 (d): GI_F | G]
+exit=1 fails [T54 (d): GI_F | Has]
+exit=1 fails [T55 (b): not G | H3_K]
+exit=1 fails [T55 (b): not G | Kdep]
+exit=1 fails [T55 (d): not G | H3_F]
+exit=1 fails [T55 (d): not G | Has]
+exit=1 fails [T55 (e), V: not G | H3_V]
+exit=1 fails [T55 (e), V: not G | non-H3_V]
+exit=1 fails [T55 (e), C: not G | H3_C]
+exit=1 fails [T55 (e), C: not G | non-H3_C]
+exit=1 fails [T55 (e), K: not G | H3_K]
+exit=1 fails [T55 (e), K: not G | non-H3_K]
+exit=1 fails [T55 (e), F: not G | H3_F]
+exit=1 fails [T55 (e), F: not G | non-H3_F]
+exit=1 fails [T56: a contingent everywhere | G]
+exit=1 fails [T56: a contingent everywhere | H3_C by nature]
+exit=1 fails [T56: a contingent everywhere | Pn_i]
+exit=1 fails [T57 (a): one world-thing at most | one part is enough]
+exit=1 fails [T57 (b): causes are parts | Pc]
+exit=1 fails [T57 (d): the world-thing is necessary | Mo]
+exit=1 fails [T57 (d): the world-thing is necessary | Ptc]
+exit=1 fails [T57 (d): the world-thing is necessary | Pr_c]
+exit=1 fails [T57 (d): the world-thing is necessary | Pc]
+exit=1 fails [T57 (d): the world-thing is necessary | Pn_i]
+exit=1 fails [T57 (e): not G | Mo]
+exit=1 fails [T57 (e): not G | PdT]
+exit=1 fails [T57 (e): not G | Mct]
+exit=1 fails [new: Cnst_i gives G | Cnst_i]
+exit=1 fails [new: Cnst_i gives G | E1]
+exit=1 fails [new: Cnst_i gives G | Pr_c]
+exit=1 fails [new: Cnst_i gives G | Pc]
+exit=1 fails [new: Cnst_i gives G | (b)]
+exit=1 fails [new: Cnst gives non-H3_V | Cnst]
+exit=1 fails [new: non-H3_V gives Cnst | non-H3_V]
+exit=1 fails [new: Conn gives H2_u | Conn]
+exit=1 fails [new: Conn, Cnst_i give not G | Conn]
+exit=1 fails [new: Conn, Cnst_i give not G | Cnst_i]
+exit=1 fails [new: Conn, Cnst_i give not G | contingent]
+exit=1 fails [new: H2_s, Mo, Ptc, Mct give not G | H2_s]
+exit=1 fails [new: H2_s, Mo, Ptc, Mct give not G | Mo]
+exit=1 fails [new: H2_s, Mo, Ptc, Mct give not G | Ptc]
+exit=1 fails [new: H2_s, Mo, Ptc, Mct give not G | Mct]
+exit=1 fails [new: Cnst, Mo, TP, Mct give not G | Cnst]
+exit=1 fails [new: Cnst, Mo, TP, Mct give not G | Mo]
+exit=1 fails [new: Cnst, Mo, TP, Mct give not G | TP]
+exit=1 fails [new: Cnst, Mo, TP, Mct give not G | Mct]
+exit=1 fails [new: Cnst, Mo, PdT give not G | Cnst]
+exit=1 fails [new: Cnst, Mo, PdT give not G | Mo]
+exit=1 fails [new: Cnst, Mo, PdT give not G | PdT]
+exit=1 fails [new: Cnst, Mo, PdT give not G | contingent]
+exit=1 fails [new: Sep, H2_u give not G | Sep]
+exit=1 fails [new: Sep, H2_u give not G | H2_u,s]
+exit=1 fails [new: G, Conn, Sav, Tr_K give GP_K | G]
+exit=1 fails [new: G, Conn, Sav, Tr_K give GP_K | Conn]
+exit=1 fails [new: G, Conn, Sav, Tr_K give GP_K | Sav]
+exit=1 fails [new: G, Conn, Sav, Tr_K give GP_K | Tr_K]
+exit=1 fails [new: H3_V, Cnst give not G | H3_V]
+exit=1 fails [new: H3_V, Cnst give not G | Cnst]
+exit=1 fails [new: H3_C, Cnst give not G | H3_C]
+exit=1 fails [new: H3_C, Cnst give not G | Cnst]
+exit=1 fails [T46 (a), (b): both hold without G | with G instead]
+exit=1 fails [T46 (c): never both with G | without G instead]
+exit=1 fails [T55 (a): no model | Sav]
+exit=1 fails [T55 (a): no model | Tr_K]
+exit=1 fails [T55 (a): no model | Kdep]
+exit=1 fails [T55 (a): no model | (b)]
+exit=1 fails [models of the note | line 0]
+exit=1 fails [models of the note | line 1]
+exit=1 fails [models of the note | line 2]
+exit=1 fails [T47, separations | line 0]
+exit=1 fails [T47, separations | line 1]
+exit=1 fails [T47, separations | line 2]
+exit=1 fails [T47, separations | line 3]
+exit=1 fails [T48, as written | line 0]
+exit=1 fails [T48, as written | line 1]
+exit=1 fails [T48, as written | line 2]
+exit=1 fails [T48, contact fails in the second situation | line 0]
+exit=1 fails [T48, contact fails in the second situation | line 1]
+exit=1 fails [T49, common models and witnesses | line 0]
+exit=1 fails [T49, common models and witnesses | line 1]
+exit=1 fails [T49, common models and witnesses | line 2]
+exit=1 fails [T49, common models and witnesses | line 3]
+exit=1 fails [T49, common models and witnesses | line 4]
+exit=1 fails [T49, common models and witnesses | line 5]
+exit=1 fails [T49, common models and witnesses | line 6]
+exit=1 fails [T49, common models and witnesses | line 7]
+exit=1 fails [T49, common models and witnesses | line 8]
+exit=1 fails [T49, common models and witnesses | line 9]
+exit=1 fails [T49, common models and witnesses | line 10]
+exit=1 fails [T49, common models and witnesses | line 11]
+exit=1 fails [T50 (a), common model and witnesses | line 0]
+exit=1 fails [T50 (a), common model and witnesses | line 1]
+exit=1 fails [T50 (a), common model and witnesses | line 2]
+exit=1 fails [T50 (a), common model and witnesses | line 3]
+exit=1 fails [T50 (a), common model and witnesses | line 4]
+exit=1 fails [T50 (d) and the route Reg, TP | line 0]
+exit=1 fails [T50 (d) and the route Reg, TP | line 1]
+exit=1 fails [T50 (d) and the route Reg, TP | line 2]
+exit=1 fails [T51, models and witnesses | line 0]
+exit=1 fails [T51, models and witnesses | line 1]
+exit=1 fails [T51, models and witnesses | line 2]
+exit=1 fails [T51, models and witnesses | line 3]
+exit=1 fails [T51, models and witnesses | line 4]
+exit=1 fails [T52 (a), (d) | line 0]
+exit=1 fails [T52 (a), (d) | line 1]
+exit=1 fails [T52 (a), (d) | line 2]
+exit=1 fails [T52 (a), (d) | line 3]
+exit=1 fails [against T52: witnesses of G, Nec, Pn_i | line 0]
+exit=1 fails [against T52: witnesses of G, Nec, Pn_i | line 1]
+exit=1 fails [against T52: witnesses of G, Nec, Pn_i | line 2]
+exit=1 fails [against T52: witnesses of G, Nec, Pn_i | line 3]
+exit=1 fails [T53 (a) | line 0]
+exit=1 fails [T53 (a) | line 1]
+exit=1 fails [T53 (a) | line 2]
+exit=1 fails [T53 (a) | line 3]
+exit=1 fails [T53 (a) | line 4]
+exit=1 fails [T53 (b) | line 0]
+exit=1 fails [T53 (b) | line 1]
+exit=1 fails [T53 (b) | line 2]
+exit=1 fails [T53 (b) | line 3]
+exit=1 fails [T53 (b) | line 4]
+exit=1 fails [T53 (b) | line 5]
+exit=1 fails [T53 (c) | line 0]
+exit=1 fails [T53 (c) | line 1]
+exit=1 fails [T53 (c) | line 2]
+exit=1 fails [T53 (c) | line 3]
+exit=1 fails [T53 (c) | line 4]
+exit=1 fails [T53 (c) | line 5]
+exit=1 fails [T54 (a), (c), (d) | line 0]
+exit=1 fails [T54 (a), (c), (d) | line 1]
+exit=1 fails [T54 (a), (c), (d) | line 2]
+exit=1 fails [T54 (a), (c), (d) | line 3]
+exit=1 fails [T54 (a), (c), (d) | line 4]
+exit=1 fails [T54 (a), (c), (d) | line 5]
+exit=1 fails [T54 (a), (c), (d) | line 6]
+exit=1 fails [T55 (b), (d), (e) | line 0]
+exit=1 fails [T55 (b), (d), (e) | line 1]
+exit=1 fails [T55 (b), (d), (e) | line 2]
+exit=1 fails [T55 (b), (d), (e) | line 3]
+exit=1 fails [T55 (b), (d), (e) | line 4]
+exit=1 fails [T55 (b), (d), (e) | line 5]
+exit=1 fails [T55 (e) and T59, reading V: the bare model does not do | line 0]
+exit=1 fails [T55 (e) and T59, reading V: the bare model does not do | line 1]
+exit=1 fails [T55 (a), a witness for each premise | line 0]
+exit=1 fails [T55 (a), a witness for each premise | line 1]
+exit=1 fails [T55 (a), a witness for each premise | line 2]
+exit=1 fails [T55 (a), a witness for each premise | line 3]
+exit=1 fails [T56 | line 0]
+exit=1 fails [T56 | line 1]
+exit=1 fails [T56 | line 2]
+exit=1 fails [T56 | line 3]
+exit=1 fails [T56 | line 4]
+exit=1 fails [T57 (d), (e) | line 0]
+exit=1 fails [T57 (d), (e) | line 1]
+exit=1 fails [T57 (d), (e) | line 2]
+exit=1 fails [T57 (d), (e) | line 3]
+exit=1 fails [T57 (d), (e) | line 4]
+exit=1 fails [T57 (d), (e) | line 5]
+exit=1 fails [T57 (d), (e) | line 6]
+exit=1 fails [T57 (d), (e) | line 7]
+exit=1 fails [T57 (c), four invalid inferences | line 0]
+exit=1 fails [T57 (c), four invalid inferences | line 1]
+exit=1 fails [sentences outside the results | line 0]
+exit=1 fails [sentences outside the results | line 1]
+exit=1 fails [sentences outside the results | line 2]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 0]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 1]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 2]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 3]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 4]
+exit=1 fails [new: Cnst_i towards G, witnesses | line 5]
+exit=1 fails [new routes towards not G, models and witnesses | line 0]
+exit=1 fails [new routes towards not G, models and witnesses | line 1]
+exit=1 fails [new routes towards not G, models and witnesses | line 2]
+exit=1 fails [new routes towards not G, models and witnesses | line 3]
+exit=1 fails [new routes towards not G, models and witnesses | line 4]
+exit=1 fails [new routes towards not G, models and witnesses | line 5]
+exit=1 fails [new routes towards not G, models and witnesses | line 6]
+exit=1 fails [new routes towards not G, models and witnesses | line 7]
+exit=1 fails [new routes towards not G, models and witnesses | line 8]
+exit=1 fails [new routes towards not G, models and witnesses | line 9]
+exit=1 fails [new routes towards not G, models and witnesses | line 10]
+exit=1 fails [new routes towards not G, models and witnesses | line 11]
+exit=1 fails [new: G, Conn, Sav, Tr_K, witnesses | line 0]
+exit=1 fails [new: G, Conn, Sav, Tr_K, witnesses | line 1]
+exit=1 fails [new: G, Conn, Sav, Tr_K, witnesses | line 2]
+exit=1 fails [new: G, Conn, Sav, Tr_K, witnesses | line 3]
+exit=1 fails [new: G, Conn, Sav, Tr_K, witnesses | line 4]
+exit=1 fails [each reading: with G, held and not held | line 0]
+exit=1 fails [each reading: with G, held and not held | line 1]
+exit=1 fails [each reading: with G, held and not held | line 2]
+exit=1 fails [each reading: with G, held and not held | line 3]
+mutants: 270 ; not killed: 0 ; checks without a mutant: []
+```
+
+Recherche de routes :
+
+```text
+core G : E1, Pr_c, Pc, (b), Pn_i
+core G : E1, Pr_c, Pc, (b), Cnst_i
+core G : contingent, Pr_c, Pc, (b), Pn_i
+core not G : H2_d, Sep
+core not G : H2_s, Sep
+core not G : contingent, H2_d, Cnst
+core not G : contingent, H2_d, Cnst_i
+core not G : contingent, H2_s, Cnst_i
+core not G : contingent, Conn, Cnst_i
+part G : Pr_c, Pc, (b), Pn_i, Mo
+part G : Pr_c, Pc, (b), Cnst_i, Mo
+part G : Pr_c, Pc, Pn_i, Ptc, Mo
+part G : contingent, Pr_c, Pc, Cnst_i, Ptc, Mo
+part G : Pr_c, Pc, (b), TP, PdT, Mo
+part G : Pr_c, Pc, (b), TP, Ptc, Mo
+part not G : Sep, TP, Mo
+part not G : PdT, Mo, Mct
+part not G : contingent, Cnst, PdT, Mo
+part not G : contingent, Cnst_i, PdT, Mo
+part not G : contingent, TP, PdT, Mo
+part not G : contingent, TP, Ptc, Mo
+part not G : H2_d, Cnst, Mo, Mct
+part not G : H2_d, Cnst_i, Mo, Mct
+part not G : H2_d, Ptc, Mo, Mct
+part not G : H2_s, Cnst_i, Mo, Mct
+part not G : H2_s, Ptc, Mo, Mct
+part not G : Conn, Cnst_i, Mo, Mct
+part not G : Conn, Ptc, Mo, Mct
+part not G : Cnst, TP, Mo, Mct
+part not G : Cnst_i, TP, Mo, Mct
+part not G : TP, Ptc, Mo, Mct
+part not G : contingent, Pr_c, Cnst_i, TP, Mo
+part not G : contingent, Uc, Cnst, TP, Mo
+part not G : contingent, Uc, Cnst_i, TP, Mo
+part not G : contingent, Pr_c, (b), Cnst, TP, Mo
+part not G : contingent, Pc, Pn_i, Cnst, TP, Mo
+part not G : contingent, Pc, Pn_i, Cnst_i, TP, Mo
+part not G : contingent, (b), H2_s, Cnst, TP, Mo
+part not G : contingent, (b), Conn, Cnst, TP, Mo
+know G : Pr_c, Pc, (b), Pn_i, Sav
+know G : Pr_c, Pc, (b), Cnst_i, Sav
+know not G : Kdep, H3_K
+know not G : H3_K, non-H3_K
+know not G : Conn, Sav, Tr_K, Kdep
+know not G : Conn, Sav, Tr_K, non-H3_K
+know not G : Cnst, Sep, Sav, Kdep
+know not G : Cnst_i, Sep, Sav, Kdep
+know not G : Sep, Sav, Tr_K, Kdep
+know not G : contingent, H2_d, Sav, Tr_K, Kdep
+know not G : contingent, H2_s, Sav, Tr_K, Kdep
+know not G : contingent, Pn_i, H2_d, Sav, Tr_K, non-H3_K
+know not G : contingent, Pn_i, H2_s, Sav, Tr_K, non-H3_K
+know not G : contingent, H2_s, Cnst, Sav, Tr_K, non-H3_K
+choose not G : Cnst, H3_C
+choose not G : Cnst_i, H3_C
+choose not G : H3_C, non-H3_C
+choose not G : contingent, H2_d, ChV, non-H3_C
+```
+
+### `check_m4_dated.py` : résultats datés, restes de M3 (vérificateur)
+
+```python
+"""M4, first round: dated results, and three remarks left over from M3.
+
+Two things, two situations. The time of a situation is a sequence of
+blocks: "P", one instant; "W", a copy of 1/n, n >= 1, without a first
+instant. A thing is present on whole blocks, or out of time. At most two
+blocks a situation, three for n3; at most one where knowing or aiming occurs, since
+those premises only ask whether a thing is in time. Situation 0 is the
+real one. A thing in no domain may be a cause.
+
+Usage: check_m4_dated.py [--mutant CHECK NAME | --all-mutants]
+"""
+import concurrent.futures
+import itertools
+import subprocess
+import sys
+
+
+def subsets(items):
+    items = list(items)
+    return [frozenset(c) for n in range(len(items) + 1) for c in itertools.combinations(items, n)]
+
+
+def closure(pairs):
+    reach = set(pairs)
+    while True:
+        more = {(a, d) for a, b in reach for c, d in reach if b == c} - reach
+        if not more:
+            return frozenset(reach)
+        reach |= more
+
+
+class Situation:
+    def __init__(self, dom, causes, time, pres):
+        self.dom, self.causes, self.time, self.pres = dom, causes, time, pres
+        self.reach = closure(causes)
+        self.eff = frozenset(x for _, x in causes)
+        self.timed = frozenset(x for x in dom if pres[x])
+        self.first = {x: min(pres[x]) for x in self.timed}
+        self.occupied = frozenset().union(*pres.values()) if pres else frozenset()
+        self.began = {1: {x for x in self.timed if time[self.first[x]] == "P"},
+                      2: {x for x in self.timed if self.first[x] > 0}}
+
+    def show(self):
+        return f"{sorted(self.dom)} {sorted(self.causes)} time={self.time or '-'} " + str({x: sorted(p) for x, p in self.pres.items()})
+
+
+def situations(things, blocks):
+    out = []
+    times = ["".join(t) for n in range(blocks + 1) for t in itertools.product("PW", repeat=n)]
+    for dom in subsets(range(things)):
+        for causes in subsets((y, x) for x in dom for y in range(things) if y != x):
+            for time in times:
+                for pres in itertools.product(subsets(range(len(time))), repeat=len(dom)):
+                    out.append(Situation(dom, causes, time, dict(zip(sorted(dom), pres))))
+    return out
+
+
+class Model:
+    def __init__(self, sits, words=None):
+        self.s, self.words = sits, words or {}
+        self.inev = sits[0].dom & sits[1].dom
+        self.some = sits[0].dom | sits[1].dom
+        self.nec = self.inev - sits[0].eff - sits[1].eff
+        self.G = bool(self.nec)
+
+    def show(self):
+        return " / ".join(t.show() for t in self.s) + "".join(f" {w}={[sorted(v) for v in e]}" for w, e in self.words.items())
+
+
+def options(m, word, i):
+    s, t = m.s[i], m.s[1 - i]
+    if word == "K":
+        return subsets(s.dom)
+    if word == "C":
+        return subsets(p for p in s.causes if p[0] in s.dom and p[0] in t.dom and p not in t.causes)
+    return subsets(p for p in s.reach if p[0] in s.dom)
+
+
+def extensions(m, words):
+    for combo in itertools.product(*[itertools.product(options(m, w, 0), options(m, w, 1)) for w in words]):
+        yield Model(m.s, dict(zip(words, combo)))
+
+
+R, H, WORDS = {}, {}, {}
+
+
+def real(name, f):
+    R[name] = f
+
+
+def whole(name, f, words=""):
+    H[name], WORDS[name] = f, words
+
+
+real("E1", lambda s: bool(s.dom))
+real("HT0", lambda s: s.dom == s.timed)
+real("Prec", lambda s: all(s.first[y] < s.first[x] for y, x in s.causes if y in s.timed and x in s.timed))
+real("Prec_f", lambda s: all(y in s.timed and x in s.timed and s.first[y] < s.first[x] for y, x in s.causes))
+real("Pc in r", lambda s: all(y in s.dom for y, _ in s.causes))
+real("(b) in r", lambda s: not any(a == b for a, b in s.reach))
+real("MC_p", lambda s: bool(s.occupied) and s.time[min(s.occupied)] == "P")
+real("MC_v", lambda s: bool(s.time) and (not s.occupied or min(s.occupied) > 0))
+real("good order", lambda s: "W" not in s.time)
+for i in (1, 2):
+    real(f"MC_c{i}", lambda s, i=i: s.timed <= s.began[i])
+    real(f"Com_{i}", lambda s, i=i: s.began[i] <= s.eff)
+whole("not G", lambda m: not m.G)
+whole("G", lambda m: m.G)
+whole("impossible", lambda m: False)
+whole("Pr_c in r", lambda m: m.s[0].dom - m.inev <= m.s[0].eff)
+whole("contingent", lambda m: bool(m.s[0].dom - m.inev))
+whole("Nht in r", lambda m: not (m.nec & m.s[0].timed))
+whole("Nht", lambda m: not any(m.nec & s.timed for s in m.s))
+whole("Ct in r", lambda m: m.s[0].dom - m.inev <= m.s[0].timed)
+whole("H2_d in r", lambda m: not m.G or all(any((g, c) in m.s[0].causes for g in m.nec) for c in m.s[0].dom - m.inev))
+whole("H2_d", lambda m: not m.G or all(any((g, c) in s.causes for g in m.nec) for s in m.s for c in s.dom - m.inev))
+whole("Pc", lambda m: all(y in s.dom for s in m.s for y, _ in s.causes))
+whole("(b_L4)", lambda m: all(any(z not in s.eff for z, y in s.reach if y == x) for s in m.s for x in m.inev & s.eff))
+whole("Pn_i", lambda m: all((y, x) in t.causes for s in m.s for y, x in s.causes if x in m.inev and y in m.some for t in m.s))
+whole("Uniq", lambda m: len(m.nec) <= 1)
+
+
+def always(s, x):
+    return not s.pres[x] or len(s.pres[x]) == len(s.time)
+
+
+whole("Perm", lambda m: all(always(s, x) for s in m.s for x in m.inev))
+whole("not Perm", lambda m: not H["Perm"](m))
+whole("here and not there is contingent", lambda m: all(x not in m.inev for s in m.s for x in s.dom if not always(s, x)))
+whole("Pt", lambda m: all({p[0] for w in "CF" for p in m.words[w][i]} | m.words["K"][i] <= m.s[i].timed for i in (0, 1)), "CKF")
+for i in (1, 2):
+    whole(f"Cnt_{i} in r", lambda m, i=i: not (m.s[0].began[i] & m.inev))
+    whole(f"a contingent began {i}", lambda m, i=i: bool(m.s[0].began[i] - m.inev))
+    whole(f"Pht_{i}", lambda m, i=i: all((y, x) in m.words["C"][k] for k in (0, 1) for y, x in m.s[k].causes
+                                         if y in m.s[k].dom - m.s[k].timed and x in m.s[k].began[i]), "C")
+PERS = {"V": (lambda m, x: x in m.inev and any(p[0] == x for p in m.s[0].causes ^ m.s[1].causes), ""),
+        "C": (lambda m, x: any(p[0] == x for e in m.words["C"] for p in e), "C"),
+        "K": (lambda m, x: any(x in e for e in m.words["K"]), "K"),
+        "F": (lambda m, x: any(p[0] == x for e in m.words["F"] for p in e), "F")}
+PERS["KV"] = (lambda m, x: PERS["K"][0](m, x) and (PERS["C"][0](m, x) or PERS["F"][0](m, x)), "KCF")
+for L, (p, w) in PERS.items():
+    whole(f"H3_{L}", lambda m, p=p: all(p(m, x) for x in m.nec), w)
+    whole(f"non-H3_{L}", lambda m, p=p: not any(p(m, x) for x in m.nec), w)
+    whole(f"GP_{L}", lambda m, p=p: any(p(m, x) for x in m.nec), w)
+    whole(f"GI_{L}", lambda m, p=p: m.G and not any(p(m, x) for x in m.nec), w)
+
+SITS = situations(2, 2)
+CHECKS, MUTANTS = {}, {}
+
+
+def run_implication(premises, conclusion, first=False):
+    count, bad, example = 0, 0, ""
+    words = "".join(sorted(set("".join(WORDS.get(p, "") for p in premises + [conclusion]))))
+    inner = [R[p] for p in premises if p in R]
+    core = [H[p] for p in premises if p in H and not WORDS[p]]
+    late = [H[p] for p in premises if p in H and WORDS[p]]
+    second = SITS if any(p in SECOND for p in premises + [conclusion]) or words else BARE
+    base = LONG if "Prec_f" in premises else SITS
+    small = any(w in words for w in "KF") or "Pt" in premises
+    if small:
+        second = SMALL
+    for a in SMALL if small else base:
+        if not all(f(a) for f in inner):
+            continue
+        for b in second:
+            m = Model((a, b))
+            if not all(f(m) for f in core):
+                continue
+            for e in (extensions(m, words) if words else [m]):
+                if all(f(e) for f in late):
+                    count += 1
+                    if not H[conclusion](e):
+                        bad, example = bad + 1, example or e.show()
+                        if first:
+                            return count, bad, example
+    return count, bad, example
+
+
+SECOND = {"Nht", "Perm", "not Perm", "Pt", "here and not there is contingent", "Pht_1", "Pht_2"}
+LONG = situations(2, 3)
+SMALL = [s for s in SITS if s.time in ("", "P") and not any(a == b for a, b in s.reach)]
+BARE = [s for s in SITS if not s.time]
+
+
+def implication(name, premises, conclusion):
+    CHECKS[name] = lambda: run_implication(premises, conclusion)
+    MUTANTS[name] = {p: (lambda p=p: run_implication([q for q in premises if q != p], conclusion, True)) for p in premises}
+
+
+for i in (1, 2):
+    implication(f"T53 (d), sense {i}: GP_C", ["G", "H2_d", "Nht", f"a contingent began {i}", f"Pht_{i}"], "GP_C")
+for L in ("C", "K", "F", "KV"):
+    implication(f"T54 (b): GI_{L}", ["G", "Nht", "Pt"], f"GI_{L}")
+    implication(f"T55 (c), {L}: not G", [f"H3_{L}", "Nht", "Pt"], "not G")
+implication("T58 (a), one way", ["Perm"], "here and not there is contingent")
+implication("T58 (a), other way", ["here and not there is contingent"], "Perm")
+implication("T58 (c): G", ["not Perm", "Pn_i", "Pc", "(b_L4)"], "G")
+implication("remark 1: HT0, Nht", ["HT0", "Nht in r"], "not G")
+implication("remark 2: HT0, Cnt_1, good order", ["HT0", "Cnt_1 in r", "good order"], "not G")
+implication("MC_v gives MC_c2", ["MC_v"], "MC_c2 of r")
+whole("MC_c2 of r", lambda m: R["MC_c2"](m.s[0]))
+implication("n6 with MC_v and Com_2", ["HT0", "MC_v", "Com_2"], "not G")
+implication("n6 with MC_v and Cnt_2", ["HT0", "MC_v", "Cnt_2 in r"], "not G")
+implication("n3 with MC_v and Cnt_2", ["Prec_f", "MC_v", "H2_d in r", "contingent", "Cnt_2 in r"], "not G")
+implication("g4 with MC_v", ["Ct in r", "MC_v", "Com_2", "E1", "Pc", "(b) in r", "Pn_i"], "G")
+
+
+def never_counted(name, premises, dropped):
+    run = lambda ps, first=False: run_implication(ps, "impossible", first)
+    CHECKS[name] = lambda: (len(SITS) * len(BARE),) + run(premises)[1:]
+    MUTANTS[name] = {p: (lambda p=p: run([q for q in premises if q != p], True)) for p in dropped}
+
+
+SIX = ["HT0", "Prec", "MC_p", "Cnt_1 in r", "Pr_c in r", "Pc in r"]
+never_counted("remark 3: no model", SIX, SIX)
+
+
+def sit(names, dom, causes="", time="", pres=""):
+    num = {a: i for i, a in enumerate(names)}
+    at = {a: frozenset() for a in dom}
+    for p in pres.split():
+        at[p[0]] = frozenset(int(c) for c in p[1:])
+    return Situation(frozenset(num[a] for a in dom), frozenset((num[p[0]], num[p[1]]) for p in causes.split()),
+                     time, {num[a]: v for a, v in at.items()})
+
+
+def model(names, r, s2, **words):
+    num = {a: i for i, a in enumerate(names)}
+    full = {}
+    for w in "CKF":
+        full[w] = tuple(frozenset(num[p] if w == "K" else (num[p[0]], num[p[1]]) for p in part.split())
+                        for part in (words.get(w, "") + "/").split("/")[:2])
+    m = Model((sit(names, *r), sit(names, *s2)), full)
+    assert all(full[w][i] <= frozenset().union(*options(m, w, i)) for w in "CKF" for i in (0, 1)), names
+    return m
+
+
+def value(m, name):
+    positive = name.lstrip("~")
+    found = R[positive](m.s[0]) if positive in R else H[positive](m)
+    return found != name.startswith("~")
+
+
+def written(name, rows):
+    def run(spoil=None):
+        bad = []
+        for k, (m, wanted) in enumerate(rows):
+            wanted = wanted.split(", ")
+            if spoil == k:
+                last = wanted[-1]
+                wanted = wanted[:-1] + [last[1:] if last[0] == "~" else "~" + last]
+            bad += [(k, w) for w in wanted if not value(m, w)]
+        return len(rows), len(bad), str(bad[:3]) if bad else ""
+    CHECKS[name] = run
+    MUTANTS[name] = {f"line {k}": (lambda k=k: run(k)) for k in range(len(rows))}
+
+
+def dated(**w):
+    return model("gc", ("gc", "gc", "PP", "c1"), ("g",), **w)
+
+
+FULL = {"C": "gc", "K": "g", "F": "gc"}
+T37D = "E1, Com_1, Com_2, MC_c1, MC_c2, Pc in r, (b) in r, Nht, "
+IN = dict(r=("gc", "gc", "PP", "c1 g01"), s2=("g",))
+written("T52 (c): both extensions of the dated model", [
+    (dated(), T37D + "GI_C, GI_K, GI_F, GI_KV"), (dated(**FULL), T37D + "GP_C, GP_K, GP_F, GP_KV")])
+written("T53 (d), common model and witnesses", [
+    (dated(C="gc"), "G, H2_d, Nht, a contingent began 1, a contingent began 2, Pht_1, Pht_2, GP_C"),
+    (model("gc", ("c", "", "PP", "c1"), ("",)), "H2_d, Nht, a contingent began 1, a contingent began 2, Pht_1, Pht_2, ~G, ~GP_C"),
+    (model("gv", ("gv", "", "PP", "v1"), ("g",)), "G, Nht, a contingent began 1, a contingent began 2, Pht_1, Pht_2, ~H2_d, ~GP_C"),
+    (model("gc", IN["r"], IN["s2"]), "G, H2_d, a contingent began 1, a contingent began 2, Pht_1, Pht_2, ~Nht, ~GP_C"),
+    (model("gc", ("gc", "gc", "PP"), ("g",)), "G, H2_d, Nht, Pht_1, Pht_2, ~a contingent began 1, ~a contingent began 2, ~GP_C"),
+    (dated(), "G, H2_d, Nht, a contingent began 1, a contingent began 2, ~Pht_1, ~Pht_2, ~GP_C")])
+written("T54 (b), T55 (c), common model and witnesses", [
+    (dated(), "G, Nht, Pt, GI_C, GI_K, GI_F, GI_KV, ~H3_C, ~H3_K, ~H3_F, ~H3_KV"),
+    (model("a", ("a",), ("",)), "Nht, Pt, H3_C, H3_K, H3_F, H3_KV, ~G"),
+    (model("gc", IN["r"], IN["s2"], **FULL), "G, Pt, H3_C, H3_K, H3_F, H3_KV, ~Nht"),
+    (dated(**FULL), "G, Nht, H3_C, H3_K, H3_F, H3_KV, ~Pt")])
+P58 = []
+for L in ("C", "K", "F", "KV", "V"):
+    for pres, perm in (("c1 g01", "Perm"), ("c1 g1", "~Perm")):
+        P58.append((model("gc", ("gc", "gc", "PP", pres), ("g",), **FULL), f"G, Uniq, H3_{L}, {perm}"))
+        if L != "V":
+            P58.append((model("gc", ("gc", "gc", "PP", pres), ("g",)), f"G, Uniq, ~H3_{L}, {perm}"))
+written("T58 (b): Perm and each reading are independent", P58)
+written("T58 (c), common model and witnesses", [
+    (model("a", ("a", "", "PP", "a1"), ("a",)), "not Perm, Pn_i, Pc, (b_L4), G"),
+    (model("a", ("a", "", "PP", "a1"), ("",)), "Pn_i, Pc, (b_L4), ~not Perm, ~G"),
+    (model("xab", ("xa", "ax", "PP", "x1"), ("xb", "bx", "PP", "x1")), "not Perm, Pc, (b_L4), ~Pn_i, ~G"),
+    (model("zy", ("z", "", "PP", "z1"), ("z", "yz", "PP", "z1")), "not Perm, Pn_i, (b_L4), ~Pc, ~G"),
+    (model("zy", ("zy", "yz zy", "PP", "z1"), ("zy", "yz zy", "PP", "z1")), "not Perm, Pn_i, Pc, ~(b_L4), ~G")])
+written("remark 1, common model and witnesses", [
+    (model("a", ("a", "", "P", "a0"), ("",)), "HT0, Nht in r, ~G"),
+    (model("a", ("a",), ("a",)), "Nht in r, G, ~HT0"), (model("a", ("a", "", "P", "a0"), ("a",)), "HT0, G, ~Nht in r")])
+written("remark 2, common model and witnesses", [
+    (model("a", ("a", "", "P", "a0"), ("",)), "HT0, Cnt_1 in r, good order, ~G"),
+    (model("a", ("a", "", "P"), ("a",)), "Cnt_1 in r, good order, G, ~HT0"),
+    (model("a", ("a", "", "P", "a0"), ("a",)), "HT0, good order, G, ~Cnt_1 in r"),
+    (model("a", ("a", "", "W", "a0"), ("a",)), "HT0, Cnt_1 in r, G, ~good order")])
+written("remark 3, a witness for each premise", [
+    (model("gx", ("gx", "gx", "P", "x0"), ("g",)), "Prec, MC_p, Cnt_1 in r, Pr_c in r, Pc in r, ~HT0"),
+    (model("gx", ("gx", "gx", "PW", "x0 g1"), ("g",)), "HT0, MC_p, Cnt_1 in r, Pr_c in r, Pc in r, ~Prec"),
+    (model("gx", ("gx", "gx", "WP", "x1 g01"), ("g",)), "HT0, Prec, Cnt_1 in r, Pr_c in r, Pc in r, ~MC_p"),
+    (model("a", ("a", "", "P", "a0"), ("a",)), "HT0, Prec, MC_p, Pr_c in r, Pc in r, ~Cnt_1 in r"),
+    (model("a", ("a", "", "P", "a0"), ("",)), "HT0, Prec, MC_p, Cnt_1 in r, Pc in r, ~Pr_c in r"),
+    (model("xo", ("x", "ox", "P", "x0"), ("",)), "HT0, Prec, MC_p, Cnt_1 in r, Pr_c in r, ~Pc in r")])
+
+CYCLE = ("ab", "ab ba", "PP", "a1 b1")
+written("MC_v in n6, common models and witnesses", [
+    (model("a", ("a", "", "PP", "a1"), ("",)), "HT0, MC_v, Cnt_2 in r, ~G"),
+    (model("ab", CYCLE, ("",)), "HT0, MC_v, Com_2, ~G"),
+    (model("a", ("a", "", "P"), ("a",)), "MC_v, Com_2, Cnt_2 in r, G, ~HT0"),
+    (model("a", ("a", "", "P", "a0"), ("a",)), "HT0, Com_2, Cnt_2 in r, G, ~MC_v"),
+    (model("a", ("a", "", "PP", "a1"), ("a",)), "HT0, MC_v, G, ~Com_2, ~Cnt_2 in r")])
+written("MC_v in n3, common model and witnesses", [
+    (model("a", ("a", "", "PP", "a1"), ("",)), "Prec_f, MC_v, H2_d in r, contingent, Cnt_2 in r, ~G"),
+    (dated(), "MC_v, H2_d in r, contingent, Cnt_2 in r, G, ~Prec_f"),
+    (model("gc", ("gc", "gc", "PP", "g0 c1"), ("g",)), "Prec_f, H2_d in r, contingent, Cnt_2 in r, G, ~MC_v"),
+    (model("gv", ("gv", "", "PP", "v1"), ("g",)), "Prec_f, MC_v, contingent, Cnt_2 in r, G, ~H2_d in r"),
+    (model("a", ("a", "", "P"), ("a",)), "Prec_f, MC_v, H2_d in r, Cnt_2 in r, G, ~contingent"),
+    (model("gc", ("gc", "gc", "PPP", "g1 c2"), ("g",)), "Prec_f, MC_v, H2_d in r, contingent, G, ~Cnt_2 in r")])
+written("MC_v in g4, common model and witnesses", [
+    (model("a", ("a", "", "P"), ("a",)), "Ct in r, MC_v, Com_2, E1, Pc, (b) in r, Pn_i, G"),
+    (model("a", ("a", "", "P"), ("",)), "MC_v, Com_2, E1, Pc, (b) in r, Pn_i, ~Ct in r, ~G"),
+    (model("a", ("a", "", "P", "a0"), ("",)), "Ct in r, Com_2, E1, Pc, (b) in r, Pn_i, ~MC_v, ~G"),
+    (model("a", ("a", "", "PP", "a1"), ("",)), "Ct in r, MC_v, E1, Pc, (b) in r, Pn_i, ~Com_2, ~G"),
+    (model("a", ("", "", "P"), ("",)), "Ct in r, MC_v, Com_2, Pc, (b) in r, Pn_i, ~E1, ~G"),
+    (model("xo", ("x", "ox", "PP", "x1"), ("",)), "Ct in r, MC_v, Com_2, E1, (b) in r, Pn_i, ~Pc, ~G"),
+    (model("ab", CYCLE, ("",)), "Ct in r, MC_v, Com_2, E1, Pc, Pn_i, ~(b) in r, ~G"),
+    (model("zu", ("zu", "zu", "P"), ("zu", "uz")), "Ct in r, MC_v, Com_2, E1, Pc, (b) in r, ~Pn_i, ~G")])
+
+
+def report(name, result):
+    count, bad, example = result
+    ok = count > 0 and bad == 0
+    print(f"{'ok  ' if ok else 'FAIL'} {name} | count {count} | failures {bad}" + (f" | {example}" if example else ""))
+    return ok
+
+
+def main(argv):
+    if argv[:1] == ["--mutant"]:
+        return 0 if report(f"{argv[1]} | {argv[2]}", MUTANTS[argv[1]][argv[2]]()) else 1
+    if argv[:1] == ["--all-mutants"]:
+        jobs = [(c, n) for c in MUTANTS for n in MUTANTS[c]]
+        call = lambda j: subprocess.run([sys.executable, "-I", __file__, "--mutant", *j], capture_output=True, text=True)
+        wrong = 0
+        with concurrent.futures.ThreadPoolExecutor(6) as pool:
+            for job, done in zip(jobs, pool.map(call, jobs)):
+                killed = done.returncode == 1 and done.stdout.startswith("FAIL") and "count 0 " not in done.stdout
+                wrong += not killed
+                print(f"exit={done.returncode} {'fails' if killed else 'WRONG'} [{job[0]} | {job[1]}]")
+        print("mutants:", len(jobs), "; not killed:", wrong, "; checks without a mutant:", [c for c in CHECKS if not MUTANTS.get(c)])
+        return 1 if wrong else 0
+    failed = sum(not report(n, f()) for n, f in CHECKS.items())
+    print("checks:", len(CHECKS), "; checks failed:", failed)
+    return 1 if failed else 0
+
+
+sys.exit(main(sys.argv[1:]))
+```
+
+```text
+ok   T53 (d), sense 1: GP_C | count 98 | failures 0
+ok   T53 (d), sense 2: GP_C | count 56 | failures 0
+ok   T54 (b): GI_C | count 172 | failures 0
+ok   T55 (c), C: not G | count 3148 | failures 0
+ok   T54 (b): GI_K | count 172 | failures 0
+ok   T55 (c), K: not G | count 3148 | failures 0
+ok   T54 (b): GI_F | count 172 | failures 0
+ok   T55 (c), F: not G | count 3148 | failures 0
+ok   T54 (b): GI_KV | count 172 | failures 0
+ok   T55 (c), KV: not G | count 3148 | failures 0
+ok   T58 (a), one way | count 37249 | failures 0
+ok   T58 (a), other way | count 37249 | failures 0
+ok   T58 (c): G | count 22656 | failures 0
+ok   remark 1: HT0, Nht | count 1433 | failures 0
+ok   remark 2: HT0, Cnt_1, good order | count 115 | failures 0
+ok   MC_v gives MC_c2 | count 1062 | failures 0
+ok   n6 with MC_v and Com_2 | count 162 | failures 0
+ok   n6 with MC_v and Cnt_2 | count 118 | failures 0
+ok   n3 with MC_v and Cnt_2 | count 514 | failures 0
+ok   g4 with MC_v | count 70 | failures 0
+ok   remark 3: no model | count 3447 | failures 0
+ok   T52 (c): both extensions of the dated model | count 2 | failures 0
+ok   T53 (d), common model and witnesses | count 6 | failures 0
+ok   T54 (b), T55 (c), common model and witnesses | count 4 | failures 0
+ok   T58 (b): Perm and each reading are independent | count 18 | failures 0
+ok   T58 (c), common model and witnesses | count 5 | failures 0
+ok   remark 1, common model and witnesses | count 3 | failures 0
+ok   remark 2, common model and witnesses | count 4 | failures 0
+ok   remark 3, a witness for each premise | count 6 | failures 0
+ok   MC_v in n6, common models and witnesses | count 5 | failures 0
+ok   MC_v in n3, common model and witnesses | count 6 | failures 0
+ok   MC_v in g4, common model and witnesses | count 8 | failures 0
+checks: 32 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 fails [T53 (d), sense 1: GP_C | G]
+exit=1 fails [T53 (d), sense 1: GP_C | H2_d]
+exit=1 fails [T53 (d), sense 1: GP_C | Nht]
+exit=1 fails [T53 (d), sense 1: GP_C | a contingent began 1]
+exit=1 fails [T53 (d), sense 1: GP_C | Pht_1]
+exit=1 fails [T53 (d), sense 2: GP_C | G]
+exit=1 fails [T53 (d), sense 2: GP_C | H2_d]
+exit=1 fails [T53 (d), sense 2: GP_C | Nht]
+exit=1 fails [T53 (d), sense 2: GP_C | a contingent began 2]
+exit=1 fails [T53 (d), sense 2: GP_C | Pht_2]
+exit=1 fails [T54 (b): GI_C | G]
+exit=1 fails [T54 (b): GI_C | Nht]
+exit=1 fails [T54 (b): GI_C | Pt]
+exit=1 fails [T55 (c), C: not G | H3_C]
+exit=1 fails [T55 (c), C: not G | Nht]
+exit=1 fails [T55 (c), C: not G | Pt]
+exit=1 fails [T54 (b): GI_K | G]
+exit=1 fails [T54 (b): GI_K | Nht]
+exit=1 fails [T54 (b): GI_K | Pt]
+exit=1 fails [T55 (c), K: not G | H3_K]
+exit=1 fails [T55 (c), K: not G | Nht]
+exit=1 fails [T55 (c), K: not G | Pt]
+exit=1 fails [T54 (b): GI_F | G]
+exit=1 fails [T54 (b): GI_F | Nht]
+exit=1 fails [T54 (b): GI_F | Pt]
+exit=1 fails [T55 (c), F: not G | H3_F]
+exit=1 fails [T55 (c), F: not G | Nht]
+exit=1 fails [T55 (c), F: not G | Pt]
+exit=1 fails [T54 (b): GI_KV | G]
+exit=1 fails [T54 (b): GI_KV | Nht]
+exit=1 fails [T54 (b): GI_KV | Pt]
+exit=1 fails [T55 (c), KV: not G | H3_KV]
+exit=1 fails [T55 (c), KV: not G | Nht]
+exit=1 fails [T55 (c), KV: not G | Pt]
+exit=1 fails [T58 (a), one way | Perm]
+exit=1 fails [T58 (a), other way | here and not there is contingent]
+exit=1 fails [T58 (c): G | not Perm]
+exit=1 fails [T58 (c): G | Pn_i]
+exit=1 fails [T58 (c): G | Pc]
+exit=1 fails [T58 (c): G | (b_L4)]
+exit=1 fails [remark 1: HT0, Nht | HT0]
+exit=1 fails [remark 1: HT0, Nht | Nht in r]
+exit=1 fails [remark 2: HT0, Cnt_1, good order | HT0]
+exit=1 fails [remark 2: HT0, Cnt_1, good order | Cnt_1 in r]
+exit=1 fails [remark 2: HT0, Cnt_1, good order | good order]
+exit=1 fails [MC_v gives MC_c2 | MC_v]
+exit=1 fails [n6 with MC_v and Com_2 | HT0]
+exit=1 fails [n6 with MC_v and Com_2 | MC_v]
+exit=1 fails [n6 with MC_v and Com_2 | Com_2]
+exit=1 fails [n6 with MC_v and Cnt_2 | HT0]
+exit=1 fails [n6 with MC_v and Cnt_2 | MC_v]
+exit=1 fails [n6 with MC_v and Cnt_2 | Cnt_2 in r]
+exit=1 fails [n3 with MC_v and Cnt_2 | Prec_f]
+exit=1 fails [n3 with MC_v and Cnt_2 | MC_v]
+exit=1 fails [n3 with MC_v and Cnt_2 | H2_d in r]
+exit=1 fails [n3 with MC_v and Cnt_2 | contingent]
+exit=1 fails [n3 with MC_v and Cnt_2 | Cnt_2 in r]
+exit=1 fails [g4 with MC_v | Ct in r]
+exit=1 fails [g4 with MC_v | MC_v]
+exit=1 fails [g4 with MC_v | Com_2]
+exit=1 fails [g4 with MC_v | E1]
+exit=1 fails [g4 with MC_v | Pc]
+exit=1 fails [g4 with MC_v | (b) in r]
+exit=1 fails [g4 with MC_v | Pn_i]
+exit=1 fails [remark 3: no model | HT0]
+exit=1 fails [remark 3: no model | Prec]
+exit=1 fails [remark 3: no model | MC_p]
+exit=1 fails [remark 3: no model | Cnt_1 in r]
+exit=1 fails [remark 3: no model | Pr_c in r]
+exit=1 fails [remark 3: no model | Pc in r]
+exit=1 fails [T52 (c): both extensions of the dated model | line 0]
+exit=1 fails [T52 (c): both extensions of the dated model | line 1]
+exit=1 fails [T53 (d), common model and witnesses | line 0]
+exit=1 fails [T53 (d), common model and witnesses | line 1]
+exit=1 fails [T53 (d), common model and witnesses | line 2]
+exit=1 fails [T53 (d), common model and witnesses | line 3]
+exit=1 fails [T53 (d), common model and witnesses | line 4]
+exit=1 fails [T53 (d), common model and witnesses | line 5]
+exit=1 fails [T54 (b), T55 (c), common model and witnesses | line 0]
+exit=1 fails [T54 (b), T55 (c), common model and witnesses | line 1]
+exit=1 fails [T54 (b), T55 (c), common model and witnesses | line 2]
+exit=1 fails [T54 (b), T55 (c), common model and witnesses | line 3]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 0]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 1]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 2]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 3]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 4]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 5]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 6]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 7]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 8]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 9]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 10]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 11]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 12]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 13]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 14]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 15]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 16]
+exit=1 fails [T58 (b): Perm and each reading are independent | line 17]
+exit=1 fails [T58 (c), common model and witnesses | line 0]
+exit=1 fails [T58 (c), common model and witnesses | line 1]
+exit=1 fails [T58 (c), common model and witnesses | line 2]
+exit=1 fails [T58 (c), common model and witnesses | line 3]
+exit=1 fails [T58 (c), common model and witnesses | line 4]
+exit=1 fails [remark 1, common model and witnesses | line 0]
+exit=1 fails [remark 1, common model and witnesses | line 1]
+exit=1 fails [remark 1, common model and witnesses | line 2]
+exit=1 fails [remark 2, common model and witnesses | line 0]
+exit=1 fails [remark 2, common model and witnesses | line 1]
+exit=1 fails [remark 2, common model and witnesses | line 2]
+exit=1 fails [remark 2, common model and witnesses | line 3]
+exit=1 fails [remark 3, a witness for each premise | line 0]
+exit=1 fails [remark 3, a witness for each premise | line 1]
+exit=1 fails [remark 3, a witness for each premise | line 2]
+exit=1 fails [remark 3, a witness for each premise | line 3]
+exit=1 fails [remark 3, a witness for each premise | line 4]
+exit=1 fails [remark 3, a witness for each premise | line 5]
+exit=1 fails [MC_v in n6, common models and witnesses | line 0]
+exit=1 fails [MC_v in n6, common models and witnesses | line 1]
+exit=1 fails [MC_v in n6, common models and witnesses | line 2]
+exit=1 fails [MC_v in n6, common models and witnesses | line 3]
+exit=1 fails [MC_v in n6, common models and witnesses | line 4]
+exit=1 fails [MC_v in n3, common model and witnesses | line 0]
+exit=1 fails [MC_v in n3, common model and witnesses | line 1]
+exit=1 fails [MC_v in n3, common model and witnesses | line 2]
+exit=1 fails [MC_v in n3, common model and witnesses | line 3]
+exit=1 fails [MC_v in n3, common model and witnesses | line 4]
+exit=1 fails [MC_v in n3, common model and witnesses | line 5]
+exit=1 fails [MC_v in g4, common model and witnesses | line 0]
+exit=1 fails [MC_v in g4, common model and witnesses | line 1]
+exit=1 fails [MC_v in g4, common model and witnesses | line 2]
+exit=1 fails [MC_v in g4, common model and witnesses | line 3]
+exit=1 fails [MC_v in g4, common model and witnesses | line 4]
+exit=1 fails [MC_v in g4, common model and witnesses | line 5]
+exit=1 fails [MC_v in g4, common model and witnesses | line 6]
+exit=1 fails [MC_v in g4, common model and witnesses | line 7]
+mutants: 137 ; not killed: 0 ; checks without a mutant: []
+```
