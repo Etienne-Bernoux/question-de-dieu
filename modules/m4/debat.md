@@ -11,7 +11,7 @@ updated: 2026-12-23
 
 # M4, débat
 
-Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur ; la réplique et le recontrôle restent à faire.
+Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur, puis, après les répliques et le second contrôle, ses [verdicts définitifs](#verdicts-définitifs-2026-12-23). L'application des corrections et le recontrôle restent à faire.
 
 ## Verdicts provisoires (2026-12-23)
 
@@ -435,3 +435,497 @@ Neutres : 28. Objections qui desservent leur auteur : 14 (Th-1, Th-5, Th-6, Th-8
 - **Mes propres apports** : contre-modèle (b_fin), qui dessert le théiste ; Reg_i avec TP, sans camp ; `G`, Conn, Sav, Tr_K vers GP_K, qui le sert ; remarque sur les fondements, qui réduit la portée de deux routes vers « non personnel ». Tous à contrôler.
 
 **Ce que je n'ai pas pu juger.** Les routes de la table H qui ne portent pas « méc. » reposent sur la relecture de leur auteur et sur la mienne, à la main. Le contre-modèle (b_fin) est infini : aucun script du dépôt ne l'atteint. Je n'ai pas cherché d'autre route sans mot nouveau que les deux de 1.A ; dire qu'il n'y en a pas d'autre serait refaire la faute de l'index. L'intention de l'utilisateur derrière « regrouper », « personnel » et « dessein » n'est pas connue ; les verdicts disent ce que ses mots permettent, pas ce qu'il a voulu dire.
+
+## Verdicts définitifs (2026-12-23)
+
+Après les répliques du [théiste](tour2/theiste.md), du [nécessitariste](tour2/necessitariste.md), du [naturaliste](tour2/naturaliste.md) et du [sceptique](tour2/sceptique.md), et le second contrôle du [vérificateur](tour2/verificateur.md). Cette section remplace les parties 1.L, 2, 5, 6 et 8 des verdicts provisoires. La table des routes (1.H) reste en vigueur, corrigée par D-13, D-17 et D-18. Le reste demeure comme trace, sauf les points que la table K corrige.
+
+- **Numérotation.** K1 à K44 : contestations du second tour. **D-1 à D-31, avec un trait, sont des corrections ; D1 à D36, sans trait, restent les définitions.** D-1 à D-28 reprennent P-1 à P-28 dans le même ordre ; D-29 à D-31 sont nouvelles. Les P ne s'emploient plus.
+- **Portée de mes contrôles.** J'ai relu et refait à la main chaque preuve et chaque témoin cités. **Mes preuves sont à la main ; je n'ai exécuté aucun script.** Trois sources sont distinguées : **MÉC**, contrôlé par script par le vérificateur, dans ses bornes ([annexes](../../annexes/verifications.md), « M4, premier tour », « M4, second tour ») ; **MEMBRE**, énuméré par un membre, script non versé au dépôt, donc non compté comme contrôle ; **MAIN**, preuve à la main. Ce qui n'est que MEMBRE ou MAIN et que le vérificateur n'a pas vu porte « à contrôler », avec un renvoi R*n* à la liste de la partie 7.
+- **Accord.** L'accord des membres est rapporté ; il n'est employé nulle part comme motif.
+
+**Décompte définitif : 57 objections, 35 FONDÉES, 21 PARTIELLEMENT FONDÉES, 1 REJETÉE** (Th-13). Aucun de ces verdicts n'est « à contrôler ».
+
+**Pourquoi ce n'est plus 51 et 6.** Le provisoire employait deux mesures : il disait partielles certaines objections dont une part était rejetée, et fondées d'autres dans le même cas (Th-1, Sc-4, Sc-8, Sc-12). Le naturaliste et le sceptique ont raison sur ce point. Une seule règle est appliquée ici : **une objection est PARTIELLEMENT FONDÉE dès qu'une part de son énoncé, de sa preuve ou du type de défaut qu'elle allègue est rejetée ; un remède écarté ne compte pas.** Leurs comptes, 46 et 11, 47 et 10, ne sont pas repris : chacun applique la règle à l'énoncé et à la preuve, non au type de défaut. Poussée au type, elle retire aussi « équivoque », « pétition de principe », « glissement de quantificateur » et « circularité » là où ils ne sont pas établis. Par auteur : théiste 8, 4 et 1 ; nécessitariste 8 et 4 ; naturaliste 6 et 6 ; sceptique 13 et 7.
+
+### 1. Ce que le second tour change
+
+| N° | Auteur | Cible | Verdict | Pas qui décide | Suite |
+|---|---|---|---|---|---|
+| K1 | Naturaliste, sceptique | Décompte | RETENUE | Deux mesures dans le provisoire | Partie 2 |
+| K2 | Nécessitariste | Th-5, à rejeter quant au défaut | PARTIELLE | Le §4 du cadre écrit déjà que « cause » est la relation de D4 : ni équivoque, ni oubli de « directe ». Reste établi : le brouillon ne donne pas le motif de l'écart entre D29 (directe) et D31 (intermédiaires admis) | Th-5 partielle ; D-7 |
+| K3 | Théiste | Th-13, sa propre objection | RETENUE | T59 et la ligne 20 des prémisses ne lui prêtent rien de faux ; elles sont incomplètes, ce que D-20 règle | Th-13 REJETÉE |
+| K4 | Nécessitariste | Th-9, Né-1 : « équivoque » | RETENUE | D32 sépare les lectures, et le mot nu n'entre dans aucune inférence. Reste : V appelle personnel ce qui varie | Partielles ; D-2 |
+| K5 | Nécessitariste | Né-3 : « pétition de principe » | RETENUE | L'équivalence est établie ; le journal (l. 133) n'a adopté aucun critère de cercle | Partielle |
+| K6 | Nécessitariste | Sc-13 : « glissement de quantificateur » | RETENUE | La portée est écrite en D32 ; il manque l'aveu de son effet, non un quantificateur | Partielle |
+| K7 | Nécessitariste, naturaliste | Né-9, Na-12 : défaut ou ajout | RETENUE | D32 déclare sa portée : une option manque, aucun énoncé n'est faux | Partielles |
+| K8 | Naturaliste | Na-7 : « prémisse superflue » | RETENUE | La clause 4 se juge route par route ; la forme « dans `r` » allège la prémisse, elle ne la rend pas superflue | Partielle |
+| K9 | Naturaliste | Na-9 : « circularité » | RETENUE | Même motif que K5 ; « équivalente à sa conclusion » | Partielle |
+| K10 | Naturaliste | Routes vers `¬G` dont une prémisse équivaut à `¬G` | RETENUE | Si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ`. Dessert son auteur | Table 3.C ; R7 |
+| K11 | Naturaliste | E1 équivaut à `G` sous le reste de L7 | RETENUE | `G` entraîne E1, par le même principe | Table 3.C ; R7 |
+| K12 | Théiste, sceptique | Table 1.L : H3_C, F, KV, KC « aucun camp » | RETENUE, **erreur du synthétiseur** | Nht, Préc_f, Nec et Pn_i sont inscrites avec refus à a737f43 ; l'énoncé propre de l'option compte comme inscrit | Table 3.A |
+| K13 | Nécessitariste, sceptique | Table 1.L : `¬`Cnst_i, `¬`Cdep, `¬`Fdep omises | RETENUE | La route de `¬`Cnst_i n'emploie que Pn_i, Pc et (b_L4) | Table 3.A |
+| K14 | Vérificateur, théiste, nécessitariste, sceptique | P-1, « deux conjonctions » | RETENUE, **erreur du synthétiseur** | `G` et Cnst (T54 (c)) en sont une troisième | D-1 |
+| K15 | Nécessitariste | Condition exacte pour GI_C, GI_F, GI_K | RETENUE | On change les seules extensions des mots nouveaux dans un modèle de `Θ` | D-1 ; R3 |
+| K16 | Vérificateur | Coût de ChT, table H | RETENUE, **erreur du synthétiseur** (seul INVALIDE) | Sous Pn_i, un être nécessaire ne peut choisir aucun inévitable. Th-4 avait écrit le bon coût | D-13 |
+| K17 | Vérificateur | Équivalences de Kdep, Cdep, Fdep | RETENUE | Pr_c doit valoir dans toute situation : `{g} / {g, c}`, `c` sans cause, `Connaît(c, c)` dans `s2` | D-11, D-15 |
+| K18 | Théiste | L16 (c), condition manquante | RETENUE | Modèle 1, `Q` vraie d'une chose hors de tout domaine | D-11 ; R5 |
+| K19 | Théiste | Choix successifs avec Or_Q | RETENUE | Or_Q ne donne qu'une suite par chose ; les enchaîner sans fin est un choix successif | D-11 ; R4 |
+| K20 | Sceptique | (b_ens) et Or_Q suffisent, sans choix successifs | RETENUE | L'ensemble des choses d'où une suite de causes, de zéro pas ou plus, mène à une chose qui a `Q` : chacune y a une cause | D-11, D-17 ; R4 |
+| K21 | Théiste, sceptique | `¬`Kdep, mention tue | RETENUE | GP_K donne `¬`Kdep, un être nécessaire n'ayant pas de cause (D2) | D-13, D-15 ; R5 |
+| K22 | Sceptique | « Aucun fondement », dit d'un seul côté | RETENUE | Modèle 1, `Connaît(a, a)` : GP_K vraie, `a` ne fonde rien | D-24 ; R6 |
+| K23 | Théiste, nécessitariste | « Aucune des deux routes n'atteint un fondement » | RETENUE comme limite | Vrai de (g) et (h) (MÉC), faux de (c) : `{g, w, c} / {g, w}`, `g → w` partout, `w → c` dans `r` | D-24 ; R6 |
+| K24 | Vérificateur | 𝔑⁺ et GP_KC | RETENUE | 𝔑⁺ n'a pas `Connaît(g, c)` | D-9, D-13 |
+| K25 | Vérificateur, naturaliste | Na-5, route ou corollaire | RETENUE | PdT et Acyc entraînent Ptc : cas de T57 (d) | D-18 |
+| K26 | Vérificateur | Reg_i et PdT donnent Uniq | RETENUE | Un être nécessaire partie d'un tout en dépendrait, contre D2 | D-3 |
+| K27 | Nécessitariste | H3_C et Cnst donnent `□¬G` | RETENUE | Limite 2 de D29 ; miroir de H3_F et Has | D-17 ; R2 |
+| K28 | Théiste | Route vers `G` par « `k`, tout des *autres* contingents, existe » | RETENUE | `k` contingent a une cause qui n'est pas une de ses parties, donc un inévitable | D-6 ; R8 |
+| K29 | Théiste, nécessitariste | P-16 contre P-12 : ChV et Cnst | RETENUE | `{g} / {g, c}`, `g → c` dans `s2` : ChV dans `r` vraie, Cnst fausse | D-16 ; R5 |
+| K30 | Naturaliste | Th-3, P-12 : effet `G` omis | RETENUE | Prov dans `r` allège une route vers `G` | D-12 |
+| K31 | Théiste, nécessitariste, naturaliste, sceptique | P-20, textes et inégalité | RETENUE | Une position énumérait toutes ses prémisses, l'autre non | D-20 |
+| K32 | Vérificateur | Motif de la ligne C de l'épreuve | RETENUE | Argument, non dérivation ; ρ (T23) serait à remplacer sous M4-2 (b) | D-26 |
+| K33 | Sceptique | Retrait de V « par Q10 » | RETENUE | Q10 borne « produire » ; sa lettre reste sauve sous V. Bon motif : D28 dit que varier n'est pas choisir | D-2 |
+| K34 | Sceptique | Sc-5 : « clause contenue dans les mots » contre « clause ajoutée » | PARTIELLE | Critère applicable ; mais la l. 110 lit une clause ajoutée comme sens. C'est une option, non une obligation | M4-10 (c) |
+| K35 | Sceptique | M4-10, « aucun camp » | RETENUE, **erreur du synthétiseur** | Témoins sans chaque limite, table 3.B | M4-10 ; R9 |
+| K36 | Sceptique, nécessitariste | M4-8 et M4-10 | RETENUE | Même objet : la limite 1 de D31 | Partie 5, liens |
+| K37 | Théiste | M4-2 (b) sert `¬G` | PARTIELLE | Le mécanisme est exact ; mais H3_C n'était pas inscrite à a737f43 : hors du sens (r) strict, à écrire « à part » | M4-2 ; R9 |
+| K38 | Sceptique | Mots de l'utilisateur (l. 53, 54, 91), et « a pu la rendre caduque » | RETENUE, **erreurs du synthétiseur** | Journal relu | D-30 |
+| K39 | Sceptique | Corrections suspendues à moitié | RETENUE | P-4, 5, 8, 9, 18 et 24 dépendent de décisions non nommées | chaque D |
+| K40 | Nécessitariste | Source de « `G`, Conn, Sav, Tr_K » | RETENUE | [Vérificateur](tour1/verificateur.md), premier tour, l. 95, non le synthétiseur | Table H |
+| K41 | Sceptique | Uc et l'observation | RETENUE | Deux noms ne font pas deux choses | D-21 |
+| K42 | Vérificateur, nécessitariste, sceptique | P-8 : inévitable qui dépend | RETENUE | `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)` : ni l'un ni l'autre mot | D-8 |
+| K43 | Nécessitariste | Extension de T19 (a) | RETENUE | VALIDE (vérificateur, point 16) ; modèle infini, à la main | D-29 |
+| K44 | Sceptique | Deux mesures pour une définition : M3-1 (d) et l. 110 | RETENUE | L'une classe une définition, l'autre dit la clause sans camp | M4-13 |
+
+Décompte : 41 RETENUE, 3 PARTIELLE (K2, K34, K37), aucune REJETÉE. Ce nombre a une cause : les répliques visent surtout mes textes, et quatre erreurs reconnues sont les miennes, plus celles de K38.
+
+### 2. Table définitive des 57 verdicts
+
+F : FONDÉE. PF : PARTIELLEMENT FONDÉE. R : REJETÉE. « = » : verdict inchangé. Le motif du provisoire vaut là où rien n'est écrit de contraire.
+
+| N° | Provisoire | Définitif | Ce qui change, et pourquoi ; part rejetée si PF | Correction |
+|---|---|---|---|---|
+| Th-1 | F | **PF** | Rejeté : « les deux phrases de l'utilisateur » ; TP est hors guillemets. La route tient (MÉC) | D-3, D-4 |
+| Th-2 | F | F = | (b_ens) et Or_Q ajoutées ; pas de repli sur (b_fin) (modèle MAIN, relu VALIDE) | D-11 |
+| Th-3 | F | F = | Effet `G` ajouté (K30) | D-12 |
+| Th-4 | F | F = | Son coût de ChT était le bon ; le mien était faux (K16) | D-13, D-14 |
+| Th-5 | F | **PF** | Rejeté : l'équivoque sur « cause » et le manque de « directe ». Tenu : motif de l'écart D29, D31 (K2) | D-7 |
+| Th-6 | F | F = | KC entraîne KV dans une même situation, qui entraîne KV éclatée (MÉC) | D-9 |
+| Th-7 | F | **PF** | Rejeté : l'argument tiré de D11, retiré par son auteur | D-9, D-10 |
+| Th-8 | F | F = | Route MÉC ; H3_C exercée partout équivaut à `¬G` sous Pn_i et (c′_tot) | D-17 |
+| Th-9 | F | **PF** | Rejeté : le type « équivoque » (K4) | D-2 |
+| Th-10 | F | F = | Texte de remplacement changé (K14, K15) | D-1, D-14 |
+| Th-11 | F | F = | Pr_c partout ; Or_KC ajoutée (K17) | D-15 |
+| Th-12 | F | F = | E1 porte à son tour la mention « entraînée par `G` » (K11) | D-19, D-27 |
+| Th-13 | F | **R** | Rejetée à la demande de son auteur, et pour le motif de K3 : aucun des deux passages n'est fautif | aucune ; D-20 pour le texte |
+| Né-1 | F | **PF** | Comme Th-9 | D-2 |
+| Né-2 | F | F = | Sans objet si V est retirée | D-2 |
+| Né-3 | F | **PF** | Rejeté : « pétition de principe » (K5) | D-15 |
+| Né-4 | F | F = | Mention ajoutée : `¬`Kdep équivaut à GP_K (K21) | D-13, D-15 |
+| Né-5 | F | F = | rien | D-13, D-14 |
+| Né-6 | F | F = | rien | D-14 |
+| Né-7 | F | F = | Condition affaiblie : non-H3_C suffit (K29) | D-16 |
+| Né-8 | F | F = | rien | D-8 |
+| Né-9 | F | **PF** | Rejeté : la faute ; tenu : l'option manquante (K7) | D-9 |
+| Né-10 | F | F = | Mention portée des deux côtés (K22) | D-24 |
+| Né-11 | PF | PF = | La phrase rejetée est retirée par son auteur | D-25 |
+| Né-12 | F | F = | (g) et (h) deviennent des cas de (c) | D-1 |
+| Na-1 | PF | PF = | Rejeté : la contrainte 9, retirée par son auteur | D-6 |
+| Na-2 | PF | PF = | Rejeté : l'origine observée du sens, gardée comme INTUITION | D-7, D-21 |
+| Na-3 | PF | PF = | Rejeté : la ligne C comme dérivation. Sans objet sous M4-2 (a), sauf une phrase | D-26 |
+| Na-4 | F | F = | rien | D-1 |
+| Na-5 | F | F = | Route exacte, mais cas de T57 (d) (K25) | D-18 |
+| Na-6 | F | F = | Incompatible avec Acyc, donc avec (b) | D-18 |
+| Na-7 | F | **PF** | Rejeté : « prémisse superflue » (K8) | D-12, D-18 |
+| Na-8 | F | F = | rien | D-14 |
+| Na-9 | F | **PF** | Rejeté : « circularité » (K9) ; le constat s'étend (K10) | D-17, D-19 |
+| Na-10 | F | F = | rien | D-3 |
+| Na-11 | F | F = | rien | D-8 |
+| Na-12 | F | **PF** | Rejeté : l'équivoque de portée ; tenu : l'ajout « dans `s` » (K7) | D-9 |
+| Sc-1 | F | F = | MÉC : 735 modèles par lecture, 5 880 pour KV ; Nht et Préc_f partout | D-1 |
+| Sc-2 | F | F = | Reg_i et PdT vers Uniq ajoutée (K26) | D-3, D-4 |
+| Sc-3 | F | F = | rien | D-13, D-14 |
+| Sc-4 | F | **PF** | Rejeté : l'énoncé que le texte de M1 exige une cause ; retiré par son auteur. Le défaut de « par hasard » tient | D-8 |
+| Sc-5 | PF | PF = | Critère proposé, option de M4-10 (K34) | D-7 |
+| Sc-6 | F | F = | MÉC : sans la clause, T12 (d), (e) et L15 (a) tombent | D-22 |
+| Sc-7 | F | F = | rien | D-24 |
+| Sc-8 | F | **PF** | Rejeté : la route de Prov sans E1 (domaines vides) | D-19 |
+| Sc-9 | PF | PF = | Rejeté : « rouvre M3-8 » | D-25 |
+| Sc-10 | F | **PF** | Rejeté : dans son tableau, la ligne Prov sans E1 et H3_L sans camp. Le défaut de date tient | D-25 |
+| Sc-11 | F | F = | rien | D-17, D-23 |
+| Sc-12 | F | **PF** | Rejeté : la route de Prov sans E1. Les mentions tiennent, étendues | D-19 |
+| Sc-13 | F | **PF** | Rejeté : « glissement de quantificateur » (K6) | D-9 |
+| Sc-14 | F | F = | rien | D-9, D-30 |
+| Sc-15 | F | F = | rien | D-7, D-21 |
+| Sc-16 | F | F = | MÉC | D-13 |
+| Sc-17 | F | F = | rien | D-21 |
+| Sc-18 | F | F = | MÉC pour l'incompatibilité | D-16 |
+| Sc-19 | F | F = | MÉC | D-5 |
+| Sc-20 | F | F = | rien | D-23 |
+
+Seize verdicts changent : quinze de F à PF (Th-1, 5, 7, 9 ; Né-1, 3, 9 ; Na-7, 9, 12 ; Sc-4, 8, 10, 12, 13), un de F à R (Th-13). Aucun ne change parce qu'une preuve serait tombée : ils changent parce que la mesure est tenue jusqu'au type de défaut. Aucune correction n'en est perdue.
+
+### 3. Table des camps, refaite
+
+Sens (r) : `P` sert `X` avec `Γ`, relativement à une liste `L` d'hypothèses inscrites avec leur refus. `L` se lit au commit **a737f43** pour M4-1 à M4-9, au commit **693514f** pour M4-10 à M4-13. L'énoncé propre de l'option compte comme inscrit.
+
+#### 3.A. À a737f43 : ce que servirait l'admission d'un énoncé de M4
+
+| Énoncé admis | Sert | Avec | Source |
+|---|---|---|---|
+| Cnst | `¬G` | H2_d, un contingent | T51 (c), MÉC |
+| Cnst_i | `¬G` | H2_s, un contingent | T51 (d), MÉC |
+| Cnst_i | `G` | E1, Pr_c, Pc partout, (b), choix successifs | MÉC au fini ; choix, MAIN |
+| Prov | `G` | E1, Pc partout, (b), choix successifs, Pn_i, **et la limite 1 de D31** | T53, MAIN ; dépend de M4-8 et M4-10 |
+| Sép | `¬G` | H2_u, inscrite en M2 en toutes lettres | MÉC |
+| Perm | `¬G` | PI_d, Us, HT0 | M3, n9 ; T58 (d) |
+| H3_C, H3_F, H3_KV, H3_KC | `¬G` | Nht, Préc_f, partout | Contraposée du point 1, MÉC ; sous cette forme, R1 |
+| H3_C, H3_KC | `¬G` | Nec, Pn_i | Contraposée de T54 (g), MÉC ; sous cette forme, R1 |
+| H3_C exercée partout | `¬G` | Pn_i, (c′_tot) | MÉC (point 10) |
+| `¬`Kdep, `¬`Cdep, `¬`Fdep | `G` | Pr_c et Pc partout, Pn_i | MÉC (point 5) |
+| `¬`Cnst_i | `G` | Pn_i, Pc partout, (b_L4) | MÉC (point 5) |
+| `¬`Perm | `G` | Pn_i, Pc partout, (b_L4) | T58 (c), MAIN |
+| `¬`Uniq, `¬`Uniq_max, `¬`Idn, `¬`Mn, `¬`Reg, `¬`Cnst, `¬`ChV, `¬`ChT, `¬`H3_L, `¬`non-H3_L | `G` | rien : chacune affirme un être nécessaire | MAIN |
+| « Le contingent, tout de *tous* les contingents, existe » | `G` | Pn_i, Pc partout, (b_L4) | MÉC (point 12) |
+| « `k`, tout de tous les *autres* contingents, existe dans `r` » | aucun à cette date | sa route demande Ptc, non inscrite | R8 |
+| H3_K ; non-H3_L ; Uniq, Uniq_max ; Kdep, Cdep, Fdep ; Has, Has_c ; Pt ; Mo, Ptc, PdT, TP, Mct ; Conn, Uc, Reg, Reg_i, Idn, Mn ; Tr, Tr∃, Or ; Sav, Chx, Ag, ChV, ChT ; Pht_i | aucun trouvé | leurs routes demandent une hypothèse non inscrite à cette date | lecture |
+
+**H3_L n'est donc pas neutre, sauf K.** Ces routes disent qu'on ne tient pas `G` avec H3_C et ces prémisses ; elles ne disent pas que l'être nécessaire est impersonnel. Mentions obligatoires : Nht et H3_L sont entraînées par `¬G`.
+
+#### 3.B. À 693514f : ce qui s'ajoute
+
+| Énoncé | Sert | Avec | Source |
+|---|---|---|---|
+| Conn | `¬G` | Cnst_i, un contingent | MÉC |
+| Mo | `G` | Ptc dans `r`, Pr_c, Pc partout, Pn_i ; ou PdT dans `r` et Acyc à la place de Ptc | T57 (d), MÉC |
+| Mo | `¬G` | H2_s, Ptc, Mct ; Cnst, TP, Mct ; Cnst, PdT, un contingent ; PdT, TP, deux choses | T57 (e), MÉC |
+| Ptc, PdT | les deux | lignes de Mo | MÉC |
+| TP, Mct | `¬G` | lignes de Mo | MÉC |
+| Kdep et H3_K ; Has et H3_F ; Pt, H3_L et Nht | `¬G` | l'une avec l'autre | T55, MÉC ou MAIN |
+| Cdep et H3_C ; Fdep et H3_F | `¬G` | l'une avec l'autre ; Cdep et Fdep ne sont inscrites que par D-14 | MÉC |
+| Cnst et H3_C | `¬G` | l'une avec l'autre | MAIN, R2 |
+| Cnst_i, Sép, Prov, Perm, H3_L | comme en 3.A | | |
+| Limite 1 de D31 | `G` | Prov, E1, Pc partout, (b), choix successifs, Pn_i | MAIN ; témoin sans elle : modèle 2, `Vise(a, a, a)` ; R9 |
+| Limite 1 de D31 | `¬G` | H3_F, Nht, Préc_f | MAIN ; témoin : modèle 1, `a` hors du temps, `Vise(a, a, a)` ; R9 |
+| Limite 1 de D29 | `¬G` | H3_C, Nht, Préc_f | MAIN ; témoin : modèle 1, `a` hors du temps, `Choisit(a, a)` ; R9 |
+| Limites 1 et 2 de D29 | `¬G` | H3_C, Nec, Pn_i ; ou H3_C, Cnst | MAIN ; témoin sans la limite 2 : `{g, w} / {g, w}`, `g → w` et `Choisit(g, w)` partout ; R9 |
+
+#### 3.C. Mentions, des deux côtés
+
+- **« Entraînée par `¬G` »** : Uniq, Uniq_max, Uniq_f(`s`), H2_d, H2_s, H2_u, Nht, Idn, Mn, Reg, Has_c, Cnst, ChV, ChT, H3_L et non-H3_L. Pht_i ne l'est pas.
+- **« Entraînée par `G` »** : E1.
+- **« Équivaut à sa conclusion sous `Γ` »**, vers `G` : E1, sous les autres prémisses de L7, de la route par Prov ou de la route par Cnst_i.
+- **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i et (c′_tot) ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent.
+- **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout et Pn_i ; Or_K sous L7, Sav, Uniq ; Or_KC sous L7, Ag, Uniq. **Vers « non personnel »** : Kdep, Cdep, Fdep. **Vers « au plus un »** : Conn sous L7.
+- **Sans cette mention, vers `¬G`** : T57 (e) ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses ; T58 (d) n'est pas classée (R7).
+
+La mention ne réfute rien. Elle dit que la prémisse demande un appui propre. E1 en a un : elle est établie avec observation. H3_L, H2, Nht et Cnst n'en ont pas dans M0 à M4 ; Or_K, Or_KC, Conn et Kdep non plus. L'écart entre `G` et `¬G` sur ce point est réel, et c'est le naturaliste qui l'écrit contre lui. Il ne supprime pas la charge de `G` : Pr_c et (b) restent sans appui.
+
+### 4. Corrections définitives pour le formalisateur
+
+Liste autonome. J'énonce le contenu ; le formalisateur écrit les preuves. **[Vér]** : texte de remplacement du vérificateur, repris. **Dépend** : décision qui conditionne la correction ; « d'aucune » veut dire applicable tout de suite. Statut, partout : « DÉMONTRÉ SOUS HYPOTHÈSES … » avec leurs noms ; « établi avec observation (E1) » quand E1 sert. Une ligne marquée R*n* n'entre au registre comme démontrée qu'après le passage du vérificateur ; d'ici là elle est écrite « à contrôler » ou omise.
+
+- **D-1.** T52, T54, T59, index. **Dépend** de M4-2 (a) et, pour la dernière phrase, de M4-10 : sous (b) ou (c), écrire « si ces limites sont admises ».
+  - Index : « **Aucun ensemble d'énoncés sans `Choisit`, `Connaît` ni `Vise`, s'il a un modèle, ne mène à « personnel ». Parmi les énoncés de M0 à M3, deux conjonctions au moins mènent à « non personnel » au sens du choix, l'une aussi au sens de la fin, parce que choisir et viser demandent, par définition, d'être cause (T54 (g), (h)).** » [Vér, dont « où `G` est vrai » est retiré : les extensions vides suffisent, que `G` soit vrai ou non.]
+  - Après R3, ajouter : « Un tel ensemble mène à GI_C si et seulement s'il donne `G` et Cnst ; à GI_F ou GI_KV, si et seulement s'il donne `G` et « aucun être nécessaire n'est cause » ; à GI_K, jamais. L'écart vient des limites de D29 et de D31, non d'un fait sur un être nécessaire. »
+  - Titre de T52 : « Les prémisses de L7, de T29 (b) et de T37 (d) ne mènent ni à « personnel », ni à « non personnel » ».
+  - Conséquence de T52 : « exactement autant » devient « de même : chacun doit une prémisse que M0 à M3 ne démontrent pas ». Ajouter : « Ce résultat tient à ce que D29 à D31 n'ont pas de condition suffisante ; une définition qui en aurait une demanderait de le refaire. Il ne couvre pas des observations qui contiendraient ces mots (M4-2). »
+  - T54 (g) : « `G`, Nec et Pn_i donnent GI_C ; Nec exclut tout contingent. Cas de (c). » T54 (h) : « `G`, Nht et Préc_f, ces deux dernières dans toute situation, donnent GI_C, GI_F et GI_KV, non GI_K ; l'être nécessaire n'y est cause de rien. Pour C, cas de (c). » [Vér] Témoins : partie 1.A du provisoire ; Préc_f dans `r` seul ne suffit pas : `{g} / {g, c}`.
+  - T59, dernière phrase : « aucun énoncé sans mot nouveau, évalué dans 𝔑, ne les sépare ».
+- **D-2.** D28, D32, D33, T47, T51, T52 (d), T54 (c), tableau. **Dépend** de M4-1 (a′).
+  - D28 : « C'est une condition de `Choisit` (D29), non une lecture de « personnel » : varier n'est pas choisir. » Retirer Pers_V de D32 et V de D33. Ne pas invoquer Q10 comme motif.
+  - T51 (a) : « un être nécessaire cause variable », sans « : GP_V ». T54 (c) : « aucun être nécessaire n'est cause variable, donc GI_C ». Fondre non-H3_V dans Cnst.
+  - Si M4-1 garde V : témoins de T55 (e) « ; pour V, modèle 1 et 𝔑 » ; positions de T59 « `L` parmi C, K, F, KV » ; cas mêlé `{g, h, c} / {g, h}`, `g → c`.
+- **D-3.** T49, D34, index. **Dépend** d'aucune ; la ligne Reg_i, de M4-12 pour son nom seulement.
+  - Titre de T49 : « Routes vers au plus un être nécessaire ». Ajouter (f) : « Reg et TP donnent Uniq ; Reg et PdT aussi. Sous TP, Reg équivaut à Uniq. » Ajouter (g) : « Reg_i et PdT donnent Uniq ; Reg_i et TP ne le donnent pas : `{g, h, t}` dans toute situation, `g` et `h` parties de `t`, `g → t`, `h → t` ; `t` est inévitable et dépend, donc n'est pas nécessaire. »
+  - D34 : « Trois cas, exclusifs : aucun (`¬G`), un (Un), plusieurs (Plur). Uniq réunit les deux premiers. »
+  - Index : « sept routes mènent à au plus un être nécessaire (T49 (a) à (d), (f), qui en compte deux, et (g)), donc à un seul si `G` ; deux à plusieurs (T50), dont `G` est une prémisse ou une conséquence ». [Vér, avec (g)]
+- **D-4.** T50, Reg, TP, prémisses ligne 18. **Dépend** de M4-12 pour ce que Reg, Reg_i ou TP disent de l'utilisateur.
+  - T50 (d), « exclut TP » devient : « Reg donne Uniq_max, et non Uniq ; avec TP, elle donne Uniq (T49 (f)) ». Conséquence : « Reg et TP ne tiennent ensemble que s'il y a au plus un être nécessaire ; il n'y a alors rien à regrouper. L'utilisateur seul peut dire si l'une ou l'autre lit sa pensée. »
+  - Reg : citer la l. 53 du journal selon D-30, puis : « Reg en est une lecture, sur les nécessaires de D2. Reg_i, sur les inévitables, en est une autre : s'il existe des inévitables, l'un d'eux a tous les autres pour parties. Une troisième lecture n'admet aucun tout : plusieurs êtres, appelés d'un seul nom. »
+  - Provenances : « Reg : d'après une phrase de l'utilisateur, à confirmer ; TP : journal, motif du renvoi, hors des mots cités de l'utilisateur ».
+- **D-5.** D34, Reg. **Dépend** de M4-5. Uniq_max(`s`) et Reg(`s`) : « n'est partie (D35), **dans `s`**, d'aucun autre être nécessaire ». T50 (d) : « Reg(`s`) donne Uniq_max(`s`) ». Uniq_max nue : dans `r`.
+- **D-6.** D36. **Dépend** d'aucune.
+  - « **Le contingent pris comme une chose** serait un tout dont les parties sont tous les autres contingents. Qu'il existe est une hypothèse, distincte de Mo ; qu'il soit contingent ou non ne se tire pas de sa définition. »
+  - Inscrire à part, pour l'ancien sens (« tous les contingents ») : « son existence, Pn_i, Pc partout et (b_L4) donnent `G` ». Modèle commun `{k, c} / {k}`, `c` partie de `k`, `k → c`.
+  - Après R8 : « Au sens corrigé, l'existence de `k` dans `r`, Ptc et Pr_c dans `r`, Pc partout, Pn_i et (b_L4) donnent `G`. » Modèle commun et six témoins : [théiste](tour2/theiste.md), partie 4, P-6.
+- **D-7.** D28 à D31. **Dépend** d'aucune pour les deux premiers points.
+  - En tête de « Mots nouveaux du langage » : « Ces termes n'ont que des conditions nécessaires. Rien ici ne dit ce qui suffit à choisir, connaître ou viser. »
+  - D28, D29 : « cause directe (D4) » ; ce n'est pas une réparation, le §4 le dit déjà. D29 : « une variation introduite par un intermédiaire n'est pas celle du premier terme » ; D31 : « on peut viser une fin éloignée ».
+  - D30 : « Exclut » devient « N'est pas impliqué par : porter un enregistrement ; être cause ».
+  - Statut des limites : phrase à écrire selon M4-10.
+- **D-8.** D31. **Dépend** de M4-11 (a) ; la phrase sur la limite 1, de M4-8 et M4-10. « **Par providence** : `y`, contingent, existe dans `s` et y a un dessein. **Par hasard** : `y`, contingent, existe dans `s` et n'y a aucun dessein, ce qui ne dit pas qu'il est sans cause. Un inévitable qui dépend d'une autre chose n'est ni par providence ni par hasard : les deux mots ne parlent que des contingents [Vér] ; on en dit « avec dessein » ou « sans dessein ». Si la limite 1 est admise, un être nécessaire est sans dessein, ce qui n'est pas une thèse sur lui ; Prov entraîne Pr_c, à portée égale ; et tout contingent sans cause est sans dessein. »
+- **D-9.** D32, index, T53. **Dépend** : KV dans une même situation et KC, de M4-1 ; noms des portées, de M4-3 ; le reste, d'aucune.
+  - Ajouter « Pers_L dans `s` ». « Par nature » devient « **exercée partout** », sans renvoi à D11. Ajouter : « « au moins une fois » allège GP_L et charge GI_L ; « exercée partout » fait l'inverse ».
+  - Pers_KV : « dans une même situation, il connaît, et il choisit ou vise ». Pers_KC : « il choisit une chose qu'il y connaît ». KC entraîne KV ainsi écrite, qui entraîne KV éclatée ; les réciproques sont fausses. Témoin de GP_KC : 𝔑⁺ avec `Connaît(g, c)` de plus.
+  - Citer Q10 et D1 selon D-30 ; dire que les lire F, C et K est du formalisateur. T53 : « les quatre routes (a) à (d) donnent leur conclusion dans `r` ».
+- **D-10.** T56. **Dépend** de M4-3 pour le mot du titre. Titre : « Le prix du choix exercé partout ». Conséquence : « le fondement choisit un effet au moins dans chaque situation, et ne peut pas ne rien produire ». « **Coûte au** théiste qui tient à la fois que le fondement choisit dans toute situation et qu'il aurait pu être seul ; non à qui tient que pouvoir choisir est de sa nature. »
+- **D-11.** L16. **Dépend** d'aucune.
+  - (a) : « si, dans `r`, toute chose qui a `Q` et qui a une cause est reliée par une suite finie de causes, d'un pas au moins, à une chose qui a `Q` (Or_Q), alors, avec (b) et les choix successifs, … ». « Tr_Q entraîne Tr∃_Q, qui entraîne Or_Q ; aucune réciproque. Avec Or_Q ou Tr∃_Q, (b_fin) ne remplace pas (b) : `{p, q0, q1, …} / {p}`, `p → qn`, `q(n+1) → qn`, chaque `qn` ayant `Q`, `p` non. Il faut alors Tr_Q. » Après R4 : « (b_ens) remplace (b) et les choix successifs avec Or_Q. »
+  - (c) : « `Q` n'étant vraie, dans une situation, que de choses qui y existent. Sous Pn_i, et sous Pr_c et Pc valant toutes deux dans toute situation, « dans toute situation, ce qui a `Q` a une cause » équivaut à « aucun être nécessaire n'a `Q` dans aucune situation ». Le premier entraîne le second sans prémisse. » [Vér, première phrase ajoutée]
+  - « (b) est plus courte que (a) parce qu'elle pose un universel sur `Q` ; le nombre de prémisses ne mesure pas la charge. »
+- **D-12.** Conn, Uc, PdT, Ptc, ChV, H2_d, Tr, Or, Prov. **Dépend** d'aucune. Écrire les formes « dans `r` » et les employer en T49, T53 et T57. T54 : « ici la prémisse doit valoir dans toute situation », pour Kdep, Cdep, Fdep comme pour Cnst. T48 garde la forme partout. Effet à noter : Prov dans `r` allège aussi la route vers `G`.
+- **D-13.** T50, T53. **Dépend** de M4-1 (a′) pour KC ; de M4-9 (a) pour inscrire sans admettre Or_K, Or_F, Or_C, Or_KC, Chx, Ag, ChT et « une chose vise dans `r` », chacune avec son refus.
+  - Ajouter les routes GP_L de la table H du provisoire. Corrections à cette table : « `G`, Conn, Sav, Tr_K » a pour source le vérificateur (premier tour, l. 95) ; coût de ChT : « avec Pn_i, ChT exclut qu'un être nécessaire soit cause d'un inévitable ; avec Pc partout et (b_L4) de plus, tout inévitable est nécessaire » [Vér] ; mention « ChT est vraie si `¬G` ».
+  - Route par `¬`Kdep : « `¬`Kdep équivaut à GP_K sous Pr_c et Pc partout et Pn_i ; de même `¬`Cdep et GP_C, `¬`Fdep et GP_F. Celui qui connaît peut n'être cause de rien. »
+  - Route KC : « Ag, Or_KC, (b), choix successifs, Pr_c, Pc partout, Pn_i ; aucun repli sur (b_fin). Pour `G` seule, Ag et Or_KC sont superflues. »
+  - « Sous H2_s, le modèle de T51 (b) laisse `g` sans choix » devient « sous H2_s, ChV ne suffit pas ; ChT suffit ». « Il y faut Uniq » devient : « Les routes (a) à (d) ne donnent que GP_L ; Uniq y suffit pour passer à H3_L. Avec H2_u directe à la place de H2_d, (a) donne H3_C, sans Uniq. »
+  - T50 : ajouter « `G`, H2_s et Sép donnent Plur », miroir de T49 (b).
+- **D-14.** T54, Has, Has_c, Kdep. **Dépend** de M4-9 (a). Inscrire **Cdep** et **Fdep** : « dans toute situation, ce qui choisit (ce qui vise) une chose a une cause ». Refus : « si tu la nies, une chose choisit (vise) sans rien devoir à une autre ; sous Pr_c et Pc partout et Pn_i, c'est affirmer un être nécessaire qui choisit (vise) ». T54 (e), (f) : `G` et Cdep donnent GI_C ; `G` et Fdep donnent GI_F. Has reste citée comme plus forte. Has_c : « donne : aucun être nécessaire ne vise en produisant un contingent ; ne donne pas GI_F : `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)` ». Ajouter : « Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énoncés que rien n'appuie dans M0 à M3 ».
+- **D-15.** T49, T53, T54, tableau. **Dépend** d'aucune. Porter les mentions de 3.C, avec le principe : « Si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ`. La mention ne réfute rien ; elle dit que `P` demande un appui propre. » Pour l'arrêt : « Kdep équivaut à non-H3_K sous Pr_c et Pc dans toute situation et Pn_i ; à GI_K si l'on ajoute de quoi avoir `G`, par exemple E1, (b) et les choix successifs. De même Cdep, Fdep. » Pour la montée : « sous L7, Conn dans `r` équivaut à Uniq ; avec Sav et Uniq, Or_K équivaut à « l'être nécessaire connaît une chose dans `r` » ; avec Ag et Uniq, Or_KC équivaut à « l'être nécessaire choisit dans `r` une chose qu'il y connaît » (R5) ».
+- **D-16.** Cnst, ChV, T51, index. **Dépend** d'aucune. Miroir de T53 (a) : « Cdep donne GI_C (T54 (e)) ». Refus de ChV : « Cnst l'entraîne ; sous non-H3_C, ChV dans toute situation équivaut à Cnst ». Index : « par intermédiaires, on n'en tire qu'un inévitable cause variable ». T51 (e) : « Cnst_i, un contingent, Pr_c et Pc dans `r`, (b) et les choix successifs sont incompatibles ».
+- **D-17.** T55, index. **Dépend** de M4-10 pour les routes par une limite : sous (b) ou (c), nommer la limite dans leur statut.
+  - (a) : « avec Or_K, (b) et les choix successifs ; ou, avec (b_fin), Tr_K ; ou, après R4, Or_K et (b_ens) ». (e) : « et réciproquement (T46 (a)) : c'est `¬G` récrite ; n'est pas comptée parmi les routes ».
+  - Ajouter, vers `□¬G` : H3_C exercée partout, Pn_i et (c′_tot) ; H3_C et Cdep ; H3_F et Fdep ; H3_C, H3_F, H3_KV ou H3_KC avec Nht et Préc_f (R1) ; H3_C ou H3_KC avec Nec et Pn_i (R1) ; H3_C et Cnst (R2), modèle commun : modèle 2 ; témoins : modèle 1, puis 𝔑 avec `Choisit(g, c)`. Mention : H3_L et Nht sont entraînées par `¬G`.
+  - Index : accorder le compte.
+- **D-18.** T57. **Dépend** de M4-6 : si une chose seule n'est pas un monde-chose, les modèles à parties deviennent nécessaires ; dans l'autre cas ils sont préférables.
+  - Écrire Ptc et PdT dans `r`. Modèles : « `{m, a} / {m}`, `a` partie de `m`, `m → a`, pour (d) et pour le témoin de (e) sans Mct ; ou, pour (d) seule, `{m, a} / {m, a}`, `a` partie de `m`, sans cause » [Vér].
+  - (d), ajouter : « Corollaire : Mo, PdT dans `r`, Acyc, Pr_c, Pc partout et Pn_i donnent `G`, parce que PdT et Acyc entraînent Ptc dans `r`. » Ce n'est pas une route de plus.
+  - (e), ajouter : « H2_s, Mo, Ptc, Mct ; Cnst, Mo, TP, Mct ; Cnst, Mo, PdT, un contingent ; Mo, PdT, TP, deux choses au moins, incompatible avec Acyc, donc avec (b) ». Garder : « sous Pc et Acyc, ses prémisses affirment un contingent sans cause ».
+- **D-19.** Tableau des camps, T59. **Dépend** d'aucune ; la ligne des limites, de M4-10. Remplacer le tableau par 3.A, 3.B et 3.C, chacun avec sa date. « Retirer T53 (b) de la ligne `G`, Tr_K y étant superflue ; T55 (b) reste à la ligne `¬G`. » Prov : « E1, Pc partout, (b), choix successifs, Pn_i, et la limite 1 de D31 ». Écrire une fois, pour les deux camps : « nier un énoncé que `¬G` rend vrai à vide affirme `G` ».
+- **D-20.** T59, positions ; prémisses, lignes 19 à 21. **Dépend** d'aucune ; textes demandés par chaque tenant.
+  - Théiste : « `G`, Uniq, H2_s, H3_KC ; il doit les prémisses de L7, (b) et choix successifs compris, sans repli sur (b_fin) pour H3_KC, Conn dans `r`, Ag et Or_KC ; Or_KC équivaut à sa conclusion sous les autres, Conn à Uniq ».
+  - Nécessitariste : « `G` ; tout contingent est relié à un être nécessaire ; non-H3_C, non-H3_K, non-H3_F, **posées**. Il doit les prémisses de L7 et ces trois thèses ; Kdep, Cdep, Fdep en sont une autre écriture sous Pr_c et Pc partout et Pn_i. »
+  - Naturaliste : « tient `¬G` comme hypothèse, non comme un résultat. Par elle, H3_L et non-H3_L sont vraies à vide, GP_L et GI_L fausses. Sans elle, il ne pose ni l'une ni l'autre. »
+  - Sceptique : inchangé.
+- **D-21.** Refus de Has, Pt, Uc, PdT, Sav, Prov, Idn, Mn, Reg. **Dépend** d'aucune ; Sav, de la réponse de l'utilisateur sur son propre acte.
+  - Retirer « expérience commune », « pas d'exemple connu », « récits ordinaires », « cas ordinaire », ou écrire « INTUITION, sans observation admise ». De même pour l'origine observée du sens de `Choisit` : INTUITION du naturaliste.
+  - Uc : « se réfute, sous réserve, par l'observation de deux causes directes d'une même chose et de ce qu'elles sont deux ».
+  - Sav : « coût épistémique : aucun acte de celui qui examine n'est un cas de `Connaît` ; que savoir un énoncé en soit un, D30 ne le dit pas ». Prov : « ajoute une visée à une cause au moins, directe ou par intermédiaires, de chaque contingent » [Vér]. Idn, Mn, Reg : « Les nier, c'est affirmer `G`, et plus d'un être nécessaire. »
+- **D-22.** L15, préambule des définitions, T52 (b), D18, §1. **Dépend** de M4-2. Sous (a) : « aucun énoncé en `Choisit`, `Connaît`, `Vise` ou `Partie` n'entre dans une base, ni dans une observation ». La clause suffit pour les quatre mots (MÉC). Sans elle, écrire que T12 (d), (e) et L15 (a) tombent. D18 et le §1 sont des textes admis : l'utilisateur ratifie. Retirer « Comme `Avant` (D23) ». Ajouter `Partie` en T52 (b). Conséquence de L15 : la contrainte 9 vaut aussi pour H3_L, non-H3_L, GP_L, GI_L.
+- **D-23.** T46, T48, T49 (c), T57, T58 (b). **Dépend** d'aucune.
+  - T48, troisième témoin : `{g, h, c} / {g, h, d}`, `g → c` et `h → c` dans `r`, `g → d` et `h → d` dans `s2`.
+  - T46 : « Qui affirme `G` et l'une des deux en doit la charge ; `G` seule n'oblige à aucune. Qui nie `G` peut accorder H3_L ou non-H3_L sans autre coût que celui de `¬G`. »
+  - T49 (c) : « où « propriété » est un prédicat dont le modèle donne l'extension ; l'identité à une chose nommée n'en est pas une. Sinon Idn est vraie d'office et Mn équivaut à Uniq. » D11 n'est pas modifiée.
+  - T57 : « (d) **coûte au** naturaliste qui accorderait Mo, Ptc dans `r`, Pr_c, Pc partout et Pn_i ; il n'en accorde aucune ».
+- **D-24.** T53, T54, D34. **Dépend** de M4-5 pour Uniq_f ; les titres, d'aucune. Titres : « Routes vers un être nécessaire personnel » ; « Routes vers « aucun être nécessaire n'est personnel » ». D34 : « **Uniq_f(`s`)** : au plus un fondement dans `s`. Uniq l'entraîne ; la réciproque est fausse (`{g, h, c} / {g, h}`, `g → c`) ; Uniq_f dépend de `s`. » Ajouter, des deux côtés : « GP_L et GI_L ne disent pas que l'être nécessaire fonde quoi que ce soit : modèle 1, avec ou sans `Connaît(a, a)`. T54 (g) et (h) excluent même qu'il soit un fondement ; T54 (c) non : `{g, w, c} / {g, w}` (R6). » Index : dire laquelle répond à la question du sommaire.
+- **D-25.** Hypothèses, `L` et « conduit à ». **Dépend** de M4-7 pour le mot ; les mentions, d'aucune.
+  - « Pour M4-1 à M4-9, `L` se lit au commit a737f43, l'énoncé propre de chaque option comptant comme inscrit ; pour les décisions ouvertes au débat, au commit 693514f. Le tableau dit sa date. »
+  - Sous (c) : « route démontrée vers `X` », `X` parmi Uniq, Uniq_max, Plur, GP_L, GI_L, sans prémisse superflue. Mentions : « entraînée par `X` » ; « équivalente à `X` sous `Γ` » (principe de D-15) ; « `X` vraie si `¬G` » ; « conclusion récrite ».
+- **D-26.** D32. **Dépend** de M4-2.
+  - Sous (a) : « **Aucune lecture, C, K, F, KV ou KC, n'est établie ni réfutée par des observations, pour une chose qui existe : l'extension vide et l'extension pleine, au besoin avec un effet ou une situation de plus, gardent toute observation. Il en va de même de H3_L, non-H3_L, GP_L et GI_L. La charge est égale.** » (R10)
+  - Sous (c), et comme note sous (a) : le tableau de Na-3, avec, pour C : « argument : la limite 2 parle d'une autre situation, ce qu'aucun enregistrement de `r` ne contient ; `Choisit` n'est donc pas pris pour un prédicat d'observation. S'il l'était, un cas observé établirait Pers_C, et ρ (T23) serait à remplacer. » [Vér]
+- **D-27.** Prémisses, index. **Dépend** d'aucune. Acyc : « employée en M4 par le corollaire de T57 (d) ». E1 : « employée par la route de Prov vers `G`, par celle de Cnst_i, et là où `G` est remplacé par les prémisses de L7 ; entraînée par `G` ». Lignes 19 à 21 : D-20. Index, « Débat » : deux tours faits.
+- **D-28.** `modules/m3/`. **Dépend** d'aucune.
+  - Hypothèses, MC_v : « **Signalée, sert `G`** par « MC_d ou MC_v » (g1) et, à la place de MC_c2, avec les prémisses de g4 ; **et `¬G`**, de même, avec celles de n3, n6 ou n8, au sens (2). Vraie à vide si un temps existe et que rien n'y est présent. » [Vér] Ajouter sa ligne au tableau.
+  - T45, statut : « celle de (b) » devient « celle de (d) ». Inscrire les candidats 1 et 2 en T44, le 3 en T45. T44 : « HT0, Préc et Pc donnent Préc_f ; sous Pc, n12 est un cas de n5 ».
+- **D-29.** Fiche du nécessitariste, l. 83, et T19 en M2. **Dépend** d'aucune. Porter l'extension de T19 (a), sans les choix successifs : énoncé et preuve dans [sa réplique](tour2/necessitariste.md), partie 6. Statut : « VALIDE au second contrôle ; quatre pas et 353 relations finies contrôlés par script ; le modèle infini, à la main ».
+- **D-30.** Tous fichiers de M4 : mots de l'utilisateur. **Dépend** d'aucune. Toute citation est entière, avec sa ligne ; ce qui est hors guillemets au journal est dit tel ; aucune supposition sur son intention. Textes à employer :
+  - l. 27 : « Personnel et bon se démontrent plus tard, avec d'autres axiomes ; on se concentre sur nécessaire, dont la caractéristique intrinsèque est d'être, d'être sa propre causalité » ;
+  - l. 53 : « Un être nécessaire ne doit dépendre que d'autres êtres nécessaires ou de personne ; on peut les regrouper en un seul être appelé Dieu » ; hors guillemets : « regroupement transmis à M4, car un tout dépend de ses parties » ;
+  - l. 54 : « J'ai l'intuition que le nécessaire par un autre n'est plus si nécessaire » ;
+  - l. 91 : « une définition fixe un mot ; tout énoncé qui peut être faux et qu'on admet sans preuve est un axiome » ; hors guillemets : « elle vaut aussi pour la factivité de l'effet et la règle d'admission des observations » ;
+  - l. 140 : « le pourquoi c'est le dessein, pas la raison » ; hors guillemets : « providence ou hasard (sans intention, ce qui ne veut pas dire sans cause) » ;
+  - l. 65 et l. 110 : hors guillemets, donc jamais « l'utilisateur dit ».
+- **D-31.** D29 à D31 et D35, seulement si M4-10 (b), (c) ou (d). Inscrire chaque limite qui sort de la définition comme hypothèse nommée, avec son refus et ses camps de 3.B, et la nommer dans le statut de T51 à T57. Sous (a), rien à inscrire, mais dire les deux camps sous l'option.
+
+Applicables sans attendre une décision : D-3, D-6, D-7 (deux premiers points), D-11, D-12, D-15, D-16, D-19 (sauf les limites), D-20, D-21, D-23, D-27 à D-30.
+
+### 5. Décisions à arbitrer
+
+**Je ne tranche pas.** L'arbitrage provisoire revient à l'orchestrateur, selon sa règle ; les mots de l'utilisateur passent avant la neutralité. « Aucun camp » veut dire : aucune route trouvée au sens (r), à la date dite. **« À part »** signale un effet que le sens (r) ne compte pas, parce qu'une hypothèse n'était pas inscrite à cette date. Les positions des membres sont données à titre d'information ; **leur accord n'est pas un motif d'arbitrage.**
+
+**Liens.**
+
+- **M4-8 et M4-10 ont le même objet pour la limite 1 de D31.** M4-8 (a) l'admet comme sens, M4-8 (a″) comme hypothèse. Trancher l'une tranche l'autre sur ce point. Le camp paraît différer parce que `L` se lit à deux dates : Prov n'est pas inscrite à a737f43, elle l'est à 693514f. À trancher ensemble.
+- **M4-2 (b) dépend de M4-10** : son effet passe par la limite 1 de D29.
+- **M4-10 (b) ou (c) entraîne D-31, et rouvre le compte de M4-9** : les limites sorties des définitions deviennent des hypothèses à inscrire sans les admettre.
+- **M4-1 et M4-3** commandent D-9. **M4-11** reçoit sa phrase « si la limite 1 est admise » de M4-8 et M4-10.
+- **M4-5, M4-6 et M4-12** se touchent par Reg, TP et PdT : mettre TP dans la définition du monde-chose (M4-6 (b)) revient à l'attribuer au regroupement (M4-12).
+- **M4-13** règle la mesure par laquelle M4-8 et M4-10 se lisent.
+
+#### M4-1. Sens de « personnel »
+
+| Option | Camp (a737f43) | Route ou motif |
+|---|---|---|
+| (a) lectures séparées, V comprise | aucun | L15. À part : V donne « personnel » à qui a `G`, H2_d et un contingent |
+| (a′) séparées, sans V, KV dans une même situation, KC ajoutée | aucun | L15. À part : KC charge le théiste, KV est la plus facile à nier |
+| (b) KV seule ; (c) une seule autre ; (d) un autre sens | aucun pour (b) et (c) ; (d) à juger | Choisir le sens n'est pas admettre H3_L. Admise, H3_C, F, KV ou KC sert `¬G` (3.A) ; H3_K, aucun camp trouvé |
+
+Mots de l'utilisateur : l. 27, entière en D-30. Ils disent que « personnel » se démontre plus tard, avec d'autres axiomes ; ils ne donnent aucun sens. Hors guillemets, l. 65 : « intention, volonté, connaissance » ; elle borne « produire ». Rien sur la variation, ni sur « et » ou « ou ». **À lui seul** : le sens du mot. Membres : (a′) chez les quatre.
+
+#### M4-2. Les mots nouveaux dans les bases et les observations
+
+| Option | Camp (a737f43) | Route ou motif |
+|---|---|---|
+| (a) ni l'un ni l'autre, avec la clause de D-22 | aucun | L15 et T12 (d), (e) gardés, MÉC. Coût : aucune lecture ne s'éprouve par observation |
+| (b) les deux | aucun au sens strict. **À part : `¬G`** | `{Choisit(g, c)}` serait une base de `E(g)` par la limite 1 de D29 ; H3_C, F ou KC donnerait alors une raison à tout être nécessaire, donc `□¬G`. Pas K : on peut se connaître soi-même. H3_C n'était pas inscrite à cette date, et l'effet suppose M4-10 (a) (R9). Défait aussi T12 (d), (e) |
+| (c) observations seulement | aucun | Une observation de `Connaît` donnerait Sav ; un cas observé de `Choisit` réfuterait « Nec et Pn_i » ; ρ de T23 à remplacer. Aucun critère d'enregistrement n'a été fourni |
+
+Mots de l'utilisateur : aucun. La l. 104 (hors guillemets) admet « une propriété dont le modèle stipule l'extension » ; prise à la lettre, elle laisserait entrer les mots nouveaux. **À lui seul** : ratifier la clause, qui complète deux textes admis. Membres : (a) avec clause chez les quatre ; le naturaliste a retiré (c), faute de critère.
+
+#### M4-3. Portée de Pers_L
+
+| Option | Camp (a737f43) | Route ou motif |
+|---|---|---|
+| (a) au moins une fois | aucun | Allège GP, charge GI |
+| (b) exercée partout | aucun au sens strict. **À part : `¬G`** | avec H3_C, Pn_i et (c′_tot) (MÉC) |
+| (c) dans `s` | aucun | Donne la conclusion des routes de T53 dans `r` |
+
+H3_C avec Nht et Préc_f sert `¬G` sous (a) comme sous (b). Mots de l'utilisateur : aucun. Membres : (a), les trois portées étant nommées, chez les quatre.
+
+#### M4-4. H3 : « si `G`, alors » ou « il existe »
+
+(a) tout être nécessaire est personnel, vraie à vide si `¬G` : aucun camp comme forme. (b) `G` contenue dans H3 : **sert `G`**, par son propre énoncé. Mots de l'utilisateur, l. 27 : « Personnel et bon se démontrent plus tard, avec d'autres axiomes ; on se concentre sur nécessaire, dont la caractéristique intrinsèque est d'être, d'être sa propre causalité » : une thèse qui vient après `G`. Le plus proche : (a). Ils ne disent rien de la forme logique. Membres : (a) chez les quatre.
+
+#### M4-5. Unicité, et le mot nu « unique »
+
+| Option | Camp (a737f43) | Motif |
+|---|---|---|
+| (a) Uniq seule ; (b) Uniq_max seule ; (c) formes séparées et nommées, avec Un et Uniq_f | aucun | Uniq et Uniq_max sont entraînées par `¬G` |
+| Mot nu : (i) Un | aucun comme mot. À part : l'affirmer, c'est affirmer `G` | Un contient `G` |
+| Mot nu : (ii) Uniq ; (iii) banni de toute inférence | aucun | (ii) le rend vrai quand il n'y en a aucun |
+
+Mots de l'utilisateur : **aucun sur ce point.** Le provisoire tirait « penche vers Un » de la l. 53 ; c'est retiré. La phrase, entière en D-30, parle de regrouper, non de compter ; elle relève de M4-12. La règle 4 est muette ici. Membres : (c) chez les quatre ; mot nu : Un pour le théiste et le nécessitariste, hors de toute inférence ou interdit pour le naturaliste et le sceptique.
+
+#### M4-6. Monde-chose
+
+| Option | Camp (a737f43) | Route ou motif |
+|---|---|---|
+| (a) la définition ne pose et n'exclut aucune cause | aucun | |
+| (b) TP dans la définition | aucun au sens strict. **À part : `¬G`** | Cnst, Mo, Mct ; ou Mo, PdT, deux choses |
+| (c) PdT dans la définition | aucun au sens strict. **À part : les deux** | `¬G` : Cnst, Mo, un contingent. `G` : Mo, Acyc, Pr_c, Pc partout, Pn_i |
+| Une chose seule est un monde-chose : oui, à vide, ou non | aucun | sans enjeu si D-18 est appliquée |
+
+Mots de l'utilisateur : aucun ; « un tout dépend de ses parties » est hors guillemets (l. 53). Membres : (a) chez les quatre ; chose seule : non pour le théiste, oui à vide pour le nécessitariste et le naturaliste, sans enjeu pour le sceptique.
+
+#### M4-7. « Conduit à »
+
+(a) garder le mot avec les mentions de D-25 ; (b) étendre « sert » à d'autres conclusions, ce qui rouvre M3-8 ; (c) « route démontrée vers », sans mot nouveau. Aucun camp pour les trois. (c) demande le moins de corrections. Mots de l'utilisateur : aucun, c'est un mot du formalisateur. Membres : (c) chez les quatre, avec les mentions ; le théiste et le nécessitariste ont retiré (a).
+
+#### M4-8. Un dessein exige-t-il quelqu'un qui vise, et qui soit cause ?
+
+| Option | Camp (a737f43) | Route ou motif |
+|---|---|---|
+| (a) oui, dans la définition | aucun au sens strict. **À part : `G`** avec Prov ; **`¬G`** avec H3_F, Nht, Préc_f | Prov entraîne Pr_c, puis L7. Ni Prov ni H3_F n'étaient inscrites à cette date. À 693514f, c'est M4-10 (a) |
+| (a″) oui, comme hypothèse à part | aucun pour l'option, qui n'admet rien | L'hypothèse porte les deux camps de 3.B |
+| (b) non | aucun | Prov ne donne plus Pr_c, ni `G` |
+
+Mots de l'utilisateur, l. 140 : « le pourquoi c'est le dessein, pas la raison ». Ils distinguent dessein et raison ; ils ne disent pas si un dessein peut n'être celui de personne, ni si celui qui vise est cause. Membres : (a) chez le théiste, qui la limite à la cause, le nécessitariste et le naturaliste ; (a″) chez le sceptique.
+
+#### M4-9. Admettre une hypothèse de M4
+
+(a) aucune, toutes inscrites avec refus, et avec elles Or_K, Or_F, Or_C, Or_KC, Chx, Ag, ChT, Cdep, Fdep, Tr_C, Reg_i, « une chose vise dans `r` », l'existence de `k` aux deux sens de D-6 : **aucun camp**. (b) en admettre une : **camp selon 3.A**. Mots de l'utilisateur : l. 27, « avec d'autres axiomes », sans en nommer ; et l. 46 : « Les prémisses doivent être la sortie d'un axiome, pas venir de moi ». **À lui seul** : tout axiome. Membres : (a) chez les quatre.
+
+#### M4-10. Statut des limites de D29 à D31 et D35
+
+| Option | Camp (693514f) | Route |
+|---|---|---|
+| (a) toutes, partie du sens du mot | **les deux** | `G` : limite 1 de D31, avec Prov, E1, Pc partout, (b), choix successifs, Pn_i. `¬G` : limite 1 de D31, avec H3_F, Nht, Préc_f ; limite 1 de D29, avec H3_C, Nht, Préc_f ; limites 1 et 2 de D29, avec H3_C et Cnst, ou H3_C, Nec et Pn_i |
+| (b) toutes, hypothèses à part | aucun pour l'option | Chaque limite inscrite porte alors ses camps. Allonge les statuts de T51 à T57, des deux côtés |
+| (c) limite par limite : sens si la clause est dans les mots, hypothèse si elle parle de ce qui existe ou produit | aucun trouvé | Selon le sceptique : hypothèses, les limites 1 et 2 de D29, 1 de D30, 1 de D31, 1 de D35 ; sens, la première moitié de la limite 2 de D35 ; suspendue, la transitivité |
+| (d) la cause dans la définition, l'existence de la cause en hypothèse (cas de Pc) | **les deux** | Mêmes routes que (a), les limites 1 y restant |
+
+Correction du provisoire : « aucun camp » était faux pour (a). Les textes sont de sens contraire. L. 91, entière en D-30, est de l'utilisateur ; ce qui la suit, hors guillemets, l'applique à la factivité de l'effet, une limite de même forme. L. 110, hors guillemets, dit l'irréflexivité de la cause « partie du sens de D4 ». Les mots entre guillemets sont pour (b) ou (c) ; le précédent est pour (a). **À lui seul** : dire si « choisir » et « viser » contiennent, dans leur sens, « produire ». Membres : (d) théiste ; (a) nécessitariste, pourvu que la limite soit nommée dans les statuts ; (a) naturaliste, pourvu qu'on dise qu'elles ne suffisent pas ; (c) sceptique.
+
+#### M4-11. « Providence », « hasard »
+
+(a) des seuls contingents ; (b) de ce qui a une cause ; (c) de toute chose, avec avertissement. **Aucun camp** (693514f) : Prov garde le même énoncé et la même route dans les trois. À part : (c) attache un mot chargé à tout être nécessaire, si la limite 1 est admise ; (b) laisse un contingent sans cause sans aucun des deux mots. Mots de l'utilisateur : la l. 140 ne contient sur le hasard qu'un texte hors guillemets, « sans intention, ce qui ne veut pas dire sans cause ». Il dit que le hasard n'exclut pas une cause ; il n'en exige pas. Le plus proche : (a). Membres : (a) chez les quatre ; le sceptique a retiré (b).
+
+#### M4-12. « On peut les regrouper en un seul être appelé Dieu »
+
+| Option | Camp (693514f) | Route ou motif |
+|---|---|---|
+| (a) Reg, sur les êtres nécessaires | aucun trouvé | Reg est entraînée par `¬G`. Avec TP ou PdT : Uniq |
+| (b) Reg_i, sur les inévitables | aucun trouvé | Avec PdT : Uniq. Avec TP : un tout qui dépend, donc pas nécessaire au sens de D2 |
+| (c) façon de parler : plusieurs êtres, un seul nom | aucun | Ne demande aucun tout |
+| De plus : reprendre « un tout dépend de ses parties » (TP) | **`¬G`** | Cnst, Mo, Mct ; ou Mo, PdT, deux choses (MÉC) |
+
+Mots de l'utilisateur, en entier. L. 53 : « Un être nécessaire ne doit dépendre que d'autres êtres nécessaires ou de personne ; on peut les regrouper en un seul être appelé Dieu ». L. 54 : « J'ai l'intuition que le nécessaire par un autre n'est plus si nécessaire ». La première admet des êtres « nécessaires » qui dépendent : le cadre les appelle aujourd'hui inévitables, et réserve « nécessaire » à l'être par soi. « Appelé » laisse ouverte (c). **Le provisoire ajoutait que la seconde phrase « a pu » rendre la première caduque : c'était une supposition sur son intention, elle est supprimée.** Le journal ne dit pas qu'il a retiré la première. **À lui seul** : ce que « regrouper » veut dire, et s'il tient encore cette phrase. Membres : le théiste penche vers (b) ; le nécessitariste et le naturaliste n'en prennent aucune ; le sceptique demande de ne pas trancher.
+
+#### M4-13, nouvelle. Une définition peut-elle servir un camp ?
+
+Question de méthode, posée par le sceptique. (a) Une option de définition se classe tant qu'elle est à décider : mesure de M3-1, où l'option (d), un temps tiré de la cause, est dite servir `G`. (b) Une clause qui fait partie du sens ne se classe pas : lettre de la l. 110. Le texte de M3-8 met « les définitions **admises** » au fond, qui ne se classe pas : lu à la lettre, il accorde les deux, avant et après l'admission. C'est la mesure que j'ai suivie dans les tables ci-dessus ; sous (b), M4-10 (a) et (d) et M4-8 (a) seraient dites « aucun camp », avec les mêmes routes. Camp de M4-13 : aucun, elle ne pose aucun énoncé sur les choses. Mots de l'utilisateur : aucun. Membres : seul le sceptique se prononce ; il demande une mesure unique, sans choisir.
+
+**Ce qui revient à l'utilisateur seul** : le sens de « personnel » (M4-1) et de « regrouper » (M4-12) ; si choisir et viser contiennent « produire » (M4-8, M4-10) ; la clause à D18 et au §1 (M4-2) ; tout axiome (M4-9) ; et son propre acte, quand il examine : est-ce un cas de `Connaît` au sens de D30 ?
+
+### 6. Position finale de chaque membre
+
+Coûts : L, contradiction logique ; M, métaphysique ou É, épistémique ; X, existentiel. Aucune des positions n'encourt de coût L démontré.
+
+**Théiste. Assume une route entière.** Thèses : `G`, Uniq, H2_s, H3_KC.
+
+| Prémisse | Donne | Coût |
+|---|---|---|
+| E1 | point de départ | établie avec observation |
+| Pr_c, partout | `G`, KC | M, sans motif démontré |
+| (b), sans repli sur (b_fin) | `G`, KC | M |
+| Choix successifs | `G`, KC | É ; évitables par (b_ens), si R4 passe |
+| Pc partout, Pn_i | `G`, KC | É |
+| Ag (une chose qui existe choisit ce qu'elle connaît) | KC | É ; avec Pn_i, entraîne un contingent dans `r` |
+| **Or_KC** | GP_KC | **M, le plus lourd** ; équivaut à sa conclusion sous les autres et Uniq |
+| Conn dans `r` | Uniq, donc H3_KC | M ; équivaut à Uniq sous L7 |
+
+Modèle commun : 𝔑 avec `Choisit(g, c)` et `Connaît(g, c)`. Nie Kdep, Cdep, Cnst, Nec, Sép (M). Écarte Mo, Pt, Préc_f, Has ; suspend Nht, TP, F, Prov (É). Son exposition propre : H3_KC sert `¬G` avec Nht et Préc_f, ou Nec et Pn_i. Il doit donc refuser une prémisse de chaque groupe : il écarte Préc_f et nie Nec.
+
+**Nécessitariste. Assume une route vers `G`, aucune vers « non personnel ».** Thèses : `G` ; tout contingent est relié à un être nécessaire ; aucun être nécessaire ne choisit, ne connaît, ni ne vise. Rien sur le nombre.
+
+| Prémisse | Donne | Coût |
+|---|---|---|
+| E1 | point de départ | établie avec observation |
+| Pr_c partout ; (b) | `G`, relation des contingents | M |
+| Pc partout ; Pn_i ; choix successifs | les mêmes | É |
+| **non-H3_K, non-H3_C, non-H3_F** | GI_K, GI_C, GI_F, GI_KV | **É, le plus lourd** : trois thèses posées, sans raison distincte d'elles |
+| Sav ; une chose vise dans `r` | tenues, non employées | M, avec les autres : nier Or_K et Or_F |
+
+Modèle commun : `{g, c, d} / {g, c} / {g}`, `g → c` dans `r` et `s2`, `c → d` dans `r`, `Connaît(c, c)`, `Vise(c, d, d)`. Coût X, non probant : rien de nécessaire ne le connaît ni ne le destine à quoi que ce soit.
+
+**Naturaliste. N'assume aucune route.** `¬G` est tenue comme hypothèse, non comme un résultat : coût É, « ni route ni source ; même charge que `G` ». Par elle, Uniq, H3_L et non-H3_L sont vraies à vide et n'appuient rien. Il écarte sans nier les hypothèses de M4 (M pour Kdep, Conn, Mo et leurs semblables ; É pour Tr, Or, Sav), et suspend Pr_c, Pc, (b), les choix successifs et l'existence d'un contingent. Coût le plus lourd : É, l'abstention elle-même ; à « serait-il un seul, serait-il personnel ? », aucune réponse, et sous M4-2 (a) aucun moyen d'en chercher une par observation. Coût X : ni dessein à offrir, ni « aucun » à affirmer. Il écrit les prémisses qui lui feraient lâcher `¬G` (sa partie 6).
+
+**Sceptique. N'assume aucune route ; suspend tout.** Il ne pose ni `G`, ni `¬G`, ni aucune hypothèse de M4. Coûts : É, ne jamais nier un énoncé vrai à vide sous `¬G`, la négation affirmant `G` ; É et X, le plus lourd à ses yeux, ne pas dire au sens de D30 qu'il connaît qu'il existe ; X, « en vue de quoi suis-je là ? » sans réponse ; M, léger, ne rien dire du monde comme d'une chose. Il assume en échange des exclusions : `G` ne tient pas avec {H3_C, Nec, Pn_i}, {H3_C exercée partout, Pn_i, (c′_tot)}, {Mo, PdT, TP, deux choses}, {Conn, Cnst_i, un contingent}, {H2_s, Mo, Ptc, Mct} ; {Sav, Or_K, Kdep, (b_ens)} ne tient pas (R4).
+
+**Qui assume quoi.** Pr_c, Pc, (b), choix successifs, Pn_i : théiste et nécessitariste, qui les doivent également. Vers « personnel » : le théiste seul. Vers « non personnel » : personne ; le nécessitariste pose la thèse. Vers `¬G` : personne ; le naturaliste pose la thèse. Vers « au plus un » : le théiste seul. Vers « plusieurs » : personne.
+
+### 7. Restes de M3, symétrie, et recontrôle
+
+#### Restes de M3
+
+| Reste | État | Ce qui reste à faire |
+|---|---|---|
+| MC_v, camp | **SOLDÉ** : `G` par g1 et g4, `¬G` par n3, n6 et n8 | appliquer D-28 |
+| T45, statut « (d) » | **SOLDÉ** : exact | appliquer D-28 |
+| Trois candidats (HT0 et Nht ; HT0, Cnt_1, bon ordre ; HT0, Préc, MC_p, Cnt_1, Pr_c, Pc) | **SOLDÉS** : VALIDES, témoins compris | inscrire (D-28) |
+| n12 | **SOLDÉ** : les quatre l'ont reçue ; sous Pc, cas de n5 ; aucun tenant. Naturaliste : « équivalente », non « circulaire » ; sceptique : exclusion ajoutée | reports aux fiches : théiste l. 112, 115 ; nécessitariste l. 128 ; naturaliste et sceptique |
+| T19 (a), extension | **SOLDÉ quant à la validité** ; le passage à l'infini reste à la main | D-29 |
+| « Aucun coût propre » | **SOLDÉ quant au verdict** : la mention serait fausse aux quatre places | textes des tenants à porter : théiste l. 115, 124 ; nécessitariste l. 101, 128 |
+
+#### Contrôle de symétrie
+
+| Ce que le second tour change | Aide | Dessert |
+|---|---|---|
+| H3_C, F, KV, KC servent `¬G` (3.A) | `¬G` | `G`, personnel |
+| `¬`Cnst_i, `¬`Cdep, `¬`Fdep servent `G` (3.A) | `G` | `¬G` |
+| Équivalences des routes vers `¬G` (3.C) | | `¬G` |
+| E1 « entraînée par `G` » | | `G` |
+| Mention sur `¬`Kdep, `¬`Cdep, `¬`Fdep, Or_KC | | personnel |
+| Kdep, Cdep, Fdep : Pr_c partout, thèses « posées » | | non personnel |
+| Condition exacte de GI_C, GI_F (D-1) | non personnel, par la portée | non personnel, par la source écrite |
+| (b_ens) avec Or_Q | personnel par T53, `¬G` par T55 | |
+| Route par `k` au sens corrigé | `G` | |
+| H3_C et Cnst vers `¬G` | `¬G` | |
+| Na-5 ramenée à un corollaire | | `G` |
+| Limites de D29 et D31 classées | `G` par une route, `¬G` par quatre | |
+
+- **Mes erreurs, et leur sens.** La ligne H3_L cachait un coût au théiste. « Aucun camp » en M4-10 cachait une route à chaque camp. La mention tue sur `¬`Kdep servait « personnel ». P-20 inégale servait le nécessitariste. Le coût de ChT était surévalué, contre le théiste. Elles ne penchent pas toutes d'un côté.
+- **Même mesure.** La règle du type de défaut frappe chaque auteur : théiste quatre partielles nouvelles et un rejet, nécessitariste trois, naturaliste trois, sceptique cinq. Le sceptique et le naturaliste, qui l'ont demandée, en perdent huit.
+- **Déséquilibres qui restent.** 1. Vers « non personnel », des routes sans mot nouveau existent, vers « personnel » aucune ; cela vient des limites de D29 et D31. 2. Une prémisse vers GP peut ne valoir que dans `r`, une prémisse vers GI doit valoir partout ; cela vient de la forme des énoncés. 3. Plus de routes vers `¬G` que vers `G` reposent sur une prémisse que leur conclusion rend vraie. 4. H3_L sert `¬G`, et non-H3_L ne sert aucun camp trouvé à a737f43. Aucun des quatre n'établit quoi que ce soit sur `G`.
+- **Ce que je n'ai pas cherché.** D'autres routes que celles des fichiers. Un miroir où l'existence de `k` servirait `¬G`. Une route où H3_K servirait un camp. « Aucun camp trouvé » ne dit pas qu'il n'y en a pas.
+
+#### Ce que le recontrôle du vérificateur doit exécuter
+
+Aucun de ces points ne change un verdict de la partie 2. Ils conditionnent des lignes de D.
+
+- **R1.** {H3_C, H3_F, H3_KV ou H3_KC ; Nht ; Préc_f} et {H3_C ou H3_KC ; Nec ; Pn_i} vers `□¬G`, sous cette forme, avec modèles communs et un témoin par prémisse ([sceptique](tour2/sceptique.md), 3.1). D-17, 3.A.
+- **R2.** {H3_C, Cnst} vers `□¬G`, modèle 2, modèle 1, 𝔑. D-17.
+- **R3.** Condition exacte de D-1 : les deux sens, pour C, F, KV et K, au fini ; que chaque extension posée respecte D29 à D31. D-1.
+- **R4.** (b_ens) et Or_Q sans choix successifs, au fini puis relue à l'infini ; dépendance des choix successifs avec (b) et Or_Q ; incompatibilité de {Sav, Or_K, Kdep, (b_ens)}. D-11, D-17.
+- **R5.** L16 (c) avec la clause d'existence de `Q` ; `¬`Kdep et GP_K, `¬`Cdep et GP_C, `¬`Fdep et GP_F, dans les deux sens ; Or_KC avec Ag et Uniq ; ChV et Cnst sous non-H3_C, et le contre-modèle `{g} / {g, c}`. D-11, D-13, D-15, D-16.
+- **R6.** `{g, w, c} / {g, w}` : `G`, Cnst et GI_C vraies, `g` fondement par intermédiaires ; modèle 1, `Connaît(a, a)`. D-24.
+- **R7.** Table des équivalences de 3.C, ligne par ligne, E1 comprise ; classement de T58 (d) ; ChT, ChV, Uniq_max vraies si `¬G`, Pht_i non. D-15, D-19.
+- **R8.** Route par `k`, tout des autres contingents, et ses six témoins, dont trois infinis. D-6. Chercher un miroir vers `¬G`.
+- **R9.** Rôle de chaque limite (3.B) : les routes et les témoins sans elle ; `{Choisit(g, c)}` base de `E(g)` sous M4-2 (b), pour C, F, KC, et non pour K. M4-2, M4-8, M4-10.
+- **R10.** Extensions vide et pleine pour C, K, F, KV, KC, H3_L, non-H3_L, GP_L, GI_L, contre les observations admises sous M4-2 (a). D-26.
+- **R11.** Ag et Pn_i donnent un contingent dans `r` ; {Mo, PdT, TP, deux choses} incompatible avec (b) ; modèles communs des positions du théiste et du nécessitariste (partie 6). D-18, D-20.
+- **R12.** Après application : chaque texte des D, mot pour mot, contre les définitions et les statuts ; le compte des routes de l'index ; les citations de D-30 contre le journal.
+
+**Ce que cette section n'établit pas.** Elle ne dit pas si `G` est vraie, ni si un être nécessaire serait personnel ou unique. Elle dit de quelles prémisses chaque réponse a besoin, qui les prend, et à quel prix.
