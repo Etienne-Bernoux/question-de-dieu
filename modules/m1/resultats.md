@@ -144,6 +144,17 @@ Repose sur T12, T16, D4, D19, FE, Acyc (témoin « Pr et Pc, sans (b) » ; provi
 
 Statut : DÉMONTRÉ ; (a) : DÉMONTRÉ SOUS HYPOTHÈSE [choix successifs](../m3/hypotheses.md).
 
+**(a) sans les choix successifs (ajout de M4, 2026-12-23).** Énoncé. Si « Pc, (b), E1 et Pr, chacune dans toute situation, ne sont vraies ensemble dans aucun modèle du socle » est démontré sans les choix successifs, alors ce principe l'est aussi. Donc, si le principe est vrai, aucun modèle ne met (a) en défaut sans lui.
+
+Preuve. RC. Soit `A` non vide, où toute chose est en relation `R` avec une chose de `A`.
+
+1. Une seule situation, de domaine `A × ℕ` ; `(y, n+1) → (x, n)` si et seulement si `R(x, y)`. Aucune chose n'y est sa propre cause, aucun cycle (l'entier croît à chaque pas vers la cause), tout effet existe : c'est un modèle du socle, et Acyc y est vraie.
+2. E1 y est vraie, `A` n'étant pas vide ; Pc aussi, toute cause étant dans le domaine ; Pr aussi, toute chose `(x, n)` ayant une cause `(y, n+1)`.
+3. L'énoncé supposé rend donc (b) fausse : une suite de causes ne peut plus être prolongée, et n'a pas de dernier terme qui ne dépende de rien. Finie, son dernier terme aurait une cause, et elle se prolongerait. Elle est infinie.
+4. Ses premières composantes forment une suite infinie de `A`, chacune en relation `R` avec la suivante : c'est le principe.
+
+Avec (b_fin) à la place de (b), T19 (a) et L7 s'en passent. Source : [réplique du nécessitariste](../m4/tour2/necessitariste.md), M4, partie 6. Statut : VALIDE au second contrôle ; quatre pas et 353 relations finies contrôlés par script ; le modèle infini, à la main.
+
 **Remarque sur la lecture de (b).** Si les termes d'une suite doivent exister dans la situation considérée, lecture notée (b_s), alors, sous « aucune retenue », Pr et (b_s) sont incompatibles avec `∃x (x = x)` sans Pc : la suite des termes qui existent, partie de `x0`, ou bien ne s'arrête jamais, ou bien s'arrête sur un terme dont aucune cause n'existe et qui dépend pourtant d'une cause (Pr) ; dans les deux cas, (b_s) est fausse. Le deuxième modèle de (b) ci-dessus rend (b) vraie et (b_s) fausse : sous FE, les termes d'une suite infinie existent dans `s` ; (b_s) équivaut à (b) jointe à « toute chose qui existe dans `s` et y dépend d'une chose y dépend d'un être qui existe dans `s` ». Entre les deux, la lecture (b_∃) : les termes existent dans au moins une situation possible ; (b_s) entraîne (b_∃), qui entraîne (b). Sous (b_s), L4 et L7 restent démontrés, Pc y donnant déjà l'existence de chaque terme. (b_s) est signalée, sert G : elle garde L7 et, sous « aucune retenue », ferme sans Pc la route de Pr vers ¬G. (b_∃) est signalée, sert G comme (b) ; sous « aucune retenue », Pr, (b_∃) et E1 sont compatibles : elle ne ferme pas cette route. Sous FE et Pc, les trois lectures portent sur les mêmes suites. La lecture suivie est (b), proposée par ses tenants ; elle est consignée par la décision de l'utilisateur (2026-11-07, point 3), (b_∃) et (b_s) restant des variantes signalées.
 
 ## T20. Mêmes hypothèses, quatre issues selon la valeur
