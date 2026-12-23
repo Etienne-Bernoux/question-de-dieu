@@ -168,3 +168,21 @@ Contrôlées et exactes au fond : l. 63, 66, 85 à 88, 92, 93, 95, 97, 99 à 101
 - Un même relecteur a tenu les quatre rôles : ce n'est pas une certification par quatre lecteurs indépendants.
 - Les lignes non touchées le 2026-12-23 ne sont pas relues, et une ligne dite exacte l'est au regard des notes à l'état a6ed14a.
 - La route miroir de g7 évoquée au débat (HT0, Préc, MC_p, Cnt_1, H2 vers `□¬G`) attend son contrôle ; aucune fiche ne la cite, et aucun écart n'est tiré d'elle.
+
+## Écarts reportés (2026-12-23)
+
+Les tables ci-dessus restent en l'état. Décompte par ligne de table.
+
+| Fiche | Fait | Laissé, motif |
+|---|---|---|
+| théiste | les six écarts de fond ; le classement des coûts aux points d'insertion donnés ; « aucun coût propre » sur les l. 105 à 107, 112, 116, 119 et 125 à 130 | « aucun coût propre » aux l. 115 et 124 : la case nomme elle-même un prix (« au prix d'une chose qui existe sans être présente à aucun instant », « c'est le prix de l'énoncé consigné ») |
+| naturaliste | les seize écarts | rien |
+| nécessitariste | huit écarts de fond (l. 137, 111, 112, 114, 110, 122, 117, 121) ; le classement des coûts aux points d'insertion donnés ; « aucun coût propre » sur les l. 103, 105, 106, 116 à 120, 123 à 125 et 127 | l. 83 : la correction étend à T19 (a) une construction marquée à recontrôler. « Aucun coût propre » aux l. 101 et 128 : la case nomme elle-même une charge (« coûts qu'il assumerait », « charge de ces négations ») |
+| sceptique | les douze écarts | rien |
+
+Ajustements de forme :
+
+- Signalement : les mentions « camps privés d'épreuve » (théiste l. 103, naturaliste l. 118) sont remplacées par l'état de la section M3 des [décisions provisoires](../../../methode/decisions-provisoires.md), et non par la correction de la table ; liste en cours de recontrôle par le vérificateur.
+- Théiste l. 132 : « coût métaphysique : » remplace les quatre « coût, » au lieu de s'y ajouter.
+- Sceptique l. 113 : « coût épistémique : » est placé en tête de case, devant « ne valent » coupant la phrase.
+- Après un point, le « coût » inséré prend une majuscule ; après un deux-points ou un point-virgule, le mot qu'il précède perd la sienne.
