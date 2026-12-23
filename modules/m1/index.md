@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, raison, existence, demonstration]
 status: draft
-updated: 2026-11-08
+updated: 2026-12-23
 ---
 
 # M1 : la raison d'exister
@@ -26,7 +26,7 @@ Ce que l'épreuve des quatre valeurs établit :
 - sous « toutes retenues », la réponse est oui, par définition ; sous les trois autres valeurs, la question se ramène à une thèse sur la cause (Pr), que ni le socle, ni E1, ni aucun ensemble d'observations admises sans universel (O) ne tranche (T17, lemme de réduction, clause (2 bis) d'AO) ;
 - sous chaque valeur, que l'existence d'un être nécessaire ait une raison se tranche par définition : oui sous « toutes retenues » et « retenues pour les seuls inévitables », non sous les deux autres (T16) ;
 - le critère de cercle Circ classe parmi les cercles toute raison de soi par identité, non la base modale `{□E(t)} ∪ C` ni la base par une cause (T14) ; aucune forme modale de `E` portant sur un seul nom ne donne l'existence aux seuls contingents (T15) ; l'écart entre les deux valeurs sélectives sous Circ tient à T15, à la liste des parties admises et à la forme du test, et Circ′ ne range hors du cercle que les bases de « aucune retenue » ;
-- (b) est fausse dans toute situation où deux énoncés de cause forment un cycle ; deux observations admises de ce cycle la réfutent, sous réserve (AO) ; aucun ensemble d'observations admises ne l'établit (T18) ;
+- aucun ensemble fini d'observations admises ne réfute ni n'établit (b) : un cycle de cause est exclu par Acyc, et seule une régression infinie la rend fausse (T18 ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) ;
 - sous « aucune retenue », E1 rend Pr, Pc et (b) incompatibles ensemble, deux d'entre elles restant compatibles ; sous les trois autres valeurs, les trois le sont (T19) ;
 - pour qui pose Pr, Pc, (b) et Pn_i, la valeur du paramètre donne G, ¬G, une contradiction ou rien ; pour qui pose Pr_c, Pc, (b) et Pn_i, G sous « retenues pour les seuls inévitables » et « aucune retenue », rien sous les deux autres (T20) ;
 - le comment d'une loi ne vient que d'autres lois tirées de l'observation (T21).
