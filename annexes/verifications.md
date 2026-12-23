@@ -4370,3 +4370,1381 @@ if sys.argv[2:3] == ["--all-mutants"]:
     sys.exit(all_mutants())
 sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
 ```
+
+## M3, premier tour (2026-12-23)
+
+Contrôles du vérificateur sur le brouillon de M3 (commit af8ddc0) : L10, L11, T31 à T39 ([m3-resultats](../modules/m3/resultats.md)). Verdicts : [vérificateur, premier tour](../modules/m3/tour1/verificateur.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule.
+
+Règles communes. Chaque contrôle compte les cas où son antécédent est vrai (`count`) et échoue si ce nombre est nul. Pour un contrôle de témoins, `count` est le nombre de clauses vérifiées. Chaque mutant modifie un seul contrôle (prémisse retirée, sens changé, modèle altéré), tourne dans son propre processus, et doit sortir en 1 avec ce contrôle pour seul échec.
+
+| Commande | Code | Résultat | Durée |
+|---|---|---|---|
+| `python3 -I check_m3.py` | 0 | 39 contrôles, 0 échec | 5 s |
+| `python3 -I check_m3.py --all-mutants` | 0 | 66 mutants, tous en 1, cible seule | 45 s |
+| `python3 -I check_m3_infinite.py` | 0 | 17 contrôles, 0 échec | 30 s |
+| `python3 -I check_m3_infinite.py --all-mutants` | 0 | 20 mutants, tous en 1, cible seule | 90 s |
+| `python3 -I check_canonical.py check_m2.py` | 0 | 9 contrôles sur deux familles, 0 échec | |
+| `python3 -I check_canonical.py check_m2.py --all-mutants` | 0 | 17 mutants, tous en 1, cible seule | |
+
+Les deux dernières lignes repassent, sans les modifier, les scripts de la section M2, pour T18 (c), T18 (e) et le nombre de cas du lemme du modèle canonique : quatre sans Acyc, cinq avec.
+
+Encodage. Un modèle du socle vérifie FE et l'irréflexivité de D4 ; Acyc n'est exigée que là où un contrôle la nomme. Une cause peut être hors du domaine. (b) est calculée sur les suites de causes, non remplacée par l'absence de cycle ; (b_s) suit la lecture R1. Les noms sont rigides : les objets servent de noms.
+
+Bornes de `check_m3.py` : trois objets, trois instants, soit 41 704 situations datées. Pour les énoncés sur plusieurs situations, une seconde situation au plus, prise sans temps parmi 125 : seuls son domaine et ses causes comptent (5 254 704 modèles). Exceptions : L10 et T31 (b), α, à deux objets ; T35 à deux noms et quatre instants ; T36 (c) à chaînes de trois causes ; T38 (b) jusqu'à cinq objets `e`, au lieu d'un nombre quelconque.
+
+Par troncature, `check_m3_infinite.py` : un temps est une suite d'au plus trois blocs (un instant ; les `1/n` ; les entiers négatifs, en premier seulement). Un quantificateur sur les instants, placé sous `d` autres, parcourt les `5 × 3^d` premiers termes de chaque bloc infini : un instant sans prédécesseur dans son échantillon en trouve un dans le suivant. « Durée non bornée » veut dire « dépasse chaque entier jusqu'à 39 » (19 pour le contrôle « d'un instant, donc de tous »).
+
+Ce que les mutants apprennent de plus :
+
+- L10 : si `Avant` entre dans les bases de D18, dater change la valeur de `G` dans 94 cas sur 3 910 ; si `Avec` y entre, dans 495. D'où la réserve sur D23 ;
+- T33 (a) : « PI_n(t) pour tout `t` entraîne PI_s » passe, ce qui réfute « aucune réciproque ne vaut » ; limitée au dernier instant, elle échoue dans 28 cas sur 112, le premier étant le temps des `1/n` et de `0`, contre-modèle de la note ;
+- T37 (a) : 1 475 838 cas au sens (1), dont 504 sans cycle et avec Pc, tous à domaine vide.
+
+Ce qu'aucun de ces scripts ne contrôle :
+
+- la généralité en `Ω`, en 𝒱 et en Θ, au-delà des bornes ; T31 (c), sauf la construction β ; L10 (b) ; L11 (c) ; la conséquence de T35 sur les observations admises ;
+- les récurrences de T36 (c) à (e) pour toute longueur, et la négation de (b) dans les modèles infinis de T36 ;
+- une implication dont MC_t, MC_d ou MC_c1 est prémisse, par le fini : elles y sont vraies d'office ;
+- les ordres sans durée réelle, et les candidates D21 (b) et (d).
+
+### `check_m3.py` : modèles datés finis (vérificateur)
+
+```python
+"""Bounded checks of M3 (L10, L11, T31 to T39) on finite dated models.
+
+Usage: check_m3.py [--mutant NAME | --all-mutants]
+"""
+import itertools
+import subprocess
+import sys
+from collections import Counter, namedtuple
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+
+World = namedtuple("World", "n dom cause k pres")
+
+
+def subsets(items):
+    items = list(items)
+    return [frozenset(c) for r in range(len(items) + 1)
+            for c in itertools.combinations(items, r)]
+
+
+@lru_cache(None)
+def static_worlds(n):
+    return [(dom, cause) for dom in subsets(range(n))
+            for cause in subsets((y, x) for x in dom for y in range(n)
+                                 if y != x)]
+
+
+@lru_cache(None)
+def dated_worlds(n, kmax):
+    out = []
+    for dom, cause in static_worlds(n):
+        for k in range(kmax + 1):
+            choices = [subsets(range(k)) if x in dom else [frozenset()]
+                       for x in range(n)]
+            for pres in itertools.product(*choices):
+                out.append(World(n, dom, cause, k, pres))
+    return out
+
+
+def causes(w, x):
+    return {y for y, z in w.cause if z == x}
+
+
+def timed(w):
+    return {x for x in w.dom if w.pres[x]}
+
+
+def out_of_time(w):
+    return set(w.dom) - timed(w)
+
+
+def begun(w, i):
+    if i == 1:
+        return {x for x in timed(w) if any(
+            all(u not in w.pres[x] for u in range(t)) for t in w.pres[x])}
+    return {x for x in timed(w)
+            if any(all(t < u for u in w.pres[x]) for t in range(w.k))}
+
+
+def before(w, x, y):
+    return bool(w.pres[x] and w.pres[y]) and all(
+        t < u for t in w.pres[x] for u in w.pres[y])
+
+
+def together(w, x, y):
+    return bool(w.pres[x] & w.pres[y])
+
+
+def occupied(w):
+    return {t for p in w.pres for t in p}
+
+
+def theses(w):
+    occ, inst = occupied(w), range(w.k)
+    first = any(all(not u < t for u in inst) for t in inst)
+    return {
+        "MC_t": first,
+        "MC_v": any(all(t < u for u in occ) for t in inst),
+        "MC_p": any(all(u not in occ for u in range(t)) for t in occ),
+        "MC_c1": timed(w) <= begun(w, 1),
+        "MC_c2": timed(w) <= begun(w, 2),
+    }
+
+
+def com(w, i):
+    return all(causes(w, x) for x in begun(w, i))
+
+
+def deb(w, i):
+    return set(w.dom) <= begun(w, i)
+
+
+def prec(w, forced=False):
+    for y, x in w.cause:
+        if w.pres[x] and w.pres[y]:
+            if not any(all(t < u for u in w.pres[x]) for t in w.pres[y]):
+                return False
+        elif forced:
+            return False
+    return True
+
+
+@lru_cache(None)
+def acyclic(cause):
+    reach = set(cause)
+    while True:
+        more = {(a, d) for a, b in reach for c, d in reach if b == c} - reach
+        if not more:
+            return all(a != b for a, b in reach)
+        reach |= more
+
+
+@lru_cache(None)
+def b_holds(n, cause):
+    def longest(path):
+        if len(path) > n + 1:
+            return True
+        return any(longest(path + [y]) for y, z in cause if z == path[-1])
+    return not any(longest([x]) for x in range(n))
+
+
+@lru_cache(None)
+def b_s_holds(n, dom, cause):
+    inner = frozenset((y, x) for y, x in cause if y in dom and x in dom)
+    ends = all(any(y in dom for y, z in cause if z == x)
+               for x in dom if any(z == x for _y, z in cause))
+    return ends and b_holds(n, inner)
+
+
+def pc(dom, cause):
+    return all(y in dom for y, _x in cause)
+
+
+def pc_m(w):
+    return all(y in w.dom and (not w.pres[y] or w.pres[x] <= w.pres[y])
+               for y, x in w.cause)
+
+
+def inevitable(statics):
+    return frozenset.intersection(*[d for d, _c in statics])
+
+
+def necessary(statics):
+    return {x for x in inevitable(statics)
+            if not any(z == x for _d, c in statics for _y, z in c)}
+
+
+def pn_i(statics):
+    somewhere = frozenset.union(*[d for d, _c in statics])
+    return all(len({(y, x) in c for _d, c in statics}) == 1
+               for x in inevitable(statics) for y in somewhere if y != x)
+
+
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, **mutants):
+    def add(f):
+        CHECKS[name] = f
+        for key, option in mutants.items():
+            MUTANTS[f"{name} | {key}"] = (name, option)
+        return f
+    return add
+
+
+def implication(models, ante, concl):
+    count, bad, first = 0, 0, None
+    for m, weight in models:
+        if ante(m):
+            count += weight
+            if not concl(m):
+                bad += weight
+                first = first or m
+    return count, bad, first
+
+
+def worlds3():
+    return ((w, 1) for w in dated_worlds(3, 3))
+
+
+View = namedtuple("View", "dom cause beg1 beg2 timed precf")
+
+
+@lru_cache(None)
+def pairs():
+    views = Counter()
+    for w in dated_worlds(3, 3):
+        views[View(w.dom, w.cause, frozenset(begun(w, 1)),
+                   frozenset(begun(w, 2)), frozenset(timed(w)),
+                   prec(w, True))] += 1
+    small = [(v, m) for v, m in views.items()]
+    others = [None] + static_worlds(3)
+    out = []
+    for v, m in small:
+        for o in others:
+            st = ((v.dom, v.cause),) + ((o,) if o else ())
+            out.append((v, st, m))
+    return out
+
+
+Facts = namedtuple("Facts", "inev nec pni pc_all")
+
+
+@lru_cache(None)
+def facts(st):
+    return Facts(inevitable(st), necessary(st), pn_i(st),
+                 all(pc(d, c) for d, c in st))
+
+
+def pair_implication(ante, concl):
+    count = bad = acyc = 0
+    first = None
+    for v, st, m in pairs():
+        f = facts(st)
+        if ante(v, f):
+            count += m
+            acyc += m * (acyclic(v.cause) and pc(v.dom, v.cause))
+            if not concl(v, f):
+                bad += m
+                first = first or (v, st)
+    return count, bad, first, f"acyclic with Pc: {acyc}"
+
+
+def vcom(v, i):
+    return all(any(z == x for _y, z in v.cause) for x in v[1 + i])
+
+
+def vuncaused(v):
+    return {x for x in v.dom if not any(z == x for _y, z in v.cause)}
+
+
+@check("D21c: Avant drawn from instants is an interval order",
+       one_side="drop second disjunct")
+def d21c(mut):
+    ps = [p for p in subsets(range(4)) if p]
+    count = bad = 0
+    first = None
+    for a, b, c, d in itertools.product(ps, repeat=4):
+        lt = lambda p, q: max(p) < min(q)
+        if lt(a, b) and lt(c, d):
+            count += 1
+            if not (lt(a, d) or (not mut and lt(c, b))):
+                bad += 1
+                first = first or (a, b, c, d)
+    return count, bad, first
+
+
+@check("T33b: MC_v or MC_p in every non-empty finite time",
+       no_v="MC_p alone", no_p="MC_v alone")
+def t33b(mut):
+    def concl(w):
+        t = theses(w)
+        return (t["MC_v"] and mut != "MC_p alone"
+                or t["MC_p"] and mut != "MC_v alone")
+    return implication(worlds3(), lambda w: w.k > 0, concl)
+
+
+@check("T33d: in a finite time every timed thing has begun (1)",
+       sense="2")
+def t33d(mut):
+    i = 2 if mut else 1
+    return implication(worlds3(), lambda w: timed(w),
+                       lambda w: theses(w)[f"MC_c{i}"])
+
+
+@check("L11a: Acyc gives (b) on a finite domain", no_acyc="drop")
+def l11a(mut):
+    models = [(m, 1) for m in static_worlds(3)]
+    return implication(models, lambda m: mut or acyclic(m[1]),
+                       lambda m: b_holds(3, m[1]))
+
+
+@check("L10: G keeps its value, dependence read on D18 bases",
+       before_in_bases="before", together_in_bases="together")
+def l10(mut):
+    names = (0, 1)
+    static = [("E", x) for x in names] + [("C", y, x) for y in names
+                                          for x in names if x != y]
+    dated = {None: [], "before": [("B", 0, 1), ("B", 1, 0)],
+             "together": [("T", 0, 1)]}[mut]
+
+    def true(atom, w, den):
+        objs = [den[a] for a in atom[1:]]
+        return {"E": lambda: objs[0] in w.dom,
+                "C": lambda: tuple(objs) in w.cause,
+                "B": lambda: before(w, *objs),
+                "T": lambda: together(w, *objs)}[atom[0]]()
+    table = [(w, den) for w in dated_worlds(2, 2)
+             for den in itertools.product((0, 1), repeat=2)]
+
+    def bases(x, atoms):
+        found = []
+        for m in subsets(a for a in atoms if a != ("E", x)):
+            if len(m) > 2 or any(f <= m for f in found):
+                continue
+            if all(true(("E", x), w, den) for w, den in table
+                   if all(true(a, w, den) for a in m)):
+                found.append(m)
+        return found
+    base = {x: bases(x, static + dated) for x in names}
+
+    def depends(w, x):
+        return any(all(true(a, w, names) for a in m)
+                   and any(y != x for a in m for y in a[1:])
+                   for m in base[x])
+    count = bad = 0
+    first = None
+    for w in dated_worlds(2, 2):
+        for other in dated_worlds(2, 1):
+            pair = (w, other)
+            st = tuple((v.dom, v.cause) for v in pair)
+            count += 1
+            new = any(not any(depends(v, x) for v in pair)
+                      for x in inevitable(st))
+            if new != bool(necessary(st)):
+                bad += 1
+                first = first or pair
+    return count, bad, first
+
+
+def diagram(w, names):
+    return {(k, x, y): v for x in names for y in names for k, v in
+            (("E", x in w.dom), ("C", (x, y) in w.cause),
+             ("B", before(w, x, y)), ("T", together(w, x, y)))}
+
+
+@check("T31b alpha: observations and theses kept, G true",
+       g_dated="g present at the first instant", g_partial="g in s only")
+def alpha(mut):
+    count = bad = 0
+    first = None
+    for w in dated_worlds(2, 3):
+        for other in static_worlds(2):
+            p = frozenset({0} if mut and "present" in mut and w.k else ())
+            new = World(3, w.dom | {2}, w.cause, w.k, w.pres + (p,))
+            o = (other[0] if mut == "g in s only" else other[0] | {2},
+                 other[1])
+            count += 1
+            ok = (theses(new) == theses(w)
+                  and diagram(new, (0, 1)) == diagram(w, (0, 1))
+                  and 2 in necessary(((new.dom, new.cause), o)))
+            if not ok:
+                bad += 1
+                first = first or (w, other)
+    return count, bad, first
+
+
+@check("T31b beta: an empty situation makes box not-G true",
+       full="the situation added is a copy of s")
+def beta(mut):
+    count = bad = 0
+    first = None
+    for d, c in static_worlds(3):
+        for other in static_worlds(3):
+            added = (d, c) if mut else (frozenset(), frozenset())
+            count += 1
+            if necessary(((d, c), other, added)):
+                bad += 1
+                first = first or ((d, c), other)
+    return count, bad, first
+
+
+@check("T35 shortening: finite Theta kept, MC values as stated",
+       no_dur="witnesses of Dur_q dropped",
+       no_neg="witnesses of not-Avant dropped")
+def shorten(mut):
+    count = bad = 0
+    first = None
+    for gaps in [()] + [g for r in (1, 2, 3)
+                        for g in itertools.product((1, 2), repeat=r)]:
+        pos = [sum(gaps[:i]) for i in range(len(gaps) + 1)]
+        ps = subsets(range(len(pos)))
+        for pa, pb, use_dur in itertools.product(ps, ps, (True, False)):
+            if not pa | pb:
+                continue
+            count += 1
+
+            def lits(p):
+                out = {}
+                for x, y in itertools.product((0, 1), repeat=2):
+                    out["B", x, y] = bool(p[x] and p[y]) and all(
+                        t < u for t in p[x] for u in p[y])
+                    out["T", x, y] = bool(p[x] & p[y])
+                    for q in range(1, 7 if use_dur else 1):
+                        out["D", x, y, q] = any(
+                            pos[u] - pos[t] == q for t in p[x] for u in p[y])
+                return out
+            p = (pa, pb)
+            old, keep = lits(p), set()
+            for x in (0, 1):
+                keep |= set(sorted(p[x])[:1])
+            for key, val in old.items():
+                x, y = key[1:3]
+                if key[0] == "T" and val:
+                    keep.add(min(p[x] & p[y]))
+                if key[0] == "D" and val and mut != "witnesses of Dur_q dropped":
+                    keep |= set(next((t, u) for t in p[x] for u in p[y]
+                                     if pos[u] - pos[t] == key[3]))
+                if (key[0] == "B" and not val and p[x] and p[y]
+                        and mut != "witnesses of not-Avant dropped"):
+                    keep |= set(next((t, u) for t in p[x] for u in p[y]
+                                     if not t < u))
+            q = tuple(frozenset(r & keep) for r in p)
+            f = sorted(keep)
+
+            def dated(extra):
+                return World(2, frozenset({0, 1}), frozenset(),
+                             len(f) + extra,
+                             tuple(frozenset(f.index(t) + extra for t in r)
+                                   for r in q))
+            short = {"MC_t": True, "MC_v": False, "MC_p": True,
+                     "MC_c1": True, "MC_c2": False}
+            ok = (lits(q) == old and theses(dated(0)) == short
+                  and theses(dated(1))["MC_v"] and theses(dated(1))["MC_c2"])
+            if not ok:
+                bad += 1
+                first = first or (pos, p, use_dur)
+    return count, bad, first
+
+
+@check("T36c truncated: a chain of m causes under Prec_eps fills m*eps",
+       no_eps="plain precedence")
+def t36c(mut):
+    count = bad = 0
+    first = None
+    m = 3
+    for r in (2, 3, 4):
+        for gaps in itertools.product((1, 2, 3), repeat=r):
+            pos = [sum(gaps[:i]) for i in range(r + 1)]
+            ps = [p for p in subsets(range(r + 1)) if p]
+            for eps in (1, 2):
+                need = 1 if mut else eps
+                step = {p: [q for q in ps
+                            if any(all(pos[u] - pos[t] >= need for u in p)
+                                   for t in q)] for p in ps}
+                for a in ps:
+                    for b in step[a]:
+                        for c in step[b]:
+                            for d in step[c]:
+                                count += 1
+                                low = [min(pos[t] for t in p)
+                                       for p in (a, b, c, d)]
+                                ok = (pos[-1] - pos[0] >= m * eps and all(
+                                    low[i + 1] <= low[i] - eps
+                                    for i in range(m)))
+                                if not ok:
+                                    bad += 1
+                                    first = first or (pos, eps, a, b, c, d)
+    return count, bad, first
+
+
+@check("T36d finite: E1, Pr_c, Prec_f give an uncaused inevitable",
+       prec_only="drop", no_prc="noprc")
+def t36d(mut):
+    return pair_implication(
+        lambda v, f: v.dom and (v.precf or mut == "drop")
+        and (mut == "noprc" or not (vuncaused(v) - f.inev)),
+        lambda v, f: vuncaused(v) & f.inev)
+
+
+@check("T36d finite: with Pc everywhere and Pn_i, G", no_pni="pni",
+       no_pc="pc")
+def t36d_g(mut):
+    return pair_implication(
+        lambda v, f: v.dom and v.precf and not (vuncaused(v) - f.inev)
+        and (mut == "pni" or f.pni) and (mut == "pc" or f.pc_all),
+        lambda v, f: f.nec)
+
+
+for I in (1, 2):
+    @check(f"T37a_{I}: Com and Deb in one situation exclude G",
+           no_deb="deb", no_com="com")
+    def t37a(mut, i=I):
+        return pair_implication(
+            lambda v, f: (mut == "com" or vcom(v, i))
+            and (mut == "deb" or v.dom <= v[1 + i]),
+            lambda v, f: not f.nec)
+
+    @check(f"T37b_{I}: Com and Deb_c give Pr_c", no_com="com", no_deb="deb")
+    def t37b(mut, i=I):
+        return pair_implication(
+            lambda v, f: v.dom - f.inev and (mut == "com" or vcom(v, i))
+            and (mut == "deb" or v.dom - f.inev <= v[1 + i]),
+            lambda v, f: not (vuncaused(v) - f.inev))
+
+    @check(f"T37b_{I}: with E1, Pc, (b), an uncaused inevitable",
+           no_b="b", no_pc="pc")
+    def t37b2(mut, i=I):
+        return pair_implication(
+            lambda v, f: v.dom and vcom(v, i) and v.dom - f.inev <= v[1 + i]
+            and (mut == "pc" or pc(v.dom, v.cause))
+            and (mut == "b" or b_holds(3, v.cause)),
+            lambda v, f: vuncaused(v) & f.inev)
+
+    @check(f"T37b_{I}: with Pc everywhere and Pn_i, G", no_pni="pni",
+           no_pc="pc")
+    def t37b3(mut, i=I):
+        return pair_implication(
+            lambda v, f: v.dom and vcom(v, i) and v.dom - f.inev <= v[1 + i]
+            and pc(v.dom, v.cause) and b_holds(3, v.cause)
+            and (mut == "pc" or f.pc_all) and (mut == "pni" or f.pni),
+            lambda v, f: f.nec)
+
+    @check(f"T37d_{I}: E1, Com, MC_c, Pc, (b): uncaused and out of time",
+           **({"no_com": "com", "no_pc": "pc", "no_b": "b"} if I == 1 else
+              {"no_com": "com", "no_pc": "pc", "no_b": "b", "no_mc": "mc"}))
+    def t37d(mut, i=I):
+        return implication(
+            worlds3(),
+            lambda w: w.dom and (mut == "com" or com(w, i))
+            and (mut == "mc" or timed(w) <= begun(w, i))
+            and (mut == "pc" or pc(w.dom, w.cause))
+            and (mut == "b" or b_holds(3, w.cause)),
+            lambda w: any(not causes(w, x) for x in out_of_time(w)))
+
+    @check(f"T37e_{I}: G and Com: no necessary being has begun",
+           no_com="com")
+    def t37e(mut, i=I):
+        return pair_implication(
+            lambda v, f: f.nec and (mut or vcom(v, i)),
+            lambda v, f: not (f.nec & v[1 + i]))
+
+    @check(f"Cnt_{I} and Deb: no inevitable", no_deb="deb", no_cnt="cnt")
+    def cnt1(mut, i=I):
+        return pair_implication(
+            lambda v, f: (mut == "cnt" or not (v[1 + i] & f.inev))
+            and (mut == "deb" or v.dom <= v[1 + i]),
+            lambda v, f: not f.inev)
+
+    @check(f"Cnt_{I} and Pr_c give Com", no_cnt="cnt", no_prc="prc")
+    def cnt2(mut, i=I):
+        return pair_implication(
+            lambda v, f: v[1 + i]
+            and (mut == "cnt" or not (v[1 + i] & f.inev))
+            and (mut == "prc" or not (vuncaused(v) - f.inev)),
+            lambda v, f: vcom(v, i))
+
+
+@check("T37e: under sense 1, finite time: necessary beings are out of time",
+       sense="2")
+def t37e_out(mut):
+    i = 2 if mut else 1
+    return pair_implication(lambda v, f: f.nec and vcom(v, i),
+                            lambda v, f: not (f.nec & v.timed))
+
+
+def first_occupants(w):
+    occ = occupied(w)
+    return [x for x in range(w.n) if occ and min(occ) in w.pres[x]]
+
+
+@check("T37f: Com_1, Prec, Pc: first occupants have a cause out of time",
+       no_com="com", no_prec="prec", no_pc="pc", sense2="sense")
+def t37f(mut):
+    return implication(
+        worlds3(),
+        lambda w: occupied(w)
+        and (mut == "com" or com(w, 2 if mut == "sense" else 1))
+        and (mut == "prec" or prec(w))
+        and (mut == "pc" or pc(w.dom, w.cause)),
+        lambda w: all(causes(w, x) & out_of_time(w)
+                      for x in first_occupants(w)))
+
+
+@check("T37f: Com_1, Prec_f and MC_p contradict each other",
+       prec="weak", no_com="com")
+def t37f2(mut):
+    return implication(
+        worlds3(), lambda w: occupied(w) and (mut == "com" or com(w, 1)),
+        lambda w: not prec(w, mut != "weak"))
+
+
+@check("T38b: finitely many absences do not refute Pc",
+       dated_e="a present with e1")
+def t38b(mut):
+    count = bad = 0
+    for n in range(3, 8):
+        pres = [frozenset({0, 1} if mut else {0})] + [frozenset({1})] * (n - 1)
+        w = World(n, frozenset(range(n)), frozenset({(0, 1)}), 2, tuple(pres))
+        count += 1
+        bad += not (all(not together(w, 0, e) for e in range(2, n))
+                    and pc(w.dom, w.cause))
+    return count, bad, None
+
+
+@check("T38c: Cause(a, b) and Avant(a, b) refute Pc_m", overlap="weak")
+def t38c(mut):
+    return implication(
+        worlds3(),
+        lambda w: any(before(w, y, x) if not mut else
+                      w.pres[y] and w.pres[x] and min(w.pres[y])
+                      < min(w.pres[x]) for y, x in w.cause),
+        lambda w: not pc_m(w))
+
+
+@check("T38d: under D8 (b), a lost sole cause falsifies Pc and (b_s)",
+       other_cause="drop")
+def t38d(mut):
+    count = bad = 0
+    first = None
+    for w in dated_worlds(3, 2):
+        for y, x in w.cause:
+            if causes(w, x) != {y} and not mut:
+                continue
+            for t in w.pres[x]:
+                if y in timed(w) and t not in w.pres[y]:
+                    now = frozenset(z for z in w.dom
+                                    if not w.pres[z] or t in w.pres[z])
+                    link = frozenset(c for c in w.cause if c[1] in now)
+                    count += 1
+                    if pc(now, link) or b_s_holds(3, now, link):
+                        bad += 1
+                        first = first or (w, t)
+    return count, bad, first
+
+
+@check("T39a: Prec excludes a cycle among timed things", no_prec="drop")
+def t39a(mut):
+    def inner(w):
+        ti = timed(w)
+        return frozenset(c for c in w.cause if set(c) <= ti)
+    return implication(worlds3(), lambda w: inner(w) and (mut or prec(w)),
+                       lambda w: acyclic(inner(w)))
+
+
+@check("T39a: Prec_f gives Acyc and Pc", prec="weak")
+def t39a2(mut):
+    return implication(
+        worlds3(), lambda w: w.cause and prec(w, not mut),
+        lambda w: acyclic(w.cause) and pc(w.dom, w.cause))
+
+
+def world(dom, cause, k, **pres):
+    ids = "abgc"
+    return World(4, frozenset(ids.index(x) for x in dom),
+                 frozenset((ids.index(c[0]), ids.index(c[1])) for c in cause),
+                 k, tuple(frozenset(pres.get(x, ())) for x in ids))
+
+
+EMPTY = (frozenset(), frozenset())
+A = frozenset({0})
+TIMES = {"tau1": world("a", (), 1, a=[0]), "tau3": world("a", (), 2, a=[1])}
+
+
+def witness(claims):
+    failed = [text for text, value in claims if not value]
+    return len(claims), len(failed), failed or None
+
+
+@check("T31a, T32: finite rows and finite witnesses",
+       tau3="a present at both instants")
+def t31a(mut):
+    t1, t3 = TIMES["tau1"], TIMES["tau3"]
+    if mut:
+        t3 = world("a", (), 2, a=[0, 1])
+    keys = ("MC_t", "MC_v", "MC_p", "MC_c1", "MC_c2")
+    row = lambda w: tuple(theses(w)[k] for k in keys)
+    m1 = lambda w: ((w.dom, w.cause),)
+    m2 = lambda w: ((w.dom, w.cause), EMPTY)
+    return witness([
+        ("tau1 row", row(t1) == (True, False, True, True, False)),
+        ("tau3 row", row(t3) == (True,) * 5),
+        ("model 1: G", necessary(m1(t1)) == A),
+        ("model 2: no inevitable", not inevitable(m2(t1))),
+        ("T32a", necessary(m1(t3)) == A and begun(t3, 1) == A == begun(t3, 2)),
+        ("T32b sense 2", 0 not in begun(t1, 2) and not inevitable(m2(t1))),
+        ("T32c", t1.pres[0] == {0} and not inevitable(m2(t1))),
+        ("T32d", 0 not in t3.pres[0] and inevitable(m1(t3)) == A),
+        ("T32e", necessary(m1(t1)) == A and 0 in timed(t1)),
+        ("T33d (1) without (2)", 0 in begun(t1, 1) - begun(t1, 2))])
+
+
+@check("T37 witnesses of (b), (c), (f)", timed_w="g present at 0")
+def t37w(mut):
+    g = [0] if mut else []
+    r = world("gc", ("gc",), 2, g=g, c=[1])
+    s = (r.dom, r.cause)
+    with_g, without = (s, (frozenset({2}), frozenset())), (s, EMPTY)
+    free = world("a", (), 1, a=[0])
+    return witness([
+        ("Com_1", com(r, 1)), ("Com_2", com(r, 2)),
+        ("MC_c", all(theses(r)[k] for k in ("MC_c1", "MC_c2"))),
+        ("Pc, (b), Prec", pc(*s) and b_holds(4, s[1]) and prec(r)),
+        ("Deb_c", {3} == begun(r, 1) & begun(r, 2)),
+        ("(b): G, Pn_i", necessary(with_g) == {2} and pn_i(with_g)),
+        ("(c): no inevitable", not inevitable(without)),
+        ("(f): Com_2, Prec, MC_p, no cause",
+         com(free, 2) and prec(free) and theses(free)["MC_p"])])
+
+
+@check("T38a, T39b, T39c witnesses", late="a present at 1 as well")
+def t38w(mut):
+    past = world("ab", ("ab",), 2, a=[0, 1] if mut else [0], b=[1])
+    same = world("ab", ("ab",), 1, a=[0], b=[0])
+    loop = world("ab", ("ab", "ba"), 1, a=[0], b=[0])
+    free = world("ab", (), 2, a=[0], b=[1])
+    back = world("ab", ("ba",), 2, a=[0], b=[1])
+    ant = lambda w: not any(before(w, x, y) for y, x in w.cause)
+    return witness([
+        ("T38a", before(past, 0, 1) and pc(past.dom, past.cause)),
+        ("T39b simultaneous", acyclic(same.cause) and not prec(same)),
+        ("T39b cycle", ant(loop) and not acyclic(loop.cause)),
+        ("T39c", before(free, 0, 1) and not free.cause),
+        ("T39c backward", before(back, 0, 1) and (1, 0) in back.cause)])
+
+
+@check("Hypotheses: independence and refusal witnesses",
+       tau1="a present at 1 of two instants")
+def hyp(mut):
+    t1, t3 = TIMES["tau1"], TIMES["tau3"]
+    if mut:
+        t1 = t3
+    return witness([
+        ("Com_2 with tau1", com(t1, 2)), ("Deb_1 with tau1", deb(t1, 1)),
+        ("Deb_2 with tau3", deb(t3, 2)), ("Cnt_2 with tau1", not begun(t1, 2)),
+        ("not Com_1 with tau1", not com(t1, 1)),
+        ("not Com_2 with tau3", not com(t3, 2)),
+        ("not Cnt, model 1 with tau3", begun(t3, 1) == A == begun(t3, 2))])
+
+
+def main(mutant=None):
+    target, option = MUTANTS[mutant] if mutant else (None, None)
+    failed = []
+    print(f"worlds: {len(dated_worlds(3, 3))} dated, "
+          f"{len(static_worlds(3))} undated ; views with a second "
+          f"situation: {len(pairs())}, "
+          f"models: {sum(m for _v, _s, m in pairs())}")
+    for name, f in CHECKS.items():
+        count, bad, first, *note = f(option if name == target else None)
+        ok = count > 0 and not bad
+        if not ok:
+            failed.append(name)
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: count={count} bad={bad}"
+              f"{' ; ' + note[0] if note else ''}"
+              f"{' ; first: ' + str(first) if bad else ''}")
+    print(f"checks: {len(CHECKS)} ; checks failed: {len(failed)}")
+    for name in failed:
+        print(f"failed: {name}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, "--mutant", name],
+                           capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = set(CHECKS) - {t for t, _o in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[2] if sys.argv[1:2] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+worlds: 41704 dated, 125 undated ; views with a second situation: 282870, models: 5254704
+ok   D21c: Avant drawn from instants is an interval order: count=289 bad=0
+ok   T33b: MC_v or MC_p in every non-empty finite time: count=41579 bad=0
+ok   T33d: in a finite time every timed thing has begun (1): count=41204 bad=0
+ok   L11a: Acyc gives (b) on a finite domain: count=74 bad=0
+ok   L10: G keeps its value, dependence read on D18 bases: count=3910 bad=0
+ok   T31b alpha: observations and theses kept, G true: count=3636 bad=0
+ok   T31b beta: an empty situation makes box not-G true: count=15625 bad=0
+ok   T35 shortening: finite Theta kept, MC values as stated: count=4650 bad=0
+ok   T36c truncated: a chain of m causes under Prec_eps fills m*eps: count=221312 bad=0
+ok   T36d finite: E1, Pr_c, Prec_f give an uncaused inevitable: count=170553 bad=0 ; acyclic with Pc: 170553
+ok   T36d finite: with Pc everywhere and Pn_i, G: count=8346 bad=0 ; acyclic with Pc: 8346
+ok   T37a_1: Com and Deb in one situation exclude G: count=1475838 bad=0 ; acyclic with Pc: 504
+ok   T37b_1: Com and Deb_c give Pr_c: count=955773 bad=0 ; acyclic with Pc: 40044
+ok   T37b_1: with E1, Pc, (b), an uncaused inevitable: count=141428 bad=0 ; acyclic with Pc: 141428
+ok   T37b_1: with Pc everywhere and Pn_i, G: count=6146 bad=0 ; acyclic with Pc: 6146
+ok   T37d_1: E1, Com, MC_c, Pc, (b): uncaused and out of time: count=1528 bad=0
+ok   T37e_1: G and Com: no necessary being has begun: count=74012 bad=0 ; acyclic with Pc: 42812
+ok   Cnt_1 and Deb: no inevitable: count=41708 bad=0 ; acyclic with Pc: 13259
+ok   Cnt_1 and Pr_c give Com: count=105273 bad=0 ; acyclic with Pc: 13044
+ok   T37a_2: Com and Deb in one situation exclude G: count=134316 bad=0 ; acyclic with Pc: 504
+ok   T37b_2: Com and Deb_c give Pr_c: count=465246 bad=0 ; acyclic with Pc: 80496
+ok   T37b_2: with E1, Pc, (b), an uncaused inevitable: count=642373 bad=0 ; acyclic with Pc: 642373
+ok   T37b_2: with Pc everywhere and Pn_i, G: count=23698 bad=0 ; acyclic with Pc: 23698
+ok   T37d_2: E1, Com, MC_c, Pc, (b): uncaused and out of time: count=478 bad=0
+ok   T37e_2: G and Com: no necessary being has begun: count=408982 bad=0 ; acyclic with Pc: 273574
+ok   Cnt_2 and Deb: no inevitable: count=5896 bad=0 ; acyclic with Pc: 1954
+ok   Cnt_2 and Pr_c give Com: count=331326 bad=0 ; acyclic with Pc: 67536
+ok   T37e: under sense 1, finite time: necessary beings are out of time: count=74012 bad=0 ; acyclic with Pc: 42812
+ok   T37f: Com_1, Prec, Pc: first occupants have a cause out of time: count=3192 bad=0
+ok   T37f: Com_1, Prec_f and MC_p contradict each other: count=20457 bad=0
+ok   T38b: finitely many absences do not refute Pc: count=5 bad=0
+ok   T38c: Cause(a, b) and Avant(a, b) refute Pc_m: count=7536 bad=0
+ok   T38d: under D8 (b), a lost sole cause falsifies Pc and (b_s): count=1632 bad=0
+ok   T39a: Prec excludes a cycle among timed things: count=2976 bad=0
+ok   T39a: Prec_f gives Acyc and Pc: count=1248 bad=0
+ok   T31a, T32: finite rows and finite witnesses: count=10 bad=0
+ok   T37 witnesses of (b), (c), (f): count=8 bad=0
+ok   T38a, T39b, T39c witnesses: count=5 bad=0
+ok   Hypotheses: independence and refusal witnesses: count=7 bad=0
+checks: 39 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [D21c: Avant drawn from instants is an interval order | one_side] 
+exit=1 target alone [T33b: MC_v or MC_p in every non-empty finite time | no_v] 
+exit=1 target alone [T33b: MC_v or MC_p in every non-empty finite time | no_p] 
+exit=1 target alone [T33d: in a finite time every timed thing has begun (1) | sense] 
+exit=1 target alone [L11a: Acyc gives (b) on a finite domain | no_acyc] 
+exit=1 target alone [L10: G keeps its value, dependence read on D18 bases | before_in_bases] 
+exit=1 target alone [L10: G keeps its value, dependence read on D18 bases | together_in_bases] 
+exit=1 target alone [T31b alpha: observations and theses kept, G true | g_dated] 
+exit=1 target alone [T31b alpha: observations and theses kept, G true | g_partial] 
+exit=1 target alone [T31b beta: an empty situation makes box not-G true | full] 
+exit=1 target alone [T35 shortening: finite Theta kept, MC values as stated | no_dur] 
+exit=1 target alone [T35 shortening: finite Theta kept, MC values as stated | no_neg] 
+exit=1 target alone [T36c truncated: a chain of m causes under Prec_eps fills m*eps | no_eps] 
+exit=1 target alone [T36d finite: E1, Pr_c, Prec_f give an uncaused inevitable | prec_only] 
+exit=1 target alone [T36d finite: E1, Pr_c, Prec_f give an uncaused inevitable | no_prc] 
+exit=1 target alone [T36d finite: with Pc everywhere and Pn_i, G | no_pni] 
+exit=1 target alone [T36d finite: with Pc everywhere and Pn_i, G | no_pc] 
+exit=1 target alone [T37a_1: Com and Deb in one situation exclude G | no_deb] 
+exit=1 target alone [T37a_1: Com and Deb in one situation exclude G | no_com] 
+exit=1 target alone [T37b_1: Com and Deb_c give Pr_c | no_com] 
+exit=1 target alone [T37b_1: Com and Deb_c give Pr_c | no_deb] 
+exit=1 target alone [T37b_1: with E1, Pc, (b), an uncaused inevitable | no_b] 
+exit=1 target alone [T37b_1: with E1, Pc, (b), an uncaused inevitable | no_pc] 
+exit=1 target alone [T37b_1: with Pc everywhere and Pn_i, G | no_pni] 
+exit=1 target alone [T37b_1: with Pc everywhere and Pn_i, G | no_pc] 
+exit=1 target alone [T37d_1: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_com] 
+exit=1 target alone [T37d_1: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_pc] 
+exit=1 target alone [T37d_1: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_b] 
+exit=1 target alone [T37e_1: G and Com: no necessary being has begun | no_com] 
+exit=1 target alone [Cnt_1 and Deb: no inevitable | no_deb] 
+exit=1 target alone [Cnt_1 and Deb: no inevitable | no_cnt] 
+exit=1 target alone [Cnt_1 and Pr_c give Com | no_cnt] 
+exit=1 target alone [Cnt_1 and Pr_c give Com | no_prc] 
+exit=1 target alone [T37a_2: Com and Deb in one situation exclude G | no_deb] 
+exit=1 target alone [T37a_2: Com and Deb in one situation exclude G | no_com] 
+exit=1 target alone [T37b_2: Com and Deb_c give Pr_c | no_com] 
+exit=1 target alone [T37b_2: Com and Deb_c give Pr_c | no_deb] 
+exit=1 target alone [T37b_2: with E1, Pc, (b), an uncaused inevitable | no_b] 
+exit=1 target alone [T37b_2: with E1, Pc, (b), an uncaused inevitable | no_pc] 
+exit=1 target alone [T37b_2: with Pc everywhere and Pn_i, G | no_pni] 
+exit=1 target alone [T37b_2: with Pc everywhere and Pn_i, G | no_pc] 
+exit=1 target alone [T37d_2: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_com] 
+exit=1 target alone [T37d_2: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_pc] 
+exit=1 target alone [T37d_2: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_b] 
+exit=1 target alone [T37d_2: E1, Com, MC_c, Pc, (b): uncaused and out of time | no_mc] 
+exit=1 target alone [T37e_2: G and Com: no necessary being has begun | no_com] 
+exit=1 target alone [Cnt_2 and Deb: no inevitable | no_deb] 
+exit=1 target alone [Cnt_2 and Deb: no inevitable | no_cnt] 
+exit=1 target alone [Cnt_2 and Pr_c give Com | no_cnt] 
+exit=1 target alone [Cnt_2 and Pr_c give Com | no_prc] 
+exit=1 target alone [T37e: under sense 1, finite time: necessary beings are out of time | sense] 
+exit=1 target alone [T37f: Com_1, Prec, Pc: first occupants have a cause out of time | no_com] 
+exit=1 target alone [T37f: Com_1, Prec, Pc: first occupants have a cause out of time | no_prec] 
+exit=1 target alone [T37f: Com_1, Prec, Pc: first occupants have a cause out of time | no_pc] 
+exit=1 target alone [T37f: Com_1, Prec, Pc: first occupants have a cause out of time | sense2] 
+exit=1 target alone [T37f: Com_1, Prec_f and MC_p contradict each other | prec] 
+exit=1 target alone [T37f: Com_1, Prec_f and MC_p contradict each other | no_com] 
+exit=1 target alone [T38b: finitely many absences do not refute Pc | dated_e] 
+exit=1 target alone [T38c: Cause(a, b) and Avant(a, b) refute Pc_m | overlap] 
+exit=1 target alone [T38d: under D8 (b), a lost sole cause falsifies Pc and (b_s) | other_cause] 
+exit=1 target alone [T39a: Prec excludes a cycle among timed things | no_prec] 
+exit=1 target alone [T39a: Prec_f gives Acyc and Pc | prec] 
+exit=1 target alone [T31a, T32: finite rows and finite witnesses | tau3] 
+exit=1 target alone [T37 witnesses of (b), (c), (f) | timed_w] 
+exit=1 target alone [T38a, T39b, T39c witnesses | late] 
+exit=1 target alone [Hypotheses: independence and refusal witnesses | tau1] 
+mutants: 66 ; checks: 39 ; checks without a mutant: []
+```
+
+### `check_m3_infinite.py` : temps infinis, par troncature (vérificateur)
+
+```python
+"""M3 on infinite times, read on symbolic instants with nested bounds.
+
+A time is an ordered sum of blocks. "p": one instant. "b": instants 1/n,
+n >= 1, descending without a first one, bounded. "u": instants -n, n >= 1,
+descending without a first one, unbounded, in first place only. An instant
+quantifier in the scope of d others ranges over n <= N * 3 ** d in each
+infinite block, so that an instant without a predecessor in the sample of
+its own depth finds one in the next. Truncation, not proof.
+
+Usage: check_m3_infinite.py [--mutant NAME | --all-mutants]
+"""
+import itertools
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+
+N = 5
+CHECKS, MUTANTS = {}, {}
+
+
+class Time:
+    def __init__(self, blocks, holds, objects):
+        self.blocks, self.holds, self.objs = blocks, holds, objects
+        self.cache = {}
+
+    def instants(self, depth):
+        if depth not in self.cache:
+            top = N * 3 ** depth
+            out = [(i, n) for i, kind in enumerate(self.blocks)
+                   for n in range(1, 2 if kind == "p" else top + 1)]
+            self.cache[depth] = sorted(out, key=self.at)
+        return self.cache[depth]
+
+    def at(self, t):
+        i, n = t
+        return {"p": Fraction(2 * i), "b": 2 * i + Fraction(1, n),
+                "u": Fraction(2 * i - n)}[self.blocks[i]]
+
+    def objects(self, depth):
+        return self.objs(N * 3 ** depth) if callable(self.objs) else self.objs
+
+    def occupied(self, t):
+        top = N * 3 ** 4
+        return any(self.holds(x, t) for x in (
+            self.objs(top) if callable(self.objs) else self.objs))
+
+    def before(self, t, depth):
+        return [u for u in self.instants(depth) if self.at(u) < self.at(t)]
+
+
+def pi_n(m, t):
+    return len(m.before(t, 1)) >= 2 * N
+
+
+def pi_s(m):
+    return all(m.before(t, 1) for t in m.instants(0))
+
+
+def pi_d(m):
+    t = m.instants(0)[-1]
+    return all(any(m.at(t) - m.at(u) > bound for u in m.before(t, 2))
+               for bound in range(1, 8 * N))
+
+
+def begun(m, x, i, depth=0):
+    if i == 1:
+        return any(m.holds(x, t) and not any(m.holds(x, u) for u
+                                             in m.before(t, depth + 1))
+                   for t in m.instants(depth))
+    return any(all(m.at(t) < m.at(u) for u in m.instants(depth + 1)
+                   if m.holds(x, u)) for t in m.instants(depth))
+
+
+def theses(m):
+    out = {
+        "MC_t": not pi_s(m), "MC_d": not pi_d(m), "PI_s": pi_s(m),
+        "PI_d": pi_d(m), "PI_n": pi_n(m, m.instants(0)[-1]),
+        "MC_v": any(all(m.at(t) < m.at(u) for u in m.instants(1)
+                        if m.occupied(u)) for t in m.instants(0)),
+        "MC_p": any(m.occupied(t) and not any(
+            m.occupied(u) for u in m.before(t, 1)) for t in m.instants(0)),
+    }
+    for i in (1, 2):
+        out[f"MC_c{i}"] = all(
+            begun(m, x, i, 1) for x in m.objects(0)
+            if any(m.holds(x, t) for t in m.instants(2)))
+    return out
+
+
+def constant(blocks, **where):
+    return Time(blocks, lambda x, t: t[0] in where[x], sorted(where))
+
+
+def library(objects="ab"):
+    shapes = []
+    for size in (1, 2, 3):
+        for blocks in itertools.product("pbu", repeat=size):
+            if "u" not in blocks[1:]:
+                shapes.append("".join(blocks))
+    for s in shapes:
+        sets = [c for r in range(len(s) + 1)
+                for c in itertools.combinations(range(len(s)), r)]
+        for choice in itertools.product(sets, repeat=len(objects)):
+            yield constant(s, **dict(zip(objects, choice)))
+
+
+def check(name, **mutants):
+    def add(f):
+        CHECKS[name] = f
+        for key, option in mutants.items():
+            MUTANTS[f"{name} | {key}"] = (name, option)
+        return f
+    return add
+
+
+def claims(items):
+    failed = [text for text, ok in items if not ok]
+    return len(items), failed
+
+
+def over(models, ante, concl):
+    count, bad = 0, []
+    for m in models:
+        if ante(m):
+            count += 1
+            if not concl(m):
+                bad.append((m.blocks, [(x, i) for x in m.objects(0) for i in
+                                       range(len(m.blocks))
+                                       if m.holds(x, (i, 1))]))
+    return count, bad
+
+
+TAU2 = constant("up", a=(0, 1))
+ONE_OVER_N = constant("b", a=(0,))
+
+
+@check("T31a, T34a: the row of tau2", late="a present at 0 only")
+def row_tau2(mut):
+    m = constant("up", a=(1,)) if mut else TAU2
+    want = dict.fromkeys(("MC_t", "MC_d", "MC_v", "MC_p", "MC_c1", "MC_c2"),
+                         False) | dict.fromkeys(("PI_n", "PI_s", "PI_d"), True)
+    got = theses(m)
+    return claims([(k, got[k] == v) for k, v in want.items()])
+
+
+@check("T32b, T32c: a present at every instant, never begun",
+       tau1="one instant")
+def t32(mut):
+    m = constant("p", a=(0,)) if mut else TAU2
+    return claims([("always", all(m.holds("a", t) for t in m.instants(2))),
+                   ("not (1)", not begun(m, "a", 1)),
+                   ("not (2)", not begun(m, "a", 2))])
+
+
+@check("T33a: PI_d gives PI_s", converse="PI_s gives PI_d")
+def t33a1(mut):
+    a, b = (pi_s, pi_d) if mut else (pi_d, pi_s)
+    return over(library("a"), a, b)
+
+
+@check("T33a: PI_s gives PI_n(t) for every t",
+       some="PI_n of the last instant gives PI_s")
+def t33a2(mut):
+    if mut:
+        return over(library("a"), lambda m: pi_n(m, m.instants(0)[-1]), pi_s)
+    return over(library("a"), pi_s,
+                lambda m: all(pi_n(m, t) for t in m.instants(0)))
+
+
+@check("T33a, refuted clause: PI_n(t) for every t gives PI_s back",
+       last="for the last instant only")
+def t33a3(mut):
+    return over(library("a"), lambda m: all(
+        pi_n(m, t) for t in (m.instants(0)[-1:] if mut else m.instants(0))),
+        pi_s)
+
+
+@check("T33a: PI_d holds of one instant iff of all", early="PI_n instead")
+def t33a4(mut):
+    def far(m, t):
+        if mut:
+            return pi_n(m, t)
+        return all(any(m.at(t) - m.at(u) > c for u in m.before(t, 3))
+                   for c in range(1, 4 * N))
+    return over(library("a"), lambda m: True,
+                lambda m: len({far(m, t) for t in m.instants(0)}) == 1)
+
+
+@check("T33a: the 1/n, and the 1/n with 0", no_zero="0 left out")
+def t33a5(mut):
+    zero = ONE_OVER_N if mut else constant("pb", a=(1,))
+    return claims([
+        ("1/n: PI_s, not PI_d", pi_s(ONE_OVER_N) and not pi_d(ONE_OVER_N)),
+        ("with 0: PI_n(1), not PI_s",
+         pi_n(zero, zero.instants(0)[-1]) and not pi_s(zero))])
+
+
+@check("T33b: MC_t gives MC_d", converse="MC_d gives MC_t")
+def t33b1(mut):
+    key = ("MC_d", "MC_t") if mut else ("MC_t", "MC_d")
+    return over(library("a"), lambda m: theses(m)[key[0]],
+                lambda m: theses(m)[key[1]])
+
+
+@check("T33b: MC_t gives MC_v or MC_p, empty times included",
+       no_mct="MC_t dropped")
+def t33b2(mut):
+    return over(library("a"), lambda m: mut or theses(m)["MC_t"],
+                lambda m: theses(m)["MC_v"] or theses(m)["MC_p"])
+
+
+def family(blocks, block):
+    return Time(blocks, lambda x, t: t == (block, x),
+                lambda top: range(1, top + 1))
+
+
+@check("T33c: four compatibility models", c0="a present at 0 as well",
+       chain="one thing for all instants")
+def t33c(mut):
+    chain = constant("u", a=(0,)) if mut and "one" in mut else family("u", 0)
+    zero = constant("pb", a=(0, 1) if mut and "0" in mut else (1,))
+    a, b, c, d = map(theses, (chain, constant("up", a=(1,)), zero,
+                              constant("pb", a=(0,), b=(1,))))
+    return claims([
+        ("things begin, the world does not", a["MC_c1"] and a["MC_c2"]
+         and a["PI_d"] and not (a["MC_t"] or a["MC_v"] or a["MC_p"])),
+        ("MC_v, MC_p with PI_d", b["MC_v"] and b["MC_p"] and b["PI_d"]),
+        ("MC_t without MC_p", c["MC_t"] and not c["MC_p"]),
+        ("MC_p without MC_c", d["MC_p"] and not d["MC_c1"]
+         and not d["MC_c2"])])
+
+
+@check("T33d: (2) without (1)", no_zero="0 left out")
+def t33d(mut):
+    m = ONE_OVER_N if mut else constant("pb", a=(1,))
+    return claims([("(2)", begun(m, "a", 2)), ("not (1)",
+                                               not begun(m, "a", 1))])
+
+
+@check("T34b: Trav on t and its past is MC_t",
+       whole="Trav on every end segment")
+def t34b(mut):
+    def trav(m):
+        ok = all(any(not m.before(u, 2) for u in [t] + m.before(t, 1))
+                 for t in m.instants(0))
+        if mut:
+            ok = ok and "b" not in m.blocks and "u" not in m.blocks
+        return ok
+    return over(library("a"), lambda m: True,
+                lambda m: trav(m) == theses(m)["MC_t"])
+
+
+def diagram(x_pres, y_pres):
+    out = {}
+    named = (("a", x_pres), ("b", y_pres))
+    for (x, p), (y, q) in itertools.product(named, repeat=2):
+        out["B", x, y] = bool(p and q) and max(p) < min(q)
+        out["T", x, y] = bool(set(p) & set(q))
+        for k in range(1, 5):
+            out["D", x, y, k] = any(u - t == k for t in p for u in q)
+    return out
+
+
+@check("T35 lengthening: Theta kept, durations positive and additive, "
+       "theses as stated", no_bound="B left out",
+       no_object="no thing present throughout")
+def t35(mut):
+    count, bad = 0, []
+    for gaps in itertools.product((1, 2), repeat=2):
+        old = [Fraction(sum(gaps[:i])) for i in range(3)]
+        sets = [c for r in range(4) for c in itertools.combinations(old, r)]
+        for pa, pb in itertools.product(sets, repeat=2):
+            for star in old:
+                count += 1
+                bound = 0 if mut == "B left out" else star - old[0]
+                top = 40
+                new = [("u", n) for n in range(top, 0, -1)]
+                times = new + [("t", t) for t in old]
+
+                def dist(s, t):
+                    if t[0] == "u":
+                        return Fraction(s[1] - t[1])
+                    if s[0] == "u":
+                        return s[1] + bound + t[1] - star
+                    return t[1] - s[1]
+                ok = all(dist(s, t) > 0
+                         for s, t in itertools.combinations(times[-12:], 2))
+                ok &= all(dist(s, t) + dist(t, v) == dist(s, v) for s, t, v
+                          in itertools.combinations(times[-12:], 3))
+                ok &= dist(times[0], times[-1]) > top - 1
+                put = {t: -dist(t, times[-1]) for t in times}
+                shift = old[-1]
+                pres = [[put["t", t] + shift for t in p] for p in (pa, pb)]
+                ok &= diagram(*pres) == diagram(pa, pb)
+                where = {"a": pa, "b": pb}
+                blocks = "uppp"
+                m = Time(blocks, lambda x, t, w=where: x == "o" or t[0] > 0
+                         and old[t[0] - 1] in w[x],
+                         ["a", "b"] + ([] if mut and "thing" in mut
+                                       else ["o"]))
+                got = theses(m)
+                ok &= got["PI_d"] and got["PI_s"] and not any(
+                    got[k] for k in got if k.startswith("MC"))
+                if not ok:
+                    bad.append((old, pa, pb, star))
+    return count, bad
+
+
+@check("T35: an infinite Theta gives PI_d", no_link="Dur_n(a_n, b) missing")
+def t35_inf(mut):
+    top = 60
+    b, c = 0, 1
+    a = {n: -n for n in range(1, top)}
+    lits = [("Avant(b, c)", b < c)]
+    lits += [(f"Dur_{n}", b - a[n] == n) for n in a]
+    past = max(c - t for t in ([b] if mut else a.values()))
+    return claims(lits + [("past longer than any n", past > top - 1)])
+
+
+def regress(cause_time, m, eps=0):
+    top = N * 9
+    rows = range(1, top)
+    prec = all(m.at(cause_time(n + 1)) < m.at(cause_time(n)) for n in rows)
+    prec_eps = eps and all(m.at(cause_time(n)) - m.at(cause_time(n + 1))
+                           >= eps for n in rows)
+    return prec, prec_eps
+
+
+@check("T36a: one instant, infinitely many causes", spread="the 1/n")
+def t36a(mut):
+    m = family("b", 0) if mut else Time(
+        "p", lambda x, t: True, lambda top: range(1, top + 1))
+    got = theses(m)
+    return claims([(k, got[k]) for k in ("MC_t", "MC_d", "MC_p", "MC_c1")])
+
+
+@check("T36b: Prec, MC_t, MC_d with a regress on the 1/n",
+       ints="regress on the integers", no_zero="0 left out")
+def t36b(mut):
+    if mut and "integers" in mut:
+        m, block = family("u", 0), 0
+    elif mut:
+        m, block = family("b", 0), 0
+    else:
+        m, block = family("pb", 1), 1
+    prec, _ = regress(lambda n: (block, n), m)
+    got = theses(m)
+    _, eps = regress(lambda n: (block, n), m, Fraction(1, 100))
+    return claims([("Prec", prec), ("MC_t", got["MC_t"]),
+                   ("MC_d", got["MC_d"]), ("no common eps", not eps)])
+
+
+@check("T36e, T37a: c_n at -n, eps = 1", bounded="c_n at 1/n")
+def t36e(mut):
+    m = family("b" if mut else "u", 0)
+    prec, eps = regress(lambda n: (0, n), m, 1)
+    got = theses(m)
+    return claims([("Prec", prec), ("Prec_eps", eps), ("PI_d", got["PI_d"]),
+                   ("begun (1)", got["MC_c1"]), ("begun (2)", got["MC_c2"])])
+
+
+def main(mutant=None):
+    target, option = MUTANTS[mutant] if mutant else (None, None)
+    failed = []
+    for name, f in CHECKS.items():
+        count, bad = f(option if name == target else None)
+        ok = count > 0 and not bad
+        if not ok:
+            failed.append(name)
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: count={count} "
+              f"bad={len(bad)}{' ; first: ' + str(bad[0]) if bad else ''}")
+    print(f"checks: {len(CHECKS)} ; checks failed: {len(failed)}")
+    for name in failed:
+        print(f"failed: {name}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, "--mutant", name],
+                           capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = set(CHECKS) - {t for t, _o in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[2] if sys.argv[1:2] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   T31a, T34a: the row of tau2: count=9 bad=0
+ok   T32b, T32c: a present at every instant, never begun: count=3 bad=0
+ok   T33a: PI_d gives PI_s: count=42 bad=0
+ok   T33a: PI_s gives PI_n(t) for every t: count=84 bad=0
+ok   T33a, refuted clause: PI_n(t) for every t gives PI_s back: count=84 bad=0
+ok   T33a: PI_d holds of one instant iff of all: count=126 bad=0
+ok   T33a: the 1/n, and the 1/n with 0: count=2 bad=0
+ok   T33b: MC_t gives MC_d: count=42 bad=0
+ok   T33b: MC_t gives MC_v or MC_p, empty times included: count=42 bad=0
+ok   T33c: four compatibility models: count=4 bad=0
+ok   T33d: (2) without (1): count=2 bad=0
+ok   T34b: Trav on t and its past is MC_t: count=126 bad=0
+ok   T35 lengthening: Theta kept, durations positive and additive, theses as stated: count=768 bad=0
+ok   T35: an infinite Theta gives PI_d: count=61 bad=0
+ok   T36a: one instant, infinitely many causes: count=4 bad=0
+ok   T36b: Prec, MC_t, MC_d with a regress on the 1/n: count=4 bad=0
+ok   T36e, T37a: c_n at -n, eps = 1: count=5 bad=0
+checks: 17 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [T31a, T34a: the row of tau2 | late] 
+exit=1 target alone [T32b, T32c: a present at every instant, never begun | tau1] 
+exit=1 target alone [T33a: PI_d gives PI_s | converse] 
+exit=1 target alone [T33a: PI_s gives PI_n(t) for every t | some] 
+exit=1 target alone [T33a, refuted clause: PI_n(t) for every t gives PI_s back | last] 
+exit=1 target alone [T33a: PI_d holds of one instant iff of all | early] 
+exit=1 target alone [T33a: the 1/n, and the 1/n with 0 | no_zero] 
+exit=1 target alone [T33b: MC_t gives MC_d | converse] 
+exit=1 target alone [T33b: MC_t gives MC_v or MC_p, empty times included | no_mct] 
+exit=1 target alone [T33c: four compatibility models | c0] 
+exit=1 target alone [T33c: four compatibility models | chain] 
+exit=1 target alone [T33d: (2) without (1) | no_zero] 
+exit=1 target alone [T34b: Trav on t and its past is MC_t | whole] 
+exit=1 target alone [T35 lengthening: Theta kept, durations positive and additive, theses as stated | no_bound] 
+exit=1 target alone [T35 lengthening: Theta kept, durations positive and additive, theses as stated | no_object] 
+exit=1 target alone [T35: an infinite Theta gives PI_d | no_link] 
+exit=1 target alone [T36a: one instant, infinitely many causes | spread] 
+exit=1 target alone [T36b: Prec, MC_t, MC_d with a regress on the 1/n | ints] 
+exit=1 target alone [T36b: Prec, MC_t, MC_d with a regress on the 1/n | no_zero] 
+exit=1 target alone [T36e, T37a: c_n at -n, eps = 1 | bounded] 
+mutants: 20 ; checks: 17 ; checks without a mutant: []
+```
