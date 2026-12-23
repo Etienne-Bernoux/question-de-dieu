@@ -6,12 +6,12 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, debat, objections, verdicts]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # M4, débat
 
-Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur, puis, après les répliques et le second contrôle, ses [verdicts définitifs](#verdicts-définitifs-2026-12-23). Les corrections sont [appliquées](#corrections-d-1-à-d-31-appliquées-2026-12-23) ; le recontrôle du vérificateur reste à faire.
+Premier tour sur le [brouillon](index.md) : [théiste](tour1/theiste.md), [nécessitariste](tour1/necessitariste.md), [naturaliste](tour1/naturaliste.md), [sceptique](tour1/sceptique.md), [vérificateur](tour1/verificateur.md). Suivent les verdicts provisoires du synthétiseur, puis, après les répliques et le second contrôle, ses [verdicts définitifs](#verdicts-définitifs-2026-12-23). Les corrections sont [appliquées](#corrections-d-1-à-d-31-appliquées-2026-12-23) ; le vérificateur les a recontrôlées. À la fin, les [points laissés par les certifications croisées](#certifications-croisées--points-tranchés-par-le-synthétiseur-2026-12-24), qui corrigent les types de coût de la partie 6 des verdicts définitifs.
 
 ## Verdicts provisoires (2026-12-23)
 
@@ -1023,3 +1023,172 @@ Le vérificateur a recontrôlé ce que le formalisateur avait écrit en appliqua
 - Rien n'est prouvé au-delà des classes essayées.
 - Les treize décisions provisoires et les questions qui reviennent à l'utilisateur seul ([décisions provisoires](../../methode/decisions-provisoires.md), section M4).
 - Les reports ([bilan](bilan.md), « Reports ») : rien n'est fait.
+
+## Certifications croisées : points tranchés par le synthétiseur (2026-12-24)
+
+Objet : ce que les certifications des quatre fiches ([théiste](tour2/certification-theiste.md), [naturaliste](tour2/certification-naturaliste.md), [nécessitariste](tour2/certification-necessitariste.md), [sceptique](tour2/certification-sceptique.md)) laissent et qui dépasse une fiche. Les textes « → » se reportent au mot près ; ceux des certifications s'appliquent aussi, sauf ceux que cette section remplace en les nommant. Aucune thèse n'est tranchée ici. Lignes des fiches : état au commit f4a11c0.
+
+### 1. Type de coût d'un même geste
+
+**Critère.** Protocole, contrainte 3 : le coût métaphysique ou épistémique « oblige à admettre de l'étrange ou de l'inexpliqué ». Le texte ne dit pas lequel va avec quoi ; la lecture « étrange : métaphysique ; inexpliqué : épistémique » est la mienne. Contrainte 7 : « Écarter une prémisse, c'est refuser de l'admettre, pas affirmer sa négation ». D'où :
+
+- **Écarter sans nier, ou suspendre : épistémique, pour tous.** Rien n'est affirmé, donc rien d'étrange n'est admis ; une question reste sans réponse, ou une route est perdue. « Laisse ouvert que… » décrit ce geste.
+- **Nier : le type de ce que la négation affirme.** `¬`Kdep reste métaphysique chez le théiste, qui affirme une connaissance sans origine. `¬`Cnst et `¬`Cnst_i : métaphysique, une causalité qui varie d'une situation à l'autre, et épistémique, rien ne dit pourquoi ici et non là (T30) ; R-15 du théiste le fait déjà.
+- **Nier une conjonction** : métaphysique si chaque branche l'est ; sinon épistémique, « il ne sait pas laquelle est fausse ».
+
+Donc : écarter Mo, écarter Pt, suspendre Lim_K1 (ou n'en rien dire) : **épistémique**. De même Kdep, Cdep, Fdep, Conn, Sép, Uc, Cnst_i, Pht_i, Perm, Ptc, PdT, TP et Mct, écartées ou suspendues. Une exception, par raison écrite : Préc_f chez le théiste (l. 153) reste métaphysique, parce qu'il nie la conjonction de Nht et de Préc_f, dont chaque branche est étrange.
+
+**D'où vient l'écart.** Les deux répliques classaient elles-mêmes, chacune à sa façon ([naturaliste](tour2/naturaliste.md), table des choix ; [théiste](tour2/theiste.md), « Ce que je refuse ») ; la partie 6 des verdicts a recopié les deux sans les unifier. L'erreur est la mienne. Le choix des membres ne change pas, seul son type change.
+
+**Partie 6 des verdicts définitifs, à lire ainsi.**
+
+- Naturaliste : « Il écarte sans nier Kdep, Cdep, Fdep, Pt, Tr, Tr∃, Or, Has, Prov, Conn, Sép, Uc, Cnst_i, Pht_i, Perm, Mo, Ptc, PdT, TP et Mct, et suspend Sav (É pour toutes ; X aussi, pour Has et Prov) ; il suspend aussi Pr_c, Pc, (b), les choix successifs et l'existence d'un contingent. » « Les hypothèses de M4 » disait plus que sa table.
+- Sceptique : « É, léger, ne rien dire du monde comme d'une chose ».
+- Théiste : inchangé.
+
+**Fiche du naturaliste** (la dernière ligne remplace le second passage de R14)
+
+- l. 148 : « Coût métaphysique : laisse ouvert qu'une chose choisisse » → « Coût épistémique : laisse ouvert qu'une chose choisisse »
+- l. 148 : « ou sans rien produire. Coût épistémique : les routes des deux camps s'allongent » → « ou sans rien produire ; les routes des deux camps s'allongent »
+- l. 152 : « Coût métaphysique : « le monde » reste » → « Coût épistémique : « le monde » reste »
+- l. 155 : « Coût métaphysique : laisse ouvert » → « Coût épistémique : laisse ouvert »
+- l. 157 : « Coût métaphysique : ne dit pas » → « Coût épistémique : ne dit pas »
+- l. 158 : « Coût métaphysique : laisse ouvert » → « Coût épistémique : laisse ouvert »
+- l. 160 : « Coût métaphysique : laisse ouvert » → « Coût épistémique : laisse ouvert »
+- l. 163 : « Coût métaphysique : si `¬G` est vraie » → « Coût épistémique : si `¬G` est vraie »
+- l. 167 : « Coût métaphysique : il laisse ouverts le fait brut contingent » → « Coût métaphysique : par `¬G` et E1, une au moins des prémisses de L7 est fausse, sans qu'il sache laquelle, et tout inévitable, s'il y en a, est dépendant. Coût épistémique : il laisse ouverts le fait brut contingent »
+
+**Fiche du sceptique**
+
+- l. 131 : « coût métaphysique, léger » → « coût épistémique, léger »
+
+**Fiche du nécessitariste**
+
+- l. 144 : « coût métaphysique, inchangé : un être nécessaire » → « coût épistémique : un être nécessaire »
+- l. 141 : « coût épistémique : avec H2_s et un contingent » → « coût métaphysique, si un contingent existe : un inévitable cause ici et non là ; coût épistémique : avec H2_s et un contingent »
+
+**Lignes M2 et M3, même geste, même erreur, dans trois fiches.** « oût métaphysique » → « oût épistémique », une seule occurrence par ligne : naturaliste, l. 99, 123, 124, 125, 128, 129, 131 ; théiste, l. 114, 118, 121 ; nécessitariste, l. 107, 108, 110, 114, 115. Sans elles, Perm porterait deux types dans une même fiche. Les « coût métaphysique, sous condition » du sceptique disent le prix d'une négation qu'il ne fait pas : exacts, à garder.
+
+**Non réglé.** Le type de « une prémisse de L7 est fausse » (R14) est laissé tel que certifié. Les refus de Mo et de Lim_C1 dans [hypothèses](hypotheses.md) portent un « coût d'expression », type que la contrainte 3 ne connaît pas : au formalisateur de le classer, ou à l'utilisateur d'ajouter ce type.
+
+### 2. Positions ajoutées au report
+
+**Les certifications n'étaient pas égales** : une position ajoutée était admise si déclarée chez le théiste (R-7, R-8, R-21, R-24, R-27), refusée chez le naturaliste (R1 à R3) et chez le nécessitariste (l. 135, 136, 151). Contrainte 4 : une seule règle.
+
+**Règle, la même pour les quatre.** Une position entre dans une fiche si le membre l'a écrite dans un texte signé de lui (tour, réplique, relecture des décisions), ou si elle suit de ce qu'il y assume, inférence montrée. Sinon la fiche écrit **« position non prise, en attendant un tour »** : l'énoncé n'est ni assumé, ni suspendu, ni écarté, ni nié, et ne sert dans aucune inférence du membre. « Prise au report, déclarée » n'est retenue pour personne : déclarer un ajout ne le fait pas soutenir. Une phrase générale du synthétiseur ne vaut pas position. Garder une limite dans le sens d'un mot n'est pas l'assumer comme hypothèse. Appui : [population](../../population/population.md), règle 7, « Quand un membre choisit […], il l'inscrit » : c'est lui qui choisit.
+
+| Membre | Cas | Verdict |
+|---|---|---|
+| Naturaliste | M4-13 ; Chx, Ag, « une chose vise dans `r` », « un contingent connaît », « un contingent vise » ; les sept limites ; « deux choses dans `r` » | non prises : R1, R2, R3, R13, R15 confirmés |
+| | existence de `k`, du tout de tous les contingents ; Reg_i | non prises. Sur `k`, il a contesté puis accepté P-6, sans choisir ; sur Reg_i, sa réplique dit « aucune à écarter en son nom » (M4-12) |
+| Nécessitariste | parts de Lim_K1, Lim_C1, Lim_F1 et le reste des limites ; M4-13 | non prises : l. 135, 136, 151, 153, 162 de sa certification confirmées. Il les gardait dans les définitions |
+| | existence de `k` | non prise. Mo, Ptc, PdT, TP, Mct : écartées, premier tour |
+| Théiste | Lim_C1, Lim_C2 | **prises** : sa réplique en tire la fausseté de Nec et de Cnst |
+| | Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3 ; M4-13 ; Uc, Reg_i, ChT, Mct, Has_c, Fdep ; Ptc hors le cas où Mo serait établie ; prémisse retirée contre T57 (h) | non prises |
+| | option mixte M4-10 (d) | **pas un ajout** : soutenue en réplique (partie 5), omise de la fiche ; R-4 la rend |
+| Sceptique | M4-10, de (c) à (b) | **prise**, dans sa relecture (SD8, « L'option tient ») ; révision à déclarer, R6 confirmé |
+| | M4-13 (a) | **prise** (SD1) |
+| | six limites suspendues, Lim_P2 à part | prises (réplique, partie 8) |
+
+Le théiste assume Lim_C1 et le nécessitariste non : la différence est dans leurs textes. Le premier nie Cnst et Nec par ces limites ; aucune thèse du second n'en dépend.
+
+**Fiche du théiste.** Ces textes remplacent R-7, R-8, R-16, R-21, R-24 et R-27. R-9 tient, dans la même cellule que la l. 139.
+
+- l. 137 : « assume, comme hypothèse ; ne l'emploie dans aucune inférence » → « position non prise, en attendant un tour : il demandait la clause de cause dans la définition et la clause d'existence en hypothèse (réplique, partie 5) ; ne l'emploie dans aucune inférence »
+- l. 137 : « métaphysique : tout contingent sans cause » → « si elle est admise, métaphysique : tout contingent sans cause »
+- l. 137 : « l'existence de Dieu n'a pas de dessein ; ce n'est pas une thèse sur ce que Dieu vise » → « néant tant qu'elle n'est pas prise ; si elle l'est, l'existence de Dieu n'a pas de dessein, ce qui n'est pas une thèse sur ce que Dieu vise »
+- l. 138 : « suspend ; H3_KC ne la demande pas » → « position non prise, en attendant un tour ; H3_KC ne la demande pas »
+- l. 139 : « assume Lim_P2, aucune chose n'est partie d'elle-même ; suspend Lim_P1 et Lim_P3 » → « Lim_P1, Lim_P2 (aucune chose n'est partie d'elle-même) et Lim_P3 : position non prise, en attendant un tour ; il gardait « autre que `x` » dans la définition (réplique, partie 5) »
+- l. 148 : « Pn_i et la limite d'existence » → « Pn_i et la limite d'existence (pour Kdep, celle de Lim_K1, sur laquelle il n'a pas pris position : ce sens de l'équivalence ne lui est pas acquis ; pour Cdep, celle de Lim_C1, qu'il assume) »
+- l. 151 : « suspend Uc et Reg_i » → « Uc et Reg_i : position non prise, en attendant un tour »
+- l. 152 : « ne les prend pas ; les suspend » → « ne prend ni ChV ni Pht_i, comme il l'a dit au premier tour ; ChT : position non prise, en attendant un tour »
+- l. 154 : « suspend Prov, H3_F, Has_c et Fdep » → « suspend Prov et H3_F ; Has_c et Fdep : position non prise, en attendant un tour »
+- l. 155 : « suspend Ptc, TP et Mct » → « suspend TP ; Ptc et Mct : position non prise, en attendant un tour, sauf ce qu'il a dit de Ptc si Mo était établie (premier tour) »
+- l. 156 : « il retire l'énoncé sur `k` ; coût épistémique : « le contingent » ne se dit que chose par chose (D9) » → « laquelle de ses prémisses il retire : position non prise, en attendant un tour, (h) venant du recontrôle ; il ne tient aucune des quatre ; coût épistémique : il ne dit pas laquelle est fausse »
+- l. 159 : « T57 (h) : l'énoncé sur `k`. » → « T57 (h) : prémisse retirée, position non prise. »
+- l. 160 : « accepte ; ne demande aucun axiome » → « accepte les deux premières ; M4-13 : position non prise, en attendant un tour ; ne demande aucun axiome »
+- l. 161 : « « unique » lu Uniq ; V comme lecture » → « « unique » lu Uniq »
+- l. 162 : « hors de cette route, Lim_C1, Lim_C2, Lim_F1 et Lim_P2 » → « hors de cette route, Lim_C1 et Lim_C2, qu'il emploie pour nier Cnst et Nec »
+- l. 174 : « et Lim_K1, Lim_P1 et Lim_P3, qu'il suspend, sont à relire » → « et Lim_K1, Lim_F1, Lim_P1, Lim_P2 et Lim_P3, sur lesquelles il n'a pas pris position, sont à relire »
+
+**Fiche du naturaliste** (en plus de R1 à R3, R13, R15 ; ajouter à la liste de R15 : « ; l'existence de `k` et celle du tout de tous les contingents ; Reg_i »)
+
+- l. 152 : « écarte sans nier chacune ; admet T57 » → « écarte sans nier Mo, Ptc, PdT, TP et Mct ; existence de `k` et du tout de tous les contingents : position non prise, en attendant un tour ; admet T57 »
+- l. 159 : « écarte Reg_i sans la nier ; ne prend position » → « Reg_i : position non prise, en attendant un tour ; ne prend position »
+- l. 165 : « l'existence de `k`, PdT et Uc sont écartées » → « PdT et Uc sont écartées ; sur l'existence de `k`, position non prise »
+
+**Fiche du nécessitariste** (remplace le texte de sa certification pour la l. 148)
+
+- l. 148 : « suspend les hypothèses » → « écarte Mo, Ptc, PdT, TP et Mct, sans les nier ; existence de `k` : position non prise, en attendant un tour »
+
+**Questions à l'ouverture de M5.** À chacune : assumer, écarter sans nier, suspendre ou nier, avec le coût.
+
+- **Aux quatre** : « un contingent a commencé », au sens (i), que personne n'a pris ; les parts des limites, si la scission de la partie 3 est faite ; Lim_P2, si la glose de D35 perd « autre que `x` ».
+- **Théiste** : (1) Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3. (2) M4-13, (a) ou (b). (3) Contre T57 (h) : l'énoncé sur `k`, PdT, Uc ou H2_d ? (4) Uc, ChT, Ptc, Mct, Reg_i, Has_c, Fdep.
+- **Naturaliste** : (1) les sept limites, prises comme hypothèses. (2) M4-13. (3) Chx, Ag, « une chose vise dans `r` », « un contingent connaît », « un contingent vise » : suspendues comme Sav, ou écartées comme Tr et Or ? (4) « deux choses dans `r` ». (5) L'existence de `k`, celle du tout de tous les contingents, Reg_i.
+- **Nécessitariste** : (1) quelles limites assume-t-il ? (2) Sans condition d'existence, garde-t-il Kdep, Cdep et Fdep avec leur surplus, ou les récrit-il « ce qui existe et connaît a une cause » ? (3) M4-13. (4) L'existence de `k`.
+- **Sceptique** : (1) Lim_P2, la seule limite qu'il ne suspend pas. (2) « deux choses dans `r` » et « H3_C exercée partout », qu'il emploie dans ses exclusions sans position. (3) L'existence du tout de tous les contingents : sa réplique suspend « le contingent pris comme une chose », sans dire si ce tout y est compris.
+
+### 3. Scinder Lim_K1, Lim_C1 et Lim_F1
+
+**Fondé, avec une rectification** : pour Lim_K1, la seconde moitié n'est pas « y est cause » mais « ce qui est connu existe ». D30 ne lie pas connaître et causer.
+
+**Preuve.** Chaque limite est une conjonction, et son refus est déjà écrit en deux moitiés, « une chose est connue là où elle n'est pas, ou connaît là où elle n'est pas » ([hypothèses](hypotheses.md)). Les résultats n'emploient qu'une moitié à la fois :
+
+| Moitié | Où elle sert | Camp |
+|---|---|---|
+| ce qui connaît, choisit ou vise existe | L16 (c), T53 (f), équivalences de Kdep, Cdep, Fdep et de leurs négations (T53, T54) ; suite écrite sous M4-2 (b) | `G`, avec `¬`Kdep, `¬`Cdep ou `¬`Fdep |
+| qui choisit est cause directe | T47, T52 (c), T54 (c), (g), (h), T55 (f) à (i), T56 | `¬G`, avec H3_C ou H3_KC |
+| qui vise est cause | T52 (c), T53 (c), (e), T54 (h), T55 (f) | `G`, avec Prov ; `¬G`, avec H3_F, Nht, Préc_f |
+| ce qui est connu existe | aucune route sous M4-2 (a) | aucun trouvé |
+
+Dans les lignes 2 et 3, l'existence de l'agent vient d'ailleurs : de « nécessaire », ou de Pc.
+
+**Effet.** Aucune route ne tombe : qui a la limite entière a ses deux moitiés. Les statuts nomment une hypothèse plus faible, donc disent plus. Deux lignes de la table des camps changent : Lim_C1 ne sert plus `G` que par sa moitié d'existence, Lim_K1 de même. Aucun camp ne gagne de route. L'option (d) du théiste devient exprimable, et la question (2) au nécessitariste se pose sur la seule moitié utile. Je l'ai lu dans les notes, sans rien contrôler à la machine.
+
+**Texte demandé au formalisateur.** « Remplacer Lim_K1, Lim_C1 et Lim_F1 par six hypothèses, chacune avec son refus, son type de coût, son camp et sa date d'inscription (2026-12-24, donc « à part » pour toute date antérieure) :
+
+- Lim_K1e : si `Connaît(x, y)` dans `s`, `x` existe dans `s`. Lim_K1o : si `Connaît(x, y)` dans `s`, `y` existe dans `s`.
+- Lim_C1e : si `Choisit(x, y)` dans `s`, `x` existe dans `s`. Lim_C1c : si `Choisit(x, y)` dans `s`, `x` est dans `s` cause directe de l'existence de `y`.
+- Lim_F1e : si `Vise(x, y, z)` dans `s`, `x` existe dans `s`. Lim_F1c : si `Vise(x, y, z)` dans `s`, `x` est dans `s` cause de l'existence de `y`, directement ou par intermédiaires.
+
+Lim_K1, Lim_C1 et Lim_F1 restent des abréviations de la conjonction des deux. Récrire avec la seule moitié employée les statuts et les tables des résultats cités ci-dessus, les tables A à D des hypothèses, D29 à D31, M4-8 et M4-10 aux décisions provisoires, le lexique. »
+
+**Au vérificateur** : refaire la preuve par retrait des seuls statuts récrits, et dire si, pour chacun, la moitié non nommée est bien inutile.
+
+### 4. Autres points qui dépassent une fiche
+
+1. **M4-7 (c).** La ligne ne manque que chez le sceptique ; les trois autres l'ont (théiste l. 160, naturaliste l. 161, nécessitariste l. 151). R17 du sceptique suffit.
+2. **« L'être nécessaire ».** D34 : l'expression « ne s'écrit que sous Un ». Le théiste tient `G` et Uniq : rien à changer. Le sceptique ne fait que la citer. Le nécessitariste écrit qu'il ne peut pas l'employer « comme un nom » (l. 145) ; sa certification corrige neuf lignes, il en reste quinze. Le naturaliste (l. 150) « ne dit pas « l'être nécessaire », même pour le nier », et l'emploie l. 83.
+
+   Nécessitariste :
+
+   - l. 31 : « l'être nécessaire qu'il affirme en est un » → « tout être nécessaire en est un »
+   - l. 55 : « l'être nécessaire qu'il affirme ne se produit pas lui-même » → « aucun être nécessaire ne se produit lui-même »
+   - l. 68 : « l'être nécessaire qu'il affirme est un inévitable » → « tout être nécessaire est un inévitable »
+   - l. 73 : « vraie pour l'être nécessaire `g` qu'il affirme » → « vraie pour tout être nécessaire `g` »
+   - l. 78 : « de l'être nécessaire qu'il affirme » → « de tout être nécessaire »
+   - l. 82 : « la raison de l'être nécessaire » → « la raison d'un être nécessaire »
+   - l. 85 : « l'être nécessaire qu'il affirme est un être » → « tout être nécessaire est un être »
+   - l. 87 : « en l'être nécessaire dont il est séparé » → « en un être nécessaire dont il est séparé »
+   - l. 88 : « met dans le temps l'être nécessaire dont dépend » → « met dans le temps un être nécessaire dont dépend »
+   - l. 90 : « le passage à l'être nécessaire » → « le passage à un être nécessaire »
+   - l. 97 : « que l'être nécessaire ait causé `c` » → « qu'un être nécessaire ait causé `c` »
+   - l. 98 : « de l'être nécessaire, il dit » → « d'un être nécessaire, il dit »
+   - l. 101 : « aucun instant n'est son être nécessaire » → « aucun instant n'est un être nécessaire »
+   - l. 109 : « l'être nécessaire qu'il affirme n'est pas dit » → « aucun être nécessaire n'est dit »
+   - l. 112 : « l'être nécessaire est dans le temps ou hors du temps » → « un être nécessaire est dans le temps ou hors du temps »
+
+   Naturaliste :
+
+   - l. 83 : « « l'être nécessaire a-t-il une raison ? » » → « « un être nécessaire a-t-il une raison ? » »
+
+3. **Trois énoncés sans ligne dans les fiches.** « Deux choses dans `r` » : entraînée chez le théiste par `G` et un contingent, chez le nécessitariste par `G`, Sav et non-H3_K ; non prise chez les deux autres. « H3_C exercée partout » : non affirmée par le théiste (l. 140), niée par le nécessitariste (`G` et non-H3_C), vraie à vide chez le naturaliste, non prise chez le sceptique. « Un contingent a commencé » : non prise par personne.
+4. **L'acte d'examiner est-il un cas de `Connaît` ?** Question à l'utilisateur, déjà posée. R8 en écrit l'effet chez le sceptique seul. Si la réponse est oui, Sav est vraie, et cela touche aussi le naturaliste (l. 156, il la suspend), le nécessitariste (l. 137, il la tient sans cet appui) et le théiste (l. 144, il ne le compte pas). À écrire dans les quatre fiches ou dans aucune, une fois la réponse donnée.
+5. **Le second [contrôle du report](tour2/verificateur-recontrole-2.md) est venu depuis.** Le point ouvert « C-1 à C-14 […] n'ont pas été recontrôlées », plus haut, est levé. Restent ses corrections E-1 à E-6, au formalisateur ; E-1 ôte « autre que `x` » de D35, ce qui rend Lim_P2 discutable pour les quatre.
+
+### Ce qui n'est pas contrôlé
+
+- Un script a vérifié que chaque passage à remplacer figure une fois, et une seule, à la ligne dite. Le reste est lu à la main, par moi seul.
+- « Position non prise » repose sur une recherche de mots dans les tours, les répliques et la relecture du sceptique : une position dite en d'autres termes a pu m'échapper. Le membre peut la rétablir en citant sa ligne.
+- Les fiches corrigées ne seront plus certifiées telles quelles : les lignes touchées ici sont à relire par le même certificateur.
