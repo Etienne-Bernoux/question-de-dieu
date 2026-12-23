@@ -989,3 +989,37 @@ Numérotation inchangée : D28 à D37, L14 à L16, T46 à T59.
 5. **Clause M4-2 (a).** Qu'elle soit nommée partout où T12 (e) porte sur un modèle à mots nouveaux ; la suite écrite sous (b).
 6. **R1 à R12**, là où ils sont marqués : R1, T54 (g), (h), T55 (f), (g) ; R2, T55 (i) ; R3, T52 (c) ; R4, L16, T55 (a) ; R5, L16 (c), T53, hypothèses ; R6, T53, T54 ; R7, table C des hypothèses ; R8, T57 (g), et le miroir à chercher ; R9, point 4 et point 5 ; R10, D32 ; R11, T56, T57 (e), positions de T59 ; R12, tous les textes, le compte de l'index, les citations.
 7. **Hors de M4.** M3 : MC_v dans g4, n3, n6, n8 ; n13, n14, T45 (f) ; « sous Pc, n12 est un cas de n5 ». M1 : T19 (a) sans les choix successifs, dans sa forme écrite.
+
+## Recontrôle après les corrections définitives (2026-12-23)
+
+Le vérificateur a recontrôlé ce que le formalisateur avait écrit en appliquant D-1 à D-31 ([recontrôle](tour2/verificateur-recontrole.md)).
+
+- **Pas modifiés et routes nouvelles** : 32 lignes, toutes VALIDES dans les classes essayées. Aucune route écrite ne tombe. L'ancienne ligne « Cnst_i sert `G` » est bien INVALIDE ; T51 (f) est VALIDE.
+- **R1 à R12** : R1 à R6, R8, R10, R11 VALIDES (un miroir existe pour R8). SOUS RÉSERVE : R7 (liste d'équivalences incomplète, T58 (d) non classée), R9 pour la seule suite sous (b) (les limites sont VALIDES), R12 (quatre renvois, quatre statuts). Les réserves sont l'objet de C-1 à C-5, C-8, C-9 et C-11.
+- **Table des camps** : six lignes de la table A, et une partie de six lignes de la table B, ne tiennent pas à leur date sous M4-10 (b).
+- **Contrôle** : 288 contrôles, 1001 mutants, aucun survivant. Classes non datées : trois choses et deux situations ; deux et trois ; deux et deux ; quatre et deux, sans cycle et toute cause existant, pour Plur et Fond. Datée : deux choses, deux situations, deux blocs d'instants au plus par situation, trois choses dans `r` pour n3 et n8.
+
+### Une ligne par correction C-n
+
+- **C-1.** Appliquée. Statut de T51 : clause M4-2 (a) pour (f), (g).
+- **C-2.** Appliquée. Clause au statut de T58 (c) ; PdT au statut de T50 (d).
+- **C-3.** Appliquée. Statut de T54.
+- **C-4.** Appliquée. « T50 (b) » devient « T50 (d) » au refus de Reg.
+- **C-5.** Appliquée. « T52 (c) » devient « T52 (a) » (Pht_i, Pt, D37).
+- **C-6.** Appliquée. T57 (h) : énoncé, preuve, statut, témoins.
+- **C-7.** Appliquée. T59, bilan, hypothèses ; l'ajout à la table C est placé à la fin de la puce allongée par C-8.
+- **C-8.** Appliquée. Liste des équivalences vers `¬G` complétée.
+- **C-9.** Appliquée. T58 (d) classée « sans cette mention ».
+- **C-10.** Appliquée. Date des limites, tables A et B.
+- **C-11.** Appliquée. Suite sous (b), avec H3_KV.
+- **C-12.** Appliquée. Le « (R5) » des deux lignes Or_K et Or_KC de la table D est levé aussi (partie 5 du recontrôle, hors de la partie 8). Le titre « Pas fragiles, à contrôler d'abord » des résultats, que C-12 ne nomme pas, reste.
+- **C-13.** Appliquée au mot près ; au commit suivant, l'état du bilan et de l'index passe à « clos à titre provisoire, un recontrôle », ce qui remplace « Le module n'est pas clos ».
+- **C-14.** Appliquée. Le bilan ajoute sous les deux puces la liste « à la main » de la partie 10.
+
+### Ce qui reste ouvert
+
+- C-1 à C-14, dont T57 (h) telle qu'écrite dans les notes, n'ont pas été recontrôlées à leur tour.
+- À la main seulement ([recontrôle](tour2/verificateur-recontrole.md), partie 10) : les choix successifs, partout où ils sont nommés ; la validité pour un nombre quelconque de choses ou de situations ; tout modèle infini au-delà de ses 6, 9 et 12 premiers termes ; (b_ens) à l'infini ; T19 (a) non coupé, au-delà de la profondeur 4 ; MC_v dans g1 (M3) ; une observation quelconque en R10 ; la clause 1 de la table des camps ; les statuts, les citations et les renvois.
+- Rien n'est prouvé au-delà des classes essayées.
+- Les treize décisions provisoires et les questions qui reviennent à l'utilisateur seul ([décisions provisoires](../../methode/decisions-provisoires.md), section M4).
+- Les reports ([bilan](bilan.md), « Reports ») : rien n'est fait.

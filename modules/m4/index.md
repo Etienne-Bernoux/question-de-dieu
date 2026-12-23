@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Question ([sommaire](../../sommaire.md)) : le fondement est-il personnel, unique ? (H3)
 
-**État : deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées (2026-12-23)  et recontrôlées ([recontrôle](tour2/verificateur-recontrole.md)).** Le module n'est pas clos. Écrit en l'absence de l'utilisateur : treize décisions sont provisoires ([décisions provisoires](../../methode/decisions-provisoires.md), section M4). Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « personnel » élue.
+**État : clos à titre provisoire, un recontrôle (2026-12-23).** Deux tours, verdicts définitifs, corrections D-1 à D-31 appliquées et recontrôlées ([recontrôle](tour2/verificateur-recontrole.md)), puis corrections C-1 à C-14 du recontrôle appliquées, elles-mêmes non recontrôlées. Écrit en l'absence de l'utilisateur : treize décisions sont provisoires ([décisions provisoires](../../methode/decisions-provisoires.md), section M4). Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « personnel » élue.
 
 Point de départ : ce que les modules précédents transmettent.
 
@@ -39,7 +39,8 @@ Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et so
 - Un être nécessaire cause directe d'un contingent est cause variable ; par intermédiaires, on n'en tire qu'un inévitable cause variable (T51).
 - **Aucun ensemble d'énoncés sans `Choisit`, `Connaît` ni `Vise`, s'il a un modèle, ne mène à « personnel ». Parmi les énoncés de M0 à M3, deux conjonctions au moins mènent à « non personnel » au sens du choix, l'une aussi au sens de la fin, si les limites Lim_C1, Lim_C2 et Lim_F1 sont admises, parce que choisir et viser demandent alors d'être cause (T52, T54 (g), (h)).** Jointes à ces limites, de telles prémisses mènent à GI_C si et seulement si elles donnent `G` et Cnst ; à GI_F ou GI_KV, si et seulement si elles donnent `G` et « aucun être nécessaire n'est cause » ; à GI_K, jamais. L'écart vient des limites, non d'un fait sur un être nécessaire. Sans elles, ni « personnel » ni « non personnel » ne suit.
 - Des routes vers « un être nécessaire est personnel » (T53) et vers « aucun ne l'est » (T54), chacune avec une prémisse que rien n'appuie dans M0 à M3 ; des routes vers `¬G` par la personne (T55, où (e), `¬G` récrite, n'est pas comptée) ; le prix du choix exercé partout (T56).
-- Pris comme une chose, le monde n'a, sous Pc, de cause que parmi ses parties ; Mo entre dans une route vers `G` et dans cinq vers `¬G` (T57). Perm (T58).
+- Pris comme une chose, le monde n'a, sous Pc, de cause que parmi ses parties ; Mo entre dans une route vers `G` et dans cinq vers `¬G` (T57). Le recontrôle a trouvé un miroir à T57 (g) : T57 (h), vers `¬G`, par PdT, Uc, H2_d et un contingent `k` tout des autres contingents ; personne ne le prend. Perm (T58).
+- Table des camps ([hypothèses](hypotheses.md)) : six lignes de la table A nomment une limite non inscrite à leur date ; sous M4-10 (b), leur route est démontrée et leur camp se dit « à part » ([bilan](bilan.md), « Routes par camp »).
 
 Le module n'établit ni qu'un être nécessaire existe, ni qu'il est seul, ni qu'il est personnel, ni qu'il ne l'est pas.
 
@@ -51,8 +52,8 @@ Le module n'établit ni qu'un être nécessaire existe, ni qu'il est seul, ni qu
 2. [Hypothèses](hypotheses.md) : tables des camps, limites sorties des définitions, refus et coût de chacune.
 3. [Prémisses](premisses.md) : provenance, lectures suivies.
 4. [Résultats](resultats.md) : L14 à L16, T46 à T59 ; pas fragiles ; contrôle mécanique.
-5. [Débat](debat.md) : deux tours, verdicts provisoires puis définitifs, corrections appliquées.
-6. [Bilan](bilan.md) : ce qui est démontré et sous quoi, décisions provisoires, ce qui reste à contrôler.
+5. [Débat](debat.md) : deux tours, verdicts provisoires puis définitifs, corrections appliquées, recontrôle.
+6. [Bilan](bilan.md) : ce qui est démontré et sous quoi, décisions provisoires, ce qui revient à l'utilisateur seul, ce qui reste à la main.
 
 ## Renvoyé à plus tard
 

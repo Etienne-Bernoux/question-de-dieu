@@ -13,13 +13,13 @@ updated: 2026-12-23
 
 ## État
 
-Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées par le formalisateur (2026-12-23). Recontrôle du vérificateur fait ([recontrôle](tour2/verificateur-recontrole.md)). **Le module n'est pas clos.** Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
+**Module clos à titre provisoire, un recontrôle** (2026-12-23). Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées, recontrôle du vérificateur fait ([recontrôle](tour2/verificateur-recontrole.md)), ses corrections C-1 à C-14 appliquées ([débat](debat.md#recontrôle-après-les-corrections-définitives-2026-12-23)). Les corrections C-1 à C-14 n'ont pas été recontrôlées à leur tour. « Provisoire » : aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur, et les treize décisions restent à ratifier.
 
 ## Validité
 
 - Contrôlé par le vérificateur, au second tour, sur le texte d'avant les corrections : [contrôle](tour2/verificateur.md), [débat](debat.md). Les limites étaient alors dans les définitions.
-- Contrôle borné du formalisateur après correction, et ce qui n'est qu'à la main : [résultats](resultats.md), « Contrôle mécanique ». Il ne vaut pas recontrôle.
-- Liste du recontrôle : [débat](debat.md#corrections-d-1-à-d-31-appliquées-2026-12-23).
+- Recontrôle après correction ([recontrôle](tour2/verificateur-recontrole.md)) : les 32 pas et routes de la liste du formalisateur sont VALIDES dans les classes essayées ; aucune route écrite dans les notes ne tombe ; chaque limite nommée par un statut y est nécessaire. 288 contrôles, 1001 mutants. Une route VALIDE est une dérivation correcte ; cela n'accrédite aucune de ses prémisses.
+- Contrôle borné du formalisateur après les corrections D-1 à D-31 : [résultats](resultats.md), « Contrôle mécanique ».
 
 ## Ce que le module établit
 
@@ -42,6 +42,7 @@ Si D28 à D37 sont admises. « Clause » : SOUS la clause M4-2 (a). Les énoncé
 | Le choix exercé partout exclut une situation sans contingent | T56 | `G`, H3_C exercée partout, Pn_i, Lim_C1, Lim_C2 |
 | Le monde-chose est nécessaire | T57 (d) | Mo, Ptc dans `r`, Pr_c, Pc partout, Pn_i ; clause |
 | `□¬G` par le monde-chose | T57 (e) | Mo, et l'un des cinq groupes nommés |
+| `□¬G` par le contingent pris comme une chose, miroir de T57 (g) | T57 (h) | « `k` est un contingent de `r`, tout des autres contingents de `r`, dont un au moins existe », PdT, Uc, H2_d, les trois dans `r` |
 | Perm ne suit de rien de tout cela, sa négation non plus | T58 | aucune ; modèles à mots nouveaux, clause |
 
 Aucune route n'a ses prémisses établies.
@@ -55,7 +56,20 @@ Aucune route n'a ses prémisses établies.
 
 ## Routes par camp
 
-Tables A à D des [hypothèses](hypotheses.md) : A au commit a737f43, B au commit 693514f, C les mentions, D les autres cibles. En bref, sans que le nombre mesure rien :
+Tables A à D des [hypothèses](hypotheses.md) : A au commit a737f43, B au commit 693514f, C les mentions, D les autres cibles.
+
+**Date des limites.** Sous M4-10 (b), les limites sont des hypothèses, et aucune n'était inscrite au commit a737f43. Six lignes de la table A en nomment une : leur route est démontrée et leur camp se dit « à part ». Elles ne valent au sens (r) que si M4-10 passe à (a).
+
+| Vers | Lignes « à part » sous M4-10 (b) |
+|---|---|
+| `¬G` | H3_C, H3_F, H3_KV, H3_KC avec Nht et Préc_f ; H3_C, H3_KC avec Nec et Pn_i ; H3_C exercée partout |
+| `G` | Prov ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; le tout de *tous* les contingents |
+
+Au commit 693514f, ne sont pas inscrits avec leur refus, et leur camp se dit aussi « à part » : Cdep, Fdep et leurs négations ; H3_KC ; H3_C exercée partout ; « deux choses dans `r` » ; l'existence du tout de *tous* les contingents.
+
+**Miroir trouvé pour T57 (g)** au recontrôle : T57 (h), vers `¬G`. Personne ne le prend. Pour T57 (f), aucun trouvé.
+
+En bref, sans que le nombre mesure rien :
 
 - **Des deux côtés** : Cnst_i ; Mo, Ptc, PdT ; l'existence de `k` au sens de D36, vers `¬G` s'il est contingent et n'est pas seul ; Lim_C1 et Lim_F1, selon ce qu'on leur joint.
 - **`G` seulement, à ce jour** : Prov ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; `¬`Cnst_i, `¬`Perm ; l'existence de `k` à l'ancien sens ; Lim_K1, Lim_P2.
@@ -103,6 +117,10 @@ Prises le 2026-12-23 en l'absence de l'utilisateur, **à ratifier**. Motifs, rè
 
 - Au-delà des classes finies du [recontrôle](tour2/verificateur-recontrole.md), tout repose sur les preuves écrites.
 - Les choix successifs, et la validité des modèles infinis pour tout `n`, ne sont contrôlés qu'à la main.
+
+À la main seulement ([recontrôle](tour2/verificateur-recontrole.md), partie 10) : les choix successifs, partout où ils sont nommés ; la validité pour un nombre quelconque de choses ou de situations ; tout modèle infini au-delà de ses 6, 9 et 12 premiers termes ; (b_ens) à l'infini ; T19 (a) non coupé, au-delà de la profondeur 4 ; MC_v dans g1 (M3) ; une observation quelconque en R10 ; la clause 1 de la table des camps ; les statuts, les citations et les renvois.
+
+Par construction, sous M4-2 (b), le script du vérificateur vérifie la suite de cette lecture, non la lecture. « Aucun contre-modèle » n'est pas une preuve.
 
 ## Transmis à la suite
 
