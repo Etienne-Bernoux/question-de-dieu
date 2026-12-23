@@ -7023,3 +7023,1843 @@ exit=1 target alone [C4 line 2 needs Prec_f: w_n out of time, w_(n+1) cause of w
 exit=1 target alone [T37b: sequences of every finite length without an infinite one | one endless branch]
 mutants: 12 ; checks: 9 ; checks without a mutant: []
 ```
+
+## M3, recontrôle après corrections (2026-12-23)
+
+Contrôles du vérificateur sur ce que le formalisateur a écrit en appliquant les corrections D-1 à D-33 (commits 79f6a5a, 0dc20ff, 2754226). Verdicts : [vérificateur, recontrôle](../modules/m3/tour2/verificateur-recontrole.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule.
+
+`check_m3_recheck.py` et `check_m3_other.py` chargent `check_m3.py` (section « M3, premier tour (2026-12-23) »), passé en premier argument et non modifié. `table.json` est produit par `--build` ; il n'est pas reproduit ici. `count` est l'effectif de l'antécédent ; un contrôle échoue si ce nombre est nul. Chaque mutant retire une prémisse ou altère un modèle, dans un seul contrôle, tourne dans son propre processus, et doit sortir en 1 avec ce contrôle pour seul échec.
+
+| Commande | Code | Résultat | Durée |
+|---|---|---|---|
+| `python3 -I check_m3_recheck.py check_m3.py table.json --build` | 0 | 109 489 024 couples de situations | 64 s |
+| `python3 -I check_m3_recheck.py check_m3.py table.json` | 0 | 32 contrôles, 0 échec | moins de 1 s |
+| `python3 -I check_m3_recheck.py check_m3.py table.json --all-mutants` | 0 | 167 mutants, tous en 1, cible seule | 2 s environ |
+| `python3 -I check_m3_witnesses.py` | 0 | 240 modèles, 1 630 clauses, 0 échec | moins de 1 s |
+| `python3 -I check_m3_witnesses.py --all-mutants` | 0 | 240 mutants, tous en 1, cible seule | |
+| `python3 -I check_m3_other.py check_m3.py` | 0 | 22 contrôles, 0 échec | 1 s |
+| `python3 -I check_m3_other.py check_m3.py --all-mutants` | 0 | 49 mutants, tous en 1, cible seule | 8 s |
+
+Deux défauts des scripts, corrigés avant les passages ci-dessus : l'affichage « without » du premier rendait des lignes vides quand des contre-exemples existaient ; le second donnait à tort une seconde situation au modèle 1.
+
+Bornes. Routes : première situation de trois objets, avec trois instants au plus, ou un passé non borné suivi de deux instants, chaque chose y étant présente à aucun instant, à tous, aux pairs ou aux impairs ; seconde situation absente, ou de domaine et de cause quelconques sur trois objets. Témoins : deux profondeurs, 6 et 12, une clause devant y avoir la même valeur. Autres contrôles : trois objets et trois instants, ou quatre objets sans temps pour (b), (b_fin) et (b_ens) ; donnée de durée, sept instants ; second exemple de T35, six termes au plus sur huit instants, et vingt-neuf parties finies ; D21 (b), deux objets et trois instants.
+
+Encodage. Dans les routes, les hypothèses sont lues dans la première situation, sauf mention « All » ; Fin et Préc_ε y sont accordées par la borne du domaine. Dans `check_m3_witnesses.py`, chaque témoin est lu ainsi, puis avec les hypothèses lues dans toute situation ; la liste « holds in r, not with the premises read in every situation » donne ceux qui ne passent que la première lecture. Les témoins « corrected » doivent passer les deux. La donnée de durée est lue sous sa forme contraposée : tout est supposé contingent, et l'on cherche Réal_B et Suiv vraies ensemble ; le mutant `as_written` est la lettre de T44, et il échoue. Dans `check_m3_other.py`, T36 (e) compte les situations examinées, et échoue si l'une vérifie les prémisses.
+
+Ce que les contrôles apprennent de plus :
+
+- E1 et Ct étant données, « une chose présente maintenant » est superflue en g10 avec Épu, avec Réal_B, et avec Us_c jointe à Fin ; elle ne l'est pas avec Réal ;
+- MC_p n'est non superflue, en g2, g7 et g11, que par un modèle à domaine infini, celui de T36 (e) ;
+- le témoin « `r` vide » de g6 contredit E1 ;
+- les témoins « Sans Pn_i » de T44 ne valent, pour la plupart, que si les autres prémisses sont lues dans `r` ; un témoin à deux situations de même domaine, la cause y étant renversée, vaut dans les deux lectures ;
+- la donnée de durée écrite après T44 a un contre-modèle : instants `0`, `1`, `2`, `a` à `0`, `e` à `1` (maintenant) et `2`, `B = 1`, `q = 2`.
+
+Ce qu'aucun de ces scripts ne contrôle :
+
+- les choix successifs, qu'aucun modèle fini ne met en défaut ;
+- plus de trois objets dans les routes, un passé non borné d'une autre forme, une troisième situation ;
+- les témoins infinis dans leur entier : une troncature n'est pas une preuve ;
+- L12 (iii), la convexité dans la preuve de L13, l'additivité de T36 (c) pour une longueur quelconque ;
+- les statuts, les renvois, les conditionnels, le registre et le lexique, relus à la main.
+
+### `check_m3_recheck.py` : routes de T44 et de T45, passé non borné compris (vérificateur)
+
+La table compte les couples de situations par ensemble de propriétés ; les contrôles la lisent. Après chaque route, les lignes « without » donnent la même implication sans la prémisse dite.
+
+```python
+"""Recheck of T44 and T45 on dated models, some with an unbounded past.
+
+First situation: three objects; instants 0..k-1 (k <= 3), or an unbounded
+past followed by two instants, each thing having there no instant, all of
+them, the even ones or the odd ones. Every property read below is exact on
+that class. Second situation: absent, or any domain and cause on three
+objects, dated so that Prec_f holds in it whenever some dating allows it.
+
+Usage: check_m3_recheck.py check_m3.py table.json
+       [--build | --mutant NAME | --all-mutants]
+"""
+import importlib.util
+import itertools
+import json
+import subprocess
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+
+spec = importlib.util.spec_from_file_location("check_m3", sys.argv[1])
+m3 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m3)
+OBJ = range(3)
+NAMES = """PI Real RealB Epu Suiv Rep Now Ct Us Usc HT0 Prec Precf PrecfAll
+MCp Prc Pc PcAll Pni bL4 b bfin Com1 Com2 MCc2 Debc1 Debc2 First WO E1 Perm
+Cst Iso Inev UncInev UncInevOut G InevOrOut""".split()
+BIT = {n: 1 << i for i, n in enumerate(NAMES)}
+
+
+@lru_cache(None)
+def reach(cause):
+    out = set(cause)
+    while True:
+        more = {(a, d) for a, b in out for c, d in out if b == c} - out
+        if not more:
+            return frozenset(out)
+        out |= more
+
+
+def caused(cause):
+    return {x for _y, x in cause}
+
+
+@lru_cache(None)
+def linked(cause):
+    """Things without a cause, or linked to one by a finite sequence."""
+    ends = set(OBJ) - caused(cause)
+    return ends | {x for y, x in reach(cause) if y in ends}
+
+
+@lru_cache(None)
+def modal(dom, cause):
+    out = Counter()
+    r = (dom, cause)
+    seconds = [None] + [(s, False) for s in m3.static_worlds(3)] + [
+        (s, True) for s in m3.static_worlds(3)
+        if m3.acyclic(s[1]) and m3.pc(*s)]
+    for second in seconds:
+        st = (r,) + ((second[0],) if second else ())
+        f = m3.facts(st)
+        bl4 = all(x in linked(c) for _d, c in st for x in f.inev & caused(c))
+        out[f.inev, frozenset(f.nec), f.pni, f.pc_all, bl4,
+            second is None or second[1] or not second[0][1]] += 1
+    return out
+
+
+def shapes():
+    """(unbounded, instants, now); tails are read by parity."""
+    for k in (1, 2, 3):
+        for now in range(k):
+            yield False, k, now
+    for now in (0, 1):
+        yield True, 2, now
+
+
+def states(unbounded, k):
+    tails = [(0, 0), (1, 1), (1, 0), (0, 1)] if unbounded else [(0, 0)]
+    return [(t, w) for t in tails for w in m3.subsets(range(k))]
+
+
+def first_features(unbounded, k, now, dom, pres):
+    timed = {x for x in dom if any(pres[x][0]) or pres[x][1]}
+    tail = {x for x in timed if any(pres[x][0])}
+    odd = [any(pres[x][0][i] for x in dom) for i in (0, 1)]
+    occ = {t for x in dom for t in pres[x][1]}
+    hole = unbounded and not all(odd)
+    empty = [t for t in range(k) if t not in occ]
+    beg1 = timed - tail
+    beg2 = {x for x in beg1 if unbounded or 0 not in pres[x][1]}
+    full = {x for x in timed if len(pres[x][1]) == k
+            and (not unbounded or all(pres[x][0]))}
+    suiv = not any(t < u for t in empty for u in occ) and not (
+        hole and (occ or any(odd)))
+    return dict(
+        timed=timed, tail=tail, beg1=beg1, beg2=beg2, full=full, suiv=suiv,
+        past_hole=hole or any(t < now for t in empty),
+        bounded_runs=not (unbounded and all(odd)),
+        hole_before=not suiv, now=now in occ,
+        mcp=not tail and bool(occ), first=not unbounded and 0 in occ)
+
+
+def precedes(p, q, forced):
+    """p present at an instant before all those of q."""
+    tp, tq = any(p[0]) or p[1], any(q[0]) or q[1]
+    if not (tp and tq):
+        return not forced
+    if any(q[0]):
+        return False
+    return any(p[0]) or min(p[1]) < min(q[1])
+
+
+def build():
+    table = Counter()
+    for unbounded, k, now in shapes():
+        for dom in m3.subsets(OBJ):
+            lists = [states(unbounded, k) if x in dom else [((0, 0),
+                     frozenset())] for x in OBJ]
+            for pres in itertools.product(*lists):
+                w = first_features(unbounded, k, now, dom, pres)
+                pairs = [(y, x) for x in dom for y in OBJ if y != x]
+                soft = {p for p in pairs
+                        if precedes(pres[p[0]], pres[p[1]], False)}
+                hard = {p for p in pairs
+                        if precedes(pres[p[0]], pres[p[1]], True)}
+                for cause in m3.subsets(pairs):
+                    fill(table, w, unbounded, dom, cause, cause <= soft,
+                         cause <= hard)
+    return table
+
+
+def fill(table, w, pi, dom, cause, prec, precf):
+    unc = dom - caused(cause)
+    timed, out_of_time = w["timed"], dom - w["timed"]
+    acyc = m3.acyclic(cause)
+    base = dict(
+        PI=pi, Suiv=w["suiv"], Rep=bool(out_of_time) or w["suiv"],
+        Now=w["now"], Us=not w["tail"], HT0=not out_of_time, Prec=prec,
+        Precf=precf, MCp=w["mcp"], Pc=m3.pc(dom, cause), b=acyc,
+        bfin=dom <= linked(cause), Com1=not w["beg1"] & unc,
+        Com2=not w["beg2"] & unc, MCc2=timed <= w["beg2"], First=w["first"],
+        WO=not pi, E1=bool(dom),
+        Cst=not pi or all(any((y, x) in cause and y in dom for y in OBJ)
+                          for x in dom),
+        Iso=dom <= caused(cause) | {y for y, _x in cause})
+    for (inev, nec, pni, pcall, bl4, precf2), n in modal(dom, cause).items():
+        cont = dom - inev
+        every = not dom & inev
+        v = dict(
+            base, Real=not (every and pi) or w["past_hole"],
+            RealB=not every or w["bounded_runs"],
+            Epu=not (every and pi) or w["hole_before"], Ct=cont <= timed,
+            Usc=not w["tail"] & cont, PrecfAll=precf and precf2,
+            Prc=not cont & unc, PcAll=pcall, Pni=pni, bL4=bl4,
+            Debc1=cont <= w["beg1"], Debc2=cont <= w["beg2"],
+            Perm=not (inev & timed) - w["full"], Inev=bool(inev),
+            UncInev=bool(inev & unc), UncInevOut=bool(inev & unc - timed),
+            G=bool(nec), InevOrOut=bool(inev or cont & out_of_time))
+        table[sum(BIT[n] for n, ok in v.items() if ok)] += n
+
+
+L4, L7 = ["Pni", "PcAll", "bL4"], ["Pni", "PcAll"]
+FAR = {"Epu": ["Epu"], "Real": ["Real"], "RealB": ["RealB"],
+       "Us_c with Fin": ["Usc"]}
+ROUTES = {
+    "g1: uncaused inevitable (finite domain, delay granted)": (
+        ["E1", "Prc", "Precf"], "UncInev", ""),
+    "g1: G, Prec_f everywhere, without Pc": (
+        ["E1", "Prc", "PrecfAll", "Pni"], "G", ""),
+    "g2: uncaused inevitable": (["MCp", "Precf", "Prc"], "UncInev", ""),
+    "g2: G": (["MCp", "Precf", "Prc"] + L7, "G", ""),
+    "g5: inevitable": (["Debc2", "First"], "Inev", ""),
+    "g5: G": (["Debc2", "First"] + L4, "G", ""),
+    "g6: inevitable": (["PI", "Real", "Suiv", "Now"], "Inev", ""),
+    "g6: G": (["PI", "Real", "Suiv", "Now"] + L4, "G", ""),
+    "g7: G": (["HT0", "Prec", "MCp", "Prc"] + L7, "G", ""),
+    "g8: inevitable (Fin granted)": (
+        ["PI", "Usc", "Suiv", "Now"], "Inev", ""),
+    "g8: G (Fin granted)": (["PI", "Usc", "Suiv", "Now"] + L4, "G", ""),
+    "g9: inevitable": (["PI", "RealB", "Suiv", "Now"], "Inev", ""),
+    "g9: G": (["PI", "RealB", "Suiv", "Now"] + L4, "G", ""),
+    "g11: G": (["PrecfAll", "MCp", "Prc", "Pni"], "G", ""),
+    "g12: G": (["PrecfAll", "Debc2", "First", "Pni"], "G", ""),
+    "g13: uncaused inevitable": (
+        ["Ct", "Com1", "WO", "E1", "Pc", "b"], "UncInev", ""),
+    "g13: G": (["Ct", "Com1", "WO", "E1", "Pc", "b"] + L7, "G", "Pc"),
+    "g13 with b_fin: G": (
+        ["Ct", "Com1", "WO", "E1", "Pc", "bfin"] + L7, "G", "Pc"),
+    "n9: not G": (["PI", "Us", "Perm", "HT0"], "not G", ""),
+    "n10: not G": (["PI", "Cst"], "not G", ""),
+    "g10 without Ct, Epu: an inevitable or a contingent out of time": (
+        ["PI", "Epu", "Rep"], "InevOrOut", ""),
+    "g10, Epu, no thing present now: G": (
+        ["PI", "Rep", "Ct", "Epu"] + L4, "G", ""),
+    "g10, RealB, E1 for a thing present now: G": (
+        ["PI", "Rep", "Ct", "RealB", "E1"] + L4, "G", ""),
+    "g10, Us_c with Fin, E1 for a thing present now: G": (
+        ["PI", "Rep", "Ct", "Usc", "E1"] + L4, "G", ""),
+}
+for key, form in FAR.items():
+    ROUTES[f"g10, {key}: inevitable"] = (
+        ["PI", "Rep", "Ct", "Now"] + form, "Inev",
+        "Now" if key != "Real" else "")
+    ROUTES[f"g10, {key}: G"] = (
+        ["PI", "Rep", "Ct", "Now"] + form + L4, "G",
+        "Now" if key != "Real" else "")
+MUTANTS = {f"{r} | {p}": (r, p) for r, (ps, _c, skip) in ROUTES.items()
+           for p in ps if p not in skip.split()}
+
+
+def query(table, premises, conclusion):
+    mask = sum(BIT[p] for p in premises)
+    want = BIT[conclusion.removeprefix("not ")]
+    flip = conclusion.startswith("not ")
+    count = bad = 0
+    for bits, n in table.items():
+        if bits & mask == mask:
+            count += n
+            bad += n * (bool(bits & want) == flip)
+    return count, bad
+
+
+def ground(table):
+    """Clause 4 with E1 granted: premises without a counterexample."""
+    for name, (premises, conclusion, _skip) in ROUTES.items():
+        idle = [p for p in premises if p != "E1" and not query(
+            table, [q for q in premises if q != p] + ["E1"], conclusion)[1]]
+        if idle:
+            print(f"E1 granted, {name}: superfluous in the class: {idle}")
+
+
+def main(mutant):
+    table = {int(k): v for k, v in json.load(open(sys.argv[2])).items()}
+    failed = 0
+    print(f"situations pairs: {sum(table.values())}")
+    for name, (premises, conclusion, skip) in ROUTES.items():
+        if mutant and MUTANTS[mutant][0] == name:
+            premises = [p for p in premises if p != MUTANTS[mutant][1]]
+        count, bad = query(table, premises, conclusion)
+        if bad or not count:
+            failed += 1
+            print("failed:", name)
+        print(f"{'FAIL' if bad or not count else 'ok  '} {name}: "
+              f"count={count} bad={bad}")
+        for p in skip.split() if not mutant else ():
+            c, b = query(table, [q for q in premises if q != p], conclusion)
+            print(f"     without {p}: count={c} bad={b}")
+    if not mutant:
+        ground(table)
+    print(f"checks: {len(ROUTES)} ; checks failed: {failed}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, *sys.argv[1:3],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(ROUTES)}")
+    return 1 if status else 0
+
+
+if __name__ == "__main__":
+    option = sys.argv[3:4]
+    if option == ["--build"]:
+        json.dump(build(), open(sys.argv[2], "w"))
+        sys.exit(0)
+    if option == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[4] if option == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+situations pairs: 109489024
+ok   g1: uncaused inevitable (finite domain, delay granted): count=2914536 bad=0
+ok   g1: G, Prec_f everywhere, without Pc: count=121956 bad=0
+ok   g2: uncaused inevitable: count=696744 bad=0
+ok   g2: G: count=42420 bad=0
+ok   g5: inevitable: count=11211852 bad=0
+ok   g5: G: count=201441 bad=0
+ok   g6: inevitable: count=54772452 bad=0
+ok   g6: G: count=1375515 bad=0
+ok   g7: G: count=36714 bad=0
+ok   g8: inevitable (Fin granted): count=34225380 bad=0
+ok   g8: G (Fin granted): count=577179 bad=0
+ok   g9: inevitable: count=54772452 bad=0
+ok   g9: G: count=1375515 bad=0
+ok   g11: G: count=32076 bad=0
+ok   g12: G: count=33183 bad=0
+ok   g13: uncaused inevitable: count=494322 bad=0
+ok   g13: G: count=27816 bad=0
+     without Pc: count=27816 bad=0
+ok   g13 with b_fin: G: count=34908 bad=0
+     without Pc: count=34908 bad=0
+ok   n9: not G: count=15520 bad=0
+ok   n10: not G: count=37282120 bad=0
+ok   g10 without Ct, Epu: an inevitable or a contingent out of time: count=68040480 bad=0
+ok   g10, Epu, no thing present now: G: count=1570884 bad=0
+ok   g10, RealB, E1 for a thing present now: G: count=1570884 bad=0
+ok   g10, Us_c with Fin, E1 for a thing present now: G: count=696708 bad=0
+ok   g10, Epu: inevitable: count=58469700 bad=0
+     without Now: count=65033760 bad=0
+ok   g10, Epu: G: count=1421475 bad=0
+     without Now: count=1570884 bad=0
+ok   g10, Real: inevitable: count=58469700 bad=0
+ok   g10, Real: G: count=1421475 bad=0
+ok   g10, RealB: inevitable: count=58469700 bad=0
+     without Now: count=65034088 bad=328
+ok   g10, RealB: G: count=1421475 bad=0
+     without Now: count=1571122 bad=238
+ok   g10, Us_c with Fin: inevitable: count=37234884 bad=0
+     without Now: count=41604712 bad=328
+ok   g10, Us_c with Fin: G: count=623427 bad=0
+     without Now: count=696946 bad=238
+E1 granted, g2: uncaused inevitable: superfluous in the class: ['MCp']
+E1 granted, g2: G: superfluous in the class: ['MCp']
+E1 granted, g7: G: superfluous in the class: ['MCp']
+E1 granted, g11: G: superfluous in the class: ['MCp']
+E1 granted, g10, Epu: inevitable: superfluous in the class: ['Now']
+E1 granted, g10, Epu: G: superfluous in the class: ['Now']
+E1 granted, g10, RealB: inevitable: superfluous in the class: ['Now']
+E1 granted, g10, RealB: G: superfluous in the class: ['Now']
+E1 granted, g10, Us_c with Fin: inevitable: superfluous in the class: ['Now']
+E1 granted, g10, Us_c with Fin: G: superfluous in the class: ['Now']
+checks: 32 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [g1: uncaused inevitable (finite domain, delay granted) | E1]
+exit=1 target alone [g1: uncaused inevitable (finite domain, delay granted) | Prc]
+exit=1 target alone [g1: uncaused inevitable (finite domain, delay granted) | Precf]
+exit=1 target alone [g1: G, Prec_f everywhere, without Pc | E1]
+exit=1 target alone [g1: G, Prec_f everywhere, without Pc | Prc]
+exit=1 target alone [g1: G, Prec_f everywhere, without Pc | PrecfAll]
+exit=1 target alone [g1: G, Prec_f everywhere, without Pc | Pni]
+exit=1 target alone [g2: uncaused inevitable | MCp]
+exit=1 target alone [g2: uncaused inevitable | Precf]
+exit=1 target alone [g2: uncaused inevitable | Prc]
+exit=1 target alone [g2: G | MCp]
+exit=1 target alone [g2: G | Precf]
+exit=1 target alone [g2: G | Prc]
+exit=1 target alone [g2: G | Pni]
+exit=1 target alone [g2: G | PcAll]
+exit=1 target alone [g5: inevitable | Debc2]
+exit=1 target alone [g5: inevitable | First]
+exit=1 target alone [g5: G | Debc2]
+exit=1 target alone [g5: G | First]
+exit=1 target alone [g5: G | Pni]
+exit=1 target alone [g5: G | PcAll]
+exit=1 target alone [g5: G | bL4]
+exit=1 target alone [g6: inevitable | PI]
+exit=1 target alone [g6: inevitable | Real]
+exit=1 target alone [g6: inevitable | Suiv]
+exit=1 target alone [g6: inevitable | Now]
+exit=1 target alone [g6: G | PI]
+exit=1 target alone [g6: G | Real]
+exit=1 target alone [g6: G | Suiv]
+exit=1 target alone [g6: G | Now]
+exit=1 target alone [g6: G | Pni]
+exit=1 target alone [g6: G | PcAll]
+exit=1 target alone [g6: G | bL4]
+exit=1 target alone [g7: G | HT0]
+exit=1 target alone [g7: G | Prec]
+exit=1 target alone [g7: G | MCp]
+exit=1 target alone [g7: G | Prc]
+exit=1 target alone [g7: G | Pni]
+exit=1 target alone [g7: G | PcAll]
+exit=1 target alone [g8: inevitable (Fin granted) | PI]
+exit=1 target alone [g8: inevitable (Fin granted) | Usc]
+exit=1 target alone [g8: inevitable (Fin granted) | Suiv]
+exit=1 target alone [g8: inevitable (Fin granted) | Now]
+exit=1 target alone [g8: G (Fin granted) | PI]
+exit=1 target alone [g8: G (Fin granted) | Usc]
+exit=1 target alone [g8: G (Fin granted) | Suiv]
+exit=1 target alone [g8: G (Fin granted) | Now]
+exit=1 target alone [g8: G (Fin granted) | Pni]
+exit=1 target alone [g8: G (Fin granted) | PcAll]
+exit=1 target alone [g8: G (Fin granted) | bL4]
+exit=1 target alone [g9: inevitable | PI]
+exit=1 target alone [g9: inevitable | RealB]
+exit=1 target alone [g9: inevitable | Suiv]
+exit=1 target alone [g9: inevitable | Now]
+exit=1 target alone [g9: G | PI]
+exit=1 target alone [g9: G | RealB]
+exit=1 target alone [g9: G | Suiv]
+exit=1 target alone [g9: G | Now]
+exit=1 target alone [g9: G | Pni]
+exit=1 target alone [g9: G | PcAll]
+exit=1 target alone [g9: G | bL4]
+exit=1 target alone [g11: G | PrecfAll]
+exit=1 target alone [g11: G | MCp]
+exit=1 target alone [g11: G | Prc]
+exit=1 target alone [g11: G | Pni]
+exit=1 target alone [g12: G | PrecfAll]
+exit=1 target alone [g12: G | Debc2]
+exit=1 target alone [g12: G | First]
+exit=1 target alone [g12: G | Pni]
+exit=1 target alone [g13: uncaused inevitable | Ct]
+exit=1 target alone [g13: uncaused inevitable | Com1]
+exit=1 target alone [g13: uncaused inevitable | WO]
+exit=1 target alone [g13: uncaused inevitable | E1]
+exit=1 target alone [g13: uncaused inevitable | Pc]
+exit=1 target alone [g13: uncaused inevitable | b]
+exit=1 target alone [g13: G | Ct]
+exit=1 target alone [g13: G | Com1]
+exit=1 target alone [g13: G | WO]
+exit=1 target alone [g13: G | E1]
+exit=1 target alone [g13: G | b]
+exit=1 target alone [g13: G | Pni]
+exit=1 target alone [g13: G | PcAll]
+exit=1 target alone [g13 with b_fin: G | Ct]
+exit=1 target alone [g13 with b_fin: G | Com1]
+exit=1 target alone [g13 with b_fin: G | WO]
+exit=1 target alone [g13 with b_fin: G | E1]
+exit=1 target alone [g13 with b_fin: G | bfin]
+exit=1 target alone [g13 with b_fin: G | Pni]
+exit=1 target alone [g13 with b_fin: G | PcAll]
+exit=1 target alone [n9: not G | PI]
+exit=1 target alone [n9: not G | Us]
+exit=1 target alone [n9: not G | Perm]
+exit=1 target alone [n9: not G | HT0]
+exit=1 target alone [n10: not G | PI]
+exit=1 target alone [n10: not G | Cst]
+exit=1 target alone [g10 without Ct, Epu: an inevitable or a contingent out of time | PI]
+exit=1 target alone [g10 without Ct, Epu: an inevitable or a contingent out of time | Epu]
+exit=1 target alone [g10 without Ct, Epu: an inevitable or a contingent out of time | Rep]
+exit=1 target alone [g10, Epu, no thing present now: G | PI]
+exit=1 target alone [g10, Epu, no thing present now: G | Rep]
+exit=1 target alone [g10, Epu, no thing present now: G | Ct]
+exit=1 target alone [g10, Epu, no thing present now: G | Epu]
+exit=1 target alone [g10, Epu, no thing present now: G | Pni]
+exit=1 target alone [g10, Epu, no thing present now: G | PcAll]
+exit=1 target alone [g10, Epu, no thing present now: G | bL4]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | PI]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | Rep]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | Ct]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | RealB]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | E1]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | Pni]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | PcAll]
+exit=1 target alone [g10, RealB, E1 for a thing present now: G | bL4]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | PI]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | Rep]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | Ct]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | Usc]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | E1]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | Pni]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | PcAll]
+exit=1 target alone [g10, Us_c with Fin, E1 for a thing present now: G | bL4]
+exit=1 target alone [g10, Epu: inevitable | PI]
+exit=1 target alone [g10, Epu: inevitable | Rep]
+exit=1 target alone [g10, Epu: inevitable | Ct]
+exit=1 target alone [g10, Epu: inevitable | Epu]
+exit=1 target alone [g10, Epu: G | PI]
+exit=1 target alone [g10, Epu: G | Rep]
+exit=1 target alone [g10, Epu: G | Ct]
+exit=1 target alone [g10, Epu: G | Epu]
+exit=1 target alone [g10, Epu: G | Pni]
+exit=1 target alone [g10, Epu: G | PcAll]
+exit=1 target alone [g10, Epu: G | bL4]
+exit=1 target alone [g10, Real: inevitable | PI]
+exit=1 target alone [g10, Real: inevitable | Rep]
+exit=1 target alone [g10, Real: inevitable | Ct]
+exit=1 target alone [g10, Real: inevitable | Now]
+exit=1 target alone [g10, Real: inevitable | Real]
+exit=1 target alone [g10, Real: G | PI]
+exit=1 target alone [g10, Real: G | Rep]
+exit=1 target alone [g10, Real: G | Ct]
+exit=1 target alone [g10, Real: G | Now]
+exit=1 target alone [g10, Real: G | Real]
+exit=1 target alone [g10, Real: G | Pni]
+exit=1 target alone [g10, Real: G | PcAll]
+exit=1 target alone [g10, Real: G | bL4]
+exit=1 target alone [g10, RealB: inevitable | PI]
+exit=1 target alone [g10, RealB: inevitable | Rep]
+exit=1 target alone [g10, RealB: inevitable | Ct]
+exit=1 target alone [g10, RealB: inevitable | RealB]
+exit=1 target alone [g10, RealB: G | PI]
+exit=1 target alone [g10, RealB: G | Rep]
+exit=1 target alone [g10, RealB: G | Ct]
+exit=1 target alone [g10, RealB: G | RealB]
+exit=1 target alone [g10, RealB: G | Pni]
+exit=1 target alone [g10, RealB: G | PcAll]
+exit=1 target alone [g10, RealB: G | bL4]
+exit=1 target alone [g10, Us_c with Fin: inevitable | PI]
+exit=1 target alone [g10, Us_c with Fin: inevitable | Rep]
+exit=1 target alone [g10, Us_c with Fin: inevitable | Ct]
+exit=1 target alone [g10, Us_c with Fin: inevitable | Usc]
+exit=1 target alone [g10, Us_c with Fin: G | PI]
+exit=1 target alone [g10, Us_c with Fin: G | Rep]
+exit=1 target alone [g10, Us_c with Fin: G | Ct]
+exit=1 target alone [g10, Us_c with Fin: G | Usc]
+exit=1 target alone [g10, Us_c with Fin: G | Pni]
+exit=1 target alone [g10, Us_c with Fin: G | PcAll]
+exit=1 target alone [g10, Us_c with Fin: G | bL4]
+mutants: 167 ; checks: 32
+```
+
+### `check_m3_witnesses.py` : témoins de T44, écrits et corrigés (vérificateur)
+
+Chaque mutant altère un seul modèle.
+
+```python
+"""Witnesses of T44, T36 (e), T40, T41 and T43, read at two depths.
+
+A model is a list of situations. A situation is built at a depth N: it may
+contain the family c0, c1, ... or w1, w2, ... cut at N, the last member
+being a frontier: nothing universal is asked of it. "left" says that the
+instants go on without bound before the first one kept. A clause must have
+the same value at both depths. Truncation, not proof.
+
+Usage: check_m3_witnesses.py [--mutant NAME | --all-mutants]
+"""
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+
+DEPTHS = (6, 12)
+
+
+class S:
+    def __init__(self, dom, cause=(), inst=(), left=False, front=(), **pres):
+        self.dom, self.cause = set(dom), set(cause)
+        self.inst, self.left, self.front = sorted(inst), left, set(front)
+        self.pres = {x: set(pres.get(x, ())) for x in self.dom}
+        self.timed = {x for x in self.dom if self.pres[x]}
+        self.occ = set().union(*self.pres.values()) if self.dom else set()
+        self.core = self.dom - self.front
+        start = self.inst[0] if self.inst else None
+        self.tail = {x for x in self.timed
+                     if left and start in self.pres[x] and x in self.core}
+
+    def causes(self, x):
+        return {y for y, z in self.cause if z == x}
+
+    def begun(self, i):
+        out = (self.timed & self.core) - self.tail
+        if i == 1 or self.left:
+            return out
+        return {x for x in out if self.inst[0] not in self.pres[x]}
+
+    def reach(self, x):
+        seen, todo = set(), [x]
+        while todo:
+            for y in self.causes(todo.pop()) - seen:
+                seen.add(y)
+                todo.append(y)
+        return seen
+
+
+class M:
+    def __init__(self, *worlds):
+        self.w, self.r = worlds, worlds[0]
+        self.inev = set.intersection(*[s.dom for s in worlds])
+        self.nec = {x for x in self.inev
+                    if not any(s.causes(x) for s in worlds)}
+
+
+def uncaused(s):
+    return {x for x in s.core if not s.causes(x)}
+
+
+def cont(m, s):
+    return s.dom - m.inev
+
+
+def prec(s, forced, delay=False):
+    for y, x in s.cause:
+        p, q = s.pres.get(y, set()), s.pres.get(x, set())
+        if not (p and q):
+            if forced:
+                return False
+        elif not (min(p) < min(q) or y in s.tail and x not in s.tail):
+            return False
+    return True
+
+
+def min_delay(s):
+    gaps = [min(s.pres[x]) - min(s.pres[y]) for y, x in s.cause
+            if s.pres.get(x) and s.pres.get(y)]
+    return min(gaps, default=Fraction(1))
+
+
+def endless(s):
+    return any(x in s.reach(x) or s.reach(x) & s.front
+               for x in s.dom | {y for y, _x in s.cause})
+
+
+def linked(s, x):
+    return any(not s.causes(z) and z not in s.front
+               for z in s.reach(x) | {x})
+
+
+def holes(s):
+    return [t for t in s.inst if t not in s.occ]
+
+
+def suiv(s):
+    return not any(t < u for t in holes(s) for u in s.occ)
+
+
+def every_contingent(m, s):
+    return not s.dom & m.inev
+
+
+def run_bounded(s):
+    return not s.left or s.inst[0] not in s.occ
+
+
+IN_R = set("""E1 PI MCdv MCp MCc1 MCc2 First WO Now Real RealB Epu Suiv Rep
+Us Usc cont Cst""".split())
+LOCAL = {
+    "E1": lambda m, s: bool(s.dom),
+    "PI": lambda m, s: s.left,
+    "MCdv": lambda m, s: not s.left or s.inst[0] not in s.occ,
+    "MCp": lambda m, s: bool(s.occ) and any(
+        min(s.occ) in s.pres[x] for x in s.core) and not (
+        s.left and s.inst[0] in s.occ),
+    "MCc1": lambda m, s: s.timed & s.core <= s.begun(1),
+    "MCc2": lambda m, s: s.timed & s.core <= s.begun(2),
+    "Com1": lambda m, s: not s.begun(1) & uncaused(s),
+    "Com2": lambda m, s: not s.begun(2) & uncaused(s),
+    "Cnt1": lambda m, s: not s.begun(1) & m.inev,
+    "Cnt2": lambda m, s: not s.begun(2) & m.inev,
+    "Deb1": lambda m, s: s.core <= s.begun(1),
+    "Deb2": lambda m, s: s.core <= s.begun(2),
+    "Debc1": lambda m, s: cont(m, s) - s.front <= s.begun(1),
+    "Debc2": lambda m, s: cont(m, s) - s.front <= s.begun(2),
+    "Prc": lambda m, s: not uncaused(s) & cont(m, s),
+    "U0": lambda m, s: not uncaused(s) and all(y in s.dom
+                                               for y, _x in s.cause),
+    "Pc": lambda m, s: all(y in s.dom for y, _x in s.cause),
+    "b": lambda m, s: not endless(s),
+    "bfin": lambda m, s: all(linked(s, x) for x in s.core),
+    "bL4": lambda m, s: all(linked(s, x) for x in s.core & m.inev),
+    "Prec": lambda m, s: prec(s, False),
+    "Precf": lambda m, s: prec(s, True),
+    "Ct": lambda m, s: cont(m, s) <= s.timed,
+    "HT0": lambda m, s: s.dom <= s.timed,
+    "Nht": lambda m, s: not m.nec & s.timed,
+    "H2": lambda m, s: not m.nec & s.dom or all(
+        s.reach(x) & m.nec for x in cont(m, s)),
+    "H2d": lambda m, s: not m.nec & s.dom or all(
+        s.causes(x) & m.nec for x in cont(m, s)),
+    "cont": lambda m, s: bool(cont(m, s)),
+    "First": lambda m, s: bool(s.inst) and not s.left
+    and s.inst[0] in s.occ,
+    "WO": lambda m, s: not s.left,
+    "Now": lambda m, s: bool(s.inst) and s.inst[-1] in s.occ,
+    "Real": lambda m, s: not (every_contingent(m, s) and s.left) or any(
+        t < s.inst[-1] for t in holes(s)),
+    "RealB": lambda m, s: not every_contingent(m, s) or run_bounded(s),
+    "Epu": lambda m, s: not (every_contingent(m, s) and s.left) or
+    not suiv(s),
+    "Suiv": lambda m, s: suiv(s),
+    "Rep": lambda m, s: s.dom - s.timed or suiv(s),
+    "Fin": lambda m, s: not s.front,
+    "Us": lambda m, s: not s.tail,
+    "Usc": lambda m, s: not s.tail & cont(m, s),
+    "Perm": lambda m, s: all(s.pres[x] == set(s.inst)
+                             for x in m.inev & s.timed),
+    "Iso": lambda m, s: s.core <= {x for p in s.cause for x in p},
+    "Cst": lambda m, s: not s.left or all(s.causes(x) & s.dom
+                                          for x in s.core),
+}
+
+
+def pni(m):
+    somewhere = set().union(*[s.dom for s in m.w])
+    return all(len({(y, x) in s.cause for s in m.w}) == 1
+               for x in m.inev for y in somewhere)
+
+
+def value(build, clause, everywhere):
+    seen = set()
+    for n in DEPTHS:
+        m = build(n)
+        if clause == "Pni":
+            seen.add(pni(m))
+        elif clause == "G":
+            seen.add(bool(m.nec))
+        elif clause == "PcAll":
+            seen.add(all(bool(LOCAL["Pc"](m, s)) for s in m.w))
+        elif clause == "bL4":
+            seen.add(all(LOCAL["bL4"](m, s) for s in m.w))
+        elif clause == "Preceps":
+            a, b = (min_delay(build(k).r) for k in DEPTHS)
+            seen.add(prec(m.r, True) and a == b)
+        else:
+            sites = m.w if everywhere and clause not in IN_R else m.w[:1]
+            seen.add(all(bool(LOCAL[clause](m, s)) for s in sites))
+    if len(seen) != 1:
+        raise ValueError(f"{clause}: not the same at both depths")
+    return seen.pop()
+
+
+Z = Fraction(0)
+O = Fraction(1)
+
+
+def neg(n):
+    return [Fraction(-i) for i in range(n + 1)]
+
+
+def tau(kind, n):
+    return {"t1": ([Z], False, [Z]), "t2": (neg(n), True, neg(n)),
+            "t3": ([Z, O], False, [O]), "t2_0": (neg(n), True, [Z]),
+            "t2_none": (neg(n), True, []), "none": ([Z], False, [])}[kind]
+
+
+def one(kind, necessary, extra=()):
+    def build(n):
+        inst, left, at = tau(kind, n)
+        s = S({"a", *extra}, (), inst, left, a=at)
+        return M(s) if necessary else M(s, S(()))
+    return build
+
+
+m1 = lambda kind: one(kind, True)
+m2 = lambda kind: one(kind, False)
+
+
+def family(where, extra=(), left=False, instants=None, second=()):
+    """c0..cn, c(i+1) cause of ci; where(i) is the instant of ci."""
+    def build(n):
+        names = [f"c{i}" for i in range(n + 1)]
+        at = {c: [where(i)] for i, c in enumerate(names)}
+        inst = {t for p in at.values() for t in p} | set(instants or ())
+        return M(S({*names, *extra},
+                   {(f"c{i + 1}", f"c{i}") for i in range(n)},
+                   inst, left, {names[-1]}, **at), S(set(second)))
+    return build
+
+
+T36a = family(lambda i: Z)
+T36b = family(lambda i: Fraction(1, i + 1), instants=[Z])
+T36e = family(lambda i: Fraction(-i), left=True)
+T36e_g = family(lambda i: Fraction(-i), {"g"}, True, second={"g"})
+
+
+def T40(n):
+    names = [f"w{i}" for i in range(1, n + 1)]
+    cause = {("w1", "a")} | {(f"w{i + 1}", f"w{i}") for i in range(1, n)}
+    return M(S({"a", *names}, cause, [Z], False, {names[-1]}, a=[Z]), S(()))
+
+
+def pair(necessary, w=None, c=None, inst=(Z, O), left=False, cause=True,
+         single=False):
+    """r = {w, c}, w cause of c; second situation {w} or empty, or none."""
+    def build(n):
+        full = neg(n)
+        ins = full if left else list(inst)
+        at = {"w": full if w == "all" else w or [], "c": c or []}
+        r = S({"w", "c"}, {("w", "c")} if cause else (), ins, left, **at)
+        return M(r) if single else M(r, S({"w"} if necessary else set()))
+    return build
+
+
+T37b, T37c = pair(True, c=[O]), pair(False, c=[O])
+CAUSE_ALL = pair(True, "all", [Z], left=True)
+CAUSE_0 = pair(True, [Z], [O])
+CAUSE_0B = pair(True, [Z], [O], (Fraction(-1), Z, O))
+OUTSIDE = lambda t, ins: (lambda n: M(
+    S({"x"}, {("o", "x")}, ins, False, x=[t]), S(())))
+NOPNI_OLD = lambda kind: (lambda n: M(
+    S({"z"}, (), tau(kind, n)[0], tau(kind, n)[1], z=tau(kind, n)[2]),
+    S({"z", "y"}, {("y", "z")}, [Z, O], False, y=[Z], z=[O])))
+
+
+def NOPNI_NEW(kind):
+    """{z, u} twice; z cause of u in r, u cause of z in the second."""
+    def build(n):
+        def sit(y, x):
+            if kind == "t2":
+                at = {y: neg(n), x: neg(n)}
+                return S({y, x}, {(y, x)}, neg(n), True, **at)
+            at = {y: [Z] if kind == "t1" else [], x: [O]}
+            return S({y, x}, {(y, x)}, [Z, O], False, **at)
+        return M(sit("z", "u"), sit("u", "z"))
+    return build
+
+
+NOPC = lambda kind: (lambda n: M(
+    S({"z"}, (), tau(kind, n)[0], tau(kind, n)[1], z=tau(kind, n)[2]),
+    S({"z"}, {("o", "z")})))
+NOBL4 = lambda kind: (lambda n: M(*[S(
+    {"z", "y"}, {("y", "z"), ("z", "y")}, tau(kind, n)[0], tau(kind, n)[1],
+    y=tau(kind, n)[2], z=tau(kind, n)[2])] * 2))
+OUT_T2 = one("t2_none", False)
+EMPTY_T2 = lambda n: M(S((), (), neg(n), True))
+L4, L7 = ["Pni", "PcAll", "bL4"], ["Pni", "PcAll"]
+G3 = lambda i: [f"Com{i}", f"Debc{i}", "E1", "Pc", "bfin"] + L7
+G4 = lambda i: ["Ct", f"MCc{i}", f"Com{i}", "E1", "Pc", "bfin"] + L7
+G13 = ["Ct", "Com1", "WO", "E1", "Pc", "bfin"] + L7
+FAR = {"Epu": ["Epu"], "Real": ["Real"], "RealB": ["RealB"],
+       "Usc": ["Usc", "Fin"]}
+
+ROUTES = {
+    "g1": (["E1", "Prc", "Preceps", "MCdv"] + L7, "G", m1("t1"), {
+        "Prc": m2("t1"), "Preceps": T36b, "MCdv": T36e,
+        "Pni": NOPNI_OLD("t1"), "PcAll": NOPC("t1")}),
+    "g2": (["MCp", "Precf", "Prc"] + L7, "G", m1("t1"), {
+        "MCp": T36e, "Precf": T40, "Prc": m2("t1"),
+        "Pni": NOPNI_OLD("t1"), "PcAll": NOPC("t1")}),
+    "g5": (["Debc2", "First"] + L4, "G", m1("t1"), {
+        "Debc2": m2("t1"), "First": m2("t3"), "Pni": NOPNI_OLD("t1"),
+        "PcAll": NOPC("t1"), "bL4": NOBL4("t1")}),
+    "g6": (["PI", "Real", "Suiv", "Now"] + L4, "G", m1("t2"), {
+        "PI": m2("t1"), "Real": m2("t2"), "Suiv": m2("t2_0"),
+        "Now": OUT_T2, "Pni": NOPNI_OLD("t2"), "PcAll": NOPC("t2"),
+        "bL4": NOBL4("t2")}),
+    "g7": (["HT0", "Prec", "MCp", "Prc"] + L7, "G", m1("t1"), {
+        "HT0": T40, "Prec": T36a, "MCp": T36e, "Prc": m2("t1"),
+        "PcAll": OUTSIDE(Z, [Z]), "Pni": NOPNI_OLD("t1")}),
+    "g8": (["PI", "Usc", "Fin", "Suiv", "Now"] + L4, "G", m1("t2"), {
+        "PI": m2("t1"), "Usc": m2("t2"), "Fin": T36e, "Suiv": m2("t2_0"),
+        "Now": OUT_T2, "Pni": NOPNI_OLD("t2"), "PcAll": NOPC("t2"),
+        "bL4": NOBL4("t2")}),
+    "g9": (["PI", "RealB", "Suiv", "Now"] + L4, "G", m1("t2"), {
+        "PI": m2("t1"), "RealB": m2("t2"), "Suiv": m2("t2_0"),
+        "Now": OUT_T2, "Pni": NOPNI_OLD("t2"), "PcAll": NOPC("t2"),
+        "bL4": NOBL4("t2")}),
+    "g11": (["PrecfAll", "MCp", "Prc", "Pni"], "G", m1("t1"), {
+        "MCp": T36e, "PrecfAll": T40, "Prc": m2("t1"),
+        "Pni": NOPNI_OLD("t1")}),
+    "g12": (["PrecfAll", "Debc2", "First", "Pni"], "G", m1("t1"), {
+        "Debc2": m2("t1"), "First": m2("t3"), "PrecfAll": NOPC("t1"),
+        "Pni": NOPNI_OLD("t1")}),
+    "g13": (G13, "G", T37b, {
+        "Ct": T37c, "Com1": m2("t1"), "WO": m2("t2"), "bfin": T36a,
+        "PcAll+Pc": OUTSIDE(O, [Z, O]), "Pni": NOPNI_OLD("none"),
+        "PcAll": NOPC("none")}),
+    "n8, i=2": (["Iso", "Precf", "MCc2", "Com2"], "not G", T36e, {
+        "Iso": T36e_g, "Precf": T37b, "MCc2": CAUSE_ALL,
+        "Com2": CAUSE_0B}),
+    "n8, i=1": (["Iso", "Precf", "MCc1", "Com1"], "not G", T36e, {
+        "Iso": T36e_g, "Precf": T37b, "MCc1": CAUSE_ALL, "Com1": CAUSE_0}),
+    "n9": (["PI", "Us", "Perm", "HT0"], "not G", T36e, {
+        "PI": m1("t1"), "Us": m1("t2"), "Perm": m1("t2_0"),
+        "HT0": m1("t2_none")}),
+    "n10": (["PI", "Cst"], "not G", T36e, {
+        "PI": m1("t1"), "Cst": m1("t2")}),
+    "n1, i=1": (["Deb1", "Com1"], "not G", T36e, {
+        "Deb1": m1("t2"), "Com1": m1("t3")}),
+    "n1, i=2": (["Deb2", "Com2"], "not G", T36e, {
+        "Deb2": m1("t2"), "Com2": m1("t3")}),
+    "n4": (["Precf", "Nht", "H2", "cont"], "not G", m2("t1"), {
+        "Precf": T37b, "Nht": CAUSE_0, "H2": pair(True, cause=False),
+        "cont": m1("t2_none")}),
+    "n5": (["MCp", "Precf", "Cnt1", "H2"], "not G", m2("t1"), {
+        "MCp": CAUSE_ALL, "Precf": T37b, "Cnt1": m1("t1"),
+        "H2": pair(True, c=[Z], cause=False)}),
+    "n7": (["HT0", "Com1", "WO"], "not G", T36a, {
+        "HT0": T37b, "Com1": m1("t1"), "WO": m1("t2")}),
+}
+for i in (1, 2):
+    ROUTES[f"g3, i={i}"] = (G3(i), "G", T37b, {
+        f"Com{i}": m2("t1" if i == 1 else "t3"), f"Debc{i}": m2("t2"),
+        "bfin": T36e, "PcAll+Pc": OUTSIDE(O, [Z, O]),
+        "Pni": NOPNI_OLD("none"), "PcAll": NOPC("none")})
+    ROUTES[f"g4, i={i}"] = (G4(i), "G", T37b, {
+        "Ct": T37c, f"MCc{i}": m2("t2"),
+        f"Com{i}": m2("t1" if i == 1 else "t3"), "bfin": T36e,
+        "PcAll+Pc": OUTSIDE(O, [Z, O]), "Pni": NOPNI_OLD("none"),
+        "PcAll": NOPC("none")})
+    ROUTES[f"n2, i={i}"] = ([f"Deb{i}", f"Cnt{i}"], "not G", m2("t3"), {
+        f"Deb{i}": m1("t2"), f"Cnt{i}": m1("t3")})
+    for third, cp in ((f"Com{i}", T36e), (f"Cnt{i}", m2("t3"))):
+        ROUTES[f"n3, {third}"] = (
+            ["Precf", f"MCc{i}", "H2", "cont", third], "not G", cp, {
+                "Precf": T37b, f"MCc{i}": CAUSE_ALL, "H2": T36e_g,
+                "cont": m1("t2_none"),
+                third: CAUSE_0 if i == 1 else CAUSE_0B})
+        ROUTES[f"n6, {third}"] = (["HT0", f"MCc{i}", third], "not G", cp, {
+            "HT0": T37b, f"MCc{i}": m1("t2"), third: m1("t3")})
+for key, form in FAR.items():
+    extra = {"Fin": T36e} if key == "Usc" else {}
+    ROUTES[f"g10, {key}"] = (["PI", "Rep", "Ct", "Now"] + form + L4, "G",
+                             m1("t2"), {
+        "PI": m2("t1"), "Rep": m2("t2_0"),
+        "Ct": one("t2_0", False, {"h"}), form[0]: m2("t2"), **extra,
+        "Pni": NOPNI_OLD("t2"), "PcAll": NOPC("t2"), "bL4": NOBL4("t2")})
+
+
+ROUTES["n8, i=2, corrected"] = (ROUTES["n8, i=2"][0], "not G", T36e, {
+    "Precf": pair(True, c=[O], single=True),
+    "MCc2": pair(True, "all", [Z], left=True, single=True),
+    "Com2": pair(True, [Z], [O], (Fraction(-1), Z, O), single=True)})
+ROUTES["n8, i=1, corrected"] = (ROUTES["n8, i=1"][0], "not G", T36e, {
+    "Precf": pair(True, c=[O], single=True),
+    "MCc1": pair(True, "all", [Z], left=True, single=True),
+    "Com1": pair(True, [Z], [O], single=True)})
+
+
+def late(n):
+    """a contingent, present until -5, absent since; now is 0."""
+    return M(S({"a"}, (), neg(n), True, a=[t for t in neg(n) if t < -4]),
+             S(()))
+
+
+ROUTES["g10, Real"][3]["Now"] = late
+ROUTES["g3, i=2, corrected end"] = (G3(2), "G", T37b,
+                                    {"Pni": NOPNI_NEW("none")})
+ROUTES["g3, i=1, corrected end"] = (G3(1), "G", T37b,
+                                    {"Pni": NOPNI_NEW("none")})
+for i in (1, 2):
+    ROUTES[f"g4, i={i}, corrected end"] = (G4(i), "G", T37b,
+                                           {"Pni": NOPNI_NEW("none")})
+for name, kind in (("g1", "t1"), ("g2", "t1"), ("g5", "t1"), ("g7", "t1"),
+                   ("g11", "t1"), ("g12", "t1"), ("g13", "none"),
+                   ("g6", "t2"), ("g8", "t2"), ("g9", "t2"),
+                   ("g10, Epu", "t2"), ("g10, Real", "t2"),
+                   ("g10, RealB", "t2"), ("g10, Usc", "t2")):
+    ps, goal, cp, _ = ROUTES[name]
+    ROUTES[f"{name}, corrected end"] = (ps, goal, cp,
+                                        {"Pni": NOPNI_NEW(kind)})
+
+
+def clause(build, name, everywhere):
+    if name == "PrecfAll":
+        return value(build, "Precf", True)
+    return value(build, name, everywhere)
+
+
+def goal_of(build, goal):
+    return value(build, "G", False) == (goal == "G")
+
+
+def verdict(premises, goal, build, dropped, everywhere):
+    """Faults of a witness: a premise kept but false, one dropped but true."""
+    gone = dropped.split("+") if dropped else []
+    faults = [p for p in premises if p not in gone
+              and not clause(build, p, everywhere)]
+    if dropped:
+        if goal_of(build, goal):
+            faults.append("conclusion holds")
+        if all(clause(build, p, everywhere) for p in gone):
+            faults.append("dropped premise holds")
+    elif not goal_of(build, goal):
+        faults.append("conclusion fails")
+    return faults
+
+
+ITEMS = {}
+for route, (premises, goal, cp, witnesses) in ROUTES.items():
+    if "corrected" not in route:
+        ITEMS[f"{route}: compatible"] = (premises, goal, cp, None)
+    for p, w in witnesses.items():
+        ITEMS[f"{route}: without {p}"] = (premises, goal, w, p)
+
+
+def main(mutant):
+    failed = count = 0
+    strict = []
+    for name, (premises, goal, build, dropped) in ITEMS.items():
+        if name == mutant:
+            build = ROUTES[name.split(":")[0]][2] if dropped else (
+                m2("t1") if goal == "G" else m1("t1"))
+        faults = verdict(premises, goal, build, dropped,
+                         "corrected" in name)
+        if goal == "G" and not all(build(n).r.dom for n in DEPTHS):
+            faults.append("E1")
+        count += len(premises) + 1
+        if faults:
+            failed += 1
+            print("failed:", name)
+            print("   ", faults)
+        elif not mutant:
+            wide = verdict(premises, goal, build, dropped, True)
+            if wide:
+                strict.append((name, wide))
+    if not mutant:
+        for route in ("g6", "g8", "g9"):
+            premises, goal, _cp, _w = ROUTES[route]
+            print(f"{route}, r empty, without Now:", verdict(
+                premises + ["E1"], goal, EMPTY_T2, "Now", False))
+        print("holds in r, not with the premises read in every situation:")
+        for name, wide in strict:
+            print("   ", name, wide)
+    print(f"witnesses: {len(ITEMS)} ; clauses: {count} ; failed: {failed}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, "--mutant",
+                            name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, ITEMS):
+            alone = code == 1 and failed == [name] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    print(f"mutants: {len(ITEMS)}")
+    return 1 if status else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[1:2] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[2] if sys.argv[1:2] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+g6, r empty, without Now: ['E1']
+g8, r empty, without Now: ['E1']
+g9, r empty, without Now: ['E1']
+holds in r, not with the premises read in every situation:
+    g1: without Pni ['Prc']
+    g2: without Pni ['Prc']
+    g2: without PcAll ['Precf']
+    g5: without Pni ['Debc2']
+    g7: without Pni ['Prc']
+    g11: without Pni ['Prc']
+    g12: without Pni ['Debc2']
+    g13: without Pni ['Com1']
+    g13: without PcAll ['Pc']
+    n8, i=2: without Precf ['Iso']
+    n8, i=2: without MCc2 ['Iso']
+    n8, i=2: without Com2 ['Iso']
+    n8, i=1: without Precf ['Iso']
+    n8, i=1: without MCc1 ['Iso']
+    n8, i=1: without Com1 ['Iso']
+    g3, i=1: without Pni ['Com1']
+    g3, i=1: without PcAll ['Pc']
+    g4, i=1: without Pni ['Com1']
+    g4, i=1: without PcAll ['Pc']
+    g3, i=2: without Pni ['Debc2']
+    g3, i=2: without PcAll ['Pc']
+    g4, i=2: without PcAll ['Pc']
+witnesses: 240 ; clauses: 1630 ; failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [g1: compatible]
+exit=1 target alone [g1: without Prc]
+exit=1 target alone [g1: without Preceps]
+exit=1 target alone [g1: without MCdv]
+exit=1 target alone [g1: without Pni]
+exit=1 target alone [g1: without PcAll]
+exit=1 target alone [g2: compatible]
+exit=1 target alone [g2: without MCp]
+exit=1 target alone [g2: without Precf]
+exit=1 target alone [g2: without Prc]
+exit=1 target alone [g2: without Pni]
+exit=1 target alone [g2: without PcAll]
+exit=1 target alone [g5: compatible]
+exit=1 target alone [g5: without Debc2]
+exit=1 target alone [g5: without First]
+exit=1 target alone [g5: without Pni]
+exit=1 target alone [g5: without PcAll]
+exit=1 target alone [g5: without bL4]
+exit=1 target alone [g6: compatible]
+exit=1 target alone [g6: without PI]
+exit=1 target alone [g6: without Real]
+exit=1 target alone [g6: without Suiv]
+exit=1 target alone [g6: without Now]
+exit=1 target alone [g6: without Pni]
+exit=1 target alone [g6: without PcAll]
+exit=1 target alone [g6: without bL4]
+exit=1 target alone [g7: compatible]
+exit=1 target alone [g7: without HT0]
+exit=1 target alone [g7: without Prec]
+exit=1 target alone [g7: without MCp]
+exit=1 target alone [g7: without Prc]
+exit=1 target alone [g7: without PcAll]
+exit=1 target alone [g7: without Pni]
+exit=1 target alone [g8: compatible]
+exit=1 target alone [g8: without PI]
+exit=1 target alone [g8: without Usc]
+exit=1 target alone [g8: without Fin]
+exit=1 target alone [g8: without Suiv]
+exit=1 target alone [g8: without Now]
+exit=1 target alone [g8: without Pni]
+exit=1 target alone [g8: without PcAll]
+exit=1 target alone [g8: without bL4]
+exit=1 target alone [g9: compatible]
+exit=1 target alone [g9: without PI]
+exit=1 target alone [g9: without RealB]
+exit=1 target alone [g9: without Suiv]
+exit=1 target alone [g9: without Now]
+exit=1 target alone [g9: without Pni]
+exit=1 target alone [g9: without PcAll]
+exit=1 target alone [g9: without bL4]
+exit=1 target alone [g11: compatible]
+exit=1 target alone [g11: without MCp]
+exit=1 target alone [g11: without PrecfAll]
+exit=1 target alone [g11: without Prc]
+exit=1 target alone [g11: without Pni]
+exit=1 target alone [g12: compatible]
+exit=1 target alone [g12: without Debc2]
+exit=1 target alone [g12: without First]
+exit=1 target alone [g12: without PrecfAll]
+exit=1 target alone [g12: without Pni]
+exit=1 target alone [g13: compatible]
+exit=1 target alone [g13: without Ct]
+exit=1 target alone [g13: without Com1]
+exit=1 target alone [g13: without WO]
+exit=1 target alone [g13: without bfin]
+exit=1 target alone [g13: without PcAll+Pc]
+exit=1 target alone [g13: without Pni]
+exit=1 target alone [g13: without PcAll]
+exit=1 target alone [n8, i=2: compatible]
+exit=1 target alone [n8, i=2: without Iso]
+exit=1 target alone [n8, i=2: without Precf]
+exit=1 target alone [n8, i=2: without MCc2]
+exit=1 target alone [n8, i=2: without Com2]
+exit=1 target alone [n8, i=1: compatible]
+exit=1 target alone [n8, i=1: without Iso]
+exit=1 target alone [n8, i=1: without Precf]
+exit=1 target alone [n8, i=1: without MCc1]
+exit=1 target alone [n8, i=1: without Com1]
+exit=1 target alone [n9: compatible]
+exit=1 target alone [n9: without PI]
+exit=1 target alone [n9: without Us]
+exit=1 target alone [n9: without Perm]
+exit=1 target alone [n9: without HT0]
+exit=1 target alone [n10: compatible]
+exit=1 target alone [n10: without PI]
+exit=1 target alone [n10: without Cst]
+exit=1 target alone [n1, i=1: compatible]
+exit=1 target alone [n1, i=1: without Deb1]
+exit=1 target alone [n1, i=1: without Com1]
+exit=1 target alone [n1, i=2: compatible]
+exit=1 target alone [n1, i=2: without Deb2]
+exit=1 target alone [n1, i=2: without Com2]
+exit=1 target alone [n4: compatible]
+exit=1 target alone [n4: without Precf]
+exit=1 target alone [n4: without Nht]
+exit=1 target alone [n4: without H2]
+exit=1 target alone [n4: without cont]
+exit=1 target alone [n5: compatible]
+exit=1 target alone [n5: without MCp]
+exit=1 target alone [n5: without Precf]
+exit=1 target alone [n5: without Cnt1]
+exit=1 target alone [n5: without H2]
+exit=1 target alone [n7: compatible]
+exit=1 target alone [n7: without HT0]
+exit=1 target alone [n7: without Com1]
+exit=1 target alone [n7: without WO]
+exit=1 target alone [g3, i=1: compatible]
+exit=1 target alone [g3, i=1: without Com1]
+exit=1 target alone [g3, i=1: without Debc1]
+exit=1 target alone [g3, i=1: without bfin]
+exit=1 target alone [g3, i=1: without PcAll+Pc]
+exit=1 target alone [g3, i=1: without Pni]
+exit=1 target alone [g3, i=1: without PcAll]
+exit=1 target alone [g4, i=1: compatible]
+exit=1 target alone [g4, i=1: without Ct]
+exit=1 target alone [g4, i=1: without MCc1]
+exit=1 target alone [g4, i=1: without Com1]
+exit=1 target alone [g4, i=1: without bfin]
+exit=1 target alone [g4, i=1: without PcAll+Pc]
+exit=1 target alone [g4, i=1: without Pni]
+exit=1 target alone [g4, i=1: without PcAll]
+exit=1 target alone [n2, i=1: compatible]
+exit=1 target alone [n2, i=1: without Deb1]
+exit=1 target alone [n2, i=1: without Cnt1]
+exit=1 target alone [n3, Com1: compatible]
+exit=1 target alone [n3, Com1: without Precf]
+exit=1 target alone [n3, Com1: without MCc1]
+exit=1 target alone [n3, Com1: without H2]
+exit=1 target alone [n3, Com1: without cont]
+exit=1 target alone [n3, Com1: without Com1]
+exit=1 target alone [n6, Com1: compatible]
+exit=1 target alone [n6, Com1: without HT0]
+exit=1 target alone [n6, Com1: without MCc1]
+exit=1 target alone [n6, Com1: without Com1]
+exit=1 target alone [n3, Cnt1: compatible]
+exit=1 target alone [n3, Cnt1: without Precf]
+exit=1 target alone [n3, Cnt1: without MCc1]
+exit=1 target alone [n3, Cnt1: without H2]
+exit=1 target alone [n3, Cnt1: without cont]
+exit=1 target alone [n3, Cnt1: without Cnt1]
+exit=1 target alone [n6, Cnt1: compatible]
+exit=1 target alone [n6, Cnt1: without HT0]
+exit=1 target alone [n6, Cnt1: without MCc1]
+exit=1 target alone [n6, Cnt1: without Cnt1]
+exit=1 target alone [g3, i=2: compatible]
+exit=1 target alone [g3, i=2: without Com2]
+exit=1 target alone [g3, i=2: without Debc2]
+exit=1 target alone [g3, i=2: without bfin]
+exit=1 target alone [g3, i=2: without PcAll+Pc]
+exit=1 target alone [g3, i=2: without Pni]
+exit=1 target alone [g3, i=2: without PcAll]
+exit=1 target alone [g4, i=2: compatible]
+exit=1 target alone [g4, i=2: without Ct]
+exit=1 target alone [g4, i=2: without MCc2]
+exit=1 target alone [g4, i=2: without Com2]
+exit=1 target alone [g4, i=2: without bfin]
+exit=1 target alone [g4, i=2: without PcAll+Pc]
+exit=1 target alone [g4, i=2: without Pni]
+exit=1 target alone [g4, i=2: without PcAll]
+exit=1 target alone [n2, i=2: compatible]
+exit=1 target alone [n2, i=2: without Deb2]
+exit=1 target alone [n2, i=2: without Cnt2]
+exit=1 target alone [n3, Com2: compatible]
+exit=1 target alone [n3, Com2: without Precf]
+exit=1 target alone [n3, Com2: without MCc2]
+exit=1 target alone [n3, Com2: without H2]
+exit=1 target alone [n3, Com2: without cont]
+exit=1 target alone [n3, Com2: without Com2]
+exit=1 target alone [n6, Com2: compatible]
+exit=1 target alone [n6, Com2: without HT0]
+exit=1 target alone [n6, Com2: without MCc2]
+exit=1 target alone [n6, Com2: without Com2]
+exit=1 target alone [n3, Cnt2: compatible]
+exit=1 target alone [n3, Cnt2: without Precf]
+exit=1 target alone [n3, Cnt2: without MCc2]
+exit=1 target alone [n3, Cnt2: without H2]
+exit=1 target alone [n3, Cnt2: without cont]
+exit=1 target alone [n3, Cnt2: without Cnt2]
+exit=1 target alone [n6, Cnt2: compatible]
+exit=1 target alone [n6, Cnt2: without HT0]
+exit=1 target alone [n6, Cnt2: without MCc2]
+exit=1 target alone [n6, Cnt2: without Cnt2]
+exit=1 target alone [g10, Epu: compatible]
+exit=1 target alone [g10, Epu: without PI]
+exit=1 target alone [g10, Epu: without Rep]
+exit=1 target alone [g10, Epu: without Ct]
+exit=1 target alone [g10, Epu: without Epu]
+exit=1 target alone [g10, Epu: without Pni]
+exit=1 target alone [g10, Epu: without PcAll]
+exit=1 target alone [g10, Epu: without bL4]
+exit=1 target alone [g10, Real: compatible]
+exit=1 target alone [g10, Real: without PI]
+exit=1 target alone [g10, Real: without Rep]
+exit=1 target alone [g10, Real: without Ct]
+exit=1 target alone [g10, Real: without Real]
+exit=1 target alone [g10, Real: without Pni]
+exit=1 target alone [g10, Real: without PcAll]
+exit=1 target alone [g10, Real: without bL4]
+exit=1 target alone [g10, Real: without Now]
+exit=1 target alone [g10, RealB: compatible]
+exit=1 target alone [g10, RealB: without PI]
+exit=1 target alone [g10, RealB: without Rep]
+exit=1 target alone [g10, RealB: without Ct]
+exit=1 target alone [g10, RealB: without RealB]
+exit=1 target alone [g10, RealB: without Pni]
+exit=1 target alone [g10, RealB: without PcAll]
+exit=1 target alone [g10, RealB: without bL4]
+exit=1 target alone [g10, Usc: compatible]
+exit=1 target alone [g10, Usc: without PI]
+exit=1 target alone [g10, Usc: without Rep]
+exit=1 target alone [g10, Usc: without Ct]
+exit=1 target alone [g10, Usc: without Usc]
+exit=1 target alone [g10, Usc: without Fin]
+exit=1 target alone [g10, Usc: without Pni]
+exit=1 target alone [g10, Usc: without PcAll]
+exit=1 target alone [g10, Usc: without bL4]
+exit=1 target alone [n8, i=2, corrected: without Precf]
+exit=1 target alone [n8, i=2, corrected: without MCc2]
+exit=1 target alone [n8, i=2, corrected: without Com2]
+exit=1 target alone [n8, i=1, corrected: without Precf]
+exit=1 target alone [n8, i=1, corrected: without MCc1]
+exit=1 target alone [n8, i=1, corrected: without Com1]
+exit=1 target alone [g3, i=2, corrected end: without Pni]
+exit=1 target alone [g3, i=1, corrected end: without Pni]
+exit=1 target alone [g4, i=1, corrected end: without Pni]
+exit=1 target alone [g4, i=2, corrected end: without Pni]
+exit=1 target alone [g1, corrected end: without Pni]
+exit=1 target alone [g2, corrected end: without Pni]
+exit=1 target alone [g5, corrected end: without Pni]
+exit=1 target alone [g7, corrected end: without Pni]
+exit=1 target alone [g11, corrected end: without Pni]
+exit=1 target alone [g12, corrected end: without Pni]
+exit=1 target alone [g13, corrected end: without Pni]
+exit=1 target alone [g6, corrected end: without Pni]
+exit=1 target alone [g8, corrected end: without Pni]
+exit=1 target alone [g9, corrected end: without Pni]
+exit=1 target alone [g10, Epu, corrected end: without Pni]
+exit=1 target alone [g10, Real, corrected end: without Pni]
+exit=1 target alone [g10, RealB, corrected end: without Pni]
+exit=1 target alone [g10, Usc, corrected end: without Pni]
+mutants: 240
+```
+
+### `check_m3_other.py` : T35 à T37, T42, T43, n8, n11, donnée de durée, D21 (b) (vérificateur)
+
+Un contrôle par énoncé modifié, hors routes.
+
+```python
+"""Recheck of T35 to T37, T42 (d), T43, n8, n11, duration datum, D21 (b).
+
+Usage: check_m3_other.py check_m3.py [--mutant NAME | --all-mutants]
+"""
+import importlib.util
+import itertools
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+
+spec = importlib.util.spec_from_file_location("check_m3", sys.argv[1])
+m3 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m3)
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, *mutants):
+    def add(f):
+        CHECKS[name] = f
+        for key in mutants:
+            MUTANTS[f"{name} | {key}"] = (name, key)
+        return f
+    return add
+
+
+def scan(models, premises, concl, mut):
+    kept = [p for k, p in premises.items() if k != mut]
+    count = bad = 0
+    first = None
+    for m in models:
+        if all(p(m) for p in kept):
+            count += 1
+            if not concl(m):
+                bad += 1
+                first = first or m
+    return count, bad, first
+
+
+@lru_cache(None)
+def reach(cause):
+    out = set(cause)
+    while True:
+        more = {(a, d) for a, b in out for c, d in out if b == c} - out
+        if not more:
+            return frozenset(out)
+        out |= more
+
+
+def uncaused(w):
+    return {x for x in w.dom if not m3.causes(w, x)}
+
+
+def b_fin(objects, dom, cause):
+    ends = set(objects) - {x for _y, x in cause}
+    return all(x in ends or any((z, x) in reach(cause) for z in ends)
+               for x in dom)
+
+
+def b_ens(objects, cause):
+    return all(any(not any((y, x) in cause for y in d) for x in d)
+               for d in m3.subsets(objects) if d)
+
+
+def worlds():
+    return m3.dated_worlds(3, 3)
+
+
+for I in (1, 2):
+    COM = {"com": lambda w, i=I: m3.com(w, i),
+           "mc": lambda w, i=I: m3.timed(w) <= m3.begun(w, i)}
+    PCB = {"pc": lambda w: m3.pc(w.dom, w.cause),
+           "b": lambda w: m3.acyclic(w.cause)}
+    DROP = ["com", "pc", "b"] + (["mc"] if I == 2 else [])
+
+    @check(f"T37d part 2, sense {I}, without E1", *DROP, "timed")
+    def t37d2(mut, premises={**COM, **PCB}):
+        count = bad = 0
+        first = None
+        for w in worlds():
+            if not all(p(w) for k, p in premises.items() if k != mut):
+                continue
+            good = uncaused(w) - m3.timed(w)
+            for x in (w.dom if mut == "timed" else m3.timed(w)):
+                count += 1
+                if not any((z, x) in reach(w.cause) for z in good):
+                    bad += 1
+                    first = first or (w, x)
+        return count, bad, first
+
+    @check(f"T42d, sense {I}: b_fin and b false",
+           *[k for k in DROP if k != "b"], "ht0", "e1")
+    def t42d(mut, premises={**COM, "pc": PCB["pc"],
+                            "ht0": lambda w: w.dom <= m3.timed(w),
+                            "e1": lambda w: w.dom}):
+        return scan(worlds(), premises, lambda w: not b_fin(
+            range(3), w.dom, w.cause) and not m3.acyclic(w.cause), mut)
+
+    @check(f"n8, sense {I}, read at g: g has a cause",
+           "iso", "precf", "com", *(["mc"] if I == 2 else []))
+    def n8(mut, i=I):
+        count = bad = 0
+        first = None
+        for w in worlds():
+            if mut != "precf" and not m3.prec(w, True):
+                continue
+            for g in w.dom:
+                caused = bool(m3.causes(w, g))
+                if mut != "iso" and not caused and not any(
+                        y == g for y, _x in w.cause):
+                    continue
+                if mut != "mc" and w.pres[g] and g not in m3.begun(w, i):
+                    continue
+                if mut != "com" and g in m3.begun(w, i) and not caused:
+                    continue
+                count += 1
+                if not caused:
+                    bad += 1
+                    first = first or (w, g)
+        return count, bad, first
+
+
+@check("n8: Iso and Prec_f give HT0", "iso", "precf")
+def iso_ht0(mut):
+    return scan(worlds(), {
+        "iso": lambda w: w.dom <= {x for p in w.cause for x in p},
+        "precf": lambda w: m3.prec(w, True)},
+        lambda w: w.dom <= m3.timed(w), mut)
+
+
+def longest(cause, x0):
+    best = 0
+    todo = [(x0, 0)]
+    while todo:
+        x, n = todo.pop()
+        best = max(best, n)
+        todo += [(y, n + 1) for y, z in cause if z == x]
+    return best
+
+
+@check("T36c: length of a sequence through x1 at u1, delay 1", "half")
+def t36c(mut):
+    count = bad = 0
+    first = None
+    for w in worlds():
+        if not w.cause or not m3.prec(w, True):
+            continue
+        for x1, x0 in w.cause:
+            for u1 in w.pres[x1]:
+                low = min(t for p in w.pres for t in p)
+                count += 1
+                bound = 1 + (u1 - low if mut is None else (u1 - low) // 2)
+                if 1 + longest(w.cause, x1) > bound:
+                    bad += 1
+                    first = first or (w, x1, u1)
+    return count, bad, first
+
+
+@check("T36c: Prec_f in a finite time gives (b), no cycle", "precf")
+def t36c_b(mut):
+    return scan([w for w in worlds() if w.cause],
+                {"precf": lambda w: m3.prec(w, True)},
+                lambda w: m3.acyclic(w.cause), mut)
+
+
+@check("T36e: E1, U0 and Prec_f have no model with a finite domain",
+       "e1", "u0", "precf")
+def t36e(mut):
+    premises = {"e1": lambda w: w.dom, "u0": lambda w: not uncaused(w)
+                and m3.pc(w.dom, w.cause),
+                "precf": lambda w: m3.prec(w, True)}
+    found = scan(worlds(), premises, lambda w: False, mut)[1]
+    return len(worlds()), found, None
+
+
+@check("T43a: b_ens gives b and b_fin", "ens")
+def t43a(mut):
+    return scan(m3.static_worlds(4),
+                {"ens": lambda s: b_ens(range(4), s[1])},
+                lambda s: m3.acyclic(s[1]) and b_fin(range(4), *s), mut)
+
+
+@check("T43b, finite domain: b gives b_ens and b_fin", "b")
+def t43b(mut):
+    return scan(m3.static_worlds(4), {"b": lambda s: m3.acyclic(s[1])},
+                lambda s: b_ens(range(4), s[1]) and b_fin(range(4), *s), mut)
+
+
+@check("T43b: b_fin does not give b", "no_g")
+def t43b_not(mut):
+    c = frozenset({(1, 0), (0, 1)} | ({(2, 0)} if mut is None else set()))
+    dom = frozenset({0, 1, 2})
+    return 1, int(not b_fin(range(3), dom, c) or m3.acyclic(c)), None
+
+
+@check("T43c: b_fin, Pc, E1 give a thing without a cause that exists",
+       "bfin", "pc", "e1")
+def t43c(mut):
+    return scan(m3.static_worlds(4), {
+        "bfin": lambda s: b_fin(range(4), *s), "pc": lambda s: m3.pc(*s),
+        "e1": lambda s: s[0]},
+        lambda s: any(all(z != x for _y, z in s[1]) for x in s[0]), mut)
+
+
+@check("T43d: one cause added to every effect gives b_fin, named facts kept",
+       "not_added", "added_to_all")
+def t43d(mut):
+    count = bad = 0
+    first = None
+    for dom, cause in m3.static_worlds(3):
+        for exists in (False, True):
+            effects = {x for _y, x in cause}
+            goal = dom if mut == "added_to_all" else effects
+            new = cause | (frozenset() if mut == "not_added" else
+                           frozenset((3, x) for x in goal))
+            dom2 = dom | ({3} if exists else frozenset())
+            kept = {p for p in new if 3 not in p} == set(cause) and {
+                x for _y, x in new} == effects
+            fe = all(x in dom2 for _y, x in new)
+            count += 1
+            if not (kept and fe and b_fin(range(4), dom2, new)):
+                bad += 1
+                first = first or (dom, cause)
+    return count, bad, first
+
+
+@check("n11: instants taken as situations, Deb_2: no inevitable",
+       "deb", "instants")
+def n11(mut):
+    count = bad = 0
+    first = None
+    sets = lambda k: m3.subsets(range(k))
+    for k in (1, 2, 3):
+        for pres in itertools.product([None] + sets(k), repeat=3):
+            here = {x for x in range(3) if pres[x] is not None}
+            begun = {x for x in here if pres[x] and 0 not in pres[x]}
+            if mut != "deb" and not here <= begun:
+                continue
+            sits = [{x for x in here if not pres[x] or t in pres[x]}
+                    for t in range(k)]
+            if mut == "instants":
+                sits = [here]
+            count += 1
+            if set.intersection(*sits):
+                bad += 1
+                first = first or (k, pres)
+    return count, bad, first
+
+
+def datum(clause):
+    """a at 0, e at now and perhaps later; Real_B with B, all contingent."""
+    count = bad = 0
+    first = None
+    size = 7
+    for now in range(1, size):
+        for others in m3.subsets(range(1, size)):
+            for more in m3.subsets(range(now + 1, size)):
+                e = more | {now}
+                occ = others | e | {0}
+                for b in range(1, size):
+                    runs = all(any(t not in occ for t in range(lo, hi + 1))
+                               for lo in range(now + 1)
+                               for hi in range(lo, now + 1) if hi - lo > b)
+                    hole = [t for t in range(size) if t not in occ]
+                    suiv = not any(t < u for t in hole for u in occ)
+                    at_q = [u for u in e if u > b and clause(u, now, more)]
+                    if at_q:
+                        count += 1
+                        if runs and suiv:
+                            bad += 1
+                            first = first or (now, sorted(occ), sorted(e), b)
+    return count, bad, first
+
+
+@check("Dur_q(a, e), q > B, that instant of e being now: not all contingent",
+       "as_written")
+def dur_now(mut):
+    return datum(lambda u, now, more: mut or u == now)
+
+
+@check("Dur_q(a, e), q > B, e at no instant after now: not all contingent",
+       "as_written")
+def dur_last(mut):
+    return datum(lambda u, now, more: mut or not more)
+
+
+GRID = 8
+
+
+@lru_cache(None)
+def chain_models(size, letter, single):
+    """c(1)..c(size), b on a grid of 0..GRID-1, at most two instants each."""
+    spots = [p for p in m3.subsets(range(GRID)) if 1 <= len(p) <= 2
+             and not (single and len(p) == 2)]
+    dur = lambda p, q: any(u - t == 1 for t in p for u in q)
+    link = (lambda p, q: dur(q, p)) if letter else dur
+    chains = [(p,) for p in spots]
+    for _ in range(size - 1):
+        chains = [c + (q,) for c in chains for q in spots if link(c[-1], q)]
+    return [(c, t) for c in chains for t in range(GRID)
+            if all(max(p) < t for p in c)]
+
+
+@check("T35, second example: b is later than c1 by more than N - 1",
+       "not_single", "letter")
+def t35_far(mut):
+    count = bad = 0
+    first = None
+    for size in range(2, 7):
+        found = chain_models(size, mut == "letter", mut != "not_single") if (
+            size < 5 or mut != "not_single") else []
+        for c, t in found:
+            count += 1
+            if t - min(c[0]) <= size - 1:
+                bad += 1
+                first = first or (c, t)
+    return count, bad, first
+
+
+@check("T35, second example: every finite part has a model", "b_early")
+def t35_part(mut):
+    bad = 0
+    for size in range(1, 30):
+        at = {n: n for n in range(1, size + 1)}
+        b = size + (0 if mut else 1)
+        bad += not (all(at[n + 1] - at[n] == 1 for n in range(1, size))
+                    and all(t < b for t in at.values()))
+    return 29, bad, None
+
+
+@check("D21 b1: an instant that exists, at no instant: not HT0, not Deb_i",
+       "b2")
+def d21b1(mut):
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(2, 3):
+        if not w.k:
+            continue
+        w2 = extended(w, bool(mut))
+        count += 1
+        if w2.dom <= m3.timed(w2) or w2.dom <= m3.begun(w2, 1):
+            bad += 1
+            first = first or w
+    return count, bad, first
+
+
+def extended(w, itself):
+    pres = w.pres + tuple(frozenset({t}) if itself else frozenset()
+                          for t in range(w.k))
+    return m3.World(w.n + w.k, w.dom | frozenset(range(w.n, w.n + w.k)),
+                    w.cause, w.k, pres)
+
+
+@check("D21 b2: MC_v false, MC_p with MC_t, Com_1 asks each instant a cause",
+       "b1")
+def d21b2(mut):
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(2, 3):
+        if not w.k:
+            continue
+        w2 = extended(w, not mut)
+        t = m3.theses(w2)
+        count += 1
+        if t["MC_v"] or t["MC_p"] != t["MC_t"] or not set(
+                range(w.n, w.n + w.k)) <= m3.begun(w2, 1):
+            bad += 1
+            first = first or w
+    return count, bad, first
+
+
+def main(mutant):
+    failed = 0
+    for name, f in CHECKS.items():
+        option = MUTANTS[mutant][1] if mutant and MUTANTS[
+            mutant][0] == name else None
+        count, bad, first = f(option)
+        if bad or not count:
+            failed += 1
+            print("failed:", name)
+            print("    first:", first)
+        print(f"{'FAIL' if bad or not count else 'ok  '} {name}: "
+              f"count={count} bad={bad}")
+    print(f"checks: {len(CHECKS)} ; checks failed: {failed}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = set(CHECKS) - {t for t, _o in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[2:3] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   T37d part 2, sense 1, without E1: count=2265 bad=0
+ok   T42d, sense 1: b_fin and b false: count=10194 bad=0
+ok   n8, sense 1, read at g: g has a cause: count=1464 bad=0
+ok   T37d part 2, sense 2, without E1: count=480 bad=0
+ok   T42d, sense 2: b_fin and b false: count=786 bad=0
+ok   n8, sense 2, read at g: g has a cause: count=1464 bad=0
+ok   n8: Iso and Prec_f give HT0: count=532 bad=0
+ok   T36c: length of a sequence through x1 at u1, delay 1: count=3264 bad=0
+ok   T36c: Prec_f in a finite time gives (b), no cycle: count=1248 bad=0
+ok   T36e: E1, U0 and Prec_f have no model with a finite domain: count=41704 bad=0
+ok   T43a: b_ens gives b and b_fin: count=1664 bad=0
+ok   T43b, finite domain: b gives b_ens and b_fin: count=1664 bad=0
+ok   T43b: b_fin does not give b: count=1 bad=0
+ok   T43c: b_fin, Pc, E1 give a thing without a cause that exists: count=1691 bad=0
+ok   T43d: one cause added to every effect gives b_fin, named facts kept: count=250 bad=0
+ok   n11: instants taken as situations, Deb_2: no inevitable: count=73 bad=0
+ok   Dur_q(a, e), q > B, that instant of e being now: not all contingent: count=3648 bad=0
+ok   Dur_q(a, e), q > B, e at no instant after now: not all contingent: count=960 bad=0
+ok   T35, second example: b is later than c1 by more than N - 1: count=55 bad=0
+ok   T35, second example: every finite part has a model: count=29 bad=0
+ok   D21 b1: an instant that exists, at no instant: not HT0, not Deb_i: count=395 bad=0
+ok   D21 b2: MC_v false, MC_p with MC_t, Com_1 asks each instant a cause: count=395 bad=0
+checks: 22 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [T37d part 2, sense 1, without E1 | com]
+exit=1 target alone [T37d part 2, sense 1, without E1 | pc]
+exit=1 target alone [T37d part 2, sense 1, without E1 | b]
+exit=1 target alone [T37d part 2, sense 1, without E1 | timed]
+exit=1 target alone [T42d, sense 1: b_fin and b false | com]
+exit=1 target alone [T42d, sense 1: b_fin and b false | pc]
+exit=1 target alone [T42d, sense 1: b_fin and b false | ht0]
+exit=1 target alone [T42d, sense 1: b_fin and b false | e1]
+exit=1 target alone [n8, sense 1, read at g: g has a cause | iso]
+exit=1 target alone [n8, sense 1, read at g: g has a cause | precf]
+exit=1 target alone [n8, sense 1, read at g: g has a cause | com]
+exit=1 target alone [T37d part 2, sense 2, without E1 | com]
+exit=1 target alone [T37d part 2, sense 2, without E1 | pc]
+exit=1 target alone [T37d part 2, sense 2, without E1 | b]
+exit=1 target alone [T37d part 2, sense 2, without E1 | mc]
+exit=1 target alone [T37d part 2, sense 2, without E1 | timed]
+exit=1 target alone [T42d, sense 2: b_fin and b false | com]
+exit=1 target alone [T42d, sense 2: b_fin and b false | pc]
+exit=1 target alone [T42d, sense 2: b_fin and b false | mc]
+exit=1 target alone [T42d, sense 2: b_fin and b false | ht0]
+exit=1 target alone [T42d, sense 2: b_fin and b false | e1]
+exit=1 target alone [n8, sense 2, read at g: g has a cause | iso]
+exit=1 target alone [n8, sense 2, read at g: g has a cause | precf]
+exit=1 target alone [n8, sense 2, read at g: g has a cause | com]
+exit=1 target alone [n8, sense 2, read at g: g has a cause | mc]
+exit=1 target alone [n8: Iso and Prec_f give HT0 | iso]
+exit=1 target alone [n8: Iso and Prec_f give HT0 | precf]
+exit=1 target alone [T36c: length of a sequence through x1 at u1, delay 1 | half]
+exit=1 target alone [T36c: Prec_f in a finite time gives (b), no cycle | precf]
+exit=1 target alone [T36e: E1, U0 and Prec_f have no model with a finite domain | e1]
+exit=1 target alone [T36e: E1, U0 and Prec_f have no model with a finite domain | u0]
+exit=1 target alone [T36e: E1, U0 and Prec_f have no model with a finite domain | precf]
+exit=1 target alone [T43a: b_ens gives b and b_fin | ens]
+exit=1 target alone [T43b, finite domain: b gives b_ens and b_fin | b]
+exit=1 target alone [T43b: b_fin does not give b | no_g]
+exit=1 target alone [T43c: b_fin, Pc, E1 give a thing without a cause that exists | bfin]
+exit=1 target alone [T43c: b_fin, Pc, E1 give a thing without a cause that exists | pc]
+exit=1 target alone [T43c: b_fin, Pc, E1 give a thing without a cause that exists | e1]
+exit=1 target alone [T43d: one cause added to every effect gives b_fin, named facts kept | not_added]
+exit=1 target alone [T43d: one cause added to every effect gives b_fin, named facts kept | added_to_all]
+exit=1 target alone [n11: instants taken as situations, Deb_2: no inevitable | deb]
+exit=1 target alone [n11: instants taken as situations, Deb_2: no inevitable | instants]
+exit=1 target alone [Dur_q(a, e), q > B, that instant of e being now: not all contingent | as_written]
+exit=1 target alone [Dur_q(a, e), q > B, e at no instant after now: not all contingent | as_written]
+exit=1 target alone [T35, second example: b is later than c1 by more than N - 1 | not_single]
+exit=1 target alone [T35, second example: b is later than c1 by more than N - 1 | letter]
+exit=1 target alone [T35, second example: every finite part has a model | b_early]
+exit=1 target alone [D21 b1: an instant that exists, at no instant: not HT0, not Deb_i | b2]
+exit=1 target alone [D21 b2: MC_v false, MC_p with MC_t, Com_1 asks each instant a cause | b1]
+mutants: 49 ; checks: 22 ; checks without a mutant: []
+```
