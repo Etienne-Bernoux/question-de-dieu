@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Cette page aide à lire les symboles et les identifiants de l'examen : pour chacun, une lecture en mots courants, son statut quand il en a un, et un lien vers l'endroit où il est énoncé. C'est un index de lecture, non une source : chaque énoncé vit à l'endroit lié, qui seul fait foi ; une lecture courte n'en donne jamais les clauses. Les statuts sont repris du [registre](socle/registre.md). Point d'entrée : [sommaire](sommaire.md).
 
-Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T12 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, et la série L1 à L7 ; `Q` est un énoncé quelconque et la série des décisions Q1 à Q14 ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. Le contexte tranche.
+Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T12 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, et la série L1 à L7 ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. Le contexte tranche.
 
 ## Symboles
 
@@ -56,6 +56,10 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`c`, `d`, `e`, `g`](modules/m0/hypotheses.md) | noms de choses dans les exemples et les contre-modèles ; `g` y est souvent un être nécessaire, `c` un contingent |
 | [`v`, `w`, `w1`, `w2`, `o′`, `c1`, `c2`, `cn`](modules/m1/resultats.md) | objets ajoutés dans les constructions de T17, T18 et T21 |
 | [`Ω`](modules/m1/resultats.md) | un ensemble d'énoncés atomiques, `E(t)` compris, ou de négations d'énoncés atomiques, sans universel : la forme de ce que donnent des observations admises |
+| [`𝔐`, `𝔐′`](modules/m2/resultats.md) | des modèles : le modèle de départ et celui qu'une construction en tire (employés aussi en M1) |
+| [`α`, `β`, `γ`, `δ`, `ε`, `φ`, `η`, `ρ`](modules/m2/resultats.md) | les constructions de modèles de T22 à T24 ; `φ′` remplace `φ` sous Acyc |
+| [`g`, `h`, `v`, `w`, `p`, `q`, `y′`, `d1`, `g0`](modules/m2/resultats.md) | objets ajoutés ou choisis dans les constructions et les témoins de M2 ; `d1, d2, …` et `g0, g1, …` : les suites des témoins sans cycle ([définitions de M2](modules/m2/definitions.md)) |
+| [`sv`, `s1+`, `s2+`, `s*`](modules/m2/resultats.md) | situations des constructions : vide, ajoutées, ou donnée par (c′_tot) |
 | [`x0`, `y1`, `z0`, `zn`, `zi+1`](modules/m0/resultats.md) | termes numérotés d'une suite de dépendance (L4, L7, (b_L4)) |
 | [`u1` à `un`](modules/m0/resultats.md) | les noms intermédiaires d'une chaîne d'identités (T11) |
 | [`s*`, `s_n`](modules/m0/hypotheses.md) | des situations des contre-modèles de (c′) et de L6 |
@@ -126,7 +130,9 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Asymétrie du comment par une cause](socle/cadre/4-definitions.md) | une base qui emploie une loi tirée de l'observation ne donne le comment d'un fait que par des faits sur la chose ou sur ce qui la cause ; l'exemple du mât et de l'ombre | définition |
 | [Possibilité existentielle](population/population.md) | la possibilité qu'une chose existe ; terme des profils de la population | |
 | [Prémisse modale admise](population/population.md) | un axiome nouveau qui pose une possibilité, admis avec son paragraphe de refus ; terme des profils | |
-| [Par intermédiaires](modules/m0/bilan.md) | définition proposée pour M2 : être cause de l'existence d'une chose à travers une suite finie de causes ; non admise | |
+| [Par intermédiaires](socle/cadre/4-definitions.md) | être cause de l'existence d'une chose à travers une suite finie d'au moins deux causes, dans une même situation ; provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md) | définition |
+| [« Varie »](modules/m2/index.md) | un énoncé varie s'il est vrai dans une situation possible et faux dans une autre ; stipulation de vocabulaire, provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md) | définition |
+| [« Exiger »](modules/m2/index.md) | entraîner avec le socle, E1 et des observations admises ; stipulation de vocabulaire, provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md) | définition |
 | [« L'univers physique » pour le monde](socle/cadre/4-definitions.md) | sens écarté de D7 : il présuppose connues ses limites | contesté |
 | [« Ne dépendre de rien dans la seule situation considérée »](socle/cadre/4-definitions.md) | lecture locale de D2, écartée : P1 n'en découlerait plus (modèle B) | contesté |
 | [« Cause du monde » dans D1](socle/cadre/4-definitions.md) | clause écartée de D1 : Dieu serait cause de lui-même ; thèse correspondante : H2 | contesté |
@@ -172,7 +178,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | Identifiant | Lecture | Statut |
 |---|---|---|
 | [E1](socle/cadre/5-constat-existence.md) | quelque chose existe ; établi avec observation | démontré |
-| [Correction](socle/cadre/1-notation.md) | ce qui se démontre du socle sans le complément d'« observation », AO ni Ac est vrai dans tout modèle du socle ; d'où : un contre-modèle prouve qu'une démonstration est impossible ; étendue en M1 aux énoncés sur un modèle entier et aux situations possibles | démontré |
+| [Correction](socle/cadre/1-notation.md) | ce qui se démontre du socle sans le complément d'« observation », AO ni Ac est vrai dans tout modèle du socle ; d'où : un contre-modèle prouve qu'une démonstration est impossible ; étendue en M1 aux énoncés sur un modèle entier et aux situations possibles ; M2 l'emploie pour T22, T23, T24 et T30 | démontré |
 | [T0](modules/m0/resultats.md) | la double négation ne se dérive pas des règles seules ; elle vaut sous B et S | démontré |
 | [T1](modules/m0/resultats.md) | une définition qui contient l'existence ne prouve pas que la chose définie existe | démontré |
 | [T2](modules/m0/resultats.md) | « quelque chose existe » n'est pas une vérité logique | démontré |
@@ -212,6 +218,17 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T19](modules/m1/resultats.md) | sous « aucune retenue », E1 rend Pr, Pc et (b) incompatibles ensemble, deux d'entre elles restant compatibles | démontré |
 | [T20](modules/m1/resultats.md) | mêmes hypothèses, issues différentes selon la valeur du paramètre ; voir le résultat | démontré |
 | [T21](modules/m1/resultats.md) | le comment d'une loi ne vient que de lois tirées de l'observation | démontré |
+| [L8](modules/m2/resultats.md) | lemme de conservation : ajouter des objets ou des situations sans toucher aux objets nommés garde vrais `Ω` et « quelque chose existe » | démontré |
+| [T22](modules/m2/resultats.md) | aucune observation ne tranche G ni la prémisse de possibilité ; sans `□` ni `◇`, aucune loi compatible avec les observations ne donne G | démontré |
+| [T23](modules/m2/resultats.md) | les autres hypothèses examinées en M2, sauf Pc, ne se tranchent par aucune observation | démontré |
+| [T24](modules/m2/resultats.md) | Pc se réfute par deux observations et ne s'établit par aucune | démontré |
+| [T25](modules/m2/resultats.md) | Pr se décompose en Pr_c et Pr_i ; la part qui sert ¬G est Pr_i | démontré |
+| [L9](modules/m2/resultats.md) | sous Pc, Pn_i et sa variante sur tous les objets coïncident | démontré |
+| [T26](modules/m2/resultats.md) | sous Pc et Pn_i, G équivaut à la négation de Pr_i ; (d) : sous H2, (b) et E1 de plus, à Pr_c | démontré ; (c) et (d) sous hypothèses, avec observation |
+| [T27](modules/m2/resultats.md) | une route de E1 vers un être nécessaire par (b_s), sans Pc | démontré sous hypothèses ; établi avec observation (E1) |
+| [T28](modules/m2/resultats.md) | les trois portées de (c′) : seule la plus large donne, avec ¬Sv, un inévitable | démontré |
+| [T29](modules/m2/resultats.md) | H2 et la raison du contingent : qui tient G et H2 tient Pr_c | démontré |
+| [T30](modules/m2/resultats.md) | la cause d'un contingent ne l'est pas là où il manque | démontré ; (c2) sous Loi_n |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -223,17 +240,19 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 
 | Identifiant | Lecture | Statut |
 |---|---|---|
-| [Pn](modules/m0/hypotheses.md) | que x dépende ou non de y ne varie pas d'une situation où x existe à une autre : cela tient à sa nature | hypothèse, signalée (sert G) ; candidate comme axiome pour M2 |
-| [Pn_i](modules/m0/hypotheses.md) | un être inévitable qui dépend d'un être dans une situation possible en dépend dans toutes ; « un être » parcourt tout ce qui existe dans au moins une situation possible, pas seulement la situation considérée | hypothèse, signalée (sert G) |
+| [Pn](modules/m0/hypotheses.md) | que x dépende ou non de y ne varie pas d'une situation où x existe à une autre : cela tient à sa nature | hypothèse, signalée (sert G) ; candidature d'axiome non retenue (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) |
+| [Pn_i](modules/m0/hypotheses.md) | un être inévitable qui dépend d'un être dans une situation possible en dépend dans toutes ; « un être » parcourt tout ce qui existe dans au moins une situation possible, pas seulement la situation considérée | hypothèse, signalée (sert G) ; examinée en M2 (T23, L9, T26) |
 | [Pn_i, variante sur tous les objets](modules/m0/resultats.md) | forme plus forte de Pn_i, qui dispense de Pc à l'étape 5 de L4 | |
-| [Pc](modules/m0/hypotheses.md) | une cause ou une raison existe là où elle est cause ou raison | hypothèse, signalée (sert G) |
+| [Pc](modules/m0/hypotheses.md) | une cause ou une raison existe là où elle est cause ou raison | hypothèse, signalée (sert G) ; réfutable par deux observations, jamais établie (T24) ; reste une hypothèse |
 | [Pc comme axiome](modules/m0/hypotheses.md) | supposition non admise : si Pc entrait au socle, toute cause dépendrait de son effet ; Pc reste une hypothèse ; voir le paragraphe | aucun (supposition) ; Pc : hypothèse, signalée (sert G) |
 | [Pc_r](population/ph-naturaliste.md) | la part « cause » de Pc, dans la seule situation réelle ; retirée par le naturaliste | |
 | [(b)](modules/m0/hypotheses.md) | dans chaque situation, toute suite de choses dont chacune dépend de la suivante, qu'on ne peut plus prolonger, s'arrête sur une chose qui ne dépend de rien dans cette situation : aucune régression infinie, les cycles étant exclus par Acyc (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) ; les termes sont des objets, sans condition d'existence (lecture consignée en M1) | hypothèse, signalée (sert G) |
 | [(b_∃)](modules/m1/resultats.md) | variante de (b) où les termes existent dans au moins une situation possible | hypothèse, signalée (sert G) |
 | [(b_s)](modules/m1/resultats.md) | variante de (b) où les termes existent dans la situation considérée | hypothèse, signalée (sert G) |
-| [(b_L4)](modules/m0/hypotheses.md) | forme plus faible de (b), pour les seuls inévitables ; seule employée par L4 | hypothèse, signalée (sert G) |
-| [(c′)](modules/m0/hypotheses.md) | les êtres contingents se combinent librement ; portée à définir | hypothèse, signalée (sert G) ; portée à définir |
+| [(b_L4)](modules/m0/hypotheses.md) | forme plus faible de (b), pour les seuls inévitables ; seule employée par L4 | hypothèse, signalée (sert G) ; aucune observation ne la tranche (T23) |
+| [(c′)](modules/m2/hypotheses.md) | les êtres contingents se combinent librement, lue (c′_fin) : sur les ensembles finis ; provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md) | hypothèse ; ne sert ni G ni ¬G de façon démontrée sous cette lecture ; négation : coût métaphysique, un seul classement avec (c′_tot), (c′_fin) et (c′_s) |
+| [(c′_fin)](modules/m2/hypotheses.md) | pour tout ensemble fini de contingents, une situation possible où aucun n'existe ; lecture retenue de (c′) | hypothèse ; ne sert ni G ni ¬G de façon démontrée |
+| [(c′_s)](modules/m2/hypotheses.md) | pour toute situation, une situation possible où n'existe aucun de ses contingents ; variante | hypothèse ; ne sert ni G ni ¬G de façon démontrée |
 | [(c′_tot)](modules/m0/hypotheses.md) | une situation possible ne contient aucun contingent | hypothèse, signalée (sert G), jointe à ¬Sv |
 | [¬Sv](modules/m0/hypotheses.md) | négation de Sv : aucune situation possible n'est vide ; au registre, jointe à (c′_tot) ; personne ne la pose | hypothèse, signalée (sert G), jointe à (c′_tot) |
 | [Nec](modules/m0/hypotheses.md) | tout ce qui existe dans une situation possible existe dans toutes | hypothèse, signalée (sert G) ; n'entraîne pas G |
@@ -242,14 +261,19 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`◇¬G`](modules/m0/hypotheses.md) | Dieu peut ne pas exister | hypothèse, même rang que `◇G` ; équivaut à ¬G (T3d) |
 | [¬P1](modules/m0/bilan.md) | négation de P1 ; revient à `◇G ∧ ◇¬G`, que P1 exclut | |
 | [Sv](modules/m0/hypotheses.md) | une situation possible est vide : rien n'y existe | hypothèse, signalée (sert ¬G, T10) |
-| [Cont](modules/m0/hypotheses.md) | rien n'est inévitable : toute chose manque dans au moins une situation | hypothèse, signalée (sert ¬G) ; plus faible que Sv |
+| [Cont](modules/m0/hypotheses.md) | rien n'est inévitable : toute chose manque dans au moins une situation | hypothèse, signalée (sert ¬G) ; plus faible que Sv ; entraîne Pr_i (T25) |
 | [Pr](modules/m0/hypotheses.md) | dans toute situation, toute chose qui y existe y a une raison d'exister ; sous « aucune retenue », valeur fixée en M1 : toute chose qui existe a une cause | hypothèse, signalée (sert ¬G : elle l'entraîne) |
 | [Pr_c](modules/m0/hypotheses.md) | dans toute situation, tout contingent qui y existe y a une raison d'exister ; sous « aucune retenue » : tout contingent qui existe a une cause | hypothèse, signalée (sert G : L7) |
+| [Pr_i](modules/m2/hypotheses.md) | dans toute situation, tout inévitable qui y existe y a une raison d'exister ; sous « aucune retenue » : une cause | hypothèse, signalée (sert ¬G : T25) |
+| [U0](modules/m2/hypotheses.md) | dans une situation, toute chose qui y existe y a une cause qui y existe | hypothèse, signalée (sert ¬G : T22) |
 | [Nb](modules/m0/hypotheses.md) | un nombre n'est pas un être : aucun nombre n'existe, dans aucune situation possible | hypothèse, indépendante du socle ; ne sert ni G ni ¬G |
 | [H1](socle/registre.md) | la validité de la logique et des mathématiques dépend d'un être | hypothèse |
 | [H1′](modules/m0/hypotheses.md) | miroir de H1 : tout être nécessaire l'est aussi au sens logique | hypothèse, signalée (sert ¬G) |
-| [H2](socle/registre.md) | si Dieu existe, il est cause ou raison du contingent | hypothèse |
-| [H2, lecture directe ou par une suite](modules/m0/bilan.md) | deux lectures de H2 : cause immédiate de chaque contingent, ou au bout d'une chaîne de causes ; voir « Transmis » | |
+| [H2](socle/registre.md) | si Dieu existe, il est cause ou raison du contingent | hypothèse, examinée en M2 (T29, T30) ; aucune lecture fixée (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) |
+| [H2, lecture directe ou par une suite](modules/m2/hypotheses.md) | deux lectures de H2 : cause immédiate de chaque contingent, ou au bout d'une chaîne de causes | |
+| [H2_d](modules/m2/resultats.md) | tout contingent qui existe a pour cause un être nécessaire, si G | hypothèse, lecture de H2 non fixée |
+| [H2_s](modules/m2/resultats.md) | tout contingent qui existe est relié à un être nécessaire par une suite finie de causes, si G | hypothèse, lecture de H2 non fixée |
+| [H2, lecture universelle de « il »](modules/m2/hypotheses.md) | tout être nécessaire qui existe est relié à chaque contingent ; variante, non suivie | hypothèse ; ne sert ni G ni ¬G de façon démontrée |
 | [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) | hypothèse |
 | [H4](socle/registre.md) | Dieu est bon | hypothèse |
 | [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? question transmise à M4 | |
@@ -287,7 +311,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 |---|---|
 | [M0](modules/m0/index.md) | ce que le socle établit sans observation ; clos |
 | [M1](modules/m1/index.md) | toute chose qui existe a-t-elle une raison d'exister ? |
-| [M2](sommaire.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? |
+| [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? décisions prises en provisoire, recontrôle à faire |
 | [M3](sommaire.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? |
 | [M4](sommaire.md) | le fondement est-il personnel, unique ? |
 | [M5](sommaire.md) | le bien et le mal sont-ils objectifs ? |
