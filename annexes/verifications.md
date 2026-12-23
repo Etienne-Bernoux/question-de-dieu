@@ -5748,3 +5748,1278 @@ exit=1 target alone [T36b: Prec, MC_t, MC_d with a regress on the 1/n | no_zero]
 exit=1 target alone [T36e, T37a: c_n at -n, eps = 1 | bounded] 
 mutants: 20 ; checks: 17 ; checks without a mutant: []
 ```
+
+## M3, contrôle des objections retenues (2026-12-23)
+
+Contrôles du vérificateur sur ce que le synthétiseur a retenu au premier tour de M3 ([synthèse](../modules/m3/debat.md), commit c9a5caa) : corrections C3 à C6, C8, C10, C14, C15, C18, C23, et les quatre points renvoyés. Verdicts : [vérificateur, second tour](../modules/m3/tour2/verificateur.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule.
+
+Les deux scripts chargent ceux de la section « M3, premier tour (2026-12-23) », passés en premier argument et non modifiés. Mêmes règles : `count` est l'effectif de l'antécédent, ou le nombre de clauses d'un témoin ; un contrôle échoue si ce nombre est nul. Chaque mutant retire une prémisse ou altère un modèle, dans un seul contrôle, tourne dans son propre processus, et doit sortir en 1 avec ce contrôle pour seul échec.
+
+| Commande | Code | Résultat | Durée |
+|---|---|---|---|
+| `python3 -I check_m3.py` (repassé) | 0 | 39 contrôles, 0 échec | |
+| `python3 -I check_m3_retained.py check_m3.py` | 0 | 50 contrôles, 0 échec | 10 s |
+| `python3 -I check_m3_retained.py check_m3.py --all-mutants` | 0 | 129 mutants, tous en 1, cible seule | 200 s environ |
+| `python3 -I check_m3_retained_infinite.py check_m3_infinite.py` | 0 | 9 contrôles, 0 échec | 17 s |
+| `python3 -I check_m3_retained_infinite.py check_m3_infinite.py --all-mutants` | 0 | 12 mutants, tous en 1, cible seule | 62 s |
+
+Un défaut du script, trouvé par son propre contrôle : au premier passage, le critère du lemme daté ne reconnaissait pas `¬E` (2 680 désaccords sur 19 683). C'était une faute d'écriture du critère, non du lemme ; corrigée avant les passages ci-dessus.
+
+Bornes. Routes : trois objets, trois instants (41 704 situations datées), et une seconde situation au plus, sans temps, parmi 125. D23 : deux objets, 3 910 couples. `F(a, e)` : deux objets, extension quelconque. Lemme daté : deux noms avec identité, existence, cause et ordre ; trois noms avec l'ordre seul ; deux noms avec durées `1` et `2`, sur dix instants séparés d'un tiers d'unité. AO : deux propriétés, deux instants, chaque enregistrement reproduit ou non.
+
+Encodage. Réal, Suiv, Épu et Rep sont lues avec PI_d accordée, « maintenant » étant le dernier instant. H2_s est lue par la fermeture transitive de la cause. (b_L4) est lue à la lettre, dans toute situation, pour les seuls inévitables qui y ont une cause. « Aucun être nécessaire n'est dans le temps » n'est lue que dans la première situation, ce qui affaiblit la prémisse et renforce le contrôle.
+
+Ce que les contrôles apprennent de plus :
+
+- Com_i, MC_ci et Préc_f, avec une chose dans le temps, n'ont aucun modèle fini : le témoin de C3 par Com_i est infini ;
+- MC_o équivaut, dans un temps non vide, à « MC_d ou MC_v » ;
+- le cas « instant commun imposé » du lemme daté ne se présente que par une identité, par `¬Avec(a, a)` ou par une durée : dans l'ordre pur à trois noms distincts, seul le cycle échoue.
+
+Ce qu'aucun de ces scripts ne contrôle :
+
+- les choix successifs, qu'aucun modèle fini ne met en défaut ;
+- une implication dont MC_t, MC_d ou MC_c1 est prémisse, par le fini : elles y sont vraies d'office ; PI_d y est fausse ;
+- la partie modale des témoins infinis de C3 et de C4 ; T36 (c) à (e) avec MC_o ;
+- le lemme daté pour un nombre quelconque de noms et de durées, et son cinquième cas (Acyc) ;
+- la lecture des clauses d'AO et de D18, que l'encodage suppose.
+
+### `check_m3_retained.py` : routes, bases, AO et lemme daté (vérificateur)
+
+```python
+"""Bounded checks of the objections retained by the synthesizer of M3.
+
+Built on check_m3.py (first round), whose path is the first argument.
+Usage: check_m3_retained.py check_m3.py [--mutant NAME | --all-mutants]
+"""
+import importlib.util
+import itertools
+import subprocess
+import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
+
+spec = importlib.util.spec_from_file_location("check_m3", sys.argv[1])
+m3 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m3)
+World, subsets, causes = m3.World, m3.subsets, m3.causes
+timed, begun, together, before = m3.timed, m3.begun, m3.together, m3.before
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, **mutants):
+    def add(f):
+        CHECKS[name] = f
+        for key, option in mutants.items():
+            MUTANTS[f"{name} | {key}"] = (name, option or key)
+        return f
+    return add
+
+
+FIELDS = {
+    "dom": lambda w: w.dom, "cause": lambda w: w.cause,
+    "timed": lambda w: frozenset(timed(w)),
+    "beg1": lambda w: frozenset(begun(w, 1)),
+    "beg2": lambda w: frozenset(begun(w, 2)),
+    "prec": lambda w: m3.prec(w), "precf": lambda w: m3.prec(w, True),
+    "first": lambda w: frozenset(m3.first_occupants(w)),
+    "zero": lambda w: 0 in m3.occupied(w),
+    "occ": lambda w: (w.k, frozenset(m3.occupied(w))),
+}
+
+
+class V:
+    def __init__(self, names, values):
+        self.__dict__.update(zip(names, values))
+        self.uncaused = frozenset(
+            x for x in self.dom if not any(z == x for _y, z in self.cause))
+
+    def com(self, i):
+        return not getattr(self, f"beg{i}") & self.uncaused
+
+    def mcc(self, i):
+        return self.timed <= getattr(self, f"beg{i}")
+
+    def show(self):
+        return {k: v for k, v in self.__dict__.items() if k != "uncaused"}
+
+
+@lru_cache(None)
+def views(names):
+    names = ("dom", "cause") + names
+    count = Counter(tuple(FIELDS[f](w) for f in names)
+                    for w in m3.dated_worlds(3, 3))
+    return [(V(names, values), n) for values, n in count.items()]
+
+
+@lru_cache(None)
+def reach(cause):
+    out = set(cause)
+    while True:
+        more = {(a, d) for a, b in out for c, d in out if b == c} - out
+        if not more:
+            return frozenset(out)
+        out |= more
+
+
+@lru_cache(None)
+def b_l4(static, inevitable):
+    _dom, cause = static
+    ends = {y for y in range(3) if not any(z == y for _u, z in cause)}
+    return all(any((y, x) in reach(cause) for y in ends)
+               for _y, x in cause if x in inevitable)
+
+
+class F:
+    def __init__(self, st):
+        base = m3.facts(st)
+        self.inev, self.nec = base.inev, base.nec
+        self.pni, self.pc_all = base.pni, base.pc_all
+        dom, cause = st[0]
+        self.cont = dom - self.inev
+        self.h2d = not self.nec or all(
+            any((g, x) in cause for g in self.nec) for x in self.cont)
+        self.h2s = not self.nec or all(
+            any((g, x) in reach(cause) for g in self.nec) for x in self.cont)
+        self.b_all = all(b_l4(s, self.inev) for s in st)
+
+
+@lru_cache(None)
+def facts(st):
+    return F(st)
+
+
+def modal(names, ante, concl):
+    count = bad = 0
+    first = None
+    for v, weight in views(names):
+        for other in [None] + m3.static_worlds(3):
+            st = ((v.dom, v.cause),) + ((other,) if other else ())
+            f = facts(st)
+            if ante(v, f):
+                count += weight
+                if not concl(v, f):
+                    bad += weight
+                    first = first or (v.show(), other)
+    return count, bad, first
+
+
+def one(names, ante, concl):
+    count = bad = 0
+    first = None
+    for v, weight in views(names):
+        if ante(v):
+            count += weight
+            if not concl(v):
+                bad += weight
+                first = first or v.show()
+    return count, bad, first
+
+
+def pr_c(v, f):
+    return not v.uncaused & f.cont
+
+
+def rule(premises, mut):
+    if mut is not None and mut not in premises:
+        raise ValueError(mut)
+    kept = [p for name, p in premises.items() if name != mut]
+    return lambda *a: all(p(*a) for p in kept)
+
+
+for I in (1, 2):
+    B = f"beg{I}"
+    MC = {"mc": lambda v, f, i=I: v.mcc(i)}
+    NO_MC = {} if I == 1 else {"mc": None}
+    NAMES = ("timed", B, "precf")
+
+    @check(f"C3 first, Com_{I}: Prec_f, MC_c, H2_s, a contingent: box not-G",
+           com=None, precf=None, h2=None, contingent=None, **NO_MC)
+    def c3_com(mut, i=I, mc=MC, names=NAMES):
+        return modal(names, rule({
+            "com": lambda v, f: v.com(i), "precf": lambda v, f: v.precf,
+            "h2": lambda v, f: f.h2s, "contingent": lambda v, f: f.cont,
+            **mc}, mut), lambda v, f: not f.nec)
+
+    @check(f"C3 first, Cnt_{I}: Prec_f, MC_c, H2_s, a contingent: box not-G",
+           cnt=None, precf=None, h2=None, contingent=None, **NO_MC)
+    def c3_cnt(mut, i=I, b=B, mc=MC, names=NAMES):
+        return modal(names, rule({
+            "cnt": lambda v, f: not getattr(v, b) & f.inev,
+            "precf": lambda v, f: v.precf,
+            "h2": lambda v, f: f.h2s, "contingent": lambda v, f: f.cont,
+            **mc}, mut), lambda v, f: not f.nec)
+
+    @check(f"C14 clause, Cnt_{I}: MC_c with a timed thing gives a contingent",
+           cnt=None, timed=None, **NO_MC)
+    def c14_cnt(mut, i=I, b=B, mc=MC, names=NAMES):
+        return modal(names, rule({
+            "cnt": lambda v, f: not getattr(v, b) & f.inev,
+            "timed": lambda v, f: v.timed, **mc}, mut),
+            lambda v, f: f.cont)
+
+    @check(f"C14 clause, Com_{I}: no finite model with MC_c and Prec_f",
+           com=None, timed=None, **NO_MC)
+    def c14_com(mut, i=I, names=NAMES):
+        return one(names, rule({
+            "com": lambda v: v.com(i), "timed": lambda v: v.timed,
+            **({} if i == 1 else {"mc": lambda v: v.mcc(2)})}, mut),
+            lambda v: not v.precf)
+
+    @check(f"C5, Ct, MC_c{I}, Com_{I}: Pr_c", ct=None, com=None, **NO_MC)
+    def c5_prc(mut, i=I, b=B, mc=MC):
+        return modal(("timed", b), rule({
+            "ct": lambda v, f: f.cont <= v.timed,
+            "com": lambda v, f: v.com(i), **mc}, mut), pr_c)
+
+    @check(f"C5, {I}: with E1, Pc, (b), an uncaused inevitable out of time",
+           ct=None, com=None, pc=None, b=None, e1=None, **NO_MC)
+    def c5_inev(mut, i=I, b=B, mc=MC):
+        return modal(("timed", b), rule({
+            "ct": lambda v, f: f.cont <= v.timed,
+            "com": lambda v, f: v.com(i),
+            "pc": lambda v, f: m3.pc(v.dom, v.cause),
+            "b": lambda v, f: m3.b_holds(3, v.cause),
+            "e1": lambda v, f: v.dom, **mc}, mut),
+            lambda v, f: (v.uncaused & f.inev) - v.timed)
+
+    @check(f"C5, {I}: with Pc everywhere and Pn_i, G", pc_all=None, pni=None)
+    def c5_g(mut, i=I, b=B, mc=MC):
+        return modal(("timed", b), rule({
+            "pc_all": lambda v, f: f.pc_all, "pni": lambda v, f: f.pni,
+            "rest": lambda v, f: f.cont <= v.timed and v.com(i) and v.dom
+            and m3.pc(v.dom, v.cause) and m3.b_holds(3, v.cause),
+            **mc}, mut), lambda v, f: f.nec)
+
+    @check(f"C5 mirror, HT0, MC_c{I}, Com_{I}: box not-G",
+           ht0=None, com=None, **NO_MC)
+    def c5_mirror(mut, i=I, b=B, mc=MC):
+        return modal(("timed", b), rule({
+            "ht0": lambda v, f: v.dom <= v.timed,
+            "com": lambda v, f: v.com(i), **mc}, mut),
+            lambda v, f: not f.nec)
+
+    @check(f"C5 mirror, HT0, MC_c{I}, Cnt_{I}: no inevitable",
+           ht0=None, cnt=None, **NO_MC)
+    def c5_mirror_cnt(mut, i=I, b=B, mc=MC):
+        return modal(("timed", b), rule({
+            "ht0": lambda v, f: v.dom <= v.timed,
+            "cnt": lambda v, f: not getattr(v, b) & f.inev, **mc}, mut),
+            lambda v, f: not f.inev)
+
+
+@check("C3 second: Prec_f, no necessary being in time, H2_s, a contingent: "
+       "box not-G", precf=None, nht=None, h2=None, contingent=None)
+def c3_nht(mut):
+    return modal(("timed", "precf"), rule({
+        "precf": lambda v, f: v.precf,
+        "nht": lambda v, f: not f.nec & v.timed,
+        "h2": lambda v, f: f.h2s, "contingent": lambda v, f: f.cont}, mut),
+        lambda v, f: not f.nec)
+
+
+@check("H2_d gives H2_s", converse=None)
+def h2(mut):
+    return modal((), lambda v, f: f.h2s if mut else f.h2d,
+                 lambda v, f: f.h2d if mut else f.h2s)
+
+
+@check("T29a: G and H2_s give Pr_c", g=None, h2=None)
+def t29a(mut):
+    return modal((), rule({"g": lambda v, f: f.nec,
+                           "h2": lambda v, f: f.h2s}, mut), pr_c)
+
+
+@check("C4 line 2: MC_p, Prec_f: an uncaused thing has begun (1)",
+       mcp=None, precf=None)
+def c4_two(mut):
+    return one(("beg1", "first", "precf"), rule({
+        "mcp": lambda v: v.first, "precf": lambda v: v.precf}, mut),
+        lambda v: v.uncaused & v.beg1)
+
+
+@check("C4 line 2: with Pr_c in r, that thing is inevitable",
+       prc=None, mcp=None, precf=None)
+def c4_two_inev(mut):
+    return modal(("beg1", "first", "precf"), rule({
+        "mcp": lambda v, f: v.first, "precf": lambda v, f: v.precf,
+        "prc": pr_c}, mut), lambda v, f: v.uncaused & v.beg1 & f.inev)
+
+
+@check("C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay",
+       pc_all=None, pni=None, prc=None, mcp=None, precf=None)
+def c4_two_g(mut):
+    return modal(("first", "precf"), rule({
+        "mcp": lambda v, f: v.first, "precf": lambda v, f: v.precf,
+        "prc": pr_c, "pc_all": lambda v, f: f.pc_all,
+        "pni": lambda v, f: f.pni}, mut), lambda v, f: f.nec)
+
+
+@check("C4 line 3: MC_p, Prec_f, Pr_i: a contingent without a cause",
+       mcp=None, precf=None, pri=None)
+def c4_three_brute(mut):
+    return modal(("first", "precf"), rule({
+        "mcp": lambda v, f: v.first, "precf": lambda v, f: v.precf,
+        "pri": lambda v, f: not v.uncaused & f.inev}, mut),
+        lambda v, f: v.uncaused & f.cont)
+
+
+@check("C4 line 3: Pr_i alone gives box not-G", pri=None)
+def c4_pri(mut):
+    return modal((), lambda v, f: mut or not v.uncaused & f.inev,
+                 lambda v, f: not f.nec)
+
+
+@check("C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G",
+       mcp=None, precf=None, cnt=None, h2=None)
+def c4_three(mut):
+    return modal(("beg1", "first", "precf"), rule({
+        "mcp": lambda v, f: v.first, "precf": lambda v, f: v.precf,
+        "cnt": lambda v, f: not v.beg1 & f.inev,
+        "h2": lambda v, f: f.h2s}, mut), lambda v, f: not f.nec)
+
+
+@check("C4: MC_p, Prec_f, Pr_c and Cnt_1 are not true together",
+       mcp=None, precf=None, prc=None)
+def c4_clash(mut):
+    return modal(("beg1", "first", "precf"), rule({
+        "mcp": lambda v, f: v.first, "precf": lambda v, f: v.precf,
+        "prc": pr_c}, mut), lambda v, f: v.beg1 & f.inev)
+
+
+@check("C4: under Pc and HT0, Prec gives Prec_f", pc=None, ht0=None,
+       prec=None)
+def c4_ht0(mut):
+    return one(("timed", "prec", "precf"), rule({
+        "pc": lambda v: m3.pc(v.dom, v.cause),
+        "ht0": lambda v: v.dom <= v.timed, "prec": lambda v: v.prec}, mut),
+        lambda v: v.precf)
+
+
+@check("C6: Deb_c2 and a timed thing not begun (2): an inevitable",
+       debc=None, unbegun=None)
+def c6_debc(mut):
+    return modal(("timed", "beg2"), rule({
+        "debc": lambda v, f: f.cont <= v.beg2,
+        "unbegun": lambda v, f: v.timed - v.beg2}, mut),
+        lambda v, f: f.inev)
+
+
+@check("C6: Deb_c2 and an occupied first instant: an inevitable",
+       debc=None, zero=None)
+def c6_zero(mut):
+    return modal(("beg2", "zero"), rule({
+        "debc": lambda v, f: f.cont <= v.beg2,
+        "zero": lambda v, f: v.zero}, mut), lambda v, f: f.inev)
+
+
+@check("C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G",
+       debc=None, zero=None, pni=None, pc_all=None, b_l4=None)
+def c6_g(mut):
+    return modal(("beg2", "zero"), rule({
+        "debc": lambda v, f: f.cont <= v.beg2,
+        "zero": lambda v, f: v.zero, "pni": lambda v, f: f.pni,
+        "pc_all": lambda v, f: f.pc_all, "b_l4": lambda v, f: f.b_all}, mut),
+        lambda v, f: f.nec)
+
+
+def gap(v):
+    k, occ = v.occ
+    return [t for t in range(k) if t not in occ]
+
+
+REAL = {
+    "real": lambda v, f: v.dom & f.inev or any(
+        t < v.occ[0] - 1 for t in gap(v)),
+    "suiv": lambda v, f: all(u not in v.occ[1] for t in gap(v)
+                             for u in range(t, v.occ[0])),
+    "now": lambda v, f: v.occ[0] - 1 in v.occ[1]}
+
+
+@check("C6: Real (PI_d granted), Suiv, a thing present now: an inevitable",
+       real=None, suiv=None, now=None)
+def c6_real(mut):
+    return modal(("occ",), rule(REAL, mut), lambda v, f: f.inev)
+
+
+@check("C6: Real, Suiv, a thing present now, Pn_i, Pc, (b_L4): G",
+       pni=None, pc_all=None, b_l4=None)
+def c6_real_g(mut):
+    return modal(("occ",), rule({
+        **REAL, "pni": lambda v, f: f.pni,
+        "pc_all": lambda v, f: f.pc_all, "b_l4": lambda v, f: f.b_all}, mut),
+        lambda v, f: f.nec)
+
+
+@check("C6: Epu (PI_d granted), Rep: a thing out of time or an inevitable",
+       epu=None, rep=None)
+def c6_epu(mut):
+    return modal(("occ", "timed"), rule({
+        "epu": lambda v, f: v.dom & f.inev or any(
+            t < u for t in gap(v) for u in v.occ[1]),
+        "rep": lambda v, f: v.dom - v.timed or REAL["suiv"](v, f)}, mut),
+        lambda v, f: v.dom - v.timed or f.inev)
+
+
+@check("C6: Epu, Rep do not give an inevitable", inevitable=None)
+def c6_epu_only(mut):
+    count, bad, first = modal(
+        ("occ", "timed"), lambda v, f: (mut or not f.inev) and any(
+            t < u for t in gap(v) for u in v.occ[1]) and v.dom - v.timed,
+        lambda v, f: not f.inev)
+    return count, bad, first
+
+
+@check("T37c: Deb_c read in r, premises of T37b true, and G; Deb_c is not "
+       "internal to r", g_begins=None)
+def t37c(mut):
+    r = m3.world("gc", ("gc",), 2, g=[1] if mut else [], c=[1])
+    s = (r.dom, r.cause)
+    st = (s, (frozenset({2}), frozenset()))
+    debc = lambda models: r.dom - m3.inevitable(models) <= begun(r, 1) & begun(
+        r, 2)
+    return m3.witness([
+        ("Com_1, Com_2", m3.com(r, 1) and m3.com(r, 2)),
+        ("MC_c1, MC_c2", timed(r) <= begun(r, 1) & begun(r, 2)),
+        ("Prec, Pc, (b)", m3.prec(r) and m3.pc(*s) and m3.b_holds(4, s[1])),
+        ("Deb_c", debc(st)), ("G", m3.necessary(st) == {2}),
+        ("Deb_c lost when an empty situation is added",
+         not debc(st + (m3.EMPTY,)))])
+
+
+@check("C23 (P1): Pc_m carries presence along a chain of timed causes",
+       pc_only=None, untimed=None)
+def p1(mut):
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(3, 3):
+        if not w.cause or not (m3.pc(w.dom, w.cause) if mut == "pc_only"
+                               else m3.pc_m(w)):
+            continue
+        links = frozenset((y, x) for y, x in w.cause
+                          if mut == "untimed" or w.pres[y])
+        for z, x in reach(links):
+            if w.pres[x] and (w.pres[z] or not mut):
+                count += 1
+                if not w.pres[x] <= w.pres[z]:
+                    bad += 1
+                    first = first or w
+    return count, bad, first
+
+
+@check("C23: Cause(a, b), Avec(a, c), Avec(b, e), not Avec(a, e) refute Pc_m",
+       avec_ac=None, not_avec=None)
+def c23(mut):
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(3, 3):
+        for (a, b), c, e in itertools.product(w.cause, range(3), range(3)):
+            if (together(w, b, e) and (mut == "avec_ac" or together(w, a, c))
+                    and (mut == "not_avec" or not together(w, a, e))):
+                count += 1
+                if m3.pc_m(w):
+                    bad += 1
+                    first = first or w
+    return count, bad, first
+
+
+@check("C15: Avant(a, b) gives b begun (2)", avec=None)
+def c15(mut):
+    pairs = [(x, y) for x in range(3) for y in range(3) if x != y]
+    rel = together if mut else before
+    return m3.implication(
+        m3.worlds3(), lambda w: any(rel(w, x, y) for x, y in pairs),
+        lambda w: all(y in begun(w, 2) for x, y in pairs if rel(w, x, y)))
+
+
+@check("C8, N4: without not-E(a), no dated observation refutes Pc",
+       absence=None)
+def n4(mut):
+    def seen(w):
+        out = {(k, x, y): v for x in range(3) for y in range(3)
+               for k, v in (("C", (x, y) in w.cause),
+                            ("B", before(w, x, y)), ("T", together(w, x, y)))}
+        out |= {("E", x): True for x in w.dom}
+        if mut:
+            out |= {("not E", x): True for x in range(3) if x not in w.dom}
+        return out
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(3, 3):
+        if m3.pc(w.dom, w.cause):
+            continue
+        more = w._replace(dom=w.dom | {y for y, _x in w.cause})
+        count += 1
+        kept = seen(w).items() <= seen(more).items()
+        if not (kept and m3.pc(more.dom, more.cause)):
+            bad += 1
+            first = first or w
+    return count, bad, first
+
+
+RECORDS = [(p, sign, t) for p in ("F", "L") for sign in (True, False)
+           for t in (0, 1)]
+
+
+def admitted(records, indexed, soft=False):
+    kept = dict(records)
+    clash = [(a, b) for a, b in itertools.combinations(kept, 2)
+             if a[0] == b[0] and a[1] != b[1]
+             and (not indexed or a[2] == b[2])]
+    out = set()
+    for a, b in clash:
+        if kept[a] == kept[b]:
+            out |= set() if soft and kept[a] else {a, b}
+        else:
+            out.add(b if kept[a] else a)
+    return set(kept) - out
+
+
+@check("AO (2), D8 (a): no observed change of property stays admitted",
+       indexed=None, soft=None)
+def ao(mut):
+    count = bad = 0
+    first = None
+    for size in range(1, len(RECORDS) + 1):
+        for chosen in itertools.combinations(RECORDS, size):
+            changes = [(a, b) for a, b in itertools.combinations(chosen, 2)
+                       if a[0] == b[0] and a[1] != b[1] and a[2] != b[2]]
+            if not changes:
+                continue
+            for flags in itertools.product((True, False), repeat=size):
+                rest = admitted(list(zip(chosen, flags)), mut == "indexed",
+                                mut == "soft")
+                count += 1
+                if any(a in rest and b in rest for a, b in changes):
+                    bad += 1
+                    first = first or (chosen, flags)
+    return count, bad, first
+
+
+@check("AO (2): both records of a lone change retired iff in the same case",
+       soft=None)
+def ao_same(mut):
+    count = bad = 0
+    first = None
+    pair = (("F", True, 0), ("F", False, 1))
+    for flags in itertools.product((True, False), repeat=2):
+        rest = admitted(list(zip(pair, flags)), False, mut == "soft")
+        want = set() if flags[0] == flags[1] else {
+            pair[0] if flags[0] else pair[1]}
+        count += 1
+        if rest != want:
+            bad += 1
+            first = first or flags
+    return count, bad, first
+
+
+@check("Na-1 limit: a change of presence is stated without contradiction",
+       at_both=None)
+def presence_change(mut):
+    w = m3.world("abg", (), 2, a=[0, 1] if mut else [0], b=[0], g=[1])
+    return m3.witness([("Avec(a, e1)", together(w, 0, 1)),
+                       ("not Avec(a, e2)", not together(w, 0, 2)),
+                       ("e1, e2 exist", {1, 2} <= w.dom)])
+
+
+def bases_check(atoms, table, value):
+    base = {}
+    for x in (0, 1):
+        found = []
+        for m in subsets(a for a in atoms if a != ("E", x)):
+            if len(m) > 2 or any(f <= m for f in found):
+                continue
+            if all(value(("E", x), w, den) for w, den in table
+                   if all(value(a, w, den) for a in m)):
+                found.append(m)
+        base[x] = found
+
+    def on(w, x):
+        return {y for m in base[x] if all(value(a, w, (0, 1)) for a in m)
+                for a in m for y in a[1:] if y != x}
+    return on
+
+
+def static_value(atom, w, den):
+    objs = tuple(den[a] for a in atom[1:])
+    if atom[0] == "E":
+        return objs[0] in w.dom
+    if atom[0] == "C":
+        return objs in w.cause
+    if atom[0] == "B":
+        return before(w, *objs)
+    if atom[0] == "T":
+        return together(w, *objs)
+    return any(u - t == 1 for t in w.pres[objs[0]] for u in w.pres[objs[1]])
+
+
+STATIC = [("E", 0), ("E", 1), ("C", 0, 1), ("C", 1, 0)]
+DENS = list(itertools.product((0, 1), repeat=2))
+
+
+@check("D23, stipulated, linked and barred from bases: T12e and G kept",
+       before=None, together=None, duration=None)
+def d23(mut):
+    extra = {None: [], "before": [("B", 0, 1), ("B", 1, 0)],
+             "together": [("T", 0, 1)],
+             "duration": [("D", 0, 1), ("D", 1, 0)]}[mut]
+    table = [(w, den) for w in m3.dated_worlds(2, 2) for den in DENS]
+    on = bases_check(STATIC + extra, table, static_value)
+    count = bad = 0
+    first = None
+    for w in m3.dated_worlds(2, 2):
+        for other in m3.dated_worlds(2, 1):
+            st = tuple((v.dom, v.cause) for v in (w, other))
+            count += 1
+            t12e = all(on(v, x) == causes(v, x) for v in (w, other)
+                       for x in (0, 1))
+            new = any(not on(w, x) and not on(other, x)
+                      for x in m3.inevitable(st))
+            if not t12e or new != bool(m3.necessary(st)):
+                bad += 1
+                first = first or (w, other)
+    return count, bad, first
+
+
+@check("F(a, e) with a free extension, admitted in bases: T12e kept",
+       existence=None)
+def fae(mut):
+    couples = [(x, y) for x in (0, 1) for y in (0, 1)]
+    models = [(d, c, r) for d, c in m3.static_worlds(2)
+              for r in subsets(couples)
+              if not mut or all(x in d for x, _e in r)]
+
+    def value(atom, m, den):
+        objs = tuple(den[a] for a in atom[1:])
+        return (objs[0] in m[0] if atom[0] == "E" else
+                objs in m[1] if atom[0] == "C" else objs in m[2])
+    atoms = STATIC + [("R", x, y) for x, y in couples]
+    table = [(m, den) for m in models for den in DENS]
+    on = bases_check(atoms, table, value)
+    count = bad = 0
+    first = None
+    for m in models:
+        for x in (0, 1):
+            count += 1
+            if on(m, x) != {y for y, z in m[1] if z == x}:
+                bad += 1
+                first = first or m
+    return count, bad, first
+
+
+STEP = 1000
+
+
+def verdict(pos, neg, drop=None):
+    """Failure cases of the dated canonical lemma for a finite set."""
+    names = sorted({x for a in pos | neg for x in a[1:3]
+                    if isinstance(x, str)})
+    link = {x: x for x in names}
+
+    def root(x):
+        while link[x] != x:
+            x = link[x]
+        return x
+    for a in pos:
+        if a[0] == "=":
+            link[root(a[1])] = root(a[2])
+
+    def norm(a):
+        return (a[0], *(root(x) for x in a[1:3]), *a[3:])
+    p, n = {norm(a) for a in pos}, {norm(a) for a in neg}
+    dated = {x for a in p if a[0] in "BTD" for x in a[1:3]}
+    if any(a[0] == "=" and a[1] == a[2] for a in n):
+        return "identity"
+    if any(a in p for a in n if a[0] in "EC"):
+        return "same atom"
+    if any(a[0] == "C" and (a[1] == a[2] or ("E", a[2], a[2]) in n) for a in p):
+        return "cause"
+    if drop != "absent" and any(("E", x, x) in n for x in dated):
+        return "timed and absent"
+    own = {x: [f"{x}*"] for x in dated}
+    var, edges = 0, []
+    for a in sorted(p) + sorted(n):
+        if a[0] not in "BTD" or a in n and not (
+                a[0] == "B" and {a[1], a[2]} <= dated) or a in p and a[
+                    0] == "B":
+            continue
+        u, v = f"{var}u", f"{var}v"
+        var += 1
+        if a in p and a[0] == "T":
+            own[a[1]].append(u)
+            if a[1] != a[2]:
+                own[a[2]].append(u)
+            continue
+        own[a[1]].append(u)
+        own[a[2]].append(v)
+        if a[0] == "D":
+            edges += [(u, v, a[3] * STEP), (v, u, -a[3] * STEP)]
+        else:
+            edges.append((u, v, 0))
+    for a in p:
+        if a[0] == "B":
+            edges += [(v, u, -1) for u in own[a[1]] for v in own[a[2]]]
+    ids = sorted({v for vs in own.values() for v in vs})
+    far = 10 ** 9
+    d = {(u, v): 0 if u == v else far for u in ids for v in ids}
+    for u, v, c in edges:
+        if u == v and c < 0:
+            return "cycle" if drop != "cycle" else None
+        d[u, v] = min(d[u, v], c)
+    for w, u, v in itertools.product(ids, repeat=3):
+        if d[u, w] + d[w, v] < d[u, v]:
+            d[u, v] = d[u, w] + d[w, v]
+    if any(d[u, u] < 0 for u in ids):
+        return "cycle" if drop != "cycle" else None
+    for a in n:
+        if a[0] in "TD" and {a[1], a[2]} <= dated and drop != "forced":
+            q = a[3] * STEP if a[0] == "D" else 0
+            if any(d[u, v] == q and d[v, u] == -q
+                   for u in own[a[1]] for v in own[a[2]]):
+                return "forced"
+    return None
+
+
+def compare(atoms, diagrams, drop):
+    sat = set()
+    for full in diagrams:
+        choice = [((i, 1), None) if full >> i & 1 else ((i, 0), None)
+                  for i in range(len(atoms))]
+        for picks in itertools.product(*choice):
+            sat.add((sum(1 << c[0] for c in picks if c and c[1]),
+                     sum(1 << c[0] for c in picks if c and not c[1])))
+    count = bad = 0
+    first, seen = None, Counter()
+    full = (1 << len(atoms)) - 1
+    for signs in itertools.product((0, 1, 2), repeat=len(atoms)):
+        pos = frozenset(a for a, s in zip(atoms, signs) if s == 1)
+        neg = frozenset(a for a, s in zip(atoms, signs) if s == 2)
+        key = (sum(1 << i for i, s in enumerate(signs) if s == 1),
+               sum(1 << i for i, s in enumerate(signs) if s == 2))
+        why = verdict(pos, neg, drop)
+        count += 1
+        seen[why] += 1
+        if (why is None) != (key in sat):
+            bad += 1
+            first = first or (sorted(pos), sorted(neg), why)
+    return count, bad, first, dict(seen)
+
+
+def read(atoms, value):
+    return sum(1 << i for i, a in enumerate(atoms) if value(a))
+
+
+def order(p, q):
+    return bool(p and q) and p < (q & -q)
+
+
+@check("Dated canonical lemma, socle and order, two names: the failure "
+       "cases are complete", absent=None, cycle=None, forced=None)
+def lemma_two(mut):
+    atoms = [("=", "a", "b"), ("E", "a", "a"), ("E", "b", "b"),
+             ("C", "a", "b"), ("B", "a", "b"), ("B", "b", "a"),
+             ("T", "a", "a"), ("T", "b", "b"), ("T", "a", "b")]
+    found = set()
+    for w in m3.dated_worlds(2, 4):
+        bits = [sum(1 << t for t in p) for p in w.pres]
+        for da, db in DENS:
+            den = {"a": da, "b": db}
+
+            def value(a):
+                x, y = den[a[1]], den[a[2]]
+                return {"=": x == y, "E": x in w.dom, "C": (x, y) in w.cause,
+                        "B": order(bits[x], bits[y]),
+                        "T": bool(bits[x] & bits[y])}[a[0]]
+            found.add(read(atoms, value))
+    return compare(atoms, found, mut)
+
+
+@check("Dated canonical lemma, order, three names: the failure cases are "
+       "complete", cycle=None)
+def lemma_three(mut):
+    atoms = [("B", x, y) for x in "abc" for y in "abc" if x != y] + [
+        ("T", x, y) for x, y in ("ab", "ac", "bc")]
+    found = set()
+    for pres in itertools.product(range(1 << 6), repeat=3):
+        den = dict(zip("abc", pres))
+        found.add(read(atoms, lambda a: order(den[a[1]], den[a[2]])
+                       if a[0] == "B" else bool(den[a[1]] & den[a[2]])))
+    return compare(atoms, found, mut)
+
+
+@check("Dated canonical lemma, durations, two names, thirds of a unit: the "
+       "failure cases are complete", cycle=None, forced=None)
+def lemma_durations(mut):
+    atoms = [("B", "a", "b"), ("B", "b", "a"), ("T", "a", "a"),
+             ("T", "a", "b"), ("D", "a", "b", 1), ("D", "b", "a", 1),
+             ("D", "a", "a", 1), ("D", "a", "b", 2)]
+    found = set()
+    for pres in itertools.product(range(1 << 10), repeat=2):
+        den = dict(zip("ab", pres))
+        found.add(read(atoms, lambda a: order(den[a[1]], den[a[2]])
+                       if a[0] == "B" else bool(den[a[1]] & den[a[2]])
+                       if a[0] == "T" else
+                       bool(den[a[1]] << 3 * a[3] & den[a[2]])))
+    return compare(atoms, found, mut)
+
+
+@check("Sc-10, as reworded in the debate: satisfiable without the clause "
+       "of the single instant", single=None)
+def sc10(mut):
+    n = 30
+    c = [{0, 1}] * n
+    b = {2}
+    lits = [all(1 in {u - t for t in c[i] for u in c[i + 1]}
+                for i in range(n - 1)),
+            all(max(p) < min(b) for p in c)]
+    if mut:
+        lits.append(all(1 not in {u - t for t in p for u in p} for p in c))
+    return m3.witness(list(zip(("Dur_1(cn, cn+1)", "Avant(cn, b)",
+                                "not Dur_1(cn, cn)"), lits)))
+
+
+def main(mutant=None):
+    target, option = MUTANTS[mutant] if mutant else (None, None)
+    failed = []
+    for name, f in CHECKS.items():
+        count, bad, first, *note = f(option if name == target else None)
+        ok = count > 0 and not bad
+        if not ok:
+            failed.append(name)
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: count={count} bad={bad}"
+              f"{' ; ' + str(note[0]) if note else ''}"
+              f"{' ; first: ' + str(first) if bad else ''}")
+    print(f"checks: {len(CHECKS)} ; checks failed: {len(failed)}")
+    for name in failed:
+        print(f"failed: {name}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = set(CHECKS) - {t for t, _o in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[2:3] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   C3 first, Com_1: Prec_f, MC_c, H2_s, a contingent: box not-G: count=868 bad=0
+ok   C3 first, Cnt_1: Prec_f, MC_c, H2_s, a contingent: box not-G: count=7425 bad=0
+ok   C14 clause, Cnt_1: MC_c with a timed thing gives a contingent: count=177044 bad=0
+ok   C14 clause, Com_1: no finite model with MC_c and Prec_f: count=20457 bad=0
+ok   C5, Ct, MC_c1, Com_1: Pr_c: count=2364746 bad=0
+ok   C5, 1: with E1, Pc, (b), an uncaused inevitable out of time: count=141428 bad=0
+ok   C5, 1: with Pc everywhere and Pn_i, G: count=6146 bad=0
+ok   C5 mirror, HT0, MC_c1, Com_1: box not-G: count=1475838 bad=0
+ok   C5 mirror, HT0, MC_c1, Cnt_1: no inevitable: count=41708 bad=0
+ok   C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G: count=868 bad=0
+ok   C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G: count=2300 bad=0
+ok   C14 clause, Cnt_2: MC_c with a timed thing gives a contingent: count=43792 bad=0
+ok   C14 clause, Com_2: no finite model with MC_c and Prec_f: count=3006 bad=0
+ok   C5, Ct, MC_c2, Com_2: Pr_c: count=356180 bad=0
+ok   C5, 2: with E1, Pc, (b), an uncaused inevitable out of time: count=40838 bad=0
+ok   C5, 2: with Pc everywhere and Pn_i, G: count=1946 bad=0
+ok   C5 mirror, HT0, MC_c2, Com_2: box not-G: count=134316 bad=0
+ok   C5 mirror, HT0, MC_c2, Cnt_2: no inevitable: count=5896 bad=0
+ok   C3 second: Prec_f, no necessary being in time, H2_s, a contingent: box not-G: count=87951 bad=0
+ok   H2_d gives H2_s: count=5121489 bad=0
+ok   T29a: G and H2_s give Pr_c: count=643695 bad=0
+ok   C4 line 2: MC_p, Prec_f: an uncaused thing has begun (1): count=2105 bad=0
+ok   C4 line 2: with Pr_c in r, that thing is inevitable: count=168109 bad=0
+ok   C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay: count=8002 bad=0
+ok   C4 line 3: MC_p, Prec_f, Pr_i: a contingent without a cause: count=15101 bad=0
+ok   C4 line 3: Pr_i alone gives box not-G: count=2759289 bad=0
+ok   C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G: count=6557 bad=0
+ok   C4: MC_p, Prec_f, Pr_c and Cnt_1 are not true together: count=168109 bad=0
+ok   C4: under Pc and HT0, Prec gives Prec_f: count=1737 bad=0
+ok   C6: Deb_c2 and a timed thing not begun (2): an inevitable: count=2914484 bad=0
+ok   C6: Deb_c2 and an occupied first instant: an inevitable: count=2914484 bad=0
+ok   C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G: count=46556 bad=0
+ok   C6: Real (PI_d granted), Suiv, a thing present now: an inevitable: count=3422148 bad=0
+ok   C6: Real, Suiv, a thing present now, Pn_i, Pc, (b_L4): G: count=64356 bad=0
+ok   C6: Epu (PI_d granted), Rep: a thing out of time or an inevitable: count=4669688 bad=0
+ok   C6: Epu, Rep do not give an inevitable: count=6624 bad=0
+ok   T37c: Deb_c read in r, premises of T37b true, and G; Deb_c is not internal to r: count=6 bad=0
+ok   C23 (P1): Pc_m carries presence along a chain of timed causes: count=13470 bad=0
+ok   C23: Cause(a, b), Avec(a, c), Avec(b, e), not Avec(a, e) refute Pc_m: count=49056 bad=0
+ok   C15: Avant(a, b) gives b begun (2): count=12864 bad=0
+ok   C8, N4: without not-E(a), no dated observation refutes Pc: count=3195 bad=0
+ok   AO (2), D8 (a): no observed change of property stays admitted: count=5936 bad=0
+ok   AO (2): both records of a lone change retired iff in the same case: count=4 bad=0
+ok   Na-1 limit: a change of presence is stated without contradiction: count=3 bad=0
+ok   D23, stipulated, linked and barred from bases: T12e and G kept: count=3910 bad=0
+ok   F(a, e) with a free extension, admitted in bases: T12e kept: count=288 bad=0
+ok   Dated canonical lemma, socle and order, two names: the failure cases are complete: count=19683 bad=0 ; {None: 4640, 'forced': 1824, 'cycle': 2592, 'timed and absent': 6010, 'cause': 3159, 'same atom': 1458}
+ok   Dated canonical lemma, order, three names: the failure cases are complete: count=19683 bad=0 ; {None: 7104, 'cycle': 12579}
+ok   Dated canonical lemma, durations, two names, thirds of a unit: the failure cases are complete: count=6561 bad=0 ; {None: 2792, 'forced': 1204, 'cycle': 2565}
+ok   Sc-10, as reworded in the debate: satisfiable without the clause of the single instant: count=2 bad=0
+checks: 50 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [C3 first, Com_1: Prec_f, MC_c, H2_s, a contingent: box not-G | com]
+exit=1 target alone [C3 first, Com_1: Prec_f, MC_c, H2_s, a contingent: box not-G | precf]
+exit=1 target alone [C3 first, Com_1: Prec_f, MC_c, H2_s, a contingent: box not-G | h2]
+exit=1 target alone [C3 first, Com_1: Prec_f, MC_c, H2_s, a contingent: box not-G | contingent]
+exit=1 target alone [C3 first, Cnt_1: Prec_f, MC_c, H2_s, a contingent: box not-G | cnt]
+exit=1 target alone [C3 first, Cnt_1: Prec_f, MC_c, H2_s, a contingent: box not-G | precf]
+exit=1 target alone [C3 first, Cnt_1: Prec_f, MC_c, H2_s, a contingent: box not-G | h2]
+exit=1 target alone [C3 first, Cnt_1: Prec_f, MC_c, H2_s, a contingent: box not-G | contingent]
+exit=1 target alone [C14 clause, Cnt_1: MC_c with a timed thing gives a contingent | cnt]
+exit=1 target alone [C14 clause, Cnt_1: MC_c with a timed thing gives a contingent | timed]
+exit=1 target alone [C14 clause, Com_1: no finite model with MC_c and Prec_f | com]
+exit=1 target alone [C14 clause, Com_1: no finite model with MC_c and Prec_f | timed]
+exit=1 target alone [C5, Ct, MC_c1, Com_1: Pr_c | ct]
+exit=1 target alone [C5, Ct, MC_c1, Com_1: Pr_c | com]
+exit=1 target alone [C5, 1: with E1, Pc, (b), an uncaused inevitable out of time | ct]
+exit=1 target alone [C5, 1: with E1, Pc, (b), an uncaused inevitable out of time | com]
+exit=1 target alone [C5, 1: with E1, Pc, (b), an uncaused inevitable out of time | pc]
+exit=1 target alone [C5, 1: with E1, Pc, (b), an uncaused inevitable out of time | b]
+exit=1 target alone [C5, 1: with E1, Pc, (b), an uncaused inevitable out of time | e1]
+exit=1 target alone [C5, 1: with Pc everywhere and Pn_i, G | pc_all]
+exit=1 target alone [C5, 1: with Pc everywhere and Pn_i, G | pni]
+exit=1 target alone [C5 mirror, HT0, MC_c1, Com_1: box not-G | ht0]
+exit=1 target alone [C5 mirror, HT0, MC_c1, Com_1: box not-G | com]
+exit=1 target alone [C5 mirror, HT0, MC_c1, Cnt_1: no inevitable | ht0]
+exit=1 target alone [C5 mirror, HT0, MC_c1, Cnt_1: no inevitable | cnt]
+exit=1 target alone [C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G | com]
+exit=1 target alone [C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G | precf]
+exit=1 target alone [C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G | h2]
+exit=1 target alone [C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G | contingent]
+exit=1 target alone [C3 first, Com_2: Prec_f, MC_c, H2_s, a contingent: box not-G | mc]
+exit=1 target alone [C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G | cnt]
+exit=1 target alone [C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G | precf]
+exit=1 target alone [C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G | h2]
+exit=1 target alone [C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G | contingent]
+exit=1 target alone [C3 first, Cnt_2: Prec_f, MC_c, H2_s, a contingent: box not-G | mc]
+exit=1 target alone [C14 clause, Cnt_2: MC_c with a timed thing gives a contingent | cnt]
+exit=1 target alone [C14 clause, Cnt_2: MC_c with a timed thing gives a contingent | timed]
+exit=1 target alone [C14 clause, Cnt_2: MC_c with a timed thing gives a contingent | mc]
+exit=1 target alone [C14 clause, Com_2: no finite model with MC_c and Prec_f | com]
+exit=1 target alone [C14 clause, Com_2: no finite model with MC_c and Prec_f | timed]
+exit=1 target alone [C14 clause, Com_2: no finite model with MC_c and Prec_f | mc]
+exit=1 target alone [C5, Ct, MC_c2, Com_2: Pr_c | ct]
+exit=1 target alone [C5, Ct, MC_c2, Com_2: Pr_c | com]
+exit=1 target alone [C5, Ct, MC_c2, Com_2: Pr_c | mc]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | ct]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | com]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | pc]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | b]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | e1]
+exit=1 target alone [C5, 2: with E1, Pc, (b), an uncaused inevitable out of time | mc]
+exit=1 target alone [C5, 2: with Pc everywhere and Pn_i, G | pc_all]
+exit=1 target alone [C5, 2: with Pc everywhere and Pn_i, G | pni]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Com_2: box not-G | ht0]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Com_2: box not-G | com]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Com_2: box not-G | mc]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Cnt_2: no inevitable | ht0]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Cnt_2: no inevitable | cnt]
+exit=1 target alone [C5 mirror, HT0, MC_c2, Cnt_2: no inevitable | mc]
+exit=1 target alone [C3 second: Prec_f, no necessary being in time, H2_s, a contingent: box not-G | precf]
+exit=1 target alone [C3 second: Prec_f, no necessary being in time, H2_s, a contingent: box not-G | nht]
+exit=1 target alone [C3 second: Prec_f, no necessary being in time, H2_s, a contingent: box not-G | h2]
+exit=1 target alone [C3 second: Prec_f, no necessary being in time, H2_s, a contingent: box not-G | contingent]
+exit=1 target alone [H2_d gives H2_s | converse]
+exit=1 target alone [T29a: G and H2_s give Pr_c | g]
+exit=1 target alone [T29a: G and H2_s give Pr_c | h2]
+exit=1 target alone [C4 line 2: MC_p, Prec_f: an uncaused thing has begun (1) | mcp]
+exit=1 target alone [C4 line 2: MC_p, Prec_f: an uncaused thing has begun (1) | precf]
+exit=1 target alone [C4 line 2: with Pr_c in r, that thing is inevitable | prc]
+exit=1 target alone [C4 line 2: with Pr_c in r, that thing is inevitable | mcp]
+exit=1 target alone [C4 line 2: with Pr_c in r, that thing is inevitable | precf]
+exit=1 target alone [C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay | pc_all]
+exit=1 target alone [C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay | pni]
+exit=1 target alone [C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay | prc]
+exit=1 target alone [C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay | mcp]
+exit=1 target alone [C4 line 2: with Pc everywhere and Pn_i, G, without (b) or delay | precf]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Pr_i: a contingent without a cause | mcp]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Pr_i: a contingent without a cause | precf]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Pr_i: a contingent without a cause | pri]
+exit=1 target alone [C4 line 3: Pr_i alone gives box not-G | pri]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G | mcp]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G | precf]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G | cnt]
+exit=1 target alone [C4 line 3: MC_p, Prec_f, Cnt_1, H2_s: box not-G | h2]
+exit=1 target alone [C4: MC_p, Prec_f, Pr_c and Cnt_1 are not true together | mcp]
+exit=1 target alone [C4: MC_p, Prec_f, Pr_c and Cnt_1 are not true together | precf]
+exit=1 target alone [C4: MC_p, Prec_f, Pr_c and Cnt_1 are not true together | prc]
+exit=1 target alone [C4: under Pc and HT0, Prec gives Prec_f | pc]
+exit=1 target alone [C4: under Pc and HT0, Prec gives Prec_f | ht0]
+exit=1 target alone [C4: under Pc and HT0, Prec gives Prec_f | prec]
+exit=1 target alone [C6: Deb_c2 and a timed thing not begun (2): an inevitable | debc]
+exit=1 target alone [C6: Deb_c2 and a timed thing not begun (2): an inevitable | unbegun]
+exit=1 target alone [C6: Deb_c2 and an occupied first instant: an inevitable | debc]
+exit=1 target alone [C6: Deb_c2 and an occupied first instant: an inevitable | zero]
+exit=1 target alone [C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G | debc]
+exit=1 target alone [C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G | zero]
+exit=1 target alone [C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G | pni]
+exit=1 target alone [C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G | pc_all]
+exit=1 target alone [C6: Deb_c2, occupied first instant, Pn_i, Pc, (b_L4): G | b_l4]
+exit=1 target alone [C6: Real (PI_d granted), Suiv, a thing present now: an inevitable | real]
+exit=1 target alone [C6: Real (PI_d granted), Suiv, a thing present now: an inevitable | suiv]
+exit=1 target alone [C6: Real (PI_d granted), Suiv, a thing present now: an inevitable | now]
+exit=1 target alone [C6: Real, Suiv, a thing present now, Pn_i, Pc, (b_L4): G | pni]
+exit=1 target alone [C6: Real, Suiv, a thing present now, Pn_i, Pc, (b_L4): G | pc_all]
+exit=1 target alone [C6: Real, Suiv, a thing present now, Pn_i, Pc, (b_L4): G | b_l4]
+exit=1 target alone [C6: Epu (PI_d granted), Rep: a thing out of time or an inevitable | epu]
+exit=1 target alone [C6: Epu (PI_d granted), Rep: a thing out of time or an inevitable | rep]
+exit=1 target alone [C6: Epu, Rep do not give an inevitable | inevitable]
+exit=1 target alone [T37c: Deb_c read in r, premises of T37b true, and G; Deb_c is not internal to r | g_begins]
+exit=1 target alone [C23 (P1): Pc_m carries presence along a chain of timed causes | pc_only]
+exit=1 target alone [C23 (P1): Pc_m carries presence along a chain of timed causes | untimed]
+exit=1 target alone [C23: Cause(a, b), Avec(a, c), Avec(b, e), not Avec(a, e) refute Pc_m | avec_ac]
+exit=1 target alone [C23: Cause(a, b), Avec(a, c), Avec(b, e), not Avec(a, e) refute Pc_m | not_avec]
+exit=1 target alone [C15: Avant(a, b) gives b begun (2) | avec]
+exit=1 target alone [C8, N4: without not-E(a), no dated observation refutes Pc | absence]
+exit=1 target alone [AO (2), D8 (a): no observed change of property stays admitted | indexed]
+exit=1 target alone [AO (2), D8 (a): no observed change of property stays admitted | soft]
+exit=1 target alone [AO (2): both records of a lone change retired iff in the same case | soft]
+exit=1 target alone [Na-1 limit: a change of presence is stated without contradiction | at_both]
+exit=1 target alone [D23, stipulated, linked and barred from bases: T12e and G kept | before]
+exit=1 target alone [D23, stipulated, linked and barred from bases: T12e and G kept | together]
+exit=1 target alone [D23, stipulated, linked and barred from bases: T12e and G kept | duration]
+exit=1 target alone [F(a, e) with a free extension, admitted in bases: T12e kept | existence]
+exit=1 target alone [Dated canonical lemma, socle and order, two names: the failure cases are complete | absent]
+exit=1 target alone [Dated canonical lemma, socle and order, two names: the failure cases are complete | cycle]
+exit=1 target alone [Dated canonical lemma, socle and order, two names: the failure cases are complete | forced]
+exit=1 target alone [Dated canonical lemma, order, three names: the failure cases are complete | cycle]
+exit=1 target alone [Dated canonical lemma, durations, two names, thirds of a unit: the failure cases are complete | cycle]
+exit=1 target alone [Dated canonical lemma, durations, two names, thirds of a unit: the failure cases are complete | forced]
+exit=1 target alone [Sc-10, as reworded in the debate: satisfiable without the clause of the single instant | single]
+mutants: 129 ; checks: 50 ; checks without a mutant: []
+```
+
+### `check_m3_retained_infinite.py` : complément par troncature (vérificateur)
+
+```python
+"""Retained objections of M3 on infinite times, by truncation.
+
+Built on check_m3_infinite.py (first round), whose path is the first argument.
+Usage: check_m3_retained_infinite.py check_m3_infinite.py [--mutant NAME |
+--all-mutants]
+"""
+import importlib.util
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from fractions import Fraction
+
+spec = importlib.util.spec_from_file_location("base", sys.argv[1])
+base = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(base)
+Time, theses, claims, N = base.Time, base.theses, base.claims, base.N
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, *mutants):
+    def add(f):
+        CHECKS[name] = f
+        for key in mutants:
+            MUTANTS[f"{name} | {key}"] = (name, key)
+        return f
+    return add
+
+
+def mc_o(m):
+    return all(any(all(m.at(t) - m.at(u) <= bound for u in m.before(t, 2)
+                       if m.occupied(u)) for bound in (4 * N,))
+               for t in m.instants(0)[-3:] + m.instants(0)[:1]
+               if m.occupied(t))
+
+
+ROWS = [(m, theses(m), mc_o(m)) for m in base.library("ab")]
+
+
+def rows(ante, concl):
+    kept = [r for r in ROWS if ante(r)]
+    return len(kept), [r[0].blocks for r in kept if not concl(r)]
+
+
+for KEY in ("MC_t", "MC_d", "MC_v", "MC_p"):
+    @check(f"C4: {KEY} gives MC_o", "premise dropped")
+    def bound(mut, key=KEY):
+        return rows(lambda r: mut or r[1][key], lambda r: r[2])
+
+
+@check("C4: MC_o is MC_d or MC_v, in a non-empty time", "MC_d alone",
+       "MC_v alone")
+def same(mut):
+    return rows(lambda r: r[0].blocks, lambda r: r[2] == (
+        r[1]["MC_d"] and mut != "MC_v alone"
+        or r[1]["MC_v"] and mut != "MC_d alone"))
+
+
+@check("C18: Etp, no instant after infinitely many, gives MC_t", "converse")
+def etp(mut):
+    def strong(m):
+        return not any(base.pi_n(m, t) for t in m.instants(0))
+    if mut:
+        return rows(lambda r: r[1]["MC_t"], lambda r: strong(r[0]))
+    return rows(lambda r: strong(r[0]), lambda r: r[1]["MC_t"])
+
+
+@check("C3, Com_i, clause of C14: c_n at -n, c_(n+1) cause of c_n",
+       "all at one instant", "c_1 without a cause")
+def c3(mut):
+    at_once = mut == "all at one instant"
+    m = Time("p", lambda x, t: True, lambda top: range(1, top + 1)) if (
+        at_once) else base.family("u", 0)
+    top = N * 9
+    cause = {(n + 1, n) for n in range(2 if mut and not at_once else 1, top)}
+    place = (lambda n: (0, 1)) if at_once else (lambda n: (0, n))
+    got = theses(m)
+    return claims([
+        ("something is in time", any(m.holds(1, t) for t in m.instants(0))),
+        ("MC_c1, MC_c2", got["MC_c1"] and got["MC_c2"] or at_once),
+        ("every cause before its effect, both in time",
+         all(m.at(place(y)) < m.at(place(x)) for y, x in cause)),
+        ("Com: every c_n below the truncation has a cause",
+         {x for _y, x in cause} == set(range(1, top)))])
+
+
+@check("C4 line 2 needs Prec_f: w_n out of time, w_(n+1) cause of w_n, "
+       "w_1 cause of a at 0", "w_1 in time, before a", "cycle")
+def c4(mut):
+    top = N * 9
+    cause = {(n + 1, n) for n in range(top)}
+    if mut == "cycle":
+        cause.add((0, top // 2))
+    pres = {0: 0}
+    if mut and "before" in mut:
+        pres[1] = -1
+    seen, stack = set(), [0]
+    while stack:
+        x = stack.pop()
+        for y, z in cause:
+            if z == x and y not in seen:
+                seen.add(y)
+                stack.append(y)
+    begun_uncaused = {x for x in pres if x not in {z for _y, z in cause}}
+    return claims([
+        ("Prec", all(pres[y] < pres[x] for y, x in cause
+                     if y in pres and x in pres)),
+        ("a alone in time: the first occupant", set(pres) == {0}),
+        ("every begun thing has a cause", not begun_uncaused),
+        ("every w_n below the truncation has a cause",
+         {z for _y, z in cause} >= set(range(top))),
+        ("no cycle through a", 0 not in seen)])
+
+
+@check("T37b: sequences of every finite length without an infinite one",
+       "one endless branch")
+def lengths(mut):
+    top = 40
+    cause = {}
+    for n in range(1, top + 1):
+        cause.setdefault("x", []).append((n, 1))
+        for k in range(1, n):
+            cause[n, k] = [(n, k + 1)]
+    if mut:
+        cause[1, 1] = [(1, 1)]
+
+    def longest(n):
+        k, steps = (n, 1), 1
+        while k in cause and steps <= 2 * top:
+            k, steps = cause[k][0], steps + 1
+        return steps
+    found = [longest(n) for n in range(1, top + 1)]
+    return claims([("every length up to the bound",
+                    set(range(2 if mut else 1, top + 1)) <= set(found)),
+                   ("every branch ends", max(found) <= top)])
+
+
+def main(mutant=None):
+    target, option = MUTANTS[mutant] if mutant else (None, None)
+    failed = []
+    for name, f in CHECKS.items():
+        count, bad = f(option if name == target else None)
+        ok = count > 0 and not bad
+        if not ok:
+            failed.append(name)
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: count={count} "
+              f"bad={len(bad)}{' ; first: ' + str(bad[0]) if bad else ''}")
+    print(f"checks: {len(CHECKS)} ; checks failed: {len(failed)}")
+    for name in failed:
+        print(f"failed: {name}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = set(CHECKS) - {t for t, _o in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[2:3] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   C4: MC_t gives MC_o: count=292 bad=0
+ok   C4: MC_d gives MC_o: count=584 bad=0
+ok   C4: MC_v gives MC_o: count=219 bad=0
+ok   C4: MC_p gives MC_o: count=318 bad=0
+ok   C4: MC_o is MC_d or MC_v, in a non-empty time: count=876 bad=0
+ok   C18: Etp, no instant after infinitely many, gives MC_t: count=84 bad=0
+ok   C3, Com_i, clause of C14: c_n at -n, c_(n+1) cause of c_n: count=4 bad=0
+ok   C4 line 2 needs Prec_f: w_n out of time, w_(n+1) cause of w_n, w_1 cause of a at 0: count=5 bad=0
+ok   T37b: sequences of every finite length without an infinite one: count=2 bad=0
+checks: 9 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [C4: MC_t gives MC_o | premise dropped]
+exit=1 target alone [C4: MC_d gives MC_o | premise dropped]
+exit=1 target alone [C4: MC_v gives MC_o | premise dropped]
+exit=1 target alone [C4: MC_p gives MC_o | premise dropped]
+exit=1 target alone [C4: MC_o is MC_d or MC_v, in a non-empty time | MC_d alone]
+exit=1 target alone [C4: MC_o is MC_d or MC_v, in a non-empty time | MC_v alone]
+exit=1 target alone [C18: Etp, no instant after infinitely many, gives MC_t | converse]
+exit=1 target alone [C3, Com_i, clause of C14: c_n at -n, c_(n+1) cause of c_n | all at one instant]
+exit=1 target alone [C3, Com_i, clause of C14: c_n at -n, c_(n+1) cause of c_n | c_1 without a cause]
+exit=1 target alone [C4 line 2 needs Prec_f: w_n out of time, w_(n+1) cause of w_n, w_1 cause of a at 0 | w_1 in time, before a]
+exit=1 target alone [C4 line 2 needs Prec_f: w_n out of time, w_(n+1) cause of w_n, w_1 cause of a at 0 | cycle]
+exit=1 target alone [T37b: sequences of every finite length without an infinite one | one endless branch]
+mutants: 12 ; checks: 9 ; checks without a mutant: []
+```
