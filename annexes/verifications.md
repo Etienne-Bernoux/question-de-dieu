@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, matrices, verification]
 status: draft
-updated: 2026-11-07
+updated: 2026-12-23
 ---
 
 # Vérifications mécaniques
@@ -266,6 +266,8 @@ Une énumération bornée ne démontre pas un résultat : elle cherche un contre
 ## M1 : bases d'existence, raisons, observations
 
 Contrôles mécaniques cités dans [m1-resultats](../modules/m1/resultats.md), exécutés le 2026-11-07 avec `python3 -I`, chaque script dans son dossier ; ceux du vérificateur lisent `check_m1.py` ou `check_t16_bases.py`, passés en argument ou placés à côté d'eux. Un contrôle borné ne démontre rien : il cherche un contre-exemple parmi les petits modèles. Les démonstrations sont dans les notes de M1.
+
+**Sous Acyc** (décision 8, provisoire (2026-12-23), à ratifier : [décisions provisoires](../methode/decisions-provisoires.md)) : les modèles à cycle des scripts de M1 ne sont plus des modèles du socle, à savoir le témoin « Pr et Pc, sans (b) » de T19 (b), la construction (iv) de T17, le modèle `cyc` de T18 (c) et le modèle `big` de T18 (d). L'effectif de T19 (a) devient nul sur les modèles finis. Les énumérations exhaustives comprennent des modèles à cycle : leurs effectifs sont à recompter. La construction F de `check_m2.py` (M2, non encore versé ici) n'est plus un modèle du socle. Ces contrôles sont **à refaire sous Acyc** ; les sorties rapportées ci-dessous restent celles des exécutions d'origine.
 
 ### `check_m1.py` : modèles écrits et contrôles bornés (formalisateur)
 
