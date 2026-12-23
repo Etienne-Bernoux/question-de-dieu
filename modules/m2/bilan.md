@@ -13,6 +13,17 @@ updated: 2026-12-23
 
 ## État
 
+**M2 est clos à titre provisoire le 2026-12-23, en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Ce qui est transmis aux modules suivants : « Transmis à la suite », ci-dessous.
+
+Points encore ouverts ([débat](debat.md)) :
+
+- le principe de choix successifs des constructions « et ainsi de suite », dans les preuves de T19 (a), L7, T26 (c), T27 et T29 (b) ;
+- les propriétés infinies des témoins, non contrôlées mécaniquement ;
+- les notes de débat non passées au crible des emplois d'« être » ;
+- les certifications croisées des fiches, en attente ;
+- l'argument sur D17, conditionnel ;
+- le cas général de T18 (c) et (e), à recontrôler par le vérificateur.
+
 Brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). À l'étape 6, deux propositions demandées par l'utilisateur sont ajoutées, la définition d'« être » et Acyc, demandé comme amendement de D4 (décisions 7 et 8) ; elles ont passé devant la population et le vérificateur le 2026-11-12 ([débat](debat.md), « Être et Acyc »). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Le cadre, le registre et le lexique portent les reports listés à la fin ; le journal et le sommaire ne sont pas modifiés avant ratification. Le vérificateur les a recontrôlés le 2026-12-23 ([débat](debat.md), « Recontrôle après les décisions provisoires »).
 
 ## Validité

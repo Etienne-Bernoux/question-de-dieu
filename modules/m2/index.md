@@ -15,6 +15,17 @@ Question : le contingent qui existe a-t-il une raison d'exister, et son existenc
 
 « Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des quatre routes signalées vers `◇G` ([résultats](resultats.md), « Ce que la valeur fixée change »).
 
+**M2 est clos à titre provisoire le 2026-12-23, en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sont transmis, tels que le [bilan](bilan.md) les liste (« Transmis à la suite ») : Pr_c et Pr_i (M3, M9) ; (b) et Pc (M3) ; la prémisse de possibilité (M3) ; H2 et l'unicité (M4) ; la variation de la cause d'un contingent (M4, M8) ; le comment des énoncés qui varient (M6) ; Sv et Cont (M6).
+
+Points encore ouverts ([débat](debat.md)) :
+
+- le principe de choix successifs des constructions « et ainsi de suite », dans les preuves de T19 (a), L7, T26 (c), T27 et T29 (b) ;
+- les propriétés infinies des témoins, non contrôlées mécaniquement ;
+- les notes de débat non passées au crible des emplois d'« être » ;
+- les certifications croisées des fiches, en attente ;
+- l'argument sur D17, conditionnel ;
+- le cas général de T18 (c) et (e), à recontrôler par le vérificateur.
+
 État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) et reportés ; le vérificateur les a recontrôlés le 2026-12-23 ([débat](debat.md), « Recontrôle après les décisions provisoires ») ([bilan](bilan.md)).
 
 Point de départ : ce que M1 transmet ([m1-bilan](../m1/bilan.md), « Transmis à la suite ») et les hypothèses que le [registre](../../socle/registre.md) renvoie à M2. Sous la valeur fixée en M1, « aucune retenue », un contingent a une raison d'exister si et seulement s'il a une cause, et un être nécessaire, s'il en existe un, n'en a pas (T16 de M1) : M2 ne traite plus cette seconde question comme une thèse. « Le contingent » (D9) se lit chose par chose ; sa lecture comme un tout demande « tout » et « partie » d'une chose, mots définis seulement en M4 ([prémisses](premisses.md)).

@@ -308,3 +308,30 @@ C1 à C16 sont appliquées. Les passages signalés par le vérificateur mécaniq
 - Ajouts hors liste, pour qu'aucune note ne dise Acyc admis sans condition : les trois en-têtes de la décision 8 ([bilan](bilan.md), [définitions](definitions.md), [index](index.md)), la ligne « à reporter » du bilan sur le statut d'Acyc, la convention des modèles écrits en tête de [résultats](resultats.md) et de [résultats de M1](../m1/resultats.md).
 - Formulations du formalisateur, à recontrôler : la preuve (e) de T18 et sa ligne « Repose sur » ; la phrase sur (b_s) dans [hypothèses](hypotheses.md), « (b), (b_s), (b_L4) » ; le texte de (b_s) au registre et au bilan de M2 ; la phrase de C16 et les paragraphes « Vérification mécanique ».
 
+## Recontrôle et objections après le changement de statut d'Acyc (2026-12-23)
+
+### Vérificateur (commit 83637f1)
+
+Il a confirmé que, sans Acyc, un `Ω` satisfiable force la fausseté de (b) si et seulement si ses couples forment un cycle, et a relu la dérivation de (b) à Acyc. Ses 5 invalides et 2 réserves sont corrigés ; les passages touchés :
+
+- la convention de lecture du cadre (§1) : les modèles construits à partir d'un modèle 𝔐 ou d'un ensemble `Ω` ne vérifient Acyc que si celui-ci n'a pas de cycle ;
+- [index](index.md) et T24, « Conséquences » : Acyc et (b_∃) parmi les hypothèses réfutables par l'observation ;
+- [hypothèses](hypotheses.md) : (b_L4) ne se réfute pas même par un cycle observé ;
+- [bilan](bilan.md) : la conséquence pour la décision 1 vaudra à la ratification ;
+- [définitions](definitions.md) et bilan : le refus partiel d'AO et ce que devient une ligne de fiche sans lui ; l'en-tête des paragraphes écrits sous Acyc ;
+- « Repose sur » de T18 ([m1-resultats](../m1/resultats.md), [registre](../../socle/registre.md)) ;
+- [résultats](resultats.md) et bilan : renvoi aux contrôles refaits sans Acyc ([verifications](../../annexes/verifications.md), « Après le changement de statut d'Acyc (2026-12-23) »).
+
+### Objections des membres
+
+Appliquées sans passage par le synthétiseur.
+
+| N° | Auteur | Objection | Effet |
+|---|---|---|---|
+| B1 | théiste | T18 (c) et (e) ne traitaient que `Cause(a, b)` et `Cause(b, a)`, les conséquences parlant d'un cycle | énoncé et preuve pour un cycle d'au moins deux termes sur les classes de noms. **À recontrôler** |
+| B2 | théiste | « tout lien de cause observé entre ses membres » surestime le retrait | cadre (§1), [bilan](bilan.md), « Coûts », [définitions](definitions.md) : retrait selon la clause (2 bis) |
+| B3 | théiste | le registre ne disait pas le lien entre (b) et Acyc | (b), avec l'irréflexivité de D4, entraîne Acyc, sans réciproque |
+| B4 | nécessitariste | l'épreuve d'observation d'Acyc n'était écrite ni à son statut ni parmi les coûts de son admission | cadre (§1) et registre |
+| B5 | nécessitariste | [décisions provisoires](../../methode/decisions-provisoires.md) : (b3), passage à (c′_s) et fiches à réviser incomplets | points 3 et 9, liste des fiches |
+
+Appliqué aussi, sur la demande du synthétiseur (N5) complétée par le théiste : la case du naturaliste au tableau des contradicteurs ([population](../../population/population.md)). Elle n'attend plus de report.
