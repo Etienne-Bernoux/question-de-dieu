@@ -77,7 +77,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`τ1`, `τ2`, `τ3`](modules/m3/resultats.md) | les trois temps types des témoins de M3 (T31) |
 | [`Θ`, `𝒱`](modules/m3/resultats.md) | un ensemble d'énoncés datés ; un ensemble d'énoncés internes à une situation |
 | [`Γ`](modules/m3/hypotheses.md) | les prémisses qu'une hypothèse joint à elle pour servir un camp |
-| [`g1` à `g13`, `n1` à `n11`](modules/m3/resultats.md) | les routes par le temps, vers `G` et vers `¬G` (T44) |
+| [`g1` à `g13`, `n1` à `n12`](modules/m3/resultats.md) | les routes par le temps, vers `G` et vers `¬G` (T44) |
 | [« Fin L4 », « fin L7 »](modules/m3/resultats.md) | les prémisses qui mènent d'un inévitable à `G` : Pn_i, Pc partout et (b_L4) ; Pn_i et Pc partout, si l'inévitable est sans cause ; à ne pas confondre avec l'hypothèse Fin |
 
 ## Définitions
@@ -319,7 +319,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [MC_t, MC_d, MC_v, MC_p, MC_ci](modules/m3/hypotheses.md) | le monde a commencé, dit de la situation réelle | hypothèse ; aucune posée par M3 |
 | [PI_n, PI_s, PI_d](modules/m3/hypotheses.md) | le passé est sans fin, dit de la situation réelle | hypothèse ; aucune posée par M3 |
 | [Préc, Préc_f, Préc_ε](modules/m3/hypotheses.md) | la cause avant l'effet ; tous deux dans le temps ; d'un délai minimal | hypothèse, signalée |
-| [Ct, HT0, Nht](modules/m3/hypotheses.md) | tout contingent est dans le temps ; toute chose l'est ; aucun être nécessaire ne l'est | hypothèse, signalée (sert G ; sert ¬G ; sert ¬G) |
+| [Ct, HT0, Nht](modules/m3/hypotheses.md) | tout contingent est dans le temps ; toute chose l'est ; aucun être nécessaire ne l'est | hypothèse, signalée (Ct sert G ; HT0, les deux camps ; Nht, ¬G) |
 | [Réal, Réal_B, Épu](modules/m3/hypotheses.md) | si tout est contingent, un passé sans fin contient un instant vide | hypothèse, signalée (sert G) |
 | [Suiv, Rep](modules/m3/hypotheses.md) | après un instant vide, rien | hypothèse, signalée (sert G ; Rep, en g10) |
 | [Une chose présente maintenant](modules/m3/hypotheses.md) | à un instant donné de la situation réelle, une chose est présente | hypothèse, signalée (sert G) |

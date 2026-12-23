@@ -1092,3 +1092,39 @@ Au mot près. Aucune n'est appliquée.
 8. [Index](index.md), ligne M3-1 bis. Remplacer « aucun ; les deux camps sont privés d'épreuve » par « aucun ; à part, des épreuves perdues, surtout pour des prémisses de routes vers `G`, et des données perdues des deux côtés ([débat](debat.md), SD5) ».
 9. [Index](index.md), ligne M3-12. Remplacer « sert `G` avec (b) et les prémisses de L7 » par « prémisse de routes vers `G`, avec (b) et les prémisses de L7 ; clause 4 de « sert » non établie ».
 10. Selon le contrôle de la route miroir : [hypothèses](hypotheses.md), ligne Préc du tableau, T44 et le [registre](../../socle/registre.md), ligne Préc. Rien à changer avant.
+
+## Troisième recontrôle (2026-12-23)
+
+Source : [troisième recontrôle du vérificateur](tour2/verificateur-recontrole-3.md) (commit bfa6f0e).
+
+**Verdicts.** La route miroir de g7, nommée n12, est valide : HT0, Préc, MC_p, Cnt_1 et H2 donnent `□¬G`, sans Pc, E1 ni (b). Sa clause 1 est sous réserve : MC_p n'avait pas de paragraphe de refus, ni MC_ci ni MC_v. La liste des épreuves perdues du Signalement est invalide : Deb_i en perd une, et Préc sert les deux camps.
+
+**Correction datée (2026-12-23), sur SD5.** La phrase « Du côté de `¬G` seul : aucune épreuve directe trouvée » et la suite, qui rangeait Deb_i parmi les hypothèses sans épreuve, tombent pour Deb_i : `E(a)` et `¬Avec(a, a)` la réfutent, si cette absence s'enregistre. La route miroir que SD5 transmettait est confirmée. Liste corrigée : `G` seul, Pc_m ; `¬G` seul, Deb_i, sous réserve ; les deux, Préc, Préc_f, Préc_ε, et HT0, sous réserve.
+
+**Les dix corrections du synthétiseur.**
+
+| N° | Verdict du vérificateur | Suite |
+|---|---|---|
+| 1 | sous réserve | fait, avec un refus pour MC_p (texte du vérificateur, complété par le coût d'acceptation et le camp), MC_ci et MC_v. Écart : le tableau des camps ne se lit plus au seul commit a9f3de9, les trois refus et n12 venant après ; c'est écrit à la section |
+| 2 | valide, incomplète | fait, avec la phrase ajoutée |
+| 3 | invalide sur un mot | fait dans la version du vérificateur |
+| 4 | invalide | non appliquée telle quelle ; texte de remplacement du vérificateur appliqué en D23 |
+| 5 | valide | fait |
+| 6 | valide | fait, n12 ajoutée |
+| 7 | valide | fait |
+| 8 | invalide | non appliquée telle quelle ; texte de remplacement du vérificateur appliqué à l'index |
+| 9 | valide | fait |
+| 10 | à appliquer | fait : n12 en T44 et en T45 (c), tableau des camps, registre, prémisses, lexique, index, bilan |
+
+Ajout du formalisateur, hors liste : la ligne « Ct, HT0, Nht » du lexique disait HT0 du seul côté de `¬G` ; corrigée.
+
+**Décisions provisoires.** Les textes du §4 pour le Signalement (liste des épreuves perdues, données perdues), M3-1, M3-2 et M3-3 sont appliqués aux [décisions provisoires](../../methode/decisions-provisoires.md). Aucune option retenue ne change.
+
+**Contrôles.** `check_m3_recheck3.py` : code 0, 18 contrôles, 40 mutants ([vérifications](../../annexes/verifications.md), « M3, troisième recontrôle (2026-12-23) »).
+
+**Relu à la main seulement.** Chez le vérificateur : la clause 1, les renvois, les statuts, les provenances, les corrections 1, 2, 3, 5, 7 et 9, et n12 au-delà de trois choses. Les corrections appliquées ci-dessus, les refus de MC_ci et de MC_v compris, n'ont été relues que par le formalisateur.
+
+**Vu au passage par le vérificateur, non inscrit.** HT0 et Nht donnent `□¬G` ; HT0, Cnt_1 et le bon ordre aussi ; HT0, Préc, MC_p, Cnt_1, Pr_c et Pc se contredisent. Contrôlé au fini seulement.
+
+**À faire.** Les quatre fiches prennent position sur n12 (reporté à l'ouverture de M4).
+

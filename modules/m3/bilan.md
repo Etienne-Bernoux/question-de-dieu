@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 ## État
 
-**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le [vérificateur](tour2/verificateur-recontrole.md), puis ses quatorze corrections appliquées le même jour ([débat](debat.md), « Recontrôle après les corrections définitives »). Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
+**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le [vérificateur](tour2/verificateur-recontrole.md), puis ses quatorze corrections appliquées le même jour ([débat](debat.md), « Recontrôle après les corrections définitives »). Trois recontrôles au total ; les corrections du troisième n'ont été relues que par le formalisateur ([débat](debat.md), « Troisième recontrôle »). Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
 
 Ce qui est transmis à M4 et aux modules suivants : « Transmis à la suite », ci-dessous.
 
@@ -23,6 +23,8 @@ Verdicts et objections : [débat](debat.md). Au recontrôle, aucune conclusion d
 
 Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scripts aux [vérifications](../../annexes/verifications.md), section « M3, recontrôle après corrections (2026-12-23) » : `check_m3_recheck.py`, code 0, 32 contrôles, 109 489 024 couples de situations, 167 mutants ; `check_m3_witnesses.py`, code 0, 240 modèles, 1 630 clauses, 240 mutants ; `check_m3_other.py`, code 0, 22 contrôles, 49 mutants. Un contrôle borné n'est pas une preuve.
 
+Le [troisième recontrôle](tour2/verificateur-recontrole-3.md) a porté sur la route n12, les épreuves perdues et les corrections laissées au formalisateur : `check_m3_recheck3.py`, code 0, 18 contrôles, 40 mutants ([vérifications](../../annexes/verifications.md), « M3, troisième recontrôle (2026-12-23) »). Ses corrections, appliquées, ont été relues à la main par le formalisateur seul.
+
 Non contrôlé :
 
 - les choix successifs ;
@@ -31,6 +33,8 @@ Non contrôlé :
 - les témoins infinis au-delà de la troncature à 6 et à 12 ;
 - L12 (iii), la convexité de L13 et l'allongement de T35, T36 (c) pour toute longueur : relus à la main ;
 - les statuts, les renvois, le registre et le lexique : relus à la main ;
+- n12 au-delà de trois choses et des trois formes de temps du troisième recontrôle : à la main ;
+- la recherche d'épreuves au-delà de deux noms, sans `Dur_q`, maintenant ni propriété ;
 - la vérité des prémisses et le choix de l'utilisateur entre les options.
 
 ## Ce que le module établit
@@ -42,7 +46,7 @@ Sur les modèles datés, donc sans la ligne 13. Tout énoncé sur le passé de l
 - Commencer, être présent à tout instant, être hors du temps, être contingent, inévitable ou nécessaire : aucune des neuf inférences examinées de l'un à l'autre n'est valide (T32).
 - Une régression infinie de causes n'est pas un passé sans fin (T36 (a), (b)). Sous Préc_ε, « MC_d ou MC_v » donne (b) (T36 (c)) ; sous Acyc, la finitude la donne aussi (L11).
 - Une cause qui a cessé d'être présente ne réfute pas Pc, sous D8 (a) (T38). L'ordre du temps ne donne pas celui des causes, ni l'inverse (T39).
-- Treize routes vers `G`, onze vers `¬G`, chacune sous hypothèses (T44) ; onze conjonctions de prémisses incompatibles, en cinq groupes (T45).
+- Treize routes vers `G`, douze vers `¬G`, chacune sous hypothèses (T44) ; douze conjonctions de prémisses incompatibles, en cinq groupes (T45).
 
 ## Ce que le module n'établit pas
 
@@ -64,6 +68,7 @@ Prémisses complètes, conclusions, mentions et témoins : T44 ([résultats](res
 | g13 | Ct, Com_1, bon ordre, E1, Pc, (b), choix successifs, fin L7 | n7 | HT0, Com_1, bon ordre |
 | g8 | PI_d, Us_c, Fin, Suiv, une chose présente maintenant, fin L4 | n9 | PI_d, Us, Perm, HT0 |
 | g6 | PI_d, Réal (entraînée par `G`, a PI_d pour condition), Suiv, une chose présente maintenant, fin L4 | n10 | PI_d, Cst (a PI_d pour condition) |
+| g7 | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i | n12 | HT0, Préc, MC_p, Cnt_1, H2 (entraînée par `¬G`) |
 
 « Une chose présente maintenant » (g6, g8 à g10) et « un contingent » (n3, n4) sont des hypothèses, inscrites avec leur refus ([hypothèses](hypotheses.md)) ; si M3-1 bis passe à (i), la première est une observation. En g10, elle est superflue avec Épu, Réal_B, ou Us_c jointe à Fin, non avec Réal.
 
@@ -73,7 +78,6 @@ Sans miroir trouvé :
 |---|---|
 | g1 | E1, Pr_c, Préc_ε, « MC_d ou MC_v », fin L7 |
 | g5 | Deb_c,2, premier instant occupé, fin L4 |
-| g7 | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i |
 | g9 | PI_d, Réal_B (entraînée par `G`), Suiv, une chose présente maintenant, fin L4 |
 | g10 | PI_d, Rep, Ct, une chose présente maintenant, et l'une de Épu, Réal, Réal_B, ou Us_c avec Fin, fin L4 |
 | g11 | Préc_f partout, MC_p, Pr_c, Pn_i |
@@ -95,6 +99,8 @@ Effet de M3-1 bis (ii) : tout ce qui demande une observation datée s'écrit « 
 La liste complète est dans les [décisions provisoires](../../methode/decisions-provisoires.md), « Ce qui revient à l'utilisateur seul » ; pour M3, en particulier :
 
 - Ratifier ou renverser les quatorze décisions retenues à titre provisoire.
+- Compter ou non les **faits datés comme observations** (M3-1 bis).
+- Répondre à la question de M3-2 : dans une situation qui a un temps, une chose peut-elle exister sans avoir été, être ni devoir être présente à aucun instant ?
 - Admettre ou non la **ligne 13** des [prémisses](premisses.md), l'extension du langage d'analyse aux instants. Si elle est refusée, les résultats sur les modèles datés restent ; les énoncés sur le passé réel se relisent sous D21 (b), ou se retirent.
 - Admettre ou non les **définitions** D21 à D27 et le complément de D8.
 - Porter une hypothèse au rang d'**axiome**, choix successifs compris.
@@ -149,6 +155,7 @@ Non faits :
 
 - Cadre, D8 : la note « Quand M3 définira « temps », il ajoutera… » reste telle quelle tant que l'utilisateur n'a pas admis le complément.
 - Cadre, §1 et D18 : rien, sauf si M3-1 bis passe à (i).
+- Les quatre fiches prennent position sur n12 : reporté à l'ouverture de M4.
 - [M2, bilan](../m2/bilan.md), décision 8 : l'option expose encore l'ancien motif d'Acyc ; texte de décision, laissé daté.
 - Fiches de la population, à reprendre par leurs auteurs, pour la formule « jusqu'à ratification » : nécessitariste, lignes 61, 86 et 101 ; naturaliste, lignes 20 et 99.
 - Textes datés, au choix de l'orchestrateur : débat de M2, lignes 225 et 257 ; vérifications, lignes 270 et 3598.

@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Questions ([sommaire](../../sommaire.md)) : le monde a-t-il commencé ? Un passé infini est-il cohérent ?
 
-**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le vérificateur (aucune conclusion de route ne tombe ; trois pas invalides et des réserves), puis ses quatorze corrections appliquées ([débat](debat.md), « Recontrôle après les corrections définitives ») ; ces dernières ont été recontrôlées le 2026-12-23 ([second recontrôle](tour2/verificateur-recontrole-2.md)) : huit corrections en sont sorties, appliquées, puis relues par le formalisateur seul. Aucune définition, aucune hypothèse, aucun axiome n'est admis. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur. Contrôles bornés, liste du non contrôlé, reports et ce qui revient à l'utilisateur seul : [bilan](bilan.md).
+**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le vérificateur (aucune conclusion de route ne tombe ; trois pas invalides et des réserves), puis ses quatorze corrections appliquées ([débat](debat.md), « Recontrôle après les corrections définitives ») ; ces dernières ont été recontrôlées le 2026-12-23 ([second recontrôle](tour2/verificateur-recontrole-2.md)) : huit corrections en sont sorties, appliquées, puis relues par le formalisateur seul. Un [troisième recontrôle](tour2/verificateur-recontrole-3.md) a porté sur la route miroir de g7, les épreuves perdues et les corrections laissées au formalisateur : la route est confirmée (n12), la liste et deux corrections sont fausses ; ses corrections sont appliquées et relues par le formalisateur seul ([débat](debat.md), « Troisième recontrôle »). Aucune définition, aucune hypothèse, aucun axiome n'est admis. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur. Contrôles bornés, liste du non contrôlé, reports et ce qui revient à l'utilisateur seul : [bilan](bilan.md).
 
 Point de départ : ce que M2 transmet ([m2-bilan](../m2/bilan.md), « Transmis à la suite ») : (b) et Pc, avec la régression infinie et la cause qui a cessé d'exister ; Pr_c et Pr_i, partagées avec M9 ; la prémisse de possibilité. S'y ajoutent le mot « temps », que D8 renvoie à M3, et la finitude, que M2 a laissée hors de ses options.
 
@@ -27,7 +27,7 @@ Ce que M3 établit, si ses définitions sont admises, sur les modèles datés ; 
 - « tout ce qui commence a une cause » conduit vers `G` avec Deb_c, qui avec lui donne Pr_c, et vers `□¬G` avec Deb ; jointe au seul commencement, elle ne donne ni l'un ni l'autre, et reste vraie dans un modèle où `G` l'est (T37 (b), (c)) ; selon que le contingent seul, ou toute chose, est dans le temps, elle mène vers `G` ou vers `□¬G` (T42) ;
 - relue dans le temps, H2 mène vers `□¬G` avec Préc_f (T41) ; (b) a deux variantes qui se passent des choix successifs (T43) ;
 - sous le complément de D8 que le cadre annonce, une cause passée ne réfute plus Pc (T38) ;
-- treize routes vers `G` et onze vers `¬G` passent par le temps, chacune sous hypothèses (T44) ; leur nombre ne mesure rien ; onze conjonctions, en cinq groupes, sont incompatibles (T45) ;
+- treize routes vers `G` et douze vers `¬G` passent par le temps, chacune sous hypothèses (T44) ; leur nombre ne mesure rien ; douze conjonctions, en cinq groupes, sont incompatibles (T45) ;
 - l'ordre du temps ne donne pas celui des causes, ni l'inverse ; Acyc suit de Préc_f, hypothèse plus forte qu'elle (T39).
 
 M3 n'établit ni `G` ni `¬G`, ni que le monde a commencé, ni qu'il n'a pas commencé, ni aucune des hypothèses examinées. À la première question, la réponse du module est : ni le socle ni, si M3-1 bis passe à (i), un ensemble fini d'observations datées ne le tranche ; à la seconde : oui, au sens de « concevable », et un commencement l'est aussi.
@@ -60,7 +60,7 @@ Arbitrées le 2026-12-23 en l'absence de l'utilisateur, à ratifier par lui ; op
 | N° | Objet | Option retenue à titre provisoire | Camp | Ce qui change si l'utilisateur choisit autrement |
 |---|---|---|---|---|
 | M3-1 | sens de « temps » (D21) | (a) instants du langage d'analyse, comme instrument | aucun | (b) : L10, T31, T35 et des témoins à refaire, une route vers `G` ouverte, une vers `¬G` fermée ; (c) : §1 à étendre ; (d) : contredit la première limite de « produire », demande Acyc |
-| M3-1 bis | énoncés datés (D23, D24) | (ii) relations définies, sans statut d'observation | aucun ; les deux camps sont privés d'épreuve | (i) : §1 et D18 à compléter ; L13, T35 et la part « observations » de T38 et de T44 entrent |
+| M3-1 bis | énoncés datés (D23, D24) | (ii) relations définies, sans statut d'observation | aucun ; à part, des épreuves et des données perdues des deux côtés ([débat](debat.md), SD5) | (i) : §1 et D18 à compléter ; L13, T35 et la part « observations » de T38 et de T44 entrent |
 | M3-1 ter | changement de propriété | (i) coût déclaré | aucun | propriétés à dater |
 | M3-2 | complément de D8 (D22) | (a), récrite en condition | aucun ; à part, ôte une épreuve à Pc et laisse ouverte la route de U0 vers `¬G` | (b) : D7, D8, D20, FE, Ac, E1 à dater ; seconde forme, sert `¬G` avec Deb_2 |
 | M3-3 | « commencer » (D25) | deux sens indicés | aucun | un seul sens : l'autre perd son nom |
@@ -72,7 +72,7 @@ Arbitrées le 2026-12-23 en l'absence de l'utilisateur, à ratifier par lui ; op
 | M3-9 | la situation réelle a un temps | (i) HTr, hypothèse | aucune route trouvée | non inscrite : aucun énoncé sur le passé réel |
 | M3-10 | donnée mesurée | (iii) attendre une source | aucun | une donnée entre avec sa source, sous M3-1 bis (i) |
 | M3-11 | forme de (b) | (i) (b) gardée, (b_fin) et (b_ens) variantes | les trois formes servent `G` avec les prémisses de L7 | (b_fin) : les choix successifs sortent des statuts |
-| M3-12 | choix successifs | (i) hypothèse nommée au statut | sert `G` avec (b) et les prémisses de L7 | refusée : L7, T26 (c), T27, T37 (b), (d) à refaire avec (b_fin) |
+| M3-12 | choix successifs | (i) hypothèse nommée au statut | prémisse de routes vers `G`, avec (b) et les prémisses de L7 ; clause 4 de « sert » non établie | refusée : L7, T26 (c), T27, T37 (b), (d) à refaire avec (b_fin) |
 
 Conditions d'entrée d'une donnée mesurée, consignées (M3-10) : une source, contrôlée et citée ; M3-1 bis passée à (i) ; D14 pour la valeur mesurée ; ligne 13 et HTr pour ce qui en est dit du passé réel ; la limite de T35.
 
