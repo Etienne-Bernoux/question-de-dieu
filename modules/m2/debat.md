@@ -296,3 +296,15 @@ Après C1 à C10, le vérificateur recontrôle T18 (c) à (e) et le lemme du mod
 ### Contrôle de symétrie
 
 Le même critère est appliqué des deux côtés : ce que l'utilisateur n'a pas admis et qui n'est pas démontré reste une hypothèse, qu'il serve `G` (Acyc, Pc, Pn) ou `¬G` (Pr, U0, Cont, Sv). Les corrections S1, S5, S6, N2 et T2 précisent ou ajoutent un signalement du côté de `G` ; S3 en ajoute un de chaque côté. Aucune ne fait d'un coût une réfutation, et aucune option retenue n'est changée.
+
+### Corrections C1 à C16 appliquées (2026-12-23)
+
+C1 à C16 sont appliquées. Les passages signalés par le vérificateur mécanique renvoient à [verifications](../../annexes/verifications.md) (section M2 et « M1 refait sous Acyc »), avec ce que l'annexe déclare non contrôlé.
+
+Écarts :
+
+- C10, « cause par intermédiaires » : la citation « n'est plus un modèle du socle […] sont sans objet » se trouve dans [définitions](definitions.md) sur la décision 8, première section, et non au premier paragraphe de « cause par intermédiaires » ; les deux passages sont rendus conditionnels.
+- C10, [bilan](bilan.md) : la phrase « ce qui précède […] vaut » y figure trois fois ; les trois disent « vaudra à la ratification ».
+- Ajouts hors liste, pour qu'aucune note ne dise Acyc admis sans condition : les trois en-têtes de la décision 8 ([bilan](bilan.md), [définitions](definitions.md), [index](index.md)), la ligne « à reporter » du bilan sur le statut d'Acyc, la convention des modèles écrits en tête de [résultats](resultats.md) et de [résultats de M1](../m1/resultats.md).
+- Formulations du formalisateur, à recontrôler : la preuve (e) de T18 et sa ligne « Repose sur » ; la phrase sur (b_s) dans [hypothèses](hypotheses.md), « (b), (b_s), (b_L4) » ; le texte de (b_s) au registre et au bilan de M2 ; la phrase de C16 et les paragraphes « Vérification mécanique ».
+
