@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, contingent, existence, demonstration]
 status: draft
-updated: 2026-11-09
+updated: 2026-12-23
 ---
 
 # Résultats démontrés
@@ -83,7 +83,7 @@ Preuve. Modèle. Soit 𝔐 comme en T22. Les constructions α et β sont celles 
 - **ρ** : retirer de 𝔐 toutes les situations autres que `s`. FE, l'irréflexivité et la rigidité valent dans `s` comme avant ; L8. Il n'y a qu'une situation : tout objet du domaine de `s` est inévitable, aucun objet n'est contingent au sens de (c′), et la dépendance ne peut varier d'une situation à une autre.
 - **γ** : ajouter deux situations `s1+` et `s2+` et deux objets nouveaux `p` et `q`, cause de rien et effet de rien ; `p` appartient au domaine de chaque situation de 𝔐 et de `s1+`, `q` à celui de `s` et de `s2+`, et à aucun autre. Aucun couple de cause n'est ajouté : modèle du socle ; L8. `p` manque dans `s2+`, `q` dans `s1+` : tous deux sont contingents (D3), et chaque situation contient `p` ou `q`.
 - **δ** : ajouter un objet nouveau `g` au domaine de chaque situation, et, si 𝔐 n'a qu'une situation, une situation de domaine {`g`} ; ajouter un objet nouveau `h` au seul domaine de `s` ; dans `s`, `h` est cause de l'existence de `g`. FE (`g` est dans le domaine de `s`), l'irréflexivité (`h` et `g` sont distincts) et la rigidité valent ; L8. `g` est inévitable ; il dépend de `h` dans `s` (D19) et n'en dépend pas dans une autre situation, où rien n'est cause de `g` ; `h` existe dans `s`.
-- **φ** : ajouter deux objets nouveaux `g` et `h` au domaine de chaque situation ; dans `s`, `g` est cause de l'existence de `h` et `h` de celle de `g`. FE, l'irréflexivité et la rigidité valent ; L8. `g` est inévitable et dépend de `h` dans `s` ; dans `s`, `g` ne dépend que de `h` et `h` que de `g` : toute suite de dépendance partie de `g` alterne `g` et `h`, et aucune suite finie ne relie `g` à un être qui ne dépend de rien dans `s`.
+- **φ** : ajouter deux objets nouveaux `g` et `h` au domaine de chaque situation ; dans `s`, `g` est cause de l'existence de `h` et `h` de celle de `g`. FE, l'irréflexivité et la rigidité valent ; L8. `g` est inévitable et dépend de `h` dans `s` ; dans `s`, `g` ne dépend que de `h` et `h` que de `g` : toute suite de dépendance partie de `g` alterne `g` et `h`, et aucune suite finie ne relie `g` à une chose qui ne dépend de rien dans `s`.
 - **η** : ajouter un objet nouveau `g` au domaine de chaque situation, cause de rien et effet de rien, et, si 𝔐 n'a qu'une situation, une situation de domaine {`g`} ; ajouter un objet nouveau `v` au seul domaine de `s`, cause de rien et effet de rien. Modèle du socle ; L8. `g` est nécessaire (comme en T22 (a)) : `G` est vrai ; `v` est contingent (D3), existe dans `s` et n'y a pas de cause : il n'a pour cause aucun être nécessaire, et aucune suite de causes ne part de lui.
 
 Verdicts :
@@ -205,7 +205,7 @@ Conséquence. Sous Pc, Pn_i et E1, la question « faut-il un être nécessaire ?
 
 Énoncé. Sous « aucune retenue » : (a) E1, Pr_c dans `r` et (b_s) dans `r` donnent un inévitable qui existe dans `r` sans y avoir de cause ; Pr_i est donc fausse. (b) Avec, de plus, (b_s) dans toute situation et Pn_i, `G`. Pc n'est pas employée.
 
-Preuve. Lemme, RC : sous (b_s) dans `s`, toute chose qui existe dans `s` et y dépend d'un être y dépend d'un être qui existe dans `s`. Sinon, une chose `v` existe dans `s`, y dépend d'un être et d'aucun qui existe dans `s` ; la suite réduite à `v` a ses termes dans le domaine de `s` et ne peut être prolongée par aucun être qui existe dans `s` ; par (b_s), son dernier terme `v` ne dépend de rien dans `s`, contre l'hypothèse (A2). Lecture de (b_s) employée : une suite dont les termes existent dans `s` est « qu'on ne peut plus prolonger » si aucun être qui existe dans `s` ne la prolonge. C'est la seule lecture compatible avec le registre : lue sur tous les objets, (b_s) équivaut à (b) sous FE, qui met dans `s` tous les termes d'une suite infinie ; le témoin de T19 (b) de M1 (`x` causé par `a`, absent) rendrait alors vraies Pr, E1 et (b_s) sans Pc, contre la ligne (b_s) du registre ; et T27 (a) serait faux, son contre-modèle en témoignant.
+Preuve. Lemme, RC : sous (b_s) dans `s`, toute chose qui existe dans `s` et y dépend d'une chose y dépend d'un être qui existe dans `s`. Sinon, une chose `v` existe dans `s`, y dépend d'une chose et d'aucun être qui existe dans `s` ; la suite réduite à `v` a ses termes dans le domaine de `s` et ne peut être prolongée par aucun être qui existe dans `s` ; par (b_s), son dernier terme `v` ne dépend de rien dans `s`, contre l'hypothèse (A2). Lecture de (b_s) employée : une suite dont les termes existent dans `s` est « qu'on ne peut plus prolonger » si aucun être qui existe dans `s` ne la prolonge. C'est la seule lecture compatible avec le registre : lue sur tous les objets, (b_s) équivaut à (b) sous FE, qui met dans `s` tous les termes d'une suite infinie ; le témoin de T19 (b) de M1 (`x` causé par `a`, absent) rendrait alors vraies Pr, E1 et (b_s) sans Pc, contre la ligne (b_s) du registre ; et T27 (a) serait faux, son contre-modèle en témoignant.
 
 (a) RC.
 

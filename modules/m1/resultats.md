@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, raison, existence, demonstration]
 status: draft
-updated: 2026-11-08
+updated: 2026-12-23
 ---
 
 # Résultats démontrés
@@ -139,7 +139,7 @@ Preuve. (a) RC ; c'est l'argument du paragraphe de Pr en M0 ([m0-hypotheses](../
 
 Repose sur T12, T16, D4, D19, FE, §1, B, S, RC ; modèles 1 et 2 de T6.
 
-**Remarque sur la lecture de (b).** Si les termes d'une suite doivent exister dans la situation considérée, lecture notée (b_s), alors, sous « aucune retenue », Pr et (b_s) sont incompatibles avec `∃x (x = x)` sans Pc : la suite des termes qui existent, partie de `x0`, ou bien ne s'arrête jamais, ou bien s'arrête sur un terme dont aucune cause n'existe et qui dépend pourtant d'une cause (Pr) ; dans les deux cas, (b_s) est fausse. Le deuxième modèle de (b) ci-dessus rend (b) vraie et (b_s) fausse : sous FE, les termes d'une suite infinie existent dans `s` ; (b_s) équivaut à (b) jointe à « toute chose qui existe dans `s` et y dépend d'un être y dépend d'un être qui existe dans `s` ». Entre les deux, la lecture (b_∃) : les termes existent dans au moins une situation possible ; (b_s) entraîne (b_∃), qui entraîne (b). Sous (b_s), L4 et L7 restent démontrés, Pc y donnant déjà l'existence de chaque terme. (b_s) est signalée, sert G : elle garde L7 et, sous « aucune retenue », ferme sans Pc la route de Pr vers ¬G. (b_∃) est signalée, sert G comme (b) ; sous « aucune retenue », Pr, (b_∃) et E1 sont compatibles : elle ne ferme pas cette route. Sous FE et Pc, les trois lectures portent sur les mêmes suites. La lecture suivie est (b), proposée par ses tenants ; elle est consignée par la décision de l'utilisateur (2026-11-07, point 3), (b_∃) et (b_s) restant des variantes signalées.
+**Remarque sur la lecture de (b).** Si les termes d'une suite doivent exister dans la situation considérée, lecture notée (b_s), alors, sous « aucune retenue », Pr et (b_s) sont incompatibles avec `∃x (x = x)` sans Pc : la suite des termes qui existent, partie de `x0`, ou bien ne s'arrête jamais, ou bien s'arrête sur un terme dont aucune cause n'existe et qui dépend pourtant d'une cause (Pr) ; dans les deux cas, (b_s) est fausse. Le deuxième modèle de (b) ci-dessus rend (b) vraie et (b_s) fausse : sous FE, les termes d'une suite infinie existent dans `s` ; (b_s) équivaut à (b) jointe à « toute chose qui existe dans `s` et y dépend d'une chose y dépend d'un être qui existe dans `s` ». Entre les deux, la lecture (b_∃) : les termes existent dans au moins une situation possible ; (b_s) entraîne (b_∃), qui entraîne (b). Sous (b_s), L4 et L7 restent démontrés, Pc y donnant déjà l'existence de chaque terme. (b_s) est signalée, sert G : elle garde L7 et, sous « aucune retenue », ferme sans Pc la route de Pr vers ¬G. (b_∃) est signalée, sert G comme (b) ; sous « aucune retenue », Pr, (b_∃) et E1 sont compatibles : elle ne ferme pas cette route. Sous FE et Pc, les trois lectures portent sur les mêmes suites. La lecture suivie est (b), proposée par ses tenants ; elle est consignée par la décision de l'utilisateur (2026-11-07, point 3), (b_∃) et (b_s) restant des variantes signalées.
 
 ## T20. Mêmes hypothèses, quatre issues selon la valeur
 

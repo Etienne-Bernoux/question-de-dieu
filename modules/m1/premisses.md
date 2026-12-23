@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, raison, existence, demonstration]
 status: draft
-updated: 2026-11-07
+updated: 2026-12-23
 ---
 
 # Prémisses de M1
@@ -42,7 +42,7 @@ Chaque prémisse employée par les [résultats](resultats.md), avec son statut a
 | 25 | « Pr entraîne ¬G » ([m0-hypotheses](../m0/hypotheses.md)) | sous « aucune retenue » et sous « retenues pour les seuls contingents » | DÉMONTRÉ (RC), au paragraphe de Pr | D1, D2, D4, D19, T12 |
 | 26 | Pr, Pr_c ([m0-hypotheses](../m0/hypotheses.md)) | dans toute situation, toute chose (Pr), tout contingent (Pr_c) qui y existe y a une raison d'exister | HYPOTHÈSE ; statut indexé par valeur | Population ; portée fixée par l'utilisateur |
 | 27 | Pc | une cause existe dans la situation où elle est cause | HYPOTHÈSE, signalée (sert G) | Orchestrateur |
-| 28 | (b) | dans toute situation, toute suite d'êtres dont chacun dépend du suivant, qu'on ne peut plus prolonger, a un dernier terme qui ne dépend de rien | HYPOTHÈSE, signalée (sert G), examinée en M1 | Orchestrateur, reformulée par la population, indexée au contrôle de solidité |
+| 28 | (b) | dans toute situation, toute suite de choses dont chacune dépend de la suivante, qu'on ne peut plus prolonger, a un dernier terme qui ne dépend de rien | HYPOTHÈSE, signalée (sert G), examinée en M1 | Orchestrateur, reformulée par la population, indexée au contrôle de solidité |
 | 29 | Pn_i | un inévitable qui dépend d'un être dans une situation en dépend dans toutes | HYPOTHÈSE, signalée (sert G) | Population |
 | 30 | Circ ([m0-bilan](../m0/bilan.md), « Transmis ») | une base M pour P est circulaire si P, joint au socle et aux identités de M, entraîne M | non adopté (décision du 2026-11-07, point 4.3) | Le théiste, en réplique au passage devant la population ; transmis à M1 |
 | 31 | U ([cadre](../../socle/cadre/3-modalite.md), §3) | les situations possibles sont les mêmes d'où que l'on regarde | DÉMONTRÉ (RC) | Sens de « nécessaire » (§1) |

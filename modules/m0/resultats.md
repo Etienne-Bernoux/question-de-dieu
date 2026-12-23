@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, modalite, existence, demonstration]
 status: draft
-updated: 2026-11-06
+updated: 2026-12-23
 ---
 
 # Résultats démontrés
@@ -82,7 +82,7 @@ Repose sur D1, D2, D19, D20, U, §1 (identité entre situations), B, S, RC. P1 d
 
 1. Soit `x` qui existe dans toute situation possible.
 2. Premier cas : dans toute situation possible, `x` ne dépend de rien (D19). Alors `x` est nécessaire (D2) : `G` (D1).
-3. Second cas, négation du premier : dans une situation `s`, `x` dépend d'un être. Par (b_L4), il existe dans `s` une suite finie `x = z0, z1, …, zn` où chaque `zi` dépend de `zi+1` dans `s`, et où `zn` ne dépend de rien dans `s`.
+3. Second cas, négation du premier : dans une situation `s`, `x` dépend d'une chose. Par (b_L4), il existe dans `s` une suite finie `x = z0, z1, …, zn` où chaque `zi` dépend de `zi+1` dans `s`, et où `zn` ne dépend de rien dans `s`.
 4. Chaque `zi` est inévitable, par récurrence sur `i` : `z0` l'est (1) ; si `zi` l'est, il dépend de `zi+1` dans `s`, donc dans toute situation possible (Pn_i) ; dans chacune, `zi+1` est cause ou raison de l'existence de `zi` (D19), donc y existe (Pc) : `zi+1` est inévitable (D20).
 5. `zn` est inévitable (4) et ne dépend de rien dans `s` ; par Pn_i, il ne dépend de rien dans aucune situation possible : un `y` dont `zn` dépendrait dans `s′` y existerait (Pc), et `zn` en dépendrait dans `s` ; `zn` est nécessaire (D2) : `G` (D1).
 
@@ -227,7 +227,7 @@ Conséquences, toutes dans `s` :
 - (a) Aucun universel n'entre dans une base minimale pour `E(x)` : un universel donne le comment de ce qu'une chose soit ainsi, jamais le pourquoi de son existence.
 - (b) Les bases `{E(t)} ∪ C` entraînent `E(x)` par la seule identité (A1, D8) : ce sont les raisons de soi, admises selon le paramètre « raisons de soi retenues » (D18). Leurs énoncés non axiomatiques ne portent que sur l'objet de `x` : les noms de la chaîne le désignent tous, ses identités étant vraies dans `s`.
 - (c) Les bases `{Cause(u, t)} ∪ C` n'entraînent `E(x)` qu'avec FE : elles valent quel que soit le paramètre, et portent sur l'objet de `u`, distinct de celui de `x`, une chose étant cause d'autre chose (D4).
-- (d) L'existence de x a sa raison en un être y distinct de x (pont de D18) si et seulement si y est cause de l'existence de x. Si y l'est, des noms (« Nommer ») donnent la base `{Cause(y, x)}`, vraie dans `s`, sans `E(x)`, minimale (1), qui n'entraîne pas `E(x)` par la seule identité et porte sur y. Réciproquement, une base minimale qui porte sur un y distinct de x est de la forme (c), et y est l'objet de `u`, cause de l'existence de l'objet de `t`, qui est celui de x.
+- (d) L'existence de x a sa raison en une chose y distincte de x (pont de D18) si et seulement si y est cause de l'existence de x. Si y l'est, des noms (« Nommer ») donnent la base `{Cause(y, x)}`, vraie dans `s`, sans `E(x)`, minimale (1), qui n'entraîne pas `E(x)` par la seule identité et porte sur y. Réciproquement, une base minimale qui porte sur un y distinct de x est de la forme (c), et y est l'objet de `u`, cause de l'existence de l'objet de `t`, qui est celui de x.
 - (e) La part « raison » de D19 a donc la même extension que sa part « cause », et D2 se règle par la seule cause. La part « raison » de Pc équivaut à sa part « cause » pour un y distinct de x ; pour une raison de soi, elle est démontrée : la base est vraie dans `s` et entraîne `E(x)`, donc x existe dans `s`.
 
 Repose sur T11, FE, D4, D18, D19, §1 (sémantique des énoncés atomiques, identité entre situations, « Nommer »), énoncé atomique (D18 : prédicats admis), B, S, RC. Condition d'usage : T12 vaut tant que le socle ne contient, hors `E` et FE, aucun axiome qui fasse entraîner l'existence par un énoncé atomique d'une base ; à revérifier à l'admission de tout axiome de ce type. Ac donne l'existence à tout enregistrement fait, et la condition reste remplie parce qu'aucun prédicat d'un énoncé atomique d'une base ne porte sur une observation ou un enregistrement comme tel ([cadre](../../socle/cadre/4-definitions.md), D18, énoncé atomique). L'inclusion de la raison en un autre être dans la cause vient de D18 et de cette sémantique ; FE donne l'inclusion inverse.

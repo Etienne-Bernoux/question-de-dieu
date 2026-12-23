@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, contingent, existence, demonstration]
 status: draft
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 # M2 : le contingent et l'être nécessaire
@@ -15,7 +15,7 @@ Question : le contingent qui existe a-t-il une raison d'exister, et son existenc
 
 État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Aucune décision n'est prise ([bilan](bilan.md)).
 
-Point de départ : ce que M1 transmet ([m1-bilan](../m1/bilan.md), « Transmis à la suite ») et les hypothèses que le [registre](../../socle/registre.md) renvoie à M2. Sous la valeur fixée en M1, « aucune retenue », un contingent a une raison d'exister si et seulement s'il a une cause, et un être nécessaire, s'il en existe un, n'en a pas (T16 de M1) : M2 ne traite plus cette seconde question comme une thèse. « Le contingent » (D9) se lit chose par chose ; sa lecture comme un tout demande « tout » et « partie » d'un être, mots définis seulement en M4 ([prémisses](premisses.md)).
+Point de départ : ce que M1 transmet ([m1-bilan](../m1/bilan.md), « Transmis à la suite ») et les hypothèses que le [registre](../../socle/registre.md) renvoie à M2. Sous la valeur fixée en M1, « aucune retenue », un contingent a une raison d'exister si et seulement s'il a une cause, et un être nécessaire, s'il en existe un, n'en a pas (T16 de M1) : M2 ne traite plus cette seconde question comme une thèse. « Le contingent » (D9) se lit chose par chose ; sa lecture comme un tout demande « tout » et « partie » d'une chose, mots définis seulement en M4 ([prémisses](premisses.md)).
 
 Ce que M2 établit :
 

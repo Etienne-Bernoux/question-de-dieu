@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, contingent, existence, demonstration]
 status: draft
-updated: 2026-11-09
+updated: 2026-12-23
 ---
 
 # Prémisses de M2
@@ -63,4 +63,4 @@ Valeur fixée en M1 et gardée : « raisons de soi retenues » vaut « aucune re
 
 Lectures suivies. (b) est lue comme au registre : les termes d'une suite sont des objets, sans condition d'existence (décision de l'utilisateur, 2026-11-07). (b_s) est lue ainsi : une suite dont les termes existent dans `s` est « qu'on ne peut plus prolonger » si aucun être qui existe dans `s` ne la prolonge (lecture R1, la seule compatible avec le registre : [résultats](resultats.md), T27, lemme). Pn_i est lue avec la portée écrite au registre : `y` parcourt les objets qui existent dans au moins une situation possible ; sa variante sur tous les objets du modèle ([m0-resultats](../m0/resultats.md), L4) n'est employée qu'en L9. Chaque hypothèse est prise « dans toute situation » sauf mention contraire, comme en T19 de M1.
 
-Lecture de la question. « Le contingent » (D9) se lit chose par chose : chaque contingent qui existe a-t-il une raison d'exister ? Lire « le contingent » comme un seul être, qui aurait une raison comme un tout, emploierait « tout » et « partie » d'un être, mots non définis avant M4 ([cadre](../../socle/cadre/4-definitions.md), fin du §4) : cette lecture n'est pas examinée ici.
+Lecture de la question. « Le contingent » (D9) se lit chose par chose : chaque contingent qui existe a-t-il une raison d'exister ? Lire « le contingent » comme un seul être, qui aurait une raison comme un tout, emploierait « tout » et « partie » d'une chose, mots non définis avant M4 ([cadre](../../socle/cadre/4-definitions.md), fin du §4) : cette lecture n'est pas examinée ici.
