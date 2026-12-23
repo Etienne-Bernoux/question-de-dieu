@@ -16765,3 +16765,644 @@ exit=1 fails [R10: H3_KC, non-H3_KC, GP_KC, GI_KC, each way | no necessary being
 exit=1 fails [R10: H3_KC, non-H3_KC, GP_KC, GI_KC, each way | no situation added]
 mutants: 52 ; not killed: 0 ; checks without a mutant: []
 ```
+
+## M4, contrôle du report (2026-12-24)
+
+Contrôles du vérificateur sur le report des corrections C-1 à C-14 (commits 27bc882 et 2e2a358), lu à ce253a1. Verdicts : [vérificateur, contrôle du report](../modules/m4/tour2/verificateur-recontrole-2.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `check_m4_report.py` charge `check_m4_rc.py`, extrait tel quel de la section précédente et placé dans le même dossier ; `DEPOT` est le chemin du dépôt. Il lit les notes par `git show` : après les corrections suivantes, les contrôles de textes peuvent échouer sans que rien ne soit faux.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m4_report.py DEPOT` | 0 | 44 contrôles, 0 échec |
+| `python3 -I check_m4_report.py DEPOT --all-mutants` | 0 | 237 mutants, tous en 1 |
+| `python3 -I check_m4_rc.py` | 0 | relancé : 195 contrôles, 0 échec |
+| `python3 -I check_m4_rc_dated.py` | 0 | relancé : 59 contrôles, 0 échec, dont T58 (c), 22656 |
+
+Codes de sortie lus directement, sans pipe. Les mutants des deux scripts du recontrôle n'ont pas été relancés.
+
+Échecs des premiers lancements. Deux fautes du script : le titre « Reste à contrôler » du bilan n'était pas attendu ; la ligne « (h) » était lue dans la table d'un autre résultat. Un mutant survivant, « PdT remplacée par TP » en T57 (h) : ce n'est pas une faute, la route tient aussi avec TP. Il est devenu le contrôle « sister of T57 (h) », et un autre mutant, Ptc à la place de PdT, l'a remplacé.
+
+Pour « self-parts », `count` est le nombre de modèles de l'antécédent, parties de soi permises dans `r` ; la note dit combien en ont une.
+
+### `check_m4_report.py` : textes, T57 (h), faits datés, parties de soi (vérificateur)
+
+```python
+"""M4, check of the applied corrections: texts, T57 (h) as written, dated facts, self-parts.
+
+Usage: check_m4_report.py REPO [--check NAME | --mutant CHECK NAME | --all-mutants]
+Needs check_m4_rc.py in the same folder; its classes, words and premises are reused.
+The demanded texts are read in the recheck (part 8), the applied ones in the notes at HEAD
+and at 27bc882; the witnesses of T57 (h) are read in the table of resultats.md.
+"""
+import concurrent.futures
+import importlib.util
+import itertools
+import pathlib
+import re
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).resolve()
+REPO = sys.argv[1]
+spec = importlib.util.spec_from_file_location("rc", HERE.with_name("check_m4_rc.py"))
+rc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rc)
+H, WORDS, plain, implies = rc.H, rc.WORDS, rc.plain, rc.implies
+CHECKS, MUTANTS = {}, {}
+
+
+def add(name, run, mutants):
+    CHECKS[name], MUTANTS[name] = run, mutants
+
+
+def git(rev, path):
+    return subprocess.run(["git", "-C", REPO, "show", f"{rev}:{path}"], capture_output=True, text=True, check=True).stdout
+
+
+def note(name, rev="HEAD"):
+    return git(rev, f"modules/m4/{name}.md")
+
+
+LINK = "[recontrôle](tour2/verificateur-recontrole.md)"
+demand = note("tour2/verificateur-recontrole").replace(f"`{LINK}`", LINK)
+demand = demand[demand.index("## 8. Corrections"):demand.index("## 9. Scripts")]
+ASKED = {m[1]: m[0] for m in re.finditer(r"- \*\*(C-\d+)\.\*\*.*?(?=\n- \*\*C-|\n\nC-1 à)", demand, re.S)}
+
+R, HY, D, B, I = "resultats", "hypotheses", "definitions", "bilan", "index"
+NEW = [
+    ("C-1", R, ["Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme ; (f), (g), SOUS la clause M4-2 (a) de plus. Niveau : RC, modèle."]),
+    ("C-2", R, ["(c) DÉMONTRÉ SOUS HYPOTHÈSES celles qu'elle nomme, SOUS la clause M4-2 (a) ;", "et TP, ou PdT, pour Uniq (T49 (f))"]),
+    ("C-3", R, ["Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme, `G` compris ; SOUS la clause M4-2 (a) de plus là où `G` est remplacé par les prémisses de L7, et pour les équivalences, qui passent par L16 (c). Niveau : RC."]),
+    ("C-4", HY, ["s'il y a plusieurs nécessaires (T50 (d))"]),
+    ("C-5", HY, ["Aucune contradiction : T52 (a).", "Aucune contradiction (T52 (a))."]),
+    ("C-5", D, ["les deux ajouts sont possibles (T52 (a))"]),
+    ("C-6", R, ["(h) « `k` est un contingent de `r`, tout des autres contingents de `r`, dont un au moins existe », PdT, Uc et H2_d, les trois dans `r`, donnent `□¬G`. Miroir de (g). Personne ne la prend.",
+                "(h) RC. Un autre contingent `c` est partie de `k`, donc `k → c` (PdT). Si `G`, H2_d donne à `c` une cause nécessaire ; par Uc, c'est `k`, qui est contingent. T3d.", "(d) à (h)",
+                "| (h) | `{k, c} / ∅`, `c` partie de `k`, `k → c` | L'énoncé sur `k` : 𝔑. PdT : `{g, k, c} / {g}`, `c` partie de `k`, `g → k`, `g → c`. Uc : le même, et `k → c`. H2_d : `{g, k, c} / {g}`, `c` partie de `k`, `g → k → c` |"]),
+    ("C-7", R, ["T57 (h) pour T57 (g) ; pour T57 (f), aucun trouvé", "T57 (e), (h) ; T58 (d)"]),
+    ("C-7", B, ["l'existence de `k` à l'ancien sens", "Mo, Ptc, PdT ; l'existence de `k` au sens de D36, vers `¬G` s'il est contingent et n'est pas seul ;"]),
+    ("C-7", HY, ["Routes vers `G` : T57 (f), (g) ; vers `¬G` : T57 (h).", "; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h))"]),
+    ("C-8", HY, ["ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1 et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1 et Lim_C2"]),
+    ("C-9", HY, ["Mo, PdT, TP et deux choses ; Perm, PI_d, Us et HT0 (T58 (d))."]),
+    ("C-10", HY, ["**Date des limites.** Sous M4-10 (b), les limites sont des hypothèses, et aucune n'était inscrite au commit a737f43. Les six lignes qui en nomment une (Prov ; H3_C, H3_F, H3_KV, H3_KC ; H3_C, H3_KC ; H3_C exercée partout ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; le tout de *tous* les contingents) ne remplissent la clause 1 de (r) que si ces limites appartiennent au sens des mots (M4-10 (a)). Sous (b), leur route est démontrée et leur camp se dit « à part ».",
+                  "**Si les limites sont admises, H3_L n'est donc pas neutre, sauf K.**",
+                  "**Non inscrits avec leur refus au commit 693514f** : Cdep, Fdep et leurs négations ; H3_KC ; H3_C exercée partout ; « deux choses dans `r` » ; l'existence du tout de *tous* les contingents. Les routes qui les emploient sont démontrées ; à cette date, leur camp se dit « à part »."]),
+    ("C-11", R, ["et `{Choisit(g, c)}`, sous Lim_C1, `{Vise(g, c, c)}`, sous Lim_F1, sont des bases de `E(g)` : qui choisit ou vise a une raison d'exister. Donc H3_C ou H3_KC avec Lim_C1, H3_F avec Lim_F1, H3_KV avec les deux, donneraient `□¬G` sans autre prémisse. H3_K ne le donnerait pas : un être nécessaire pourrait ne connaître que lui-même ; sous Lim_K1, il ne pourrait connaître autre chose."]),
+    ("C-12", HY, [f"Le rôle de chaque limite est contrôlé, par retrait ({LINK}, partie 4).", "T51 (f), MÉC ; choix, à la main", "T53 (e), MÉC ; choix, à la main", "T58 (c), MÉC"]),
+    ("C-13", R, [f"recontrôlé par le vérificateur le même jour ({LINK})"]),
+    ("C-13", I, [f"et recontrôlées ({LINK}).**"]),
+    ("C-13", B, [f"Recontrôle du vérificateur fait ({LINK}). **Le module n'est pas clos.**"]),
+    ("C-14", B, [f"- Au-delà des classes finies du {LINK}, tout repose sur les preuves écrites.", "- Les choix successifs, et la validité des modèles infinis pour tout `n`, ne sont contrôlés qu'à la main."]),
+    ("C-14", R, [f"refaits par le vérificateur ({LINK})", "(b_ens) à l'infini ; les choix successifs ; les suites infinies au-delà de leurs troncatures"]),
+]
+OLD = [(R, "un être nécessaire dépend"), (R, "et TP pour Uniq"), (HY, "s'il y a plusieurs nécessaires (T50 (b))"), (HY, "T52 (c)"), (D, "T52 (c)"),
+       (R, "(d) à (g) DÉMONTRÉ"), (R, "pour T57 (f), (g), aucun trouvé"), (HY, "T58 (d) n'est pas classée"), (HY, "** H3_L n'est donc"),
+       (HY, "**H3_L n'est donc pas neutre"), (R, "le recontrôle du vérificateur reste à faire"), (I, "reste à faire"), (B, "le module n'est pas clos.**"),
+       (R, "que le vérificateur a à refaire"), (B, "T57 (f), (g)")][1:]
+REMARKS = re.compile(r"à contrôler", re.I)
+
+
+def texts(alter=None):
+    """Each demanded text is in the recheck, and in the note at 27bc882; at HEAD too, but for C-13 replaced by 2e2a358."""
+    count, bad, seen = 0, [], []
+    for number, name, wanted in NEW:
+        for text in wanted:
+            count += 1
+            seen.append(number)
+            applied = text.replace("(", "[", 1) if alter == count - 1 and "(" in text else text + "x" if alter == count - 1 else text
+            if text.strip(" ;.") not in ASKED[number]:
+                bad.append(f"{number} not in the demand: {text[:50]}")
+            if applied not in note(name, "27bc882"):
+                bad.append(f"{number} not applied: {text[:50]}")
+            if number != "C-13" and applied not in note(name):
+                bad.append(f"{number} not at HEAD: {text[:50]}")
+    if set(seen) != {f"C-{n}" for n in range(1, 15)} or set(seen) != set(ASKED):
+        bad.append(f"numbers {sorted(set(ASKED) ^ set(seen))}")
+    return count, len(bad), " || ".join(bad)
+
+
+def removed(extra=()):
+    bad = [f"{n}: {t}" for n, t in OLD + list(extra) if t in note(n)]
+    return len(OLD), len(bad), " || ".join(bad)
+
+
+def mentions(limit=2):
+    """The only "à contrôler" left at HEAD: two titles."""
+    left = [(n, line.strip()[:80]) for n in (R, HY, D, B, I) for line in note(n).splitlines() if REMARKS.search(line)]
+    wrong = [x for x in left if x[1] not in ("## Pas fragiles, à contrôler d'abord", "## Reste à contrôler")]
+    return 5, len(wrong) if limit else len(left), " || ".join(map(str, wrong if limit else left))
+
+
+add("texts demanded by C-1 to C-14, word for word", texts, {f"text {i} altered": (lambda i=i: texts(i)) for i in range(sum(len(w) for *_, w in NEW))})
+add("texts to be removed are gone", removed, {"a text still there": lambda: removed([(R, "T57 (h) pour T57 (g)")])})
+add("no other mention to be checked", mentions, {"the titles counted": lambda: mentions(0)})
+
+others = lambda m, k: m.cont(0) - {k}
+exact = lambda m: [k for k in m.doms[0] if others(m, k) and rc.parts(m, k) == others(m, k)]
+atleast = lambda m: [k for k in m.doms[0] if others(m, k) and rc.parts(m, k) >= others(m, k)]
+loose = lambda m: [k for k in m.doms[0] if rc.parts(m, k) == others(m, k)]
+plain("k: contingent, whole of the other contingents, one at least", lambda m: any(k in m.cont(0) for k in exact(m)), "P")
+plain("k: the same, other parts allowed", lambda m: any(k in m.cont(0) for k in atleast(m)), "P")
+plain("k: whole of the others, one at least, contingent or not", lambda m: bool(exact(m)), "P")
+plain("k: contingent, whole of the others, even with none", lambda m: any(k in m.cont(0) for k in loose(m)), "P")
+plain("a self-part in r", lambda m: any(a == b for a, b in m.words["P"][0]), "P")
+plain("Lim_P2 in r", lambda m: not any(a == b for a, b in m.words["P"][0]), "P")
+KH = "k: contingent, whole of the other contingents, one at least"
+BASE = ["PdT in r", "Uc in r", "H2_d in r"]
+
+
+def route(name, classes, premises, conclusion, changes=()):
+    add(name, lambda: implies(classes, premises, conclusion),
+        {**{f"without {p}": (lambda p=p: implies(classes, [q for q in premises if q != p], conclusion, True)) for p in premises},
+         **{f"{a} -> {b}": (lambda a=a, b=b: implies(classes, [b if q == a else q for q in premises], conclusion, True)) for a, b in changes}})
+
+
+route("T57 (h), as written", "A", [KH] + BASE, "not G",
+      [(KH, "k: whole of the others, one at least, contingent or not"), (KH, "k: contingent, whole of the others, even with none"), ("H2_d in r", "H2_s in r"), ("PdT in r", "Ptc in r")])
+route("T57 (h), other parts allowed", "A", ["k: the same, other parts allowed"] + BASE, "not G")
+add("T57 (h), table C: not G gives H2_d, not the others", lambda: implies("A", ["not G"], "H2_d in r"),
+    {f"{p} instead": (lambda p=p: implies("A", ["not G"], p, True)) for p in [KH, "PdT in r", "Uc in r"]})
+
+
+SISTER = [KH, "TP in r", "Uc in r", "H2_d in r"]
+route("sister of T57 (h), TP for PdT", "A", SISTER, "not G",
+      [(KH, "k: whole of the others, one at least, contingent or not"), (KH, "k: contingent, whole of the others, even with none"), ("H2_d in r", "H2_s in r"), ("TP in r", "Ptc in r")])
+
+
+def minimal(keep=(0, 1, 2)):
+    """Four objects: PdT is weakest when the only parts are those the statement asks for, so one extension settles all."""
+    count, bad, example = 0, 0, ""
+    for m in rc.models("D"):
+        if not m.G:
+            continue
+        for k in m.cont(0):
+            rest = others(m, k)
+            if not rest:
+                continue
+            e = m.having({"P": (frozenset((c, k) for c in rest), frozenset())})
+            count += 1
+            if all(H[BASE[i]](e) for i in keep):
+                bad, example = bad + 1, example or e.show()
+    return count, bad, example
+
+
+add("T57 (h), four objects, no model with G", minimal, {f"without {BASE[i]}": (lambda i=i: minimal([j for j in range(3) if j != i])) for i in range(3)})
+
+
+def parse(text, base=None):
+    """Reads a model written in the notes: `{..} / {..}`, `a` partie de `b`, `a → b → c`."""
+    out = base or {"doms": None, "cause": set(), "P": set()}
+    out = {"doms": out["doms"], "cause": set(out["cause"]), "P": set(out["P"])}
+    for part in re.finditer(r"`(\w)` partie de `(\w)`", text):
+        out["P"].add(part.groups())
+    for token in re.findall(r"`([^`]*)`", text):
+        if "/" in token:
+            out["doms"] = [set(re.findall(r"\w", d)) for d in token.split("/")]
+        elif "→" in token:
+            chain = [t.strip() for t in token.split("→")]
+            out["cause"] |= set(zip(chain, chain[1:]))
+    return out
+
+
+def model(p):
+    names = sorted(set.union(*p["doms"]))
+    num = {a: i for i, a in enumerate(names)}
+    code = lambda pairs: frozenset((num[a], num[b]) for a, b in pairs)
+    return rc.Model(len(names), [frozenset(num[a] for a in d) for d in p["doms"]], [code(p["cause"]), frozenset()],
+                    {"P": (code(p["P"]), frozenset())})
+
+
+def row_h():
+    text = note(R)
+    row = next(l for l in text[text.index("## T57"):text.index("## T58")].splitlines() if l.startswith("| (h) |"))
+    _, _, common, cells, _ = [c.strip() for c in row.split("|")]
+    n_model = parse("`{g, c} / {g}`, `g → c`")
+    say = re.fullmatch(r"L'énoncé sur `k` : 𝔑\. PdT : (.*)\. Uc : le même, et (.*)\. H2_d : (.*)", cells)
+    pdt = parse(say[1])
+    return [("common", parse(common)), (KH, n_model), ("PdT in r", pdt), ("Uc in r", parse(say[2], pdt)), ("H2_d in r", parse(say[3]))]
+
+
+BOUNDS = [("k alone", "`{g, k} / {g}`, `g → k`", "k: contingent, whole of the others, even with none"),
+          ("k inevitable", "`{k, c} / {k}`, `c` partie de `k`, `k → c`", "k: whole of the others, one at least, contingent or not")]
+LIMP = ["Lim_P1", "Lim_P2", "Lim_P3"]
+
+
+def judge(lines, flip):
+    bad = []
+    for i, (name, p, wanted) in enumerate(lines):
+        m = model(p)
+        if not all(p_ in m.doms[0] and q_ in m.doms[0] for p_, q_ in m.causes[0]):
+            bad.append(f"{name}: outside the domain")
+        for j, (q, v) in enumerate(wanted):
+            if H[q](m) != (v if flip != (i, j) else not v):
+                bad.append(f"{name}: {q}")
+    return len(lines), len(bad), " || ".join(bad)
+
+
+def witnesses(flip=None):
+    lines = [(name, p, [(q, q != name) for q in [KH] + BASE] + [("G", name != "common")] + [(l, True) for l in LIMP]) for name, p in row_h()]
+    lines += [(name, parse(text), [(weak, True), (KH, False)] + [(q, True) for q in BASE] + [("G", True)] + [(l, True) for l in LIMP])
+              for name, text, weak in BOUNDS]
+    return judge(lines, flip)
+
+
+add("T57 (h), common model, four witnesses, two bounds, read in the table", witnesses,
+    {f"line {i}, value {j}": (lambda i=i, j=j: witnesses((i, j))) for i in range(7) for j in range(8 if i < 5 else 9)})
+
+PART = "`c` partie de `k`"
+SISTERS = [("common", f"`{{k, c}} / {{}}`, {PART}, `c → k`"), (KH, "`{g, c} / {g}`, `g → c`"), ("TP in r", f"`{{g, k, c}} / {{g}}`, {PART}, `g → k`, `g → c`"),
+           ("Uc in r", f"`{{g, k, c}} / {{g}}`, {PART}, `g → k`, `g → c`, `c → k`"), ("H2_d in r", f"`{{g, k, c}} / {{g}}`, {PART}, `g → c → k`")]
+SISTER_BOUNDS = [BOUNDS[0], ("k inevitable", f"`{{g, k, c}} / {{g, k}}`, {PART}, `g → c → k`", BOUNDS[1][2])]
+
+
+def sister(flip=None):
+    lines = [(n, parse(t), [(q, q != n) for q in SISTER] + [("G", n != "common")] + [(l, True) for l in LIMP]) for n, t in SISTERS]
+    lines += [(n, parse(t), [(weak, True), (KH, False)] + [(q, True) for q in SISTER[1:]] + [("G", True)] + [(l, True) for l in LIMP]) for n, t, weak in SISTER_BOUNDS]
+    return judge(lines, flip)
+
+
+add("sister of T57 (h), common model, four witnesses, two bounds", sister,
+    {f"line {i}, value {j}": (lambda i=i, j=j: sister((i, j))) for i in range(7) for j in range(8 if i < 5 else 9)})
+
+for v in ["Uniq", "Uniq_max", "Idn", "Mn", "Reg", "Cnst", "ChV", "ChT", "H3_Q", "non-H3_Q"]:
+    c = "E" if WORDS[v] == "C" else "A" if WORDS[v] == "P" else "E A"
+    add(f"a737f43: not {v} gives G, and has a model", lambda v=v, c=c: implies(c, [f"not {v}"], "G"),
+        {"premise removed": lambda c=c: implies(c, ["E1"], "G", True), "premise affirmed": lambda v=v, c=c: implies(c, [v], "G", True)})
+for name, c, prem, goal in [
+        ("Cnst_i to G", "A B", ["E1", "Cnst_i", "Pr_c", "Pc", "(b)"], "G"), ("Cnst_i to not G", "A B", ["Cnst_i", "H2_s in r", "contingent"], "not G"),
+        ("not Cnst_i to G", "A B", ["not Cnst_i", "Pn_i", "Pc", "(b_L4)"], "G"), ("Cnst to not G", "A B", ["Cnst", "H2_d in r", "contingent"], "not G"),
+        ("Sep to not G", "A", ["Sep", "H2_us in r"], "not G")]:
+    route(f"a737f43: {name}", c, prem, goal)
+for q in ("Pr_c", "(b)"):
+    MUTANTS["a737f43: Cnst_i to G"][f"{q} in r only"] = lambda q=q: implies("A B", ["E1", "Cnst_i", "Pc"] + [p if p != q else f"{q} in r" for p in ("Pr_c", "(b)")], "G", True)
+
+PARTS = {
+    "T49 (d)": (["Mo", "PdT in r"], "Uniq"), "T49 (f), TP": (["Reg", "TP in r"], "Uniq"), "T49 (f), PdT": (["Reg", "PdT in r"], "Uniq"),
+    "T49 (g)": (["Reg_i", "PdT in r"], "Uniq"), "T50 (d)": (["Reg"], "Uniq_max"),
+    "T57 (b)": (["Pc"], "causes of the world-thing are parts"), "T57 (d)": (["Mo", "Ptc in r", "Pr_c in r", "Pc", "Pn_i"], "world-thing nec."),
+    "T57 (e), PdT, Mct": (["Mo", "PdT in r", "Mct"], "not G"), "T57 (e), H2_s, Ptc, Mct": (["Mo", "H2_s in r", "Ptc in r", "Mct"], "not G"),
+    "T57 (e), Cnst, TP, Mct": (["Mo", "Cnst", "TP in r", "Mct"], "not G"), "T57 (e), Cnst, PdT": (["Mo", "Cnst", "PdT in r", "contingent"], "not G"),
+    "T57 (e), PdT, TP": (["Mo", "PdT in r", "TP in r", "two things in r"], "not G"),
+    "T57 (g)": (["k of the others", "Ptc in r", "Pr_c in r", "Pn_i", "Pc", "(b_L4)"], "G"), "T57 (h)": ([KH] + BASE, "not G"),
+    "T50 (c)": (["a nec. part of a nec."], "Plur"), "T57 (a)": (["Lim_P3"], "one world-thing at most"),
+    "T57 (f)": (["k of all contingents", "Pn_i", "Pc", "(b_L4)"], "G")}
+NEEDS = {"T50 (c)", "T57 (a)", "T57 (f)"}
+
+
+def selfparts(name, spoil=False):
+    """Three classes: the route holds with self-parts (seen in count), no model has one, or Lim_P2 is needed."""
+    prem, goal = PARTS[name]
+    whole = implies("A", prem, goal)
+    seen = implies("A", prem + ["a self-part in r"], goal)
+    kind = "needs Lim_P2" if whole[1] else "holds, models with a self-part" if seen[0] else "holds, premises exclude self-parts"
+    wanted = "needs Lim_P2" if name in NEEDS else "holds, premises exclude self-parts" if {"PdT in r", "TP in r"} & set(prem) else "holds, models with a self-part"
+    limited = implies("A", prem + ["Lim_P2 in r"], goal)
+    ok = kind == wanted and not limited[1] and limited[0] and seen[1] == whole[1]
+    if spoil:
+        ok = kind != wanted
+    return whole[0], 0 if ok else 1, f"{kind} ; antecedents {whole[0]}, with a self-part {seen[0]}, counter-models {whole[1]}, all with a self-part"
+
+
+for n in PARTS:
+    add(f"self-parts: {n}", lambda n=n: selfparts(n), {"other kind asked": lambda n=n: selfparts(n, True)})
+add("self-parts: T50 (b), no composite is necessary under TP", lambda: (sum(1 for _ in rc.models("A")),) + implies("A", ["TP in r", "a composite is nec."], "impossible")[1:],
+    {"without TP": lambda: implies("A", ["a composite is nec."], "impossible", True)})
+
+
+def written(spoil=False):
+    """The models written in the notes where a thing is a part of itself."""
+    found = [(l.split(".")[0][:12], m[0]) for l in note(R).splitlines() for m in re.finditer(r"`(\w)` partie de `\1`|soi compris", l)]
+    return 1, abs(len(found) - (2 if spoil else 3)), str(found)
+
+
+add("self-parts: models written with one", written, {"two expected": lambda: written(True)})
+
+
+def report(name, result):
+    count, bad, example = result
+    ok = count > 0 and bad == 0
+    print(f"{'ok  ' if ok else 'FAIL'} {name} | count {count} | failures {bad}" + (f" | {example}" if example else ""))
+    return ok
+
+
+def call(args):
+    return subprocess.run([sys.executable, "-I", str(HERE), REPO, *args], capture_output=True, text=True)
+
+
+def main(argv):
+    if argv[:1] == ["--check"]:
+        return 0 if report(argv[1], CHECKS[argv[1]]()) else 1
+    if argv[:1] == ["--mutant"]:
+        return 0 if report(f"{argv[1]} | {argv[2]}", MUTANTS[argv[1]][argv[2]]()) else 1
+    mutants = argv[:1] == ["--all-mutants"]
+    jobs = [("--mutant", c, n) for c in MUTANTS for n in MUTANTS[c]] if mutants else [("--check", c) for c in CHECKS]
+    wrong = 0
+    with concurrent.futures.ThreadPoolExecutor(10) as pool:
+        for job, done in zip(jobs, pool.map(call, jobs)):
+            if mutants:
+                killed = done.returncode == 1 and done.stdout.startswith("FAIL") and "count 0 " not in done.stdout
+                wrong += not killed
+                print(f"exit={done.returncode} {'fails' if killed else 'WRONG'} [{job[1]} | {job[2]}]")
+            else:
+                wrong += done.returncode != 0
+                print(done.stdout.strip() or f"FAIL {job[1]} | crash | {done.stderr.strip()[-600:]}")
+    print(f"{'mutants' if mutants else 'checks'}: {len(jobs)} ; {'not killed' if mutants else 'checks failed'}: {wrong} ; "
+          f"checks without a mutant: {[c for c in CHECKS if not MUTANTS.get(c)]}")
+    return 1 if wrong else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[2:]))
+```
+
+Sortie :
+
+```text
+ok   texts demanded by C-1 to C-14, word for word | count 35 | failures 0
+ok   texts to be removed are gone | count 14 | failures 0
+ok   no other mention to be checked | count 5 | failures 0
+ok   T57 (h), as written | count 537 | failures 0
+ok   T57 (h), other parts allowed | count 633 | failures 0
+ok   T57 (h), table C: not G gives H2_d, not the others | count 13824 | failures 0
+ok   sister of T57 (h), TP for PdT | count 618 | failures 0
+ok   T57 (h), four objects, no model with G | count 12288 | failures 0
+ok   T57 (h), common model, four witnesses, two bounds, read in the table | count 7 | failures 0
+ok   sister of T57 (h), common model, four witnesses, two bounds | count 7 | failures 0
+ok   a737f43: not Uniq gives G, and has a model | count 74 | failures 0
+ok   a737f43: not Uniq_max gives G, and has a model | count 7436 | failures 0
+ok   a737f43: not Idn gives G, and has a model | count 2954 | failures 0
+ok   a737f43: not Mn gives G, and has a model | count 1770 | failures 0
+ok   a737f43: not Reg gives G, and has a model | count 7572 | failures 0
+ok   a737f43: not Cnst gives G, and has a model | count 1358 | failures 0
+ok   a737f43: not ChV gives G, and has a model | count 1024 | failures 0
+ok   a737f43: not ChT gives G, and has a model | count 1408 | failures 0
+ok   a737f43: not H3_Q gives G, and has a model | count 29772 | failures 0
+ok   a737f43: not non-H3_Q gives G, and has a model | count 87534 | failures 0
+ok   a737f43: Cnst_i to G | count 42 | failures 0
+ok   a737f43: Cnst_i to not G | count 1793 | failures 0
+ok   a737f43: not Cnst_i to G | count 180 | failures 0
+ok   a737f43: Cnst to not G | count 6244 | failures 0
+ok   a737f43: Sep to not G | count 145 | failures 0
+ok   self-parts: T49 (d) | count 36125 | failures 0 | holds, premises exclude self-parts ; antecedents 36125, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T49 (f), TP | count 106102 | failures 0 | holds, premises exclude self-parts ; antecedents 106102, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T49 (f), PdT | count 106102 | failures 0 | holds, premises exclude self-parts ; antecedents 106102, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T49 (g) | count 54090 | failures 0 | holds, premises exclude self-parts ; antecedents 54090, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T50 (d) | count 4187553 | failures 0 | holds, models with a self-part ; antecedents 4187553, with a self-part 3650882, counter-models 0, all with a self-part
+ok   self-parts: T57 (b) | count 2637360 | failures 0 | holds, models with a self-part ; antecedents 2637360, with a self-part 2305520, counter-models 0, all with a self-part
+ok   self-parts: T57 (d) | count 4154 | failures 0 | holds, models with a self-part ; antecedents 4154, with a self-part 3541, counter-models 0, all with a self-part
+ok   self-parts: T57 (e), PdT, Mct | count 6481 | failures 0 | holds, premises exclude self-parts ; antecedents 6481, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T57 (e), H2_s, Ptc, Mct | count 39152 | failures 0 | holds, models with a self-part ; antecedents 39152, with a self-part 33433, counter-models 0, all with a self-part
+ok   self-parts: T57 (e), Cnst, TP, Mct | count 6181 | failures 0 | holds, premises exclude self-parts ; antecedents 6181, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T57 (e), Cnst, PdT | count 15934 | failures 0 | holds, premises exclude self-parts ; antecedents 15934, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T57 (e), PdT, TP | count 13625 | failures 0 | holds, premises exclude self-parts ; antecedents 13625, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T57 (g) | count 1845 | failures 0 | holds, models with a self-part ; antecedents 1845, with a self-part 1416, counter-models 0, all with a self-part
+ok   self-parts: T57 (h) | count 537 | failures 0 | holds, premises exclude self-parts ; antecedents 537, with a self-part 0, counter-models 0, all with a self-part
+ok   self-parts: T50 (c) | count 309979 | failures 0 | needs Lim_P2 ; antecedents 309979, with a self-part 307135, counter-models 281883, all with a self-part
+ok   self-parts: T57 (a) | count 1449125 | failures 0 | needs Lim_P2 ; antecedents 1449125, with a self-part 1277500, counter-models 62000, all with a self-part
+ok   self-parts: T57 (f) | count 25453 | failures 0 | needs Lim_P2 ; antecedents 25453, with a self-part 23605, counter-models 11005, all with a self-part
+ok   self-parts: T50 (b), no composite is necessary under TP | count 15625 | failures 0
+ok   self-parts: models written with one | count 1 | failures 0 | [('Statut : (a)', '`a` partie de `a`'), ('Statut : (a)', 'soi compris'), ('| (f) | `{k,', '`a` partie de `a`')]
+checks: 44 ; checks failed: 0 ; checks without a mutant: []
+```
+
+Mutants :
+
+```text
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 0 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 1 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 2 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 3 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 4 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 5 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 6 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 7 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 8 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 9 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 10 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 11 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 12 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 13 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 14 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 15 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 16 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 17 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 18 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 19 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 20 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 21 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 22 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 23 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 24 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 25 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 26 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 27 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 28 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 29 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 30 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 31 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 32 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 33 altered]
+exit=1 fails [texts demanded by C-1 to C-14, word for word | text 34 altered]
+exit=1 fails [texts to be removed are gone | a text still there]
+exit=1 fails [no other mention to be checked | the titles counted]
+exit=1 fails [T57 (h), as written | without k: contingent, whole of the other contingents, one at least]
+exit=1 fails [T57 (h), as written | without PdT in r]
+exit=1 fails [T57 (h), as written | without Uc in r]
+exit=1 fails [T57 (h), as written | without H2_d in r]
+exit=1 fails [T57 (h), as written | k: contingent, whole of the other contingents, one at least -> k: whole of the others, one at least, contingent or not]
+exit=1 fails [T57 (h), as written | k: contingent, whole of the other contingents, one at least -> k: contingent, whole of the others, even with none]
+exit=1 fails [T57 (h), as written | H2_d in r -> H2_s in r]
+exit=1 fails [T57 (h), as written | PdT in r -> Ptc in r]
+exit=1 fails [T57 (h), other parts allowed | without k: the same, other parts allowed]
+exit=1 fails [T57 (h), other parts allowed | without PdT in r]
+exit=1 fails [T57 (h), other parts allowed | without Uc in r]
+exit=1 fails [T57 (h), other parts allowed | without H2_d in r]
+exit=1 fails [T57 (h), table C: not G gives H2_d, not the others | k: contingent, whole of the other contingents, one at least instead]
+exit=1 fails [T57 (h), table C: not G gives H2_d, not the others | PdT in r instead]
+exit=1 fails [T57 (h), table C: not G gives H2_d, not the others | Uc in r instead]
+exit=1 fails [sister of T57 (h), TP for PdT | without k: contingent, whole of the other contingents, one at least]
+exit=1 fails [sister of T57 (h), TP for PdT | without TP in r]
+exit=1 fails [sister of T57 (h), TP for PdT | without Uc in r]
+exit=1 fails [sister of T57 (h), TP for PdT | without H2_d in r]
+exit=1 fails [sister of T57 (h), TP for PdT | k: contingent, whole of the other contingents, one at least -> k: whole of the others, one at least, contingent or not]
+exit=1 fails [sister of T57 (h), TP for PdT | k: contingent, whole of the other contingents, one at least -> k: contingent, whole of the others, even with none]
+exit=1 fails [sister of T57 (h), TP for PdT | H2_d in r -> H2_s in r]
+exit=1 fails [sister of T57 (h), TP for PdT | TP in r -> Ptc in r]
+exit=1 fails [T57 (h), four objects, no model with G | without PdT in r]
+exit=1 fails [T57 (h), four objects, no model with G | without Uc in r]
+exit=1 fails [T57 (h), four objects, no model with G | without H2_d in r]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 0, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 1, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 2, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 3, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 4, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 5, value 8]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 0]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 1]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 2]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 3]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 4]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 5]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 6]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 7]
+exit=1 fails [T57 (h), common model, four witnesses, two bounds, read in the table | line 6, value 8]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 0, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 1, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 2, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 3, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 4, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 5, value 8]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 0]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 1]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 2]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 3]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 4]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 5]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 6]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 7]
+exit=1 fails [sister of T57 (h), common model, four witnesses, two bounds | line 6, value 8]
+exit=1 fails [a737f43: not Uniq gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Uniq gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not Uniq_max gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Uniq_max gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not Idn gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Idn gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not Mn gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Mn gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not Reg gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Reg gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not Cnst gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not Cnst gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not ChV gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not ChV gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not ChT gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not ChT gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not H3_Q gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not H3_Q gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: not non-H3_Q gives G, and has a model | premise removed]
+exit=1 fails [a737f43: not non-H3_Q gives G, and has a model | premise affirmed]
+exit=1 fails [a737f43: Cnst_i to G | without E1]
+exit=1 fails [a737f43: Cnst_i to G | without Cnst_i]
+exit=1 fails [a737f43: Cnst_i to G | without Pr_c]
+exit=1 fails [a737f43: Cnst_i to G | without Pc]
+exit=1 fails [a737f43: Cnst_i to G | without (b)]
+exit=1 fails [a737f43: Cnst_i to G | Pr_c in r only]
+exit=1 fails [a737f43: Cnst_i to G | (b) in r only]
+exit=1 fails [a737f43: Cnst_i to not G | without Cnst_i]
+exit=1 fails [a737f43: Cnst_i to not G | without H2_s in r]
+exit=1 fails [a737f43: Cnst_i to not G | without contingent]
+exit=1 fails [a737f43: not Cnst_i to G | without not Cnst_i]
+exit=1 fails [a737f43: not Cnst_i to G | without Pn_i]
+exit=1 fails [a737f43: not Cnst_i to G | without Pc]
+exit=1 fails [a737f43: not Cnst_i to G | without (b_L4)]
+exit=1 fails [a737f43: Cnst to not G | without Cnst]
+exit=1 fails [a737f43: Cnst to not G | without H2_d in r]
+exit=1 fails [a737f43: Cnst to not G | without contingent]
+exit=1 fails [a737f43: Sep to not G | without Sep]
+exit=1 fails [a737f43: Sep to not G | without H2_us in r]
+exit=1 fails [self-parts: T49 (d) | other kind asked]
+exit=1 fails [self-parts: T49 (f), TP | other kind asked]
+exit=1 fails [self-parts: T49 (f), PdT | other kind asked]
+exit=1 fails [self-parts: T49 (g) | other kind asked]
+exit=1 fails [self-parts: T50 (d) | other kind asked]
+exit=1 fails [self-parts: T57 (b) | other kind asked]
+exit=1 fails [self-parts: T57 (d) | other kind asked]
+exit=1 fails [self-parts: T57 (e), PdT, Mct | other kind asked]
+exit=1 fails [self-parts: T57 (e), H2_s, Ptc, Mct | other kind asked]
+exit=1 fails [self-parts: T57 (e), Cnst, TP, Mct | other kind asked]
+exit=1 fails [self-parts: T57 (e), Cnst, PdT | other kind asked]
+exit=1 fails [self-parts: T57 (e), PdT, TP | other kind asked]
+exit=1 fails [self-parts: T57 (g) | other kind asked]
+exit=1 fails [self-parts: T57 (h) | other kind asked]
+exit=1 fails [self-parts: T50 (c) | other kind asked]
+exit=1 fails [self-parts: T57 (a) | other kind asked]
+exit=1 fails [self-parts: T57 (f) | other kind asked]
+exit=1 fails [self-parts: T50 (b), no composite is necessary under TP | without TP]
+exit=1 fails [self-parts: models written with one | two expected]
+mutants: 237 ; not killed: 0 ; checks without a mutant: []
+```
