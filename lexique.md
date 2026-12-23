@@ -144,6 +144,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [F1](socle/cadre/1-notation.md) | les numéraux (« 2 ») appartiennent au seul langage d'analyse | axiome |
 | [F2](modules/m0/debat.md) | formulation qui range les numéraux dans le langage objet, sous deux conditions ; non retenue au profit de F1 ; reprise dans le refus de F1 | |
 | [FE](socle/cadre/1-notation.md) | factivité de l'effet : ce qui est causé existe là où il est causé | axiome |
+| [Acyc](socle/cadre/1-notation.md) | aucun cycle de cause : aucun être n'est relié à lui-même par une suite finie d'au moins deux causes ; sert G (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) | axiome |
 | [B](socle/cadre/2-logique.md) | bivalence : tout énoncé est vrai ou faux, jamais les deux | axiome |
 | [S](socle/cadre/2-logique.md) | calcul de « et », « ou », « si... alors » à partir des valeurs des parties | axiome |
 | [A1](socle/cadre/2-logique.md) | identité : toute chose est elle-même ; si P, alors P | axiome |
@@ -207,7 +208,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T15](modules/m1/resultats.md) | aucune forme modale de `E` sur un seul nom ne donne l'existence aux seuls contingents | démontré |
 | [T16](modules/m1/resultats.md) | la raison d'un être nécessaire se fixe, sous chaque valeur du paramètre, par définition | démontré |
 | [T17](modules/m1/resultats.md) | ni Pr ni Pr_c, quand ce sont des thèses sur la cause, ne se tranchent par des observations | démontré |
-| [T18](modules/m1/resultats.md) | (b) se réfute par un cycle de cause observé et ne s'établit par aucune observation | démontré |
+| [T18](modules/m1/resultats.md) | aucun ensemble fini d'observations admises ne réfute ni n'établit (b) (sous Acyc, provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) | démontré |
 | [T19](modules/m1/resultats.md) | sous « aucune retenue », E1 rend Pr, Pc et (b) incompatibles ensemble, deux d'entre elles restant compatibles | démontré |
 | [T20](modules/m1/resultats.md) | mêmes hypothèses, issues différentes selon la valeur du paramètre ; voir le résultat | démontré |
 | [T21](modules/m1/resultats.md) | le comment d'une loi ne vient que de lois tirées de l'observation | démontré |
@@ -228,7 +229,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Pc](modules/m0/hypotheses.md) | une cause ou une raison existe là où elle est cause ou raison | hypothèse, signalée (sert G) |
 | [Pc comme axiome](modules/m0/hypotheses.md) | supposition non admise : si Pc entrait au socle, toute cause dépendrait de son effet ; Pc reste une hypothèse ; voir le paragraphe | aucun (supposition) ; Pc : hypothèse, signalée (sert G) |
 | [Pc_r](population/ph-naturaliste.md) | la part « cause » de Pc, dans la seule situation réelle ; retirée par le naturaliste | |
-| [(b)](modules/m0/hypotheses.md) | dans chaque situation, toute suite de choses dont chacune dépend de la suivante, qu'on ne peut plus prolonger, s'arrête sur une chose qui ne dépend de rien dans cette situation : ni cycle ni régression infinie ; les termes sont des objets, sans condition d'existence (lecture consignée en M1) | hypothèse, signalée (sert G) |
+| [(b)](modules/m0/hypotheses.md) | dans chaque situation, toute suite de choses dont chacune dépend de la suivante, qu'on ne peut plus prolonger, s'arrête sur une chose qui ne dépend de rien dans cette situation : aucune régression infinie, les cycles étant exclus par Acyc (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)) ; les termes sont des objets, sans condition d'existence (lecture consignée en M1) | hypothèse, signalée (sert G) |
 | [(b_∃)](modules/m1/resultats.md) | variante de (b) où les termes existent dans au moins une situation possible | hypothèse, signalée (sert G) |
 | [(b_s)](modules/m1/resultats.md) | variante de (b) où les termes existent dans la situation considérée | hypothèse, signalée (sert G) |
 | [(b_L4)](modules/m0/hypotheses.md) | forme plus faible de (b), pour les seuls inévitables ; seule employée par L4 | hypothèse, signalée (sert G) |
