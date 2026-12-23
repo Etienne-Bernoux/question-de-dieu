@@ -154,7 +154,7 @@ Repose sur T16, D1, D2, D3, D4, D19, D20, §1, Acyc (provisoire (2026-12-23), à
 
 Preuve. RC. La variante entraîne Pn_i : ses instances comprennent celles de Pn_i. Réciproquement, sous Pc : soient `x` inévitable et `y` un objet quelconque, `x` dépendant de `y` dans `s` ; `y` est cause de l'existence de `x` dans `s` (T12 (e)), donc existe dans `s` (Pc) ; `y` existe dans au moins une situation, et Pn_i s'applique. Sans Pc, modèle : deux situations de domaine {`x`} chacune ; un objet `y` qui n'appartient à aucun domaine est cause de l'existence de `x` dans la première seulement. Pn_i est vraie (`y` n'existe nulle part), la variante fausse.
 
-Repose sur Pc, T12 (e), D19, D20, §1, B, S, RC. Lue sur le seul domaine de la situation d'évaluation, Pn_i ne donne pas L4 ([m0-resultats](../m0/resultats.md), L4) ; sous Pc, les deux lectures qui restent portent sur les mêmes cas, comme les trois lectures de (b) (T19 de M1, remarque).
+Repose sur Pc, T12 (e), D19, D20, §1, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC. Lue sur le seul domaine de la situation d'évaluation, Pn_i ne donne pas L4 ([m0-resultats](../m0/resultats.md), L4) ; sous Pc, les deux lectures qui restent portent sur les mêmes cas, comme les trois lectures de (b) (T19 de M1, remarque).
 
 ## T26. Sous Pc et Pn_i, G équivaut à la négation de Pr_i
 
@@ -197,7 +197,7 @@ C'est le pas de L7 ([m0-resultats](../m0/resultats.md)), mené à partir de `x0`
 
 Pc est requise dans toute situation, à l'étape 5 de L7 et à l'étape 2 de (a) : avec Pc dans `r` seulement, `G` peut différer de la négation de Pr_i (contre-modèle de L7 de M0 avec Pc dans la seule situation réelle : `z` inévitable, sans cause dans `r`, dépend en `s′` d'un objet hors de tout domaine ; H2 y est vraie à vide, Pr_c et la négation de Pr_i vraies, `G` faux). Sans H2, modèle : `r` désignée de domaine {`g`, `v`}, `s2` de domaine {`g`}, relation de cause vide ; `g` est inévitable et ne dépend de rien, `G` est vrai ; Pc, (b) et Pn_i sont vraies à vide, E1 aussi ; `v`, contingent, existe dans `r` sans cause : Pr_c est fausse.
 
-Repose sur Pc, Pn_i, (b_L4), (b), E1, H2, L4, L7, T29 (a), T12 (e), T16, T25, D1, D2, D3, D4, D19, D20, §1, A2, A3, B, S, RC.
+Repose sur Pc, Pn_i, (b_L4), (b), E1, H2, L4, L7, T29 (a), T12 (e), T16, T25, D1, D2, D3, D4, D19, D20, §1, A2, A3, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
 
 Conséquence. Sous Pc, Pn_i et E1, la question « faut-il un être nécessaire ? » est celle de Pr_i : un inévitable existe-t-il sans cause dans au moins une situation ? Avec (b), Pr_c répond non à Pr_i, donc oui à `G` (L7) ; Pr_i, elle, donne `¬G`. Pr_c et Pr_i sont deux thèses sur la cause, de même forme, l'une sur les contingents, l'autre sur les inévitables ; sous Pc, (b) et E1, elles s'excluent. Pour qui tient H2, la prémisse de possibilité est aussi une thèse sur la cause d'un contingent : sous Pc, (b), Pn_i et E1, `◇G` équivaut à Pr_c (T3d, (d)). Sous ces mêmes hypothèses sans H2, Pr_c est strictement plus forte que `G` (même modèle).
 
@@ -218,7 +218,7 @@ Preuve. Lemme, RC : sous (b_s) dans `s`, toute chose qui existe dans `s` et y d�
 
 Contre-modèle, (b) au lieu de (b_s) : `r` désignée de domaine {`x`}, `s2` vide ; un objet `a` qui n'appartient à aucun domaine est cause de l'existence de `x` dans `r`. Pr_c est vraie dans `r` (`x` a une cause), (b) aussi (la suite `x, a` s'arrête sur `a`, qui ne dépend de rien), E1 aussi ; aucun objet n'est inévitable (`s2` est vide). (b_s) est fausse dans `r` : `x` ne dépend que de `a`, qui n'existe pas dans `r`.
 
-Repose sur E1, (b_s), lecture R1 de (b_s), Pr_c, Pn_i, T12 (e), T16, D1, D2, D3, D19, D20, §1, A2, A3, B, S, RC.
+Repose sur E1, (b_s), lecture R1 de (b_s), Pr_c, Pn_i, T12 (e), T16, D1, D2, D3, D19, D20, §1, A2, A3, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
 
 Conséquence. (b_s) fait dans L7 le travail de Pc et de (b) ensemble. M1 notait qu'elle ferme sans Pc la route de Pr vers `¬G` ; T27 montre qu'elle ouvre sans Pc la route de E1 vers `G`, avec Pr_c et Pn_i.
 
@@ -263,7 +263,7 @@ Preuve. (a) RC. Si `G` est vrai dans une situation, il l'est dans toutes (P1, se
 
 (c) H2_d est le cas `n = 1` de H2_s (RC). Réciproque, modèle ([m0-bilan](../m0/bilan.md), « Transmis », H2) : `s1` désignée de domaine {`g`, `w`, `c`}, `s2` de domaine {`g`} ; dans `s1`, `g` est cause de l'existence de `w`, `w` de celle de `c`. `g` est inévitable, sans cause : nécessaire ; `w` et `c` sont contingents. Pr_c est vraie (`w` et `c` ont une cause dans `s1` ; `s2` n'a pas de contingent), Pc aussi (`g` et `w` existent dans `s1`), (b) aussi (les suites `c, w, g` et `w, g` s'arrêtent sur `g`), Pn_i aussi (`g` ne dépend de rien), `G` aussi. H2_s est vraie ; H2_d est fausse : la seule cause de `c` est `w`, qui n'est pas nécessaire.
 
-Repose sur Pr_c, Pc, (b), Pn_i, P1, U, T, T12 (e), T16, T23, D1, D2, D3, D19, D20, §1, B, S, RC.
+Repose sur Pr_c, Pc, (b), Pn_i, P1, U, T, T12 (e), T16, T23, D1, D2, D3, D19, D20, §1, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
 
 Conséquence. Qui tient `G` et H2 tient Pr_c : tout contingent qui existe a une cause. Un seul contingent sans cause, s'il existait, ferait tomber `G` ou H2. Réciproquement, Pr_c, avec Pc, (b) et Pn_i, donne la lecture par une suite sans rien supposer de `G`, et non la lecture directe.
 

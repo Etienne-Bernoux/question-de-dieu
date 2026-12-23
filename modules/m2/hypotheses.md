@@ -55,7 +55,7 @@ Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md).
 
 ## (b), (b_s), (b_L4)
 
-Aucun ensemble fini d'observations admises ne réfute ni n'établit (b) (T18 de M1, sous Acyc ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) : un cycle de cause observé contredit le socle et est retiré. Il en va de même de (b_s), que seule une régression infinie rend fausse (construction de T18 (b) de M1, dont les termes existent dans `s`). (b_L4), qui ne porte que sur les inévitables, ne se réfute pas non plus : aucune observation n'établit qu'un être est inévitable (T23, construction β). Ce que M2 ajoute :
+Aucun ensemble fini d'observations admises ne réfute ni n'établit (b) (T18 de M1, sous Acyc ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) : un cycle de cause observé contredit le socle et est retiré. Aucun ensemble fini d'observations admises ne réfute ni n'établit non plus (b_s) (T18 (b) et (d) de M1). Elle est fausse sous une régression infinie de choses qui existent dans `s`, et aussi quand une chose qui existe dans `s` n'y dépend que de choses qui n'y existent pas (contre-modèle de T27). (b_L4), qui ne porte que sur les inévitables, ne se réfute pas non plus : aucune observation n'établit qu'un être est inévitable (T23, construction β). Ce que M2 ajoute :
 
 - si (b_s), alors toute chose qui existe et dépend d'une chose dépend d'un être qui existe (T27, lemme) ; si (b_s), Pr_c et E1, alors un inévitable existe sans cause dans `r` (T27 (a)) ;
 - si Pc, (b) et E1, alors Pr_c et Pr_i s'excluent (T26 (c)).
@@ -78,7 +78,7 @@ Lecture retenue : (c′_fin), sur les ensembles finis ; (c′_tot) garde sa lign
 
 **(c′_s)**, proposée comme lecture : pour toute situation `s`, une situation possible où n'existe aucun des contingents qui existent dans `s`. Provenance : [m0-resultats](../m0/resultats.md), L6. **Si tu la nies**, tu poses qu'en au moins une situation `s`, les contingents qui y existent sont tels que, dans toute situation possible, l'un au moins existe. Aucune contradiction : construction γ de T23. Le coût est métaphysique, le même que pour (c′_fin), porté par les contingents d'une situation. La négation ne tranche pas `G` : elle est vraie, avec `G` faux, dans le modèle `s1` désignée de domaine {`p`, `q`}, `s2` de domaine {`p`}, `s3` de domaine {`q`}, sans cause ; et, avec `G` vrai, si l'on ajoute aux trois domaines un être `g` sans cause ; elle ferme la route de L6. (c′_s) **ne sert ni G ni ¬G** de façon démontrée : avec ¬Sv, elle ne donne pas d'inévitable (T28 (c)).
 
-Les négations de (c′), (c′_tot), (c′_fin) et (c′_s) reçoivent un seul classement, un coût métaphysique : pour (c′) et (c′_tot), il est forcé par T28 (a), leurs négations s'équivalant et M0 classant ainsi celle de (c′) ; pour (c′_fin) et (c′_s), énoncés distincts, il tient de ce que leur coût écrit redit leur contenu, comme pour (c′). Le paragraphe de (c′_tot) de M0, « Aucun coût n'en est démontré en M0 », est à aligner ([bilan](bilan.md), « À reporter »).
+Les négations de (c′), (c′_tot), (c′_fin) et (c′_s) reçoivent un seul classement, un coût métaphysique : pour (c′) et (c′_tot), il est forcé par T28 (a), leurs négations s'équivalant et M0 classant ainsi celle de (c′) ; pour (c′_fin) et (c′_s), énoncés distincts, il tient de ce que leur coût écrit redit leur contenu, comme pour (c′). Le paragraphe de (c′_tot) de M0, « Aucun coût n'en est démontré en M0 », a été aligné ([bilan](bilan.md), « À reporter »).
 
 ## Cont et Nec
 
@@ -94,7 +94,7 @@ Condition de L4. Le socle, E1 et les observations admises ne le tranchent pas (T
 
 ## H2
 
-H2 : « si Dieu existe, il est cause ou raison du contingent ». Sous FE, la raison de l'existence d'un contingent en un autre être est sa cause (T12) : les deux branches coïncident. Le registre n'en écrit qu'une phrase ; M2 propose les deux lectures que M0 distingue ([m0-bilan](../m0/bilan.md), « Transmis »), H2_d et H2_s ([résultats](resultats.md), conventions). « Il » se lit : un être nécessaire, pour chaque contingent (lecture existentielle) ; la lecture universelle, « tout être nécessaire qui existe », est proposée comme variante (ci-dessous ; [bilan](bilan.md), décision 3) ; qu'un même être nécessaire soit, pour tout contingent, le dernier terme d'une suite finie de causes partie de ce contingent relève de l'unicité (M4). Ce qu'elles donnent :
+H2 : « si Dieu existe, il est cause ou raison du contingent ». Sous FE, la raison de l'existence d'un contingent en une autre chose est sa cause (T12) : les deux branches coïncident. Le registre n'en écrit qu'une phrase ; M2 propose les deux lectures que M0 distingue ([m0-bilan](../m0/bilan.md), « Transmis »), H2_d et H2_s ([résultats](resultats.md), conventions). « Il » se lit : un être nécessaire, pour chaque contingent (lecture existentielle) ; la lecture universelle, « tout être nécessaire qui existe », est proposée comme variante (ci-dessous ; [bilan](bilan.md), décision 3) ; qu'un même être nécessaire soit, pour tout contingent, le dernier terme d'une suite finie de causes partie de ce contingent relève de l'unicité (M4). Ce qu'elles donnent :
 
 - si `G` et H2, sous l'une ou l'autre lecture, alors Pr_c ; si H2 et la négation de Pr_c, alors `¬G` (T29 (a)) ;
 - si Pr_c, Pc, (b) et Pn_i, alors H2_s, non H2_d (T29 (b), (c)) ;

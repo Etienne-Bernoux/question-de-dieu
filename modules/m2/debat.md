@@ -176,3 +176,22 @@ Critère de bascule : failles vues du seul vérificateur : T12 (d), correction o
 - Certification croisée : les lignes récrites en réplique attendent la certification d'un membre opposé.
 - Non conclus du vérificateur : les variantes du filtre autres que (b3) ; les effets de (b2) sur Pn_i, L4 et T12 (e) ; le principe de choix successifs des constructions « et ainsi de suite », commun aux modules ; les propriétés infinies des témoins, établies par RC seulement ; les scripts de M1 non exécutés sous Acyc ; les notes de débat non passées au crible des emplois d'« être ».
 - Transmis : M3, l'ordre de la cause par une suite et le temps, la régression infinie et le passé, la finitude lue comme finitude du passé, les causes qui se maintiennent l'une l'autre ; M6, le statut d'une chose qui n'existe dans aucune situation, la quantification sur de telles choses hors modèle, la lettre de H1, qu'un ensemble ou un énoncé soit un être, et si `Nombre(a)` peut être une observation.
+
+## Recontrôle après les décisions provisoires (2026-12-23)
+
+Le vérificateur a recontrôlé les reports des décisions provisoires (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Il a rendu 50 verdicts sur les pas modifiés : 31 valides, 2 invalides, 17 sous réserve. Aucun témoin ni aucune preuve n'est invalide. Ses trois scripts, bornés, ont des codes de sortie 0.
+
+### Invalides
+
+- L'énumération des axiomes du socle (cadre §4) omettait Acyc.
+- « (b_s), que seule une régression infinie rend fausse » est faux sous la lecture R1 : (b_s) est fausse aussi quand une chose qui existe dans `s` n'y dépend que de choses qui n'y existent pas (contre-modèle de T27). Quatre endroits : [hypothèses](hypotheses.md), [définitions](definitions.md), [m1-resultats](../m1/resultats.md) (T18) et le [registre](../../socle/registre.md) (T18).
+
+### Sous réserve, tous corrigés
+
+« en un autre être » écrit « en une autre chose » (T12, FE, D19 paramètres et leurs rappels) ; Loi_n et T30 (c1), (c2) ; le refus d'Acyc ; la prémisse 33 et les lignes (c′) de M0 ; « les quatre routes signalées vers `◇G` » ; les conventions de M1 ; le signalement d'Acyc dans L9, T26, T27 et T29 ; T22 (d) ; la lettre de (b) et le statut de T27 au registre ; la source du classement unique des négations de (c′) ; la ligne T23 du lexique ; l'effectif de la vérification mécanique de M1 ; la définition de la cause par intermédiaires, encore dite soumise ; une ligne de la fiche du théiste.
+
+### Points ouverts
+
+- Réglés : la phrase du nécessitariste sur Pr_c et sa thèse 2 ; les deux classes de faits bruts du théiste (modèle : `r` de domaine {`g`, `v`}, `s2` de domaine {`g`}, sans cause, Pr_c et Pr_i fausses ensemble) ; la condition sur (b_L4) et le camp d'Acyc_c ; les pas modifiés.
+- Sans objet sous la décision 8 (a) : l'inexactitude du contrôle de T9 (cycle de trois termes) ; les variantes du filtre et les effets de (b2). À rouvrir si 8 (a) n'est pas ratifiée.
+- Toujours ouverts : l'argument sur D17, conditionnel ; le principe de choix successifs dans les preuves de T19 (a), L7, T26 (c), T27 et T29 (b) ; les propriétés infinies des témoins, côté mécanique ; les notes de débat non passées au crible des emplois d'« être » ; les fiches et la certification croisée.

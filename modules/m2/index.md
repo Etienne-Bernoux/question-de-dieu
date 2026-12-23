@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Question : le contingent qui existe a-t-il une raison d'exister, et son existence exige-t-elle un être inévitable (D20), puis un être nécessaire (D2) ?
 
-« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des routes signalées ([résultats](resultats.md), « Ce que la valeur fixée change »).
+« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des quatre routes signalées vers `◇G` ([résultats](resultats.md), « Ce que la valeur fixée change »).
 
 État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) et reportés ; le recontrôle du vérificateur reste à faire ([bilan](bilan.md)).
 

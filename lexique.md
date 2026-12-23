@@ -205,7 +205,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T9](modules/m0/resultats.md) | aucune chose n'est nécessaire au sens logique, sous une condition ; voir le résultat | démontré |
 | [T10](modules/m0/resultats.md) | si une situation possible est vide, Dieu est impossible | démontré |
 | [T11](modules/m0/resultats.md) | ce qui, dans une base, donne l'existence d'une chose nommée ; voir le résultat | démontré |
-| [T12](modules/m0/resultats.md) | la raison de l'existence d'une chose en un autre être est sa cause | démontré ; condition d'usage : aucun axiome, hors E et FE, qui fasse entraîner l'existence par un énoncé atomique d'une base |
+| [T12](modules/m0/resultats.md) | la raison de l'existence d'une chose en une autre chose est sa cause | démontré ; condition d'usage : aucun axiome, hors E et FE, qui fasse entraîner l'existence par un énoncé atomique d'une base |
 | [T12 (a) à (e)](modules/m0/resultats.md) | ses conséquences : aucune loi ne donne le pourquoi d'une existence (a) ; raisons de soi (b) ; bases par une cause (c) ; raison en autrui et cause coïncident (d, e) | démontré |
 | [Lemme de réduction](modules/m1/resultats.md) | ce que des observations admises donnent dans le langage objet a la forme `Ω` | démontré |
 | [Lemme du modèle canonique](socle/cadre/4-termes-premiers.md) | un ensemble `Ω` qui ne se contredit pas avec le socle a un modèle du socle ; avec la clause (2 bis) d'AO, tout ensemble d'observations admises en a un | démontré |
@@ -220,7 +220,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T21](modules/m1/resultats.md) | le comment d'une loi ne vient que de lois tirées de l'observation | démontré |
 | [L8](modules/m2/resultats.md) | lemme de conservation : ajouter des objets ou des situations sans toucher aux objets nommés garde vrais `Ω` et « quelque chose existe » | démontré |
 | [T22](modules/m2/resultats.md) | aucune observation ne tranche G ni la prémisse de possibilité ; sans `□` ni `◇`, aucune loi compatible avec les observations ne donne G | démontré |
-| [T23](modules/m2/resultats.md) | les autres hypothèses examinées en M2, sauf Pc, ne se tranchent par aucune observation | démontré |
+| [T23](modules/m2/resultats.md) | Cont, Nec, Pn, Pn_i, (b_L4), (c′_tot), (c′) sous chaque lecture, Pr_i, H2_d et H2_s ne se tranchent par aucune observation | démontré |
 | [T24](modules/m2/resultats.md) | Pc se réfute par deux observations et ne s'établit par aucune | démontré |
 | [T25](modules/m2/resultats.md) | Pr se décompose en Pr_c et Pr_i ; la part qui sert ¬G est Pr_i | démontré |
 | [L9](modules/m2/resultats.md) | sous Pc, Pn_i et sa variante sur tous les objets coïncident | démontré |

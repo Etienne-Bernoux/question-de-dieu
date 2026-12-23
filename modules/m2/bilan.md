@@ -23,7 +23,7 @@ Verdicts du vérificateur et des objections : [débat](debat.md). Le contrôle m
 
 Question : le contingent qui existe a-t-il une raison d'exister, et son existence exige-t-elle un être inévitable, puis un être nécessaire ?
 
-« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des routes signalées ([résultats](resultats.md), « Ce que la valeur fixée change »).
+« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des quatre routes signalées vers `◇G` ([résultats](resultats.md), « Ce que la valeur fixée change »).
 
 Sous la valeur fixée en M1, « aucune retenue », M2 répond ainsi :
 
