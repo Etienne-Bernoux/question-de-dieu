@@ -943,3 +943,32 @@ Par le formalisateur, sous les options retenues à titre provisoire ([décisions
 31. **D-31**, fait : T45 ; (e) à recontrôler.
 32. **D-32**, fait : L7, T19 (a), T20, T26 (c) et (d), T27, T29 (b), « (b) entraîne (b_L4) » ; T20 reçoit aussi la mention par T19 (a). Liste des emplois au [bilan](bilan.md).
 33. **D-33**, fait aux trois lieux, et en plus dans [m2-definitions](../m2/definitions.md), qui portait le même motif.
+
+## Recontrôle après les corrections définitives (2026-12-23)
+
+Source : [recontrôle du vérificateur](tour2/verificateur-recontrole.md). Les mentions « À recontrôler » de la section précédente sont datées d'avant lui.
+
+**Verdicts, en résumé.** Aucune conclusion de route ne tombe. Valides : g7 à g13, n8 à n11 (au fini pour la mécanique ; choix successifs et infini à la main), L12, l'énoncé de L13, T36 (c) à (e), la partie 2 de T37 (d), T42 (d), T43, T45 (e), le second exemple de T35 et l'écart de D-15, les variantes de D21 (b), l'implication à sens unique de D8 (a), les conditionnels sous M3-1 bis (i), les inscriptions des choix successifs, le registre et le lexique pour D21 à D27. Invalides : le témoin « `r` vide » de g6 (il viole E1), la donnée de durée, la phrase de M2 sur la finitude. Le reste : des réserves.
+
+Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scripts aux [vérifications](../../annexes/verifications.md), section « M3, recontrôle après corrections (2026-12-23) » : `check_m3_recheck.py`, code 0, 32 contrôles, 109 489 024 couples de situations, 167 mutants ; `check_m3_witnesses.py`, code 0, 240 modèles, 1 630 clauses, 240 mutants ; `check_m3_other.py`, code 0, 22 contrôles, 49 mutants. Bornes et non contrôlé : [bilan](bilan.md), « Validité ».
+
+**Corrections appliquées.** Numéros du vérificateur. Elles n'ont pas été recontrôlées à leur tour.
+
+1. Statut de T44, « une chose présente maintenant » comptée comme hypothèse ; elle et « un contingent existe » inscrites au registre, aux hypothèses, aux prémisses et au lexique avec leur refus : fait. Ajout du formalisateur, que le vérificateur n'a pas énoncé : « un contingent existe » est portée « entraînée par `¬G`, sur E1 », par application du sens (r).
+2. Témoin de g6 remplacé, écrit aussi en g8 et g9 : fait.
+3. g10, témoin de Fin et « maintenant » superflue avec Réal_B et avec Us_c jointe à Fin, non avec Réal : fait.
+4. Témoin de « Sans Pn_i » remplacé : fait.
+5. Sens (r), forme restreinte à une situation ; Pc partout en g1 et g2 sous Préc_ε et Préc_f lues dans `r` : fait.
+6. n8, témoins à une seule situation : fait.
+7. n11, cas hors du temps : fait.
+8. Donnée de durée : fait.
+9. Preuve de L13, deux variables identiques : fait.
+10. T35, le second exemple porte sur L13 : fait, par la phrase qui le précède.
+11. D21 (b), témoins de T40 à T44 : fait.
+12. T38, « fini ou non », HT0, D-10 : fait. Ajout du formalisateur : la preuve prend des objets en nombre quelconque et traite le cas sous HT0 ; la réserve d'identité de la phrase est gardée.
+13. Prémisses, ligne 12 : fait.
+14. M2, Acyc et Fin : fait.
+
+En outre, les mentions « à recontrôler » des pas jugés valides sont retirées des résultats, des hypothèses, des définitions, des prémisses, du bilan, du registre et du lexique. Aucun écart sur les quatorze corrections.
+
+**État.** M3 est clos à titre provisoire (2026-12-23), à ratifier.

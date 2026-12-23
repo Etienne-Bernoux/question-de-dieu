@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Questions ([sommaire](../../sommaire.md)) : le monde a-t-il commencé ? Un passé infini est-il cohérent ?
 
-État (2026-12-23) : débat rendu, corrections D-1 à D-33 appliquées ; le vérificateur recontrôle chaque pas modifié, et le module n'est pas clos. Aucune définition ni hypothèse nouvelle n'est admise. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M3). Bilan : [bilan](bilan.md).
+**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le vérificateur (aucune conclusion de route ne tombe ; trois pas invalides et des réserves), puis ses quatorze corrections appliquées ([débat](debat.md), « Recontrôle après les corrections définitives ») ; ces dernières n'ont pas été recontrôlées à leur tour. Aucune définition, aucune hypothèse, aucun axiome n'est admis. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur. Contrôles bornés, liste du non contrôlé, reports et ce qui revient à l'utilisateur seul : [bilan](bilan.md).
 
 Point de départ : ce que M2 transmet ([m2-bilan](../m2/bilan.md), « Transmis à la suite ») : (b) et Pc, avec la régression infinie et la cause qui a cessé d'exister ; Pr_c et Pr_i, partagées avec M9 ; la prémisse de possibilité. S'y ajoutent le mot « temps », que D8 renvoie à M3, et la finitude, que M2 a laissée hors de ses options.
 
@@ -27,7 +27,7 @@ Ce que M3 établit, si ses définitions sont admises, sur les modèles datés ; 
 - « tout ce qui commence a une cause » conduit vers `G` avec Deb_c, qui avec lui donne Pr_c, et vers `□¬G` avec Deb ; jointe au seul commencement, elle ne donne ni l'un ni l'autre, et reste vraie dans un modèle où `G` l'est (T37 (b), (c)) ; selon que le contingent seul, ou toute chose, est dans le temps, elle mène vers `G` ou vers `□¬G` (T42) ;
 - relue dans le temps, H2 mène vers `□¬G` avec Préc_f (T41) ; (b) a deux variantes qui se passent des choix successifs (T43) ;
 - sous le complément de D8 que le cadre annonce, une cause passée ne réfute plus Pc (T38) ;
-- treize routes vers `G` et onze vers `¬G` passent par le temps, chacune sous hypothèses (T44) ; leur nombre ne mesure rien ; neuf conjonctions sont incompatibles, deux autres à recontrôler (T45) ;
+- treize routes vers `G` et onze vers `¬G` passent par le temps, chacune sous hypothèses (T44) ; leur nombre ne mesure rien ; onze conjonctions, en cinq groupes, sont incompatibles (T45) ;
 - l'ordre du temps ne donne pas celui des causes, ni l'inverse ; Acyc suit de Préc_f, hypothèse plus forte qu'elle (T39).
 
 M3 n'établit ni `G` ni `¬G`, ni que le monde a commencé, ni qu'il n'a pas commencé, ni aucune des hypothèses examinées. À la première question, la réponse du module est : ni le socle ni, si M3-1 bis passe à (i), un ensemble fini d'observations datées ne le tranche ; à la seconde : oui, au sens de « concevable », et un commencement l'est aussi.

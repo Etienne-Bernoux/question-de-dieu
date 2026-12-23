@@ -13,11 +13,25 @@ updated: 2026-12-23
 
 ## État
 
-**M3 n'est pas clos.** Débat rendu, corrections D-1 à D-33 appliquées le 2026-12-23 ([débat](debat.md), « Corrections D-1 à D-33 appliquées »). Le vérificateur doit recontrôler chaque pas modifié (« À recontrôler », ci-dessous). Quatorze décisions sont retenues à titre provisoire en l'absence de l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M3) : aucune définition, aucune hypothèse, aucun axiome n'est admis par lui.
+**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le [vérificateur](tour2/verificateur-recontrole.md), puis ses quatorze corrections appliquées le même jour ([débat](debat.md), « Recontrôle après les corrections définitives »). Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
+
+Ce qui est transmis à M4 et aux modules suivants : « Transmis à la suite », ci-dessous.
 
 ## Validité
 
-Verdicts et objections : [débat](debat.md). Contrôle mécanique : borné, il porte sur ce que [résultats](resultats.md), « Contrôle mécanique », énumère, avec ses scripts dans [vérifications](../../annexes/verifications.md). Un contrôle borné n'est pas une preuve. Tout ce que l'application des corrections a ajouté ou récrit est fait à la main ; aucun script ne l'a exécuté.
+Verdicts et objections : [débat](debat.md). Au recontrôle, aucune conclusion de route ne tombe ; trois pas étaient invalides (le témoin « `r` vide » de g6, la donnée de durée, la phrase de M2 sur la finitude), avec des réserves ; tous sont corrigés. Les corrections issues de ce recontrôle n'ont pas été recontrôlées à leur tour.
+
+Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scripts aux [vérifications](../../annexes/verifications.md), section « M3, recontrôle après corrections (2026-12-23) » : `check_m3_recheck.py`, code 0, 32 contrôles, 109 489 024 couples de situations, 167 mutants ; `check_m3_witnesses.py`, code 0, 240 modèles, 1 630 clauses, 240 mutants ; `check_m3_other.py`, code 0, 22 contrôles, 49 mutants. Un contrôle borné n'est pas une preuve.
+
+Non contrôlé :
+
+- les choix successifs ;
+- plus de trois objets ou plus de deux situations ; le passé sans borne au-delà de quatre formes par chose et de deux instants arbitraires ;
+- la seconde situation au-delà de son domaine, de sa cause et de la possibilité de Préc_f ;
+- les témoins infinis au-delà de la troncature à 6 et à 12 ;
+- L12 (iii), la convexité de L13 et l'allongement de T35, T36 (c) pour toute longueur : relus à la main ;
+- les statuts, les renvois, le registre et le lexique : relus à la main ;
+- la vérité des prémisses et le choix de l'utilisateur entre les options.
 
 ## Ce que le module établit
 
@@ -28,7 +42,7 @@ Sur les modèles datés, donc sans la ligne 13. Tout énoncé sur le passé de l
 - Commencer, être présent à tout instant, être hors du temps, être contingent, inévitable ou nécessaire : aucune des neuf inférences examinées de l'un à l'autre n'est valide (T32).
 - Une régression infinie de causes n'est pas un passé sans fin (T36 (a), (b)). Sous Préc_ε, « MC_d ou MC_v » donne (b) (T36 (c)) ; sous Acyc, la finitude la donne aussi (L11).
 - Une cause qui a cessé d'être présente ne réfute pas Pc, sous D8 (a) (T38). L'ordre du temps ne donne pas celui des causes, ni l'inverse (T39).
-- Treize routes vers `G`, onze vers `¬G`, chacune sous hypothèses (T44) ; cinq groupes de prémisses incompatibles (T45).
+- Treize routes vers `G`, onze vers `¬G`, chacune sous hypothèses (T44) ; onze conjonctions de prémisses incompatibles, en cinq groupes (T45).
 
 ## Ce que le module n'établit pas
 
@@ -47,9 +61,11 @@ Prémisses complètes, conclusions, mentions et témoins : T44 ([résultats](res
 | g3 | Com_i, Deb_c,i, E1, Pc, (b), choix successifs, fin L7 | n1 | Com_i, Deb_i |
 | g4 | Ct, MC_ci, Com_i, E1, Pc, (b), choix successifs, fin L7 | n6 | HT0, MC_ci, et Com_i ou Cnt_i |
 | g2 | MC_p, Préc_f, Pr_c, fin L7 | n5 | MC_p, Préc_f, Cnt_1, H2 (entraînée par `¬G`) |
-| g13, à recontrôler | Ct, Com_1, bon ordre, E1, Pc, (b), choix successifs, fin L7 | n7 | HT0, Com_1, bon ordre |
-| g8, à recontrôler | PI_d, Us_c, Fin, Suiv, une chose présente maintenant, fin L4 | n9, à recontrôler | PI_d, Us, Perm, HT0 |
-| g6 | PI_d, Réal (entraînée par `G`, a PI_d pour condition), Suiv, une chose présente maintenant, fin L4 | n10, à recontrôler | PI_d, Cst (a PI_d pour condition) |
+| g13 | Ct, Com_1, bon ordre, E1, Pc, (b), choix successifs, fin L7 | n7 | HT0, Com_1, bon ordre |
+| g8 | PI_d, Us_c, Fin, Suiv, une chose présente maintenant, fin L4 | n9 | PI_d, Us, Perm, HT0 |
+| g6 | PI_d, Réal (entraînée par `G`, a PI_d pour condition), Suiv, une chose présente maintenant, fin L4 | n10 | PI_d, Cst (a PI_d pour condition) |
+
+« Une chose présente maintenant » (g6, g8 à g10) et « un contingent » (n3, n4) sont des hypothèses, inscrites avec leur refus ([hypothèses](hypotheses.md)) ; si M3-1 bis passe à (i), la première est une observation. En g10, elle est superflue avec Épu, Réal_B, ou Us_c jointe à Fin, non avec Réal.
 
 Sans miroir trouvé :
 
@@ -57,16 +73,16 @@ Sans miroir trouvé :
 |---|---|
 | g1 | E1, Pr_c, Préc_ε, « MC_d ou MC_v », fin L7 |
 | g5 | Deb_c,2, premier instant occupé, fin L4 |
-| g7, à recontrôler | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i |
-| g9, à recontrôler | PI_d, Réal_B (entraînée par `G`), Suiv, une chose présente maintenant, fin L4 |
-| g10, à recontrôler | PI_d, Rep, Ct, une chose présente maintenant, et l'une de Épu, Réal, Réal_B, ou Us_c avec Fin, fin L4 |
-| g11, à recontrôler | Préc_f partout, MC_p, Pr_c, Pn_i |
-| g12, à recontrôler | Préc_f partout, Deb_c,2, premier instant occupé, Pn_i |
+| g7 | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i |
+| g9 | PI_d, Réal_B (entraînée par `G`), Suiv, une chose présente maintenant, fin L4 |
+| g10 | PI_d, Rep, Ct, une chose présente maintenant, et l'une de Épu, Réal, Réal_B, ou Us_c avec Fin, fin L4 |
+| g11 | Préc_f partout, MC_p, Pr_c, Pn_i |
+| g12 | Préc_f partout, Deb_c,2, premier instant occupé, Pn_i |
 | n2 | Deb_i, Cnt_i |
 | n3 | Préc_f, MC_ci, H2 (entraînée par `¬G`), un contingent, et Com_i ou Cnt_i |
 | n4 | Préc_f, Nht et H2 (entraînées par `¬G`), un contingent |
-| n8, à recontrôler | Iso, Préc_f, MC_ci, Com_i |
-| n11, à recontrôler | D8 (b) où chaque instant est une situation possible, Deb_2 |
+| n8 | Iso, Préc_f, MC_ci, Com_i |
+| n11 | D8 (b) où chaque instant est une situation possible, Deb_2 |
 
 ## Décisions retenues à titre provisoire
 
@@ -76,27 +92,18 @@ Effet de M3-1 bis (ii) : tout ce qui demande une observation datée s'écrit « 
 
 ## Ce qui revient à l'utilisateur seul
 
+La liste complète est dans les [décisions provisoires](../../methode/decisions-provisoires.md), « Ce qui revient à l'utilisateur seul » ; pour M3, en particulier :
+
+- Ratifier ou renverser les quatorze décisions retenues à titre provisoire.
 - Admettre ou non la **ligne 13** des [prémisses](premisses.md), l'extension du langage d'analyse aux instants. Si elle est refusée, les résultats sur les modèles datés restent ; les énoncés sur le passé réel se relisent sous D21 (b), ou se retirent.
 - Admettre ou non les **définitions** D21 à D27 et le complément de D8.
 - Porter une hypothèse au rang d'**axiome**, choix successifs compris.
 - Changer la **forme de (b)**.
 - Poser une **thèse sur le passé réel** : MC ou PI, dite de la situation réelle.
 
-## À recontrôler par le vérificateur
+## Clause 4 de « sert » et choix successifs
 
-En priorité :
-
-1. T44 : g7 à g13, n8 à n11, un mutant par prémisse ; g8 à g10, n9 et n10 demandent des temps infinis. Tous les témoins « sans chaque prémisse » sont écrits à la main.
-2. T43 : rapports entre (b), (b_fin) et (b_ens) ; phrase sur leur réfutation.
-3. T36 (c) à (e), sous « MC_d ou MC_v » et sans les choix successifs ; L12, qui les porte.
-4. T37 (d), partie 2 ; T42 (d).
-5. D21 (b), deux variantes : ce qui vaut sous chacune, et ce qui n'y est pas établi.
-6. T35, second exemple infini, avec l'indexation changée (écart, au débat).
-7. L13, avec le cinquième cas (Acyc) ; il ne sert que si M3-1 bis passe à (i). De même la donnée `Dur_q` de T44.
-8. T45 (e).
-9. La liste des emplois des choix successifs de M0 à M2, ci-dessous.
-
-La clause 4 de « sert » (`P` non superflue) n'est pas établie pour les choix successifs : aucun modèle n'est écrit où les autres prémisses de g3, g4 ou g13 sont vraies et leur conclusion fausse. Pour les autres prémisses de ces trois routes, elle ne l'est qu'avec (b_fin) à la place de (b) et des choix.
+La clause 4 (`P` non superflue) n'est pas établie pour les choix successifs en g3, g4 et g13 : aucun modèle n'est écrit, et, si le principe est vrai, aucun ne les met en défaut. Elle est établie avec (b_fin) à la place de (b) et des choix (T43).
 
 ### Emplois des choix successifs dans M0 à M2
 
