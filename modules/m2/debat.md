@@ -335,3 +335,19 @@ Appliquées sans passage par le synthétiseur.
 | B5 | nécessitariste | [décisions provisoires](../../methode/decisions-provisoires.md) : (b3), passage à (c′_s) et fiches à réviser incomplets | points 3 et 9, liste des fiches |
 
 Appliqué aussi, sur la demande du synthétiseur (N5) complétée par le théiste : la case du naturaliste au tableau des contradicteurs ([population](../../population/population.md)). Elle n'attend plus de report.
+
+## Objections S8 à S14 du sceptique sur le fichier des décisions (2026-12-23)
+
+Relecture de [décisions provisoires](../../methode/decisions-provisoires.md) après amendement. Retenues par l'orchestrateur, appliquées sans passage par le synthétiseur ; aucune ne change une option retenue. S14 est une intuition du sceptique, retenue pour la neutralité.
+
+| N° | Énoncé | Correction |
+|---|---|---|
+| S8 | « Tout résultat qui emploie Acyc le dit dans « Repose sur » » contredit la convention du cadre (§1), où cette mention dit que le résultat vaut avec et sans Acyc | un résultat dont la preuve emploie Acyc comme prémisse porte le statut « DÉMONTRÉ SOUS HYPOTHÈSES Acyc » : écrit dans le fichier et au [cadre](../../socle/cadre/1-notation.md) ; T18 (e) reçoit ce statut ([m1-resultats](../m1/resultats.md), [registre](../../socle/registre.md), [lexique](../../lexique.md)). Le cinquième cas du lemme du modèle canonique, qui n'existe que si Acyc est admis, ne change pas le statut du lemme |
+| S9 | Acyc est rangé au registre sous « Principes » ; le signalement omet l'épreuve que perdrait Acyc et dit qu'une seule décision « retient » un énoncé qui sert un camp, alors que les points 11 et 12 retiennent Pc et Pn | ligne déplacée sous « Hypothèses », après Pc ; signalement complété, « une seule est proposée à l'admission » |
+| S10 | « Si renversée », au point 3, mêle l'écart d'Acyc et le passage à (b3) ; camp de (b3) non dit ; coûts de (a) absents en face du motif contre (b3) (contrainte 4) | « Si écartée » et « Vers (b3) » ; camp cité du [bilan](bilan.md), point 3 ; coûts de (a) écrits |
+| S11 | « Interdire les cycles demande donc de le poser » n'est pas un pas valide : (b) entraîne Acyc | « une prémisse de plus » ; sans admettre Acyc, on l'obtient sous (b) ; l'admettre l'établit sans (b) |
+| S12 | Le motif du point 4 ne suppose plus Acyc admis ; au point 11, « plus aucune hypothèse de M2 » le suppose | dépendance retirée ; « si Acyc est aussi admis » |
+| S13 | Au point 12, la règle 4 n'apparaît pas, alors que le journal porte des mots proches de Pn_i (Q3, 2026-11-01) | citation ajoutée, avec la conclusion de la même entrée : « Pn_i reste hypothèse pour L4 » ; option (a) inchangée |
+| S14 | « Jusqu'à ratification » présente l'admission d'Acyc comme attendue | « tant que l'utilisateur ne l'a pas admis » |
+
+Mis à jour en même temps : la case du naturaliste, dans « Ce qui revient à l'utilisateur seul ».

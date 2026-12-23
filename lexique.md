@@ -214,7 +214,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T15](modules/m1/resultats.md) | aucune forme modale de `E` sur un seul nom ne donne l'existence aux seuls contingents | démontré |
 | [T16](modules/m1/resultats.md) | la raison d'un être nécessaire se fixe, sous chaque valeur du paramètre, par définition | démontré |
 | [T17](modules/m1/resultats.md) | ni Pr ni Pr_c, quand ce sont des thèses sur la cause, ne se tranchent par des observations | démontré |
-| [T18](modules/m1/resultats.md) | (b) se réfute, sous réserve, par un cycle de cause observé, et par lui seul parmi les ensembles finis d'observations admises ; aucun ensemble d'observations admises ne l'établit ; si Acyc est admis au socle (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)), aucun ensemble fini ne la réfute | démontré |
+| [T18](modules/m1/resultats.md) | (b) se réfute, sous réserve, par un cycle de cause observé, et par lui seul parmi les ensembles finis d'observations admises ; aucun ensemble d'observations admises ne l'établit ; si Acyc est admis au socle (provisoire (2026-12-23), à ratifier : [décisions provisoires](methode/decisions-provisoires.md)), aucun ensemble fini ne la réfute | démontré ; (e) démontré sous hypothèse Acyc |
 | [T19](modules/m1/resultats.md) | sous « aucune retenue », E1 rend Pr, Pc et (b) incompatibles ensemble, deux d'entre elles restant compatibles | démontré |
 | [T20](modules/m1/resultats.md) | mêmes hypothèses, issues différentes selon la valeur du paramètre ; voir le résultat | démontré |
 | [T21](modules/m1/resultats.md) | le comment d'une loi ne vient que de lois tirées de l'observation | démontré |
