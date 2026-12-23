@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Questions ([sommaire](../../sommaire.md)) : le monde a-t-il commencé ? Un passé infini est-il cohérent ?
 
-**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le vérificateur (aucune conclusion de route ne tombe ; trois pas invalides et des réserves), puis ses quatorze corrections appliquées ([débat](debat.md), « Recontrôle après les corrections définitives ») ; ces dernières n'ont pas été recontrôlées à leur tour. Aucune définition, aucune hypothèse, aucun axiome n'est admis. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur. Contrôles bornés, liste du non contrôlé, reports et ce qui revient à l'utilisateur seul : [bilan](bilan.md).
+**M3 est clos à titre provisoire (2026-12-23), en attente de ratification par l'utilisateur** (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md), section M3). Débat rendu, corrections D-1 à D-33 appliquées, recontrôlées par le vérificateur (aucune conclusion de route ne tombe ; trois pas invalides et des réserves), puis ses quatorze corrections appliquées ([débat](debat.md), « Recontrôle après les corrections définitives ») ; ces dernières ont été recontrôlées le 2026-12-23 ([second recontrôle](tour2/verificateur-recontrole-2.md)) : huit corrections en sont sorties, appliquées, puis relues par le formalisateur seul. Aucune définition, aucune hypothèse, aucun axiome n'est admis. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur. Contrôles bornés, liste du non contrôlé, reports et ce qui revient à l'utilisateur seul : [bilan](bilan.md).
 
 Point de départ : ce que M2 transmet ([m2-bilan](../m2/bilan.md), « Transmis à la suite ») : (b) et Pc, avec la régression infinie et la cause qui a cessé d'exister ; Pr_c et Pr_i, partagées avec M9 ; la prémisse de possibilité. S'y ajoutent le mot « temps », que D8 renvoie à M3, et la finitude, que M2 a laissée hors de ses options.
 
@@ -51,7 +51,7 @@ M3 n'établit ni `G` ni `¬G`, ni que le monde a commencé, ni qu'il n'a pas com
 | variation et accidents d'un être nécessaire dans le temps | M4, M8 | aucun résultat de M3 ne les emploie |
 | statut des instants, des nombres et de ce qui n'est pas un corps ; route Abs appliquée à un instant | M6 | D21 (b) y conduit, M3 ne la suit pas |
 | comparaison d'ensemble des coûts de Pr_c, Pr_i, U0, Com | M9 | M3 donne les coûts, il ne les pèse pas |
-| toute donnée mesurée sur l'âge du monde | M3, dès qu'une source est fournie, aux conditions que l'utilisateur aura admises (décision 10) | contrainte 1 ; T35 : elle établirait « au moins `q` », jamais « pas davantage » ; neutre seule ; avec Réal_B et Suiv, `Dur_q(a, e)`, `q > B`, mènerait à un inévitable (T44) |
+| toute donnée mesurée sur l'âge du monde | M3, dès qu'une source est fournie, aux conditions que l'utilisateur aura admises (décision 10) | contrainte 1 ; T35 : elle établirait « au moins `q` », jamais « pas davantage » ; neutre seule ; avec Réal_B et Suiv, `Dur_q(a, e)`, `q > B`, l'instant de `e` à la durée `q` de `a` étant maintenant, mènerait à un inévitable (T44) |
 
 ## Décisions retenues à titre provisoire
 

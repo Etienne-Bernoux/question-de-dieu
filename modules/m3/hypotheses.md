@@ -67,7 +67,7 @@ Refait à partir des routes de T44 : g1 à g13 vers `G`, n1 à n11 vers `¬G`. C
 | Choix successifs | une suite infinie se construit pas à pas | g3, g4, g13, et L7, T26 (c), (d), T27, par (b) | aucune route trouvée |
 | HTr, ligne 13 | la situation réelle a un temps, dont on parle sans compter les instants parmi les choses | aucune route trouvée | aucune route trouvée |
 | Une chose présente maintenant | à un instant donné, une chose est présente dans `r` | g6 : PI_d, Réal, Suiv, fin L4 ; g8 : PI_d, Us_c, Fin, Suiv, fin L4 ; g9 : PI_d, Réal_B, Suiv, fin L4 ; g10 : PI_d, Rep, Ct, Réal, fin L4 | aucune route trouvée |
-| Un contingent existe | dans la situation considérée | aucune route trouvée | n3 : Préc_f, MC_ci, H2, Com_i ou Cnt_i ; n4 : Préc_f, Nht, H2 ; entraînée par `¬G`, sur E1 |
+| Un contingent existe | dans la situation considérée | aucune route trouvée | n3 : Préc_f, MC_ci, H2, Com_i ou Cnt_i ; n4 : Préc_f, Nht, H2 |
 
 Aucune route trouvée où l'une de ces hypothèses, seule, tranche `G`. Témoins, pour chacun des deux camps. Pour Com, Deb_c, Deb_1, MC_d, Fin et Pc_m, modèles 1 et 2 de T6 avec, pour toute chose, un temps qui rend l'hypothèse vraie (Com_2 avec τ1 ; Com_1 avec τ2 ; Deb_1 et Deb_c,1 avec τ1 ; Deb_2 et Deb_c,2 avec τ3) ; pour Cnt_1, τ2, et Cnt_2, τ1 ; PI_d, τ2 ; Préc et ses formes, à vide, la cause étant vide. Pour les hypothèses du débat, T44 ne donne que les témoins de ses routes.
 
@@ -126,7 +126,7 @@ Accepter coûte aussi. Préc : un effet dans le temps dont une cause l'est aussi
 ## Réal, Réal_B, Épu : un passé sans fin épuiserait le contingent
 
 - **Réal** (sceptique) : si toute chose de `r` est contingente et si PI_d vaut dans `r`, à un instant passé rien n'est présent.
-- **Réal_B** (naturaliste) : il existe une durée `B` telle que, si toute chose de `r` est contingente, tout intervalle passé plus long que `B` contient un instant où rien n'est présent.
+- **Réal_B** (naturaliste) : il existe une durée `B` telle que, si toute chose de `r` est contingente, tout intervalle passé plus long que `B`, maintenant pouvant en être la fin, compris, contient un instant où rien n'est présent.
 - **Épu** (théiste) : dans `r`, si PI_d est vraie et si toute chose est contingente, il y a, avant un instant occupé, un instant où rien n'est présent.
 
 Faiblesse commune : de « chaque contingent peut manquer dans une situation » on ne tire ni « chacun manque à un instant » (T32 (c)), ni « tous manquent au même ».
@@ -192,7 +192,7 @@ Deux prémisses de T44, inscrites après le [recontrôle](tour2/verificateur-rec
 
 **Une chose présente maintenant** : à un instant donné de `r`, une chose est présente. Provenance : sceptique. Sans enregistrement donné, « maintenant » n'a pas d'emploi (D23) : y lire « un instant donné ». Sous M3-1 bis (ii), ce n'est pas une observation ; si M3-1 bis passe à (i), alors elle en est une. **Si tu la nies**, tu poses que rien n'est présent à l'instant donné. Aucune contradiction : `a` contingent, hors du temps, instants de τ2 vides. Coût métaphysique : à cet instant, rien de ce qui existe n'est là. Accepter coûte aussi : un instant est affirmé de la situation réelle, donc la ligne 13 et un temps non vide. **Signalée, sert `G`** avec les prémisses de g6, g8, g9, et de g10 avec Réal.
 
-**Un contingent existe**, dans la situation considérée (n3, n4). Provenance : nécessitariste. **Si tu la nies**, tu poses que tout ce qui existe est inévitable. Aucune contradiction : modèle 1. Coût métaphysique : rien de ce qui existe n'aurait pu manquer. Accepter coûte aussi : on affirme d'une chose qu'elle aurait pu manquer. **Signalée, sert `¬G`** avec les prémisses de n3 ou de n4 ; entraînée par `¬G`, sur E1.
+**Un contingent existe**, dans la situation considérée (n3, n4). Provenance : nécessitariste. **Si tu la nies**, tu poses que tout ce qui existe est inévitable. Aucune contradiction : modèle 1. Coût métaphysique : rien de ce qui existe n'aurait pu manquer. Accepter coûte aussi : on affirme d'une chose qu'elle aurait pu manquer. **Signalée, sert `¬G`** avec les prémisses de n3 ou de n4.
 
 ## Hypothèses de M2, relues dans le temps
 

@@ -368,7 +368,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 |---|---|
 | [M0](modules/m0/index.md) | ce que le socle établit sans observation ; clos |
 | [M1](modules/m1/index.md) | toute chose qui existe a-t-elle une raison d'exister ? |
-| [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? décisions prises en provisoire, recontrôle à faire |
+| [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M4](sommaire.md) | le fondement est-il personnel, unique ? |
 | [M5](sommaire.md) | le bien et le mal sont-ils objectifs ? |

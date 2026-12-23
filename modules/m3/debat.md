@@ -952,9 +952,9 @@ Source : [recontrôle du vérificateur](tour2/verificateur-recontrole.md). Les m
 
 Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scripts aux [vérifications](../../annexes/verifications.md), section « M3, recontrôle après corrections (2026-12-23) » : `check_m3_recheck.py`, code 0, 32 contrôles, 109 489 024 couples de situations, 167 mutants ; `check_m3_witnesses.py`, code 0, 240 modèles, 1 630 clauses, 240 mutants ; `check_m3_other.py`, code 0, 22 contrôles, 49 mutants. Bornes et non contrôlé : [bilan](bilan.md), « Validité ».
 
-**Corrections appliquées.** Numéros du vérificateur. Elles n'ont pas été recontrôlées à leur tour.
+**Corrections appliquées.** Numéros du vérificateur. Elles ont été recontrôlées ensuite : « Second recontrôle », ci-dessous.
 
-1. Statut de T44, « une chose présente maintenant » comptée comme hypothèse ; elle et « un contingent existe » inscrites au registre, aux hypothèses, aux prémisses et au lexique avec leur refus : fait. Ajout du formalisateur, que le vérificateur n'a pas énoncé : « un contingent existe » est portée « entraînée par `¬G`, sur E1 », par application du sens (r).
+1. Statut de T44, « une chose présente maintenant » comptée comme hypothèse ; elle et « un contingent existe » inscrites au registre, aux hypothèses, aux prémisses et au lexique avec leur refus : fait. Ajout du formalisateur, que le vérificateur n'a pas énoncé : « un contingent existe » est portée « entraînée par `¬G`, sur E1 », par application du sens (r). Mention retirée au second recontrôle : `¬G` et E1 laissent le cas où tout ce qui existe est inévitable et dépend. Contre-modèle : deux situations de domaine {`z`, `u`}, `z` cause de `u` dans l'une, `u` cause de `z` dans l'autre ; E1 et `¬G` y sont vraies, et rien n'est contingent.
 2. Témoin de g6 remplacé, écrit aussi en g8 et g9 : fait.
 3. g10, témoin de Fin et « maintenant » superflue avec Réal_B et avec Us_c jointe à Fin, non avec Réal : fait.
 4. Témoin de « Sans Pn_i » remplacé : fait.
@@ -969,6 +969,18 @@ Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scrip
 13. Prémisses, ligne 12 : fait.
 14. M2, Acyc et Fin : fait.
 
-En outre, les mentions « à recontrôler » des pas jugés valides sont retirées des résultats, des hypothèses, des définitions, des prémisses, du bilan, du registre et du lexique. Aucun écart sur les quatorze corrections.
+En outre, les mentions « à recontrôler » des pas jugés valides sont retirées des résultats, des hypothèses, des définitions, des prémisses, du bilan, du registre et du lexique. Un écart, relevé au second recontrôle : la phrase de la correction 10 était placée avant l'exemple qu'elle vise.
 
 **État.** M3 est clos à titre provisoire (2026-12-23), à ratifier.
+
+## Second recontrôle (2026-12-23)
+
+Source : [second recontrôle du vérificateur](tour2/verificateur-recontrole-2.md), sur les commits c29133d et 6c0208b.
+
+**Verdicts.** Aucune conclusion de route ne tombe. Treize corrections sont conformes, la dixième est mal placée. Invalides : la mention « entraînée par `¬G`, sur E1 » ; la donnée de durée telle que l'index la résumait ; « Aucun écart sur les quatorze corrections » ; la ligne M2 du lexique. Sous réserve : une phrase de « Fins », à T44 ; la correction 8, qui ne disait pas qu'un intervalle passé peut finir à maintenant (omission du vérificateur). Contre-modèle de cette réserve, D22 lue strictement : instants `0`, `1`, `2` ; `a` à `0`, une chose à `1`, `e` à `2`, maintenant, toutes contingentes ; `B = 1`, `q = 2` ; le seul intervalle passé dure `1`, Réal_B et Suiv sont vraies.
+
+**Corrections appliquées**, les huit du vérificateur : mention retirée des hypothèses et du registre ; Réal_B précisée dans les hypothèses et au registre ; donnée de durée de l'index ; phrase de T35 replacée sur le second exemple ; phrase de « Fins » restreinte ; ligne M2 du lexique ; phrase « Aucun écart » ; renvois à la note dans l'index, le bilan, les résultats et ici.
+
+**Contrôles.** `check_m3_recheck2.py` : code 0, 19 contrôles, 44 mutants ([vérifications](../../annexes/verifications.md), « M3, second recontrôle (2026-12-23) »).
+
+**Relu à la main seulement.** Chez le vérificateur : les renvois, les statuts, les refus, les inscriptions au registre et au lexique, les corrections 5 à 7, 9 à 11, 13 et 14. Les huit corrections ci-dessus n'ont été relues que par le formalisateur.

@@ -19,7 +19,7 @@ Ce qui est transmis à M4 et aux modules suivants : « Transmis à la suite », 
 
 ## Validité
 
-Verdicts et objections : [débat](debat.md). Au recontrôle, aucune conclusion de route ne tombe ; trois pas étaient invalides (le témoin « `r` vide » de g6, la donnée de durée, la phrase de M2 sur la finitude), avec des réserves ; tous sont corrigés. Les corrections issues de ce recontrôle n'ont pas été recontrôlées à leur tour.
+Verdicts et objections : [débat](debat.md). Au recontrôle, aucune conclusion de route ne tombe ; trois pas étaient invalides (le témoin « `r` vide » de g6, la donnée de durée, la phrase de M2 sur la finitude), avec des réserves ; tous sont corrigés. Les corrections issues de ce recontrôle ont été recontrôlées le 2026-12-23 ([second recontrôle](tour2/verificateur-recontrole-2.md)) : huit corrections en sont sorties, appliquées, puis relues par le formalisateur seul.
 
 Contrôles mécaniques du [recontrôle](tour2/verificateur-recontrole.md), scripts aux [vérifications](../../annexes/verifications.md), section « M3, recontrôle après corrections (2026-12-23) » : `check_m3_recheck.py`, code 0, 32 contrôles, 109 489 024 couples de situations, 167 mutants ; `check_m3_witnesses.py`, code 0, 240 modèles, 1 630 clauses, 240 mutants ; `check_m3_other.py`, code 0, 22 contrôles, 49 mutants. Un contrôle borné n'est pas une preuve.
 
