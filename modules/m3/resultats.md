@@ -411,6 +411,16 @@ Fins. Sans Pn_i : deux situations de domaine {`z`, `u`}, `z` cause de `u` dans l
 
 **Coûte à** chaque camp de la même manière : qui affirme toutes les prémisses d'une ligne en tient la conclusion ; qui refuse la conclusion doit dire laquelle il retire, et payer son refus ([hypothèses](hypotheses.md)). Le nombre de lignes de chaque liste ne mesure rien.
 
+### Ajouts de M4 (2026-12-23)
+
+Résultats proposés au premier tour de M4 et contrôlés par son [vérificateur](../m4/tour2/verificateur.md), second tour. Aucun ne sert `G`.
+
+- **n13.** HT0 et Nht, dans une même situation, donnent `□¬G`. Preuve : RC ; un être nécessaire y existerait (D20), dans le temps et hors du temps ; T3d. Nht est entraînée par `¬G`. Modèle commun : modèle 2, τ1. Témoins, `G` vrai : sans HT0, modèle 1, `a` hors du temps ; sans Nht, modèle 1, τ1.
+- **n14.** HT0, Cnt_1 et « tout ensemble non vide d'instants a un premier terme » donnent `□¬G`. Preuve : RC ; un être nécessaire serait dans le temps (HT0), aurait donc commencé au sens (1) (T33 (d)), et serait contingent (Cnt_1), contre D2. C'est n7 avec Cnt_1 à la place de Com_1. Modèle commun : modèle 2, τ1. Témoins, `G` vrai : sans HT0, modèle 1, `a` hors du temps ; sans Cnt_1, modèle 1, τ1 ; sans bon ordre, `a` nécessaire, présent à chaque instant `1/n`.
+- **Remarque sur n12.** HT0, Préc et Pc, dans une même situation, donnent Préc_f ; sous Pc, n12 est donc un cas de n5.
+
+Statut de n13, de n14 et de la remarque : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne. Camp : n13 et n14 servent `¬G`.
+
 ## T45. Conjonctions incompatibles
 
 Énoncé. Aucun modèle daté du socle ne rend vraies ensemble, dans une même situation, les prémisses de chacune de ces lignes. Le texte ne dit pas laquelle retirer.
@@ -420,10 +430,13 @@ Fins. Sans Pn_i : deux situations de domaine {`z`, `u`}, `z` cause de `u` dans l
 - (c) Préc_f, MC_ci, H2, un contingent, Com_i ou Cnt_i, `G` ; Préc_f, Nht, H2, un contingent, `G` ; MC_p, Préc_f, Cnt_1, H2, `G` ; HT0, Préc, MC_p, Cnt_1, H2, `G`.
 - (d) HT0, MC_ci, Com_i ou Cnt_i, `G` ; HT0, MC_ci, Com_i, E1, Pc, et (b_fin), ou (b) avec les choix successifs.
 - (e) Iso, Préc_f, MC_ci, Com_i, `G` ; PI_d, Us, Perm, HT0, `G`.
+- (f) HT0, Préc, MC_p, Cnt_1, Pr_c et Pc (ajout de M4, 2026-12-23).
 
-Preuve. RC. (a) n1, n2. (b) T37 (f) ; T40 (b), l'inévitable ayant commencé au sens (1), contre Cnt_1. (c) T41 ; T40 (c) ; T44, n12. (d) T42 (b), (d). (e) n8, n9.
+Preuve. RC. (a) n1, n2. (b) T37 (f) ; T40 (b), l'inévitable ayant commencé au sens (1), contre Cnt_1. (c) T41 ; T40 (c) ; T44, n12. (d) T42 (b), (d). (e) n8, n9. (f) Une chose `x`, présente au premier instant occupé (MC_p), a commencé au sens (1), est contingente (Cnt_1) et a une cause `y` (Pr_c), qui existe (Pc), est dans le temps (HT0) et est présente avant tout instant de `x` (Préc), contre MC_p.
 
-Repose sur les résultats cités, RC. Niveau : RC. Statut : DÉMONTRÉ, chaque ligne énonçant une contradiction dont toutes les prémisses sont dites ; celle de (b) nomme les choix successifs. Camp : aucun. **Coûte à** qui tient toutes les prémisses d'une ligne sauf une : il est engagé à la négation de cette dernière.
+Témoins de (f), les cinq autres vraies. HT0 : `{g, c} / {g}`, `g → c`, `c` au seul instant, `g` hors du temps. Préc : le même, `c` à `0`, `g` à chaque `1/n`. MC_p : le même, instants `1/n` puis `2`, `g` toujours présent, `c` à `2` seul. Cnt_1 : modèle 1, τ1. Pr_c : modèle 2, τ1. Pc : `{x} / ∅`, `x` au seul instant, sa cause hors de tout domaine. Contrôle de (f) : [vérificateur](../m4/tour2/verificateur.md) de M4, second tour.
+
+Repose sur les résultats cités, RC. Niveau : RC. Statut : DÉMONTRÉ, chaque ligne énonçant une contradiction dont toutes les prémisses sont dites ; celle de (d) nomme les choix successifs. Camp : aucun. **Coûte à** qui tient toutes les prémisses d'une ligne sauf une : il est engagé à la négation de cette dernière.
 
 ## Contrôle mécanique
 
