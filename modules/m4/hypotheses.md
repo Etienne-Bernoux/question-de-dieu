@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, personnel, unicite, tout-et-partie, hypotheses]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Hypothèses examinées en M4
@@ -32,7 +32,7 @@ La mention ne réfute rien ; elle dit que `P` demande un appui propre.
 
 ## Table des camps
 
-La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propre de chaque option comptant comme inscrit, et au commit 693514f pour les décisions ouvertes au débat, M4-10 à M4-13. Chaque tableau dit sa date. Table refaite aux verdicts définitifs ([débat](debat.md), partie 3) ; une ligne y est corrigée ici, celle de Cnst_i vers `G`. « MÉC » : contrôlé par script sur des modèles finis ; « à la main » : non éprouvé par script. Le rôle de chaque limite est contrôlé, par retrait ([recontrôle](tour2/verificateur-recontrole.md), partie 4).
+La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propre de chaque option comptant comme inscrit, et au commit 693514f pour les décisions ouvertes au débat, M4-10 à M4-13. Chaque tableau dit sa date. Table refaite aux verdicts définitifs ([débat](debat.md), partie 3) ; une ligne y est corrigée ici, celle de Cnst_i vers `G`. « MÉC » : contrôlé par script sur des modèles finis ; « à la main » : non éprouvé par script. Le rôle de chaque limite est contrôlé, par retrait ([recontrôle](tour2/verificateur-recontrole.md), partie 4). Ce contrôle et les « MÉC » des lignes à limite portaient sur Lim_K1, Lim_C1 et Lim_F1 entières ; la moitié nommée ici est lue dans les preuves et contrôlée en partie seulement ([résultats](resultats.md), « Contrôle mécanique ») ; la preuve par retrait est à refaire.
 
 ### A. Au commit a737f43 : ce que servirait l'admission d'un énoncé de M4
 
@@ -41,23 +41,23 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 | Cnst | `¬G` | H2_d, un contingent | T51 (c), MÉC |
 | Cnst_i | `¬G` | H2_s, un contingent | T51 (d), MÉC |
 | Cnst_i | `G` | E1, Pc, **Pr_c et (b), toutes trois dans toute situation**, choix successifs | T51 (f), MÉC ; choix, à la main |
-| Prov | `G` | E1, Pc partout, (b), choix successifs, Pn_i, **et Lim_F1** | T53 (e), MÉC ; choix, à la main |
+| Prov | `G`, à part | E1, Pc partout, (b), choix successifs, Pn_i, **et Lim_F1c** | T53 (e), MÉC ; choix, à la main |
 | Sép | `¬G` | H2_u | T49 (h), MÉC |
 | Perm | `¬G` | PI_d, Us, HT0 | M3, n9 ; T58 (d) |
-| H3_C, H3_F, H3_KV, H3_KC | `¬G` | Nht, Préc_f, partout, et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) | T55 (f), MÉC |
-| H3_C, H3_KC | `¬G` | Nec, Pn_i, Lim_C1, Lim_C2 | T55 (g), MÉC |
-| H3_C exercée partout | `¬G` | Pn_i, (c′_tot), Lim_C1, Lim_C2 | T55 (h), MÉC |
-| `¬`Kdep, `¬`Cdep, `¬`Fdep | `G` | Pr_c et Pc partout, Pn_i, et Lim_K1, Lim_C1, Lim_F1 dans l'ordre | T53 (f), MÉC avec les limites |
+| H3_C, H3_F, H3_KV, H3_KC | `¬G`, à part | Nht, Préc_f, partout, et Lim_C1c (C, KC), Lim_F1c (F), les deux (KV) | T55 (f), MÉC |
+| H3_C, H3_KC | `¬G`, à part | Nec, Pn_i, Lim_C1c, Lim_C2 | T55 (g), MÉC |
+| H3_C exercée partout | `¬G`, à part | Pn_i, (c′_tot), Lim_C1c, Lim_C2 | T55 (h), MÉC |
+| `¬`Kdep, `¬`Cdep, `¬`Fdep | `G`, à part | Pr_c et Pc partout, Pn_i, et Lim_K1e, Lim_C1e, Lim_F1e dans l'ordre | T53 (f), MÉC avec les limites |
 | `¬`Cnst_i | `G` | Pn_i, Pc partout, (b_L4) | T51 (g), MÉC |
 | `¬`Perm | `G` | Pn_i, Pc partout, (b_L4) | T58 (c), MÉC |
 | `¬`Uniq, `¬`Uniq_max, `¬`Idn, `¬`Mn, `¬`Reg, `¬`Cnst, `¬`ChV, `¬`ChT, `¬`H3_L, `¬`non-H3_L | `G` | rien : chacune affirme un être nécessaire | MÉC |
-| « Le contingent, tout de *tous* les contingents, existe » | `G` | Pn_i, Pc partout, (b_L4), Lim_P2 | T57 (f), MÉC |
-| « `k`, tout de tous les *autres* contingents, existe dans `r` » | aucun à cette date | sa route demande Ptc, non inscrite | T57 (g), MÉC |
+| « Le contingent, tout de *tous* les contingents, existe » | `G`, à part | Pn_i, Pc partout, (b_L4), Lim_P2 | T57 (f), MÉC |
+| « `k`, tout de tous les *autres* contingents, existe dans `r` » | aucun à cette date | ses routes demandent Ptc (vers `G`), PdT et Uc (vers `¬G`), non inscrites | T57 (g), (h), MÉC |
 | H3_K ; non-H3_L ; Uniq, Uniq_max ; Kdep, Cdep, Fdep ; Has, Has_c ; Pt ; Mo, Ptc, PdT, TP, Mct ; Conn, Uc, Reg, Reg_i, Idn, Mn ; Tr, Tr∃, Or ; Sav, Chx, Ag, ChV, ChT ; Pht_i | aucun trouvé | leurs routes demandent une hypothèse non inscrite à cette date | lecture |
 
 **Date des limites.** Sous M4-10 (b), les limites sont des hypothèses, et aucune n'était inscrite au commit a737f43. Les six lignes qui en nomment une (Prov ; H3_C, H3_F, H3_KV, H3_KC ; H3_C, H3_KC ; H3_C exercée partout ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; le tout de *tous* les contingents) ne remplissent la clause 1 de (r) que si ces limites appartiennent au sens des mots (M4-10 (a)). Sous (b), leur route est démontrée et leur camp se dit « à part ».
 
-**Si les limites sont admises, H3_L n'est donc pas neutre, sauf K.** Ces routes disent qu'on ne tient pas `G` avec H3_C et ces prémisses ; elles ne disent pas que l'être nécessaire est impersonnel. Nht et H3_L sont entraînées par `¬G`.
+**Si Lim_C1c, Lim_C2 et Lim_F1c sont admises, H3_L n'est donc pas neutre, sauf K.** Ces routes disent qu'on ne tient pas `G` avec H3_C et ces prémisses ; elles ne disent pas que l'être nécessaire est impersonnel. Nht et H3_L sont entraînées par `¬G`.
 
 ### B. Au commit 693514f : ce qui s'ajoute
 
@@ -68,27 +68,31 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 | Mo | `¬G` | H2_s, Ptc, Mct ; Cnst, TP, Mct ; Cnst, PdT, un contingent ; PdT, Mct ; PdT, TP, deux choses | T57 (e), MÉC |
 | Ptc, PdT | les deux | lignes de Mo | MÉC |
 | TP, Mct | `¬G` | lignes de Mo | MÉC |
-| Kdep et H3_K ; Has et H3_F ; Pt, H3_L et Nht | `¬G` | l'une avec l'autre | T55, MÉC ou à la main |
+| Kdep et H3_K ; Has et H3_F ; Pt, H3_L et Nht | `¬G` | l'une avec l'autre | T55, MÉC |
 | Cdep et H3_C ; Fdep et H3_F | `¬G` | l'une avec l'autre | T55 (b), MÉC |
-| Cnst et H3_C (ou H3_KC) | `¬G` | l'une avec l'autre, Lim_C1, Lim_C2 | T55 (i), MÉC |
-| Cnst_i, Sép, Prov, Perm, H3_L | comme en A | | |
-| Lim_F1 | `G` | Prov, E1, Pc partout, (b), choix successifs, Pn_i | MÉC |
-| Lim_F1 | `¬G` | H3_F, Nht, Préc_f partout | MÉC |
-| Lim_C1 | `¬G` | H3_C, Nht, Préc_f partout | MÉC |
-| Lim_C1, Lim_C2 | `¬G` | H3_C, Nec, Pn_i ; ou H3_C, Cnst ; ou H3_C exercée partout, Pn_i, (c′_tot) | MÉC |
-| Lim_K1, Lim_C1, Lim_F1 | `G` | dans l'ordre `¬`Kdep, `¬`Cdep, `¬`Fdep, avec Pr_c et Pc partout, Pn_i | ajout du formalisateur, MÉC |
+| Cnst et H3_C (ou H3_KC) | `¬G` | l'une avec l'autre, Lim_C1c, Lim_C2 | T55 (i), MÉC |
+| Cnst_i, Sép, Perm | comme en A | | |
+| Prov ; H3_C, H3_F, H3_KV | mêmes routes qu'en A, au sens (r) | les limites, énoncé propre des options de M4-10, comptent ici comme inscrites | |
+| Lim_F1c | `G` | Prov, E1, Pc partout, (b), choix successifs, Pn_i | MÉC ; choix, à la main |
+| Lim_F1c | `¬G` | H3_F, Nht, Préc_f partout | MÉC |
+| Lim_C1c | `¬G` | H3_C, Nht, Préc_f partout | MÉC |
+| Lim_C1c, Lim_F1c | `G` | dans l'ordre `¬`Cdep, `¬`Fdep, avec Pr_c et Pc partout, Pn_i, à la place de Lim_C1e, Lim_F1e : par Pc, qui cause existe | T53 (f), ajout du formalisateur (2026-12-24), MÉC à deux choses |
+| Lim_C1c, Lim_C2 | `¬G` | H3_C, Nec, Pn_i ; ou H3_C, Cnst ; ou H3_C exercée partout, Pn_i, (c′_tot) | MÉC |
+| Lim_K1e, Lim_C1e, Lim_F1e | `G` | dans l'ordre `¬`Kdep, `¬`Cdep, `¬`Fdep, avec Pr_c et Pc partout, Pn_i | ajout du formalisateur, MÉC |
 | Lim_P2 | `G` | « le contingent, tout de *tous* les contingents, existe », Pn_i, Pc partout, (b_L4) | ajout du formalisateur, MÉC |
-| Lim_P1, Lim_P3 | aucune route trouvée | | |
+| Lim_K1o, Lim_P1, Lim_P3 | aucune route trouvée, sous la clause M4-2 (a) | | |
 
-**Non inscrits avec leur refus au commit 693514f** : Cdep, Fdep et leurs négations ; H3_KC ; H3_C exercée partout ; « deux choses dans `r` » ; l'existence du tout de *tous* les contingents. Les routes qui les emploient sont démontrées ; à cette date, leur camp se dit « à part ».
+**Non inscrits avec leur refus au commit 693514f** : Cdep, Fdep et leurs négations ; H3_KC ; H3_C exercée partout ; « deux choses dans `r` » ; l'existence du tout de *tous* les contingents ; l'existence de `k` au sens de D36. Les routes qui les emploient sont démontrées ; à cette date, leur camp se dit « à part ».
+
+**Moitiés des limites, inscrites le 2026-12-24.** À ce commit, c'est la limite entière, Lim_K1, Lim_C1 ou Lim_F1, qui compte comme inscrite, et les lignes ci-dessus se lisent avec elle. Écrite avec la seule moitié nommée, la même route est démontrée, d'une hypothèse plus faible, et son camp se dit « à part » pour toute date antérieure au 2026-12-24.
 
 ### C. Mentions, des deux côtés
 
 - **« Entraînée par `¬G` »** : Uniq, Uniq_max, Uniq_f(`s`), H2_d, H2_s, H2_u, Nht, Idn, Mn, Reg, Has_c, Cnst, ChV, ChT, H3_L et non-H3_L. Pht_i ne l'est pas.
 - **« Entraînée par `G` »** : E1.
 - **« Équivaut à sa conclusion sous `Γ` »**, vers `G` : E1, sous les autres prémisses de L7, de la route par Prov ou de la route par Cnst_i.
-- **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot) et les deux limites de C ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1 et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1 et Lim_C2 ; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h)).
-- **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence ; Or_K sous L7, Sav, Uniq ; Or_KC sous L7, Ag, Uniq (R5). **Vers « non personnel »** : Kdep, Cdep, Fdep. **Vers « au plus un »** : Conn dans `r`, sous L7.
+- **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot), Lim_C1c et Lim_C2 ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1c et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1c (C, KC), Lim_F1c (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1c et Lim_C2 ; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h)).
+- **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence, Lim_K1e, Lim_C1e ou Lim_F1e ; Or_K sous L7, Sav, Uniq ; Or_KC sous L7, Ag, Uniq (R5). **Vers « non personnel »** : Kdep, Cdep, Fdep. **Vers « au plus un »** : Conn dans `r`, sous L7.
 - **Sans cette mention, vers `¬G`** : T57 (e), Mo, PdT, Mct ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses ; Perm, PI_d, Us et HT0 (T58 (d)).
 
 E1 a un appui propre : elle est établie avec observation. H3_L, H2, Nht et Cnst n'en ont pas dans M0 à M4 ; Or_K, Or_KC, Conn et Kdep non plus. L'écart entre `G` et `¬G` sur ce point est réel ; il ne supprime pas la charge de `G` : Pr_c et (b) restent sans appui.
@@ -117,30 +121,38 @@ Statut de chacune : DÉMONTRÉ SOUS HYPOTHÈSES celles de sa ligne ([résultats]
 | GP_K | Sav, Or_K, L7 | T53 (b) | Or_K équivaut, sous Uniq |
 | GP_K | `G`, H2_s, Tr_K, un contingent connaît | T53 (h) | |
 | GP_K | `G`, Conn, Sav, Tr_K | T53 (h) | |
-| GP_F | Prov, un contingent, Or_F, Pc partout, (b), choix successifs, Pn_i, Lim_F1 | T53 (c) | |
+| GP_F | Prov, un contingent, Or_F, Pc partout, (b), choix successifs, Pn_i, Lim_F1c | T53 (c) | |
 | GP_F | une chose vise dans `r`, Or_F, L7 | T53 (g) | |
 | GP_F | `G`, H2_s, Tr_F, un contingent vise | T53 (h) | |
-| GP_K, GP_C, GP_F | `¬`Kdep, `¬`Cdep, `¬`Fdep, Pr_c et Pc partout, Pn_i, la limite d'existence | T53 (f) | équivaut à la conclusion |
+| GP_K, GP_C, GP_F | `¬`Kdep, `¬`Cdep, `¬`Fdep, Pr_c et Pc partout, Pn_i, et Lim_K1e, Lim_C1e, Lim_F1e dans l'ordre | T53 (f) | équivaut à la conclusion |
 | GI_K, GI_C, GI_F | `G`, et Kdep, Cdep, Fdep | T54 (a), (e), (f) | équivaut à la conclusion |
 | GI_C, GI_K, GI_F | `G`, Pt, Nht | T54 (b) | |
-| GI_C | `G`, Cnst, Lim_C1, Lim_C2 | T54 (c) | |
-| GI_C | `G`, Nec, Pn_i, Lim_C1, Lim_C2 | T54 (g) | cas de T54 (c) |
-| GI_C, GI_F, GI_KV | `G`, Nht, Préc_f partout, Lim_C1 et/ou Lim_F1 | T54 (h) | |
+| GI_C | `G`, Cnst, Lim_C1c, Lim_C2 | T54 (c) | |
+| GI_C | `G`, Nec, Pn_i, Lim_C1c, Lim_C2 | T54 (g) | cas de T54 (c) |
+| GI_C, GI_F, GI_KV | `G`, Nht, Préc_f partout, Lim_C1c et/ou Lim_F1c | T54 (h) | |
 | GI_L | `G`, non-H3_L | T46 | conclusion récrite |
 
 ## Les limites sorties des définitions
 
 Provenance : brouillon des définitions, commit 693514f ; sorties par M4-10 (b), provisoire. Chacune peut être fausse sans contradiction : un modèle étendu peut stipuler l'extension contraire. La question « cela fait-il partie du sens du mot ? » revient à l'utilisateur.
 
-**Lim_C1.** Si `Choisit(x, y)` dans `s`, `x` existe dans `s` et y est cause directe de l'existence de `y`. **Si tu la nies**, une chose choisit ce qu'elle ne produit pas directement, ou choisit là où elle n'est pas : choisir se sépare de produire. Coût : d'expression, « produit par choix » ne se lit plus à la lettre. **Accepter coûte aussi** : choisir de s'abstenir, ou choisir une fin éloignée, n'est plus choisir. Camps : A et B.
+**Scission** (2026-12-24, [débat](debat.md), « Certifications croisées », partie 3). Lim_K1, Lim_C1 et Lim_F1 étaient chacune une conjonction, dont les résultats n'emploient qu'une moitié à la fois. Elles sont remplacées par six hypothèses, inscrites à cette date, donc « à part » pour toute date antérieure. Les anciens noms abrègent la conjonction : Lim_K1 est Lim_K1e et Lim_K1o ; Lim_C1, Lim_C1e et Lim_C1c ; Lim_F1, Lim_F1e et Lim_F1c. Aucune moitié n'entraîne l'autre sans prémisse ; sous Pc, Lim_C1c entraîne Lim_C1e, et Lim_F1c entraîne Lim_F1e, une cause existant alors là où elle cause. Le type de chaque coût est du formalisateur, selon le critère du débat : métaphysique si le refus affirme de l'étrange, épistémique s'il laisse de l'inexpliqué ; à relire.
 
-**Lim_C2.** Si `Choisit(x, y)` dans `s`, `x` existe dans une situation possible où il n'est pas cause de l'existence de `y`. **Si tu la nies**, tu admets un choix sans autre issue possible : un être qui produit `y` dans toute situation où il existe pourrait le choisir. « Choix entre possibles » ne se lit plus alors dans les situations. **Accepter coûte aussi** : choisir est refusé d'office à tout être dont la causalité ne varie pas. Camps : A et B, avec Lim_C1.
+**Lim_C1e.** Si `Choisit(x, y)` dans `s`, `x` existe dans `s`. **Si tu la nies**, une chose choisit là où elle n'est pas. Aucune contradiction : un `u` hors de tout domaine, `Choisit(u, u)`. Coût métaphysique : l'acte d'un absent. **Ce que le refus invalide**, si Lim_C1c est refusée aussi : la route de `¬`Cdep vers GP_C et `G` (T53 (f)), l'équivalence de Cdep et de non-H3_C (T54). **Accepter coûte aussi** : si la clause M4-2 (a) tombait, choisir donnerait à qui choisit une raison d'exister, et aucun être nécessaire ne choisirait. Camp trouvé : `G`, avec `¬`Cdep, Pr_c et Pc partout, Pn_i.
 
-**Lim_K1.** Si `Connaît(x, y)` dans `s`, `x` et `y` existent dans `s`. **Si tu la nies**, une chose est connue là où elle n'est pas, ou connaît là où elle n'est pas. **Accepter coûte aussi** : connaître un possible, ou ce qui n'est pas, n'est pas connaître au sens de D30. Camp trouvé : `G`, avec `¬`Kdep, Pr_c et Pc partout, Pn_i.
+**Lim_C1c.** Si `Choisit(x, y)` dans `s`, `x` est dans `s` cause directe de l'existence de `y`. **Si tu la nies**, une chose choisit ce qu'elle ne produit pas directement : choisir se sépare de produire. Aucune contradiction : modèle 1, `Choisit(a, a)`. Coût épistémique : « produit par choix » ne se lit plus à la lettre, et rien ne dit ce qui lie alors qui choisit à ce qu'il choisit. **Ce que le refus invalide** : « qui choisit est cause variable » (T47), les routes vers GI_C et GI_KC par Cnst, par Nec, par Nht et Préc_f, et vers GI_KV par ces deux dernières (T54 (c), (g), (h)), celles de H3_C, H3_KC et H3_KV vers `¬G` (T55 (f) à (i)), T56. **Accepter coûte aussi** : choisir de s'abstenir, ou choisir une fin éloignée, n'est plus choisir. Camps trouvés : `¬G`, tables A et B ; et `G`, avec `¬`Cdep, Pr_c et Pc partout, Pn_i, puisque sous Pc elle entraîne Lim_C1e (table B).
 
-**Lim_F1.** Si `Vise(x, y, z)` dans `s`, `x` existe dans `s` et y est cause de l'existence de `y`, directement ou par intermédiaires. **Si tu la nies**, une chose est visée par ce qui ne la produit pas, ou un dessein est celui d'un être absent. **Accepter coûte aussi** : tout contingent sans cause est sans dessein, et tout être nécessaire l'est aussi, sans qu'on ait rien examiné d'eux. Camps : A et B, dans les deux sens.
+**Lim_C2.** Si `Choisit(x, y)` dans `s`, `x` existe dans une situation possible où il n'est pas cause de l'existence de `y`. **Si tu la nies**, tu admets un choix sans autre issue possible : un être qui produit `y` dans toute situation où il existe pourrait le choisir. « Choix entre possibles » ne se lit plus alors dans les situations. **Accepter coûte aussi** : choisir est refusé d'office à tout être dont la causalité ne varie pas. Camps : A et B, avec Lim_C1c.
 
-**Lim_P1, Lim_P2, Lim_P3.** Tout et partie existent dans la situation ; aucune chose n'est partie d'elle-même ; une partie d'une partie de `x` est partie de `x`. **Si tu nies Lim_P1**, un tout a une partie qui n'est pas là. **Si tu nies Lim_P2**, « partie, autre que le tout » ne se lit plus à la lettre. **Si tu nies Lim_P3**, la partie d'une partie peut n'être pas une partie, et deux monde-choses peuvent exister ensemble. **Accepter coûte aussi** : trois traits de structure posés sur toute situation, qu'aucune observation n'établit sous la clause M4-2 (a). Camp trouvé : Lim_P2, `G`, avec l'existence du « tout de *tous* les contingents » (T57 (f)).
+**Lim_K1e.** Si `Connaît(x, y)` dans `s`, `x` existe dans `s`. **Si tu la nies**, une chose connaît là où elle n'est pas. Aucune contradiction : un `u` hors de tout domaine, `Connaît(u, u)`. Coût métaphysique : la connaissance d'un absent. **Ce que le refus invalide** : la route de `¬`Kdep vers GP_K et `G` (T53 (f)), l'équivalence de Kdep et de non-H3_K (T54). **Accepter coûte aussi** : si la clause M4-2 (a) tombait, connaître autre chose que soi donnerait à qui connaît une raison d'exister, et aucun être nécessaire ne connaîtrait que lui-même. Camp trouvé : `G`, avec `¬`Kdep, Pr_c et Pc partout, Pn_i.
+
+**Lim_K1o.** Si `Connaît(x, y)` dans `s`, `y` existe dans `s`. **Si tu la nies**, une chose est connue là où elle n'est pas. Aucune contradiction : modèle 1, `Connaît(a, u)`, `u` hors de tout domaine. Coût épistémique : « connaît que `y` existe » ne se lit plus à la lettre, et rien ne sépare alors connaître de croire. **Ce que le refus invalide** : aucune route sous la clause M4-2 (a) ; sans la clause, la suite écrite en tête des [résultats](resultats.md) sur ce qui est connu. **Accepter coûte aussi** : connaître un possible, ou ce qui n'est pas, n'est pas connaître au sens de D30. Aucun camp trouvé.
+
+**Lim_F1e.** Si `Vise(x, y, z)` dans `s`, `x` existe dans `s`. **Si tu la nies**, un dessein est celui d'un être absent. Aucune contradiction : un `u` hors de tout domaine, `Vise(u, u, u)`. Coût métaphysique : la visée d'un absent. **Ce que le refus invalide**, si Lim_F1c est refusée aussi : la route de `¬`Fdep vers GP_F et `G` (T53 (f)), l'équivalence de Fdep et de non-H3_F (T54). **Accepter coûte aussi** : si la clause M4-2 (a) tombait, viser donnerait à qui vise une raison d'exister, et aucun être nécessaire ne viserait. Camp trouvé : `G`, avec `¬`Fdep, Pr_c et Pc partout, Pn_i.
+
+**Lim_F1c.** Si `Vise(x, y, z)` dans `s`, `x` est dans `s` cause de l'existence de `y`, directement ou par intermédiaires. **Si tu la nies**, une chose est visée par ce qui ne la produit pas. Aucune contradiction : modèle 2, `Vise(a, a, a)`. Coût épistémique : « produit en vue de » ne se lit plus à la lettre, et avoir un dessein ne dit plus rien de la cause. **Ce que le refus invalide** : « Prov entraîne Pr_c » et les deux routes de Prov, vers GP_F et vers `G` (T53 (c), (e)) ; la route vers GI_F et GI_KV par Nht et Préc_f (T54 (h)) ; celle de H3_F et de H3_KV vers `¬G` (T55 (f)). **Accepter coûte aussi** : tout contingent sans cause est sans dessein, et tout être nécessaire l'est aussi, sans qu'on ait rien examiné d'eux. Camps trouvés : `G` et `¬G`, tables A et B.
+
+**Lim_P1, Lim_P2, Lim_P3.** Tout et partie existent dans la situation ; aucune chose n'est partie d'elle-même ; une partie d'une partie de `x` est partie de `x`. **Si tu nies Lim_P1**, un tout a une partie qui n'est pas là. **Si tu nies Lim_P2**, une chose, quelque part, est partie d'elle-même : « partie » se lit au sens large. Aucune contradiction : `{a} / ∅`, `a` partie de `a`. **Si tu nies Lim_P3**, la partie d'une partie peut n'être pas une partie, et deux monde-choses peuvent exister ensemble. **Accepter coûte aussi** : trois traits de structure posés sur toute situation, qu'aucune observation n'établit sous la clause M4-2 (a). Camp trouvé : Lim_P2, `G`, avec l'existence du « tout de *tous* les contingents » (T57 (f)).
 
 ## De « un » à « le même »
 
@@ -170,11 +182,11 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **ChT.** Dans toute situation, un être nécessaire choisit toute chose dont il est cause directe. Vraie si `¬G`. **Si tu la nies**, tu poses un être nécessaire qui cause sans choisir : c'est affirmer `G`. **Accepter coûte aussi** : plus forte que ChV ; sous Lim_C2, avec Pn_i, elle exclut qu'un être nécessaire soit cause d'un inévitable ; avec Pc partout et (b_L4) de plus, tout inévitable est nécessaire.
 
-**Chx.** Dans `r`, une chose qui existe choisit une chose. **Ag.** Dans `r`, une chose qui existe choisit une chose qu'elle y connaît. **Si tu les nies**, rien dans `r` ne choisit, ou rien n'y choisit ce qu'il connaît. Aucune contradiction : 𝔑. **Les accepter coûte aussi** : sous la clause M4-2 (a), aucune observation ne les donne. Sous Lim_C1 et Lim_C2, Ag (ou Chx) et Pn_i donnent un contingent dans `r` (R11).
+**Chx.** Dans `r`, une chose qui existe choisit une chose. **Ag.** Dans `r`, une chose qui existe choisit une chose qu'elle y connaît. **Si tu les nies**, rien dans `r` ne choisit, ou rien n'y choisit ce qu'il connaît. Aucune contradiction : 𝔑. **Les accepter coûte aussi** : sous la clause M4-2 (a), aucune observation ne les donne. Sous Lim_C1c et Lim_C2, Ag (ou Chx) et Pn_i donnent un contingent dans `r` (R11).
 
 **Tr_C**, **Tr∃_C**, **Or_C**, et **Or_KC** : ci-dessous, « Remonter la suite ».
 
-**Cdep.** Dans toute situation, ce qui choisit une chose a une cause. **Si tu la nies**, une chose choisit sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_C1, c'est affirmer un être nécessaire qui choisit. **Accepter coûte aussi** : un universel sur tout ce qui choisit, possible compris, qu'aucune observation n'établit.
+**Cdep.** Dans toute situation, ce qui choisit une chose a une cause. **Si tu la nies**, une chose choisit sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_C1e, c'est affirmer un être nécessaire qui choisit. **Accepter coûte aussi** : un universel sur tout ce qui choisit, possible compris, qu'aucune observation n'établit.
 
 **Pht_i.** Si `y` est cause hors du temps (D37) de `x`, et si `x` a commencé au sens (i), `y` choisit `x`. **Si tu la nies**, une chose hors du temps produit sans choix ce qui commence. Aucune contradiction : T52 (a). Coût épistémique : rien dans la cause ne répond à « pourquoi à cet instant ? » ; mais le choix, sous Lim_C1 et Lim_C2, n'y répond pas non plus. **Accepter coûte aussi** : sous Lim_C2, la cause aurait pu ne pas produire l'effet, et cela se tire d'un énoncé sur les seuls instants. Elle n'est pas entraînée par `¬G`.
 
@@ -182,11 +194,11 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **Sav.** Dans `r`, une chose qui existe connaît une chose. **Si tu la nies**, rien ne connaît rien, au sens de D30. Aucune contradiction dans le cadre. Coût épistémique : aucun acte de celui qui examine n'est un cas de `Connaît` ; que savoir un énoncé en soit un, D30 ne le dit pas. **Accepter coûte aussi** : l'acte d'examiner (§5) établit qu'une chose existe, non qu'il soit un cas de `Connaît` ; et sous la clause M4-2 (a), aucune observation ne le donne. Que l'utilisateur dise si son propre acte en est un ([bilan](bilan.md)).
 
-**Kdep.** Dans toute situation, ce qui connaît une chose a une cause. **Si tu la nies**, une chose connaît sans rien devoir à une autre ; elle peut n'être cause de rien. Sous Pr_c et Pc partout, Pn_i et Lim_K1, c'est affirmer un être nécessaire qui connaît. Aucune contradiction : modèle 1, `a` se connaissant. Coût métaphysique : une connaissance sans origine. **Accepter coûte aussi** : une extension à tout ce qui connaît, possible compris ; aucune observation ne l'établit. Miroir de Tr_K : l'une fait remonter la connaissance, l'autre lui interdit le dernier terme (T55 (a)).
+**Kdep.** Dans toute situation, ce qui connaît une chose a une cause. **Si tu la nies**, une chose connaît sans rien devoir à une autre ; elle peut n'être cause de rien. Sous Pr_c et Pc partout, Pn_i et Lim_K1e, c'est affirmer un être nécessaire qui connaît. Aucune contradiction : modèle 1, `a` se connaissant. Coût métaphysique : une connaissance sans origine. **Accepter coûte aussi** : une extension à tout ce qui connaît, possible compris ; aucune observation ne l'établit. Miroir de Tr_K : l'une fait remonter la connaissance, l'autre lui interdit le dernier terme (T55 (a)).
 
 ## Par la fin
 
-**Prov**, providence (thèse transmise par M1). Dans toute situation, tout contingent qui existe a un dessein. **Si tu la nies**, un contingent existe, quelque part, sans que rien ne le vise. Aucune contradiction ; il peut avoir une cause. Coût existentiel plus que métaphysique : ce contingent n'est là en vue de rien. **Accepter coûte aussi** : sous Lim_F1, elle entraîne Pr_c (T53 (c)), dont elle prend toute la charge, et ajoute une visée à une cause au moins, directe ou par intermédiaires, de chaque contingent. Prov dans `r` suffit à la route vers GP_F et allège aussi celle vers `G`.
+**Prov**, providence (thèse transmise par M1). Dans toute situation, tout contingent qui existe a un dessein. **Si tu la nies**, un contingent existe, quelque part, sans que rien ne le vise. Aucune contradiction ; il peut avoir une cause. Coût existentiel plus que métaphysique : ce contingent n'est là en vue de rien. **Accepter coûte aussi** : sous Lim_F1c, elle entraîne Pr_c (T53 (c)), dont elle prend toute la charge, et ajoute une visée à une cause au moins, directe ou par intermédiaires, de chaque contingent. Prov dans `r` suffit à la route vers GP_F et allège aussi celle vers `G`.
 
 **Une chose vise dans `r`.** Une chose qui existe dans `r` y vise une fin. **Si tu la nies**, rien dans `r` n'est en vue de rien. **Accepter coûte aussi** : comme Sav, sous la clause M4-2 (a), aucune observation ne la donne.
 
@@ -194,7 +206,7 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **Has**, hasard généralisé (thèse transmise par M1). Dans toute situation, rien n'a de dessein. **Si tu la nies**, une chose, quelque part, en vise une autre. **Accepter coûte aussi** : l'action de qui examine n'est en vue de rien, au sens de D31 : coût existentiel lourd. Compatible avec Pr_c : sans dessein n'est pas sans cause. **Has_c** : dans aucune situation un être nécessaire ne vise en produisant un contingent ; plus faible que Has, elle garde l'action de tout le reste. Elle ne donne pas GI_F : `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)`. Prov et Has ne s'opposent pas comme oui et non : entre elles, certains contingents ont un dessein et d'autres non.
 
-**Fdep.** Dans toute situation, ce qui vise a une cause. **Si tu la nies**, une chose vise sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_F1, c'est affirmer un être nécessaire qui vise. **Accepter coûte aussi** : comme Cdep. Has l'entraîne ; la réciproque est fausse : `{g, c, d} / {g}`, `g → c → d`, `Vise(c, d, d)`.
+**Fdep.** Dans toute situation, ce qui vise a une cause. **Si tu la nies**, une chose vise sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_F1e, c'est affirmer un être nécessaire qui vise. **Accepter coûte aussi** : comme Cdep. Has l'entraîne ; la réciproque est fausse : `{g, c, d} / {g}`, `g → c → d`, `Vise(c, d, d)`.
 
 Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énoncés que rien n'appuie dans M0 à M3.
 

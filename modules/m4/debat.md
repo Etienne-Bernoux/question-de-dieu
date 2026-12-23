@@ -1192,3 +1192,50 @@ Lim_K1, Lim_C1 et Lim_F1 restent des abréviations de la conjonction des deux. R
 - Un script a vérifié que chaque passage à remplacer figure une fois, et une seule, à la ligne dite. Le reste est lu à la main, par moi seul.
 - « Position non prise » repose sur une recherche de mots dans les tours, les répliques et la relecture du sceptique : une position dite en d'autres termes a pu m'échapper. Le membre peut la rétablir en citant sa ligne.
 - Les fiches corrigées ne seront plus certifiées telles quelles : les lignes touchées ici sont à relire par le même certificateur.
+
+## Second recontrôle et scission des limites : report (2026-12-24)
+
+Report du formalisateur : corrections du [second recontrôle](tour2/verificateur-recontrole-2.md), partie 5, puis scission demandée à la section précédente, partie 3. Rien de ce qui suit n'est recontrôlé.
+
+### Une ligne par correction
+
+- **E-1.** Appliquée au mot près (D35).
+- **E-2.** Appliquée au mot près (refus de Lim_P2).
+- **E-3.** Appliquée ; la ligne porte désormais Lim_F1c.
+- **E-4.** Appliquée au mot près, table B et bilan. Ajout sous la table B : les limites entières comptent comme inscrites au commit 693514f, les moitiés non.
+- **E-5.** Appliquée au mot près, table A, sous la table B, bilan.
+- **E-6.** Appliquée au mot près (T50, énoncé (d) et statut).
+- **F-1.** Appliquée au mot près (T57 (h)) ; portée aussi à l'index.
+- **F-2.** Appliquée aux six lignes de la table A.
+- **Scission.** Appliquée : six hypothèses avec refus, coût, ce que le refus invalide, camp et date ; D28 à D31, prémisses, résultats, tables A à D, bilan et index récrits. Les anciens noms abrègent la conjonction.
+
+### Écarts à la demande de scission
+
+- **Lim_C1c sert aussi `G`.** Le tableau de la partie 3 ne lui donne que `¬G`. Avec `¬`Cdep, Pr_c et Pc partout et Pn_i, elle donne GP_C, donc `G` : sous Pc, qui cause existe, donc Lim_C1c entraîne Lim_C1e. De même Lim_F1c avec `¬`Fdep. Ce n'est pas une route neuve : c'est T53 (f), une moitié à la place de l'autre. Écrit à T53 (f), à la table B et au refus de Lim_C1c ; à contrôler.
+- **Types de coût**, que la demande laissait au formalisateur : métaphysique pour Lim_K1e, Lim_C1e et Lim_F1e, dont le refus affirme l'acte d'un absent ; épistémique pour Lim_K1o, Lim_C1c et Lim_F1c, dont le refus laisse sans explication ce que le mot dit encore. Le « coût d'expression » du refus de Lim_C1 disparaît ainsi ; celui de Mo reste, et revient à l'utilisateur.
+- **M4-8 et M4-10** aux décisions provisoires : non récrites, hors de la tâche du formalisateur. La mention « Reste à faire » de M4-10 n'a plus d'objet depuis E-1.
+
+### Pas dont le statut s'allège
+
+La preuve par retrait est à refaire pour chacun, avec la seule moitié nommée.
+
+| Pas | Avant | Après |
+|---|---|---|
+| L16 (c), pour « connaît », « choisit », « vise » | une part de Lim_K1, Lim_C1, Lim_F1 | Lim_K1e, Lim_C1e, Lim_F1e |
+| T47, première phrase | Lim_C1, Lim_C2 | Lim_C1c, Lim_C2 |
+| T52 (c) | Lim_C1, Lim_C2, Lim_F1 | Lim_C1c, Lim_C2, Lim_F1c |
+| T53 (c), (e) | Lim_F1 | Lim_F1c |
+| T53 (f) et ses équivalences ; équivalences de T54 ; dernière phrase de T59 | Lim_K1, Lim_C1, Lim_F1 | Lim_K1e, Lim_C1e, Lim_F1e |
+| T54 (c), (g) | Lim_C1, Lim_C2 | Lim_C1c, Lim_C2 |
+| T54 (h) ; T55 (f) | Lim_C1, Lim_F1 | Lim_C1c, Lim_F1c |
+| T55 (g), (h), (i) | Lim_C1, Lim_C2 | Lim_C1c, Lim_C2 |
+| T56, et « Ag, ou Chx, et Pn_i » | Lim_C1, Lim_C2 | Lim_C1c, Lim_C2 |
+
+La suite écrite sous M4-2 (b), en tête des [résultats](resultats.md), nomme aussi les moitiés : Lim_K1o pour ce qui est connu, Lim_K1e, Lim_C1e et Lim_F1e pour qui connaît, choisit ou vise. Aucun pas ne garde une limite entière par doute.
+
+### Ce qui reste ouvert
+
+- La preuve par retrait des pas ci-dessus. Le formalisateur en a contrôlé une partie par script, sur deux et trois choses et deux situations ([résultats](resultats.md), « Contrôle mécanique ») ; T47, T52 (c), T53 (c) et (e) en entier, T54 (h), T55 (f) et (h) ne l'ont pas été avec les moitiés.
+- Le type de coût des six moitiés, à relire ; celui de Mo, à l'utilisateur.
+- La position de chaque membre sur les six moitiés et sur Lim_P2, à l'ouverture de M5.
+- Les treize décisions provisoires et les sept questions à l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M4).

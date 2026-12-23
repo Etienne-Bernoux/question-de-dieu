@@ -6,12 +6,12 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, personnel, unicite, tout-et-partie, demonstration]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Prémisses de M4
 
-Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6). Les lignes 11 à 30 sont propres à M4 et ne sont pas encore au [registre](../../socle/registre.md) : le report se fait à la clôture. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
+Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6). Les lignes 11 à 30 sont propres à M4 ; elles sont au [registre](../../socle/registre.md) à titre provisoire, non ratifiées. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
 
 Valeur fixée en M1 et gardée : « aucune retenue » ([cadre](../../socle/cadre/4-definitions.md), D18, paramètres).
 
@@ -42,7 +42,7 @@ Valeur fixée en M1 et gardée : « aucune retenue » ([cadre](../../socle/cadre
 | 23 | Prov | tout contingent a un dessein | HYPOTHÈSE | thèse transmise par M1 |
 | 24 | Mo, Ptc, PdT, Mct | le monde pris comme une chose | HYPOTHÈSE | formalisateur, sur la demande du naturaliste |
 | 25 | Existence de `k`, aux deux sens ; deux choses dans `r` | le contingent pris comme une chose | HYPOTHÈSE | débat ; personne ne les prend |
-| 26 | Lim_C1, Lim_C2, Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3 | limites sorties de D29 à D31 et D35 | HYPOTHÈSE, chacune avec son refus | brouillon des définitions ; M4-10 (b), provisoire |
+| 26 | Lim_C1e, Lim_C1c, Lim_C2, Lim_K1e, Lim_K1o, Lim_F1e, Lim_F1c, Lim_P1, Lim_P2, Lim_P3 | limites sorties de D29 à D31 et D35 ; Lim_C1, Lim_K1, Lim_F1 abrègent la conjonction de leurs deux moitiés | HYPOTHÈSE, chacune avec son refus | brouillon des définitions ; M4-10 (b), provisoire ; scission du 2026-12-24, [débat](debat.md) |
 | 27 | Clause M4-2 (a) | aucun énoncé en `Choisit`, `Connaît`, `Vise`, `Partie` dans une base ni une observation | lecture de travail, provisoire ; portée au statut, non écrite à D18 ni au §1 | sceptique et vérificateur ; à ratifier par l'utilisateur |
 | 28 | H3_L, non-H3_L | les lectures de H3 et leurs contraires | HYPOTHÈSE | H3 : registre ; lectures : formalisateur |
 | 29 | n9 de T44 | route de M3, reprise en T58 (d) | telles que M3 les porte | M3 |

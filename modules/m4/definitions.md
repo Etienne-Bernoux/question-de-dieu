@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, personnel, unicite, tout-et-partie, definitions]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Définitions proposées
@@ -15,7 +15,7 @@ Proposées par le formalisateur, débattues en deux tours, corrigées après les
 
 **Mots nouveaux du langage.** `Choisit`, `Connaît`, `Vise` et `Partie` sont des termes premiers, comme « produire » : un modèle en stipule l'extension dans chaque situation. On appelle **modèle étendu** un modèle du socle, daté ou non, muni de ces extensions. Ces termes n'ont que des conditions nécessaires, et aucune n'est dans la définition : rien ici ne dit ce qui suffit à choisir, connaître ou viser.
 
-**Limites sorties des définitions** (M4-10, option (b), provisoire). Le brouillon écrivait, sous chaque terme, des limites : qui choisit est cause, qui connaît existe, et d'autres. Chacune peut être fausse. Elles sont donc inscrites comme hypothèses à part, avec leur refus et leurs camps : Lim_C1, Lim_C2, Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3 ([hypothèses](hypotheses.md)). Un résultat qui en emploie une la nomme à son statut. La phrase entre guillemets qui accompagne chaque terme dit comment le lire ; elle n'est la prémisse de rien.
+**Limites sorties des définitions** (M4-10, option (b), provisoire). Le brouillon écrivait, sous chaque terme, des limites : qui choisit est cause, qui connaît existe, et d'autres. Chacune peut être fausse. Elles sont donc inscrites comme hypothèses à part, avec leur refus et leurs camps : Lim_C1, Lim_C2, Lim_K1, Lim_F1, Lim_P1, Lim_P2, Lim_P3 ([hypothèses](hypotheses.md)). Depuis le 2026-12-24, Lim_K1, Lim_C1 et Lim_F1 n'abrègent plus que la conjonction de deux hypothèses inscrites à part : Lim_K1e et Lim_K1o, Lim_C1e et Lim_C1c, Lim_F1e et Lim_F1c. Un résultat qui en emploie une la nomme à son statut. La phrase entre guillemets qui accompagne chaque terme dit comment le lire ; elle n'est la prémisse de rien.
 
 **Clause M4-2 (a)** (provisoire, lecture de travail) : aucun énoncé en `Choisit`, `Connaît`, `Vise` ou `Partie` n'entre dans une base d'intelligibilité (D18), ni dans une observation. Elle n'est pas écrite à D18 ni au §1, textes admis que seul l'utilisateur change. Un résultat qui en dépend le dit : « SOUS la clause M4-2 (a) ». Ce qui change sans elle est écrit en tête des [résultats](resultats.md).
 
@@ -25,7 +25,7 @@ Rappel : « produire » (D4) n'implique aucune propriété relevant de H3. Aucun
 
 **Définition.** `x` est **cause variable** si, dans une situation possible `s`, `x` existe et est cause de l'existence d'un `y`, et si, dans une autre situation possible où `x` existe, `x` n'est pas cause de l'existence de `y`.
 
-« Cause » est ici la cause directe (D4) : une variation introduite par un intermédiaire n'est pas celle du premier terme. Elle n'emploie que les mots du cadre, et ne dépend pas de la situation où on la lit (U). Avec Lim_C1 et Lim_C2, c'est une condition de `Choisit` (D29), non une lecture de « personnel » : varier n'est pas choisir (M4-1, option (a′), provisoire).
+« Cause » est ici la cause directe (D4) : une variation introduite par un intermédiaire n'est pas celle du premier terme. Elle n'emploie que les mots du cadre, et ne dépend pas de la situation où on la lit (U). Avec Lim_C1 et Lim_C2, ou, pour un être nécessaire, avec Lim_C1c et Lim_C2 seules, c'est une condition de `Choisit` (D29), non une lecture de « personnel » : varier n'est pas choisir (M4-1, option (a′), provisoire).
 
 - Exclut : une chose sans effet ; une chose dont les effets sont les mêmes partout où elle existe.
 - N'exclut pas : une pierre qui en déplace une autre ici et non ailleurs. « N'est pas cause de `y` partout » n'est pas « choisit `y` » : la notion reçoit son nom propre, et non le mot « choix ».
@@ -38,11 +38,12 @@ Rappel : « produire » (D4) n'implique aucune propriété relevant de H3. Aucun
 
 Hypothèses à part, sorties de la définition :
 
-- **Lim_C1** : si `Choisit(x, y)` dans `s`, `x` existe dans `s` et y est cause directe (D4) de l'existence de `y` ;
-- **Lim_C2** : il existe alors une situation possible où `x` existe et n'est pas cause de l'existence de `y`.
+- **Lim_C1e** : si `Choisit(x, y)` dans `s`, `x` existe dans `s` ;
+- **Lim_C1c** : si `Choisit(x, y)` dans `s`, `x` est dans `s` cause directe (D4) de l'existence de `y` ; **Lim_C1** abrège Lim_C1e et Lim_C1c ;
+- **Lim_C2** : si `Choisit(x, y)` dans `s`, il existe une situation possible où `x` existe et n'est pas cause de l'existence de `y`.
 
-- Avec Lim_C1, exclut : choisir de s'abstenir, qui ne produit rien ; choisir par intermédiaires. Avec Lim_C2, exclut : choisir ce qu'on ne pouvait pas ne pas produire.
-- Avec les deux, qui choisit est cause variable ; la réciproque n'est pas posée (T47).
+- Avec Lim_C1c, exclut : choisir de s'abstenir, qui ne produit rien ; choisir par intermédiaires. Avec Lim_C2, exclut : choisir ce qu'on ne pouvait pas ne pas produire.
+- Avec Lim_C1 et Lim_C2, qui choisit est cause variable ; la réciproque n'est pas posée (T47).
 
 **Si tu refuses le terme**, la question « l'être nécessaire choisit-il ? » ne s'écrit plus ici : coût d'expression.
 
@@ -50,7 +51,12 @@ Hypothèses à part, sorties de la définition :
 
 **Terme premier** `Connaît(x, y)`, lu dans `s` : « `x` connaît que `y` existe ». `y` peut être `x`. Il n'implique ni cause, ni choix, ni fin visée.
 
-Hypothèse à part : **Lim_K1**, si `Connaît(x, y)` dans `s`, `x` et `y` existent dans `s` ; on ne connaît pas ce qui n'est pas.
+Hypothèses à part, sorties de la définition, que **Lim_K1** abrège ensemble :
+
+- **Lim_K1e** : si `Connaît(x, y)` dans `s`, `x` existe dans `s` ;
+- **Lim_K1o** : si `Connaît(x, y)` dans `s`, `y` existe dans `s` ; on ne connaît pas ce qui n'est pas.
+
+Portée :
 
 - N'est pas impliqué par : porter un enregistrement ; être cause.
 - Ne couvre pas : connaître un possible, une absence, un énoncé. Une relation à un énoncé demanderait de quantifier sur les énoncés, donc le langage d'analyse. C'est une limite de la lecture, à corriger si un membre en a besoin.
@@ -61,14 +67,17 @@ Hypothèse à part : **Lim_K1**, si `Connaît(x, y)` dans `s`, `x` et `y` existe
 
 **Terme premier** `Vise(x, y, z)`, lu dans `s` : « `x` produit `y` en vue de ce que `z` existe ». `z` peut être `y`, `x`, une autre chose, ou une chose qui n'existe pas dans `s` : une fin peut n'être pas atteinte, et on peut viser une fin éloignée. Il n'implique ni connaissance, ni choix, ni ordre de temps.
 
-Hypothèse à part : **Lim_F1**, si `Vise(x, y, z)` dans `s`, `x` existe dans `s` et y est cause de l'existence de `y`, directement ou par intermédiaires (M4-8, option (a″), provisoire).
+Hypothèses à part, sorties de la définition (M4-8, option (a″), provisoire), que **Lim_F1** abrège ensemble :
+
+- **Lim_F1e** : si `Vise(x, y, z)` dans `s`, `x` existe dans `s` ;
+- **Lim_F1c** : si `Vise(x, y, z)` dans `s`, `x` est dans `s` cause de l'existence de `y`, directement ou par intermédiaires.
 
 **Dessein** de `y` dans `s` : tout `z` tel qu'un `x` vise `z` en produisant `y` dans `s`. C'est « ce en vue de quoi » que D5 distingue de la raison. « `y` a un dessein » est un énoncé sur une visée ; « `y` a une raison » reste, sous « aucune retenue », un énoncé sur une cause. Au journal (l. 140), l'utilisateur dit : « le pourquoi c'est le dessein, pas la raison » ; hors guillemets : « providence ou hasard (sans intention, ce qui ne veut pas dire sans cause) ».
 
 - **Par providence** : `y`, contingent, existe dans `s` et y a un dessein.
 - **Par hasard** : `y`, contingent, existe dans `s` et n'y a aucun dessein, ce qui ne dit pas qu'il est sans cause.
 
-Un inévitable qui dépend d'une autre chose n'est ni par providence ni par hasard : les deux mots ne parlent que des contingents (M4-11, option (a), provisoire) ; on en dit « avec dessein » ou « sans dessein ». Sous Lim_F1, un être nécessaire est sans dessein, ce qui n'est pas une thèse sur lui ; Prov entraîne Pr_c, à portée égale ; et tout contingent sans cause est sans dessein.
+Un inévitable qui dépend d'une autre chose n'est ni par providence ni par hasard : les deux mots ne parlent que des contingents (M4-11, option (a), provisoire) ; on en dit « avec dessein » ou « sans dessein ». Sous Lim_F1c, un être nécessaire est sans dessein, ce qui n'est pas une thèse sur lui ; Prov entraîne Pr_c, à portée égale ; et tout contingent sans cause est sans dessein.
 
 - Exclut : un dessein que personne ne vise (« cette chose est faite pour… » sans rien qui la vise). Les deux mots suivent la formule transmise par M1 ([m1-bilan](../m1/bilan.md)) : par une intention, sans intention.
 - Ne couvre pas : une fin qui serait un état de choses et non l'existence d'une chose.
@@ -135,7 +144,7 @@ Pour les êtres nécessaires, « dans une situation » et « dans toutes » revi
 
 ## D35. Tout et partie
 
-**Terme premier** `Partie(y, x)`, lu dans `s` : « `y` est une partie de `x`, autre que `x` ». Il n'implique aucune cause, dans aucun sens : ni que la partie produise le tout, ni l'inverse.
+**Terme premier** `Partie(y, x)`, lu dans `s` : « `y` est une partie de `x` ». Le mot n'exclut pas qu'une chose soit partie d'elle-même : c'est Lim_P2 qui l'exclut. Il n'implique aucune cause, dans aucun sens : ni que la partie produise le tout, ni l'inverse.
 
 Hypothèses à part, sorties de la définition :
 
