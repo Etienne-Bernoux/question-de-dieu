@@ -984,3 +984,111 @@ Source : [second recontrôle du vérificateur](tour2/verificateur-recontrole-2.m
 **Contrôles.** `check_m3_recheck2.py` : code 0, 19 contrôles, 44 mutants ([vérifications](../../annexes/verifications.md), « M3, second recontrôle (2026-12-23) »).
 
 **Relu à la main seulement.** Chez le vérificateur : les renvois, les statuts, les refus, les inscriptions au registre et au lexique, les corrections 5 à 7, 9 à 11, 13 et 14. Les huit corrections ci-dessus n'ont été relues que par le formalisateur.
+
+## Relecture des décisions provisoires par le sceptique (2026-12-23)
+
+Source : [relecture du sceptique](tour2/sceptique-decisions.md), dix-huit objections (SD1 à SD18) aux quatorze décisions de M3 retenues à titre provisoire. Verdicts du synthétiseur, chacun contrôlé sur la source citée. Contrôles faits à la main et sur les commits ; aucun script n'a été lancé. Les corrections aux [décisions provisoires](../../methode/decisions-provisoires.md) sont appliquées ; celles qui touchent une autre note de M3 sont listées en fin de section, pour le formalisateur.
+
+**Décompte.** Retenues : 16. Partielles : 2 (SD4, SD5). Rejetées : 0. À contrôler : 0 ; un point né de SD5 est transmis au vérificateur. **Aucune option retenue ne change** : la règle d'arbitrage n'en demande aucune à renverser. Plusieurs motifs changent.
+
+| N° | Verdict | Ce qui décide | Suite |
+|---|---|---|---|
+| SD1 | RETENUE | Vérifié sur les commits : Suiv et Nht sont au registre depuis 0dc20ff ; « une chose présente maintenant » et « un contingent existe », depuis c29133d seulement. Le défaut est plus large que dit : détail ci-dessous | M3-8 : liste fixée à un commit cité |
+| SD2 | RETENUE, déjà corrigée | Le contre-modèle est juste : des inévitables qui dépendent chacun d'un autre ne sont ni contingents (D3) ni nécessaires (D2). La mention est absente du registre, des hypothèses, des prémisses, du lexique, de l'index et du bilan (commit a9f3de9) ; elle ne reste que dans les textes datés qui la relèvent ou disent son retrait | aucune |
+| SD3 | RETENUE | « Un instant existe dans toute situation et n'y dépend de rien » n'est inscrit nulle part : clause 1 non remplie, (b1) et (b2) sont neutres et tombent par la règle 2. À compléter pour la symétrie : sous (b1), si un instant y est contingent, Ct et Deb_c,i sont fausses aussi, donc g3, g4, g5, g10, g12 et g13 y perdent leur application, comme n1, n2, n6, n7, n9 et g7 | M3-1, règle et « Si renversée » |
+| SD4 | PARTIELLE | « Même mesure » ne tient pas. Mais la règle 2 départage : détail ci-dessous | M3-1 bis, règle ; question à l'utilisateur |
+| SD5 | PARTIELLE | L'inégalité est réelle ; la liste est à compléter, et « Préc : `G` seul » n'est vrai que des routes inscrites : détail ci-dessous | Signalement ; un point au vérificateur |
+| SD6 | RETENUE | Sous (ii), `Avec(a, e1)` n'est pas une observation (D23) ; D22 porte déjà la condition | M3-1 ter |
+| SD7 | RETENUE | Les mots de D7 disent le passé et le futur, non le sens unique : détail ci-dessous | M3-2 ; question à l'utilisateur |
+| SD8 | RETENUE | n11 demande D8 (b), que M3-2 écarte. Listes contrôlées sur T44 | M3-3 |
+| SD9 | RETENUE | (a), (a′) et (e) sont neutres au débat ; PI_s n'a aucune route trouvée. Le texte retenu contient déjà l'interdit de (e) : rien à renverser | M3-4 |
+| SD10 | RETENUE, avec une précision | Un accord n'est pas un motif (contrainte 1). T38 (a) et (c) séparent les deux thèses. Précision : Pc_m n'est exposée à l'observation que si M3-1 bis passe à (i) | M3-5 |
+| SD11 | RETENUE | La citation était coupée ; l'option (c) manquait | M3-6 |
+| SD12 | RETENUE | (e) ne demande pas de source : elle pose la négation de HTr | M3-7 |
+| SD13 | RETENUE | Sous (ii), une source ne donne aucune observation datée (D23) | M3-10 |
+| SD14 | RETENUE | T43 (c), (d) : les deux effets y sont démontrés | M3-11 |
+| SD15 | RETENUE | La preuve est dans la [réplique](tour2/sceptique.md), 1.1 : relue, elle tient. T19 (a) et T42 (d) emploient le principe. La clause 4 n'est pas établie pour lui (T44, « Fins ») | M3-12 |
+| SD16 | RETENUE, avec une précision | 9 (i) et 10 (iii) valent sous les deux options de 1 bis. 6 et 8 se supposent l'une l'autre : 6 (a) inscrit `Γ` et les mentions au sens de 8, et `L` est faite de ce que 6 (a) inscrit. À ratifier ensemble | Dépendances |
+| SD17 | RETENUE, texte amendé par SD5 | Chaque effet cité est dans une note ; le Signalement en omettait quatre | Signalement |
+| SD18 | RETENUE, à compléter | Un second coût de l'accord est écrit aux [prémisses](premisses.md) et omis par l'objection : des temps que rien de ce qui existe ne distingue rendent MC_t, MC_v ou PI_d vraies ou fausses | « Ce qui revient à l'utilisateur seul » |
+
+### SD1 : la liste `L`, et ce que les inscriptions ont pesé
+
+**Le défaut est plus large.** Quand les décisions ont été inscrites (ca61ea4), le registre ne portait encore **aucune** hypothèse de M3 : elles y entrent toutes au commit 0dc20ff, plus tard le même jour. Lue à la lettre, la clause « inscrites au registre » ne donnait alors de camp à aucune. La liste employée en fait était celle du débat (7bed265) : le registre, les hypothèses du brouillon et le tableau dressé pendant le débat, donc après l'ouverture des décisions 1 à 7.
+
+**Ouverture des décisions.** 1 à 7 : brouillon, af8ddc0. 1 bis, 1 ter, 8, 9 et 10 : c9a5caa. 11 et 12 : 7bed265. Le dernier commit antérieur à toutes est 3efd770 ; son registre porte les hypothèses de M0 à M2 et aucune de M3.
+
+**Suiv et Nht ont-elles pesé ?** Non. Nht n'est citée dans aucune décision. Suiv entre dans le camp de deux options écartées, 4 (c) et 7 (c), par g8, et par une route dont une prémisse, « une chose présente maintenant », n'était pas inscrite. Sans elle, 4 (c) garde un camp par g1 et par n9, 7 (c) par n9. La phrase du sceptique, « aucune décision de M3 ne porte sur Suiv ou sur Nht », est vraie, mais ne suffisait pas : il fallait regarder aussi les options écartées.
+
+**Les quatorze décisions relues sur la liste de 3efd770**, l'énoncé propre de chaque option étant compté comme inscrit pour la juger :
+
+- 1 (d) et a-occupé, 4 (b) à (d), 7 (b) à (d′) n'y ont plus de camp, faute de Fin, de Préc_ε, de Préc_f, d'Us ou de Réal_B. Elles restent écartées : 1 (d) rouvre « produire » (règle 1) ; a-occupé ajoute une clause à (a), et 4 (b) à (d) laissent les autres thèses sans nom courant (règle 2) ; 7 (b) à (d′) demandent une source que le dépôt n'a pas (contrainte 1).
+- 5 (b), (d) et (e) servent toujours `G`, par Pc, avec les prémisses de L7. 11 (ii) et (iii) aussi, et elles touchent la ligne U2 du journal. 1 bis (iii) et 2 (b) rouvrent le journal. 6 (b) et 12 (ii) relèvent de la contrainte 8.
+
+Aucune option retenue ne dépend donc d'une hypothèse inscrite après l'ouverture. Les camps que les décisions citent encore pour ces options se lisent sur les notes d'aujourd'hui, à part, sans décider.
+
+### SD4 : « même mesure » et règle 3
+
+- **« Même mesure » ne tient pas.** Au point 11 de M2, (d) est écartée par deux motifs joints, « sert `G` et rouvre la rédaction de D18 ». Le premier suffisait ; ici, (i) ne sert aucun camp. Et la règle 1 vise une décision du journal, non un texte : (i) garde le contenu de la décision du journal sur les bases (K47).
+- **Rejeté dans SD4** : « 1 et 2 ne départagent pas ». La règle 1 ne départage pas ; la règle 2, si. Elle compte les corrections : (ii) n'en demande aucune au cadre ; (i) en demande au §1 et à D18, avec leurs refus et un recontrôle. Réserve : le coût de (ii) pour les modules suivants, M4 et M8 surtout, n'est pas évalué ; s'il se révélait plus grand, la règle 2 serait à réappliquer.
+- **Règle 3 : non applicable.** Elle demande que toutes les options servent un camp ; au sens (r), ni (i) ni (ii) n'en sert. (ii) reste donc en provisoire. Les notes écrivent d'ailleurs déjà ce que la règle 3 aurait demandé : « si M3-1 bis passe à (i), alors… ».
+- **Même motif, même sort** : M3-1 ter écartait (ii) parce qu'elle « rouvre la rédaction de D18 ». Ce motif tombe aussi. L'option reste écartée par la règle 2 : §1, D18 et « observation » à étendre, et un contrôle à faire (K63), contre une phrase pour (i).
+
+### SD5 : ce que chaque camp perd sous M3-1 bis (ii)
+
+La recherche du côté de `¬G` a été refaite à partir du tableau des camps, ligne à ligne. « Perdu » : ce que (i) donnerait, sous réserve (AO).
+
+**Épreuves perdues.**
+
+| Hypothèse | Observations qui la réfuteraient sous (i) | Camp des routes inscrites |
+|---|---|---|
+| Pc_m | `Cause(a, b)`, `Avant(a, b)` (T38 (c)) | `G` seul, par Pc |
+| Préc | `Cause(a, b)`, `Avant(b, a)` | `G` seul (g7) ; route miroir à contrôler, ci-dessous |
+| Préc_f, Préc_ε | les mêmes | les deux |
+| HT0 | `E(a)`, `¬Avec(a, a)`, si cette absence s'enregistre (point ouvert) | les deux |
+| Pc jointe à HT0 | `Cause(a, b)`, `¬Avec(a, a)`, même réserve (T38 (b)) | Pc : `G` ; HT0 : les deux |
+| Nec jointe à Cnt_2, ou à Perm | `Avant(a, b)` (T35, conséquences) | Nec : `G` ; Cnt_2, Perm : `¬G` |
+
+Du côté de `¬G` seul : **aucune épreuve directe trouvée**. Deb_i, Cnt_i, Nht, Us, Perm, Iso, Cst, H2, U0, Pr, Pr_i, Cont et Sv ne se réfutent que par un inévitable, un être nécessaire, une absence de toute cause ou des présences sans borne, qu'aucun ensemble fini d'observations ne donne. Ce n'est pas une démonstration qu'il n'y en a pas.
+
+**Données perdues.**
+
+| Donnée | Par | Camp |
+|---|---|---|
+| « une chose présente maintenant » | `Avec(a, e)`, `e` l'enregistrement donné | `G` : g6, g8, g9 ; g10 avec Réal |
+| un inévitable, avec Réal_B et Suiv | `Dur_q(a, e)`, `q > B` (T44, « Une donnée de durée ») | `G`, avec la fin L4 |
+| « un contingent existe », avec Cnt_2 | `Avant(a, b)` : `b` a commencé au sens (2) | `¬G` : n3, n4 |
+| « un contingent existe », avec Perm, omis par l'objection | `Avant(a, b)` : `b`, dans le temps et absent à l'instant de `a`, n'est pas inévitable | `¬G` : n3, n4 |
+| HTr | toute observation datée positive | aucun |
+
+**Ce qui en suit.** Les données manquent des deux côtés. Les épreuves, non : celles qui se perdent protègent surtout des prémisses de routes vers `G`. « Les deux camps sont privés d'épreuve sur le temps » est donc trop court. Ôter une épreuve n'est pas servir un camp au sens (r) : (ii) reste neutre en ce sens, et l'effet se dit à part.
+
+**À contrôler par le vérificateur.** Une route miroir de g7 paraît exister : HT0, Préc, MC_p, Cnt_1 et H2 donneraient `□¬G`. Idée : la chose présente la première a commencé au sens (1), donc est contingente ; sous `G`, H2 lui donne une cause qui existe ; HT0 et Préc placent cette cause avant le premier instant occupé. Si le contrôle la confirme, témoins compris, Préc sert les deux camps, et le tableau des camps, T44 (« Miroirs ») et la ligne Préc ci-dessus sont à corriger. Jusque-là, ce n'est pas un résultat.
+
+### SD7 : ce que les mots de D7 disent
+
+Les mots, en entier : « tout ce qui existe, a existé ou existera si on est dans le temps ; hors du temps, tout ce qui existe ».
+
+- **Ils appuient** : le passé et le futur comptent. Règle 4. Cela écarte (b) et (c), et préfère (a) à (d), le cadre annonçant ce complément.
+- **Ils ne tranchent pas** : une chose peut-elle exister, dans une situation qui a un temps, sans y être présente à aucun instant ? « On » se lit de la situation (tout ce qui y existe y est présent à un instant : HT0) ou de la chose (sens unique).
+- **Le sens unique vient de la règle 1.** L'autre lecture mettrait HT0 dans une définition ; HT0 est prémisse de n6, n7, n9 et de g7, donc sert les deux camps. Motif de plus, qui ne dépend pas de la liste `L` : HT0 peut être fausse ; l'admettre par une définition l'admettrait sans preuve ni signalement (contrainte 8).
+- Une lecture ouverte n'est pas un mot de l'utilisateur contre l'option : la règle 4 ne demande pas de renverser. La question lui est portée.
+
+### Contrôle de symétrie
+
+Corrections qui ôtent un avantage à `G` ou le disent : SD5 et SD17 (épreuves soustraites à Pc_m et à Préc), SD14, SD15. Corrections qui ôtent une charge à `G` : SD3 ((b1), (b2) n'y mènent pas au sens (r)), SD15 (« sert `G` » n'est pas établi pour les choix successifs). Corrections qui touchent `¬G` : SD2 lui ôte une prémisse prêtée à tort ; SD7 lui refuse HT0 par définition, comme à g7 ; Perm lui ajoute une donnée perdue. La route miroir de Préc, si elle est confirmée, ôterait à cette relecture une part de l'inégalité qu'elle signale : c'est pourquoi elle est dite ici.
+
+### Corrections laissées au formalisateur
+
+Au mot près. Aucune n'est appliquée.
+
+1. [Hypothèses](hypotheses.md), « Sert un camp ». Remplacer « inscrits au registre à une date dite. Ici : les hypothèses du [registre](../../socle/registre.md) au 2026-12-23, celles de M3 comprises. » par « inscrits, chacun avec son refus, au registre ou dans les hypothèses d'un module, à un commit cité. Pour juger une option, ce commit est antérieur à l'ouverture de la décision, et l'énoncé propre de l'option compte comme inscrit ; une hypothèse inscrite après ne compte pas, et le camp qu'elle donnerait se dit à part, avec le nom de qui l'a proposée. Le tableau ci-dessous se lit au commit a9f3de9, hypothèses de M3 comprises ; il ne juge aucune décision déjà ouverte. »
+2. Même section. Remplacer « Un camp est relatif au registre du jour : une hypothèse inscrite demain peut en donner un à une option neutre aujourd'hui. » par « Un camp est relatif à la liste `L` : une hypothèse inscrite plus tard, fût-ce le même jour, peut en donner un à un énoncé qui n'en avait pas. »
+3. [Définitions](definitions.md), D22, D8 (a). Remplacer « Provenance : l'utilisateur, « tout ce qui existe, a existé ou existera si on est dans le temps ; hors du temps, tout ce qui existe » ([journal](../../methode/journal.md), D7). » par « Provenance : pour le passé et le futur, l'utilisateur, « tout ce qui existe, a existé ou existera si on est dans le temps ; hors du temps, tout ce qui existe » ([journal](../../methode/journal.md), D7) ; pour le sens unique, le formalisateur : ces mots se lisent aussi de la situation, ce qui donnerait HT0. Question portée à l'utilisateur (M3-2). »
+4. [Définitions](definitions.md), D23. Remplacer « Coût, déclaré : aucun fait daté n'entre comme observation, et les deux camps sont privés d'épreuve sur le temps. » par « Coût, déclaré : aucun fait daté n'entre comme observation. Pc_m et Préc, dont les routes inscrites vont vers `G`, et Préc_f, Préc_ε et HT0, qui servent les deux camps, perdent une épreuve ; « une chose présente maintenant » et `Dur_q`, vers `G`, « un contingent existe », vers `¬G`, perdent une donnée ([débat](debat.md), SD5). »
+5. [Prémisses](premisses.md), ligne 14, provenance. Remplacer « Mots de l'utilisateur ([journal](../../methode/journal.md), D7) ; rédaction proposée par le formalisateur » par « Passé et futur : mots de l'utilisateur ([journal](../../methode/journal.md), D7) ; sens unique et rédaction : proposés par le formalisateur ».
+6. [Prémisses](premisses.md), ligne 23. Remplacer « Ct sert `G`, HT0 et Nht servent `¬G`, avec le `Γ` du tableau » par « Ct sert `G`, Nht sert `¬G`, HT0 sert les deux (g7 ; n6, n7, n9), avec le `Γ` du tableau ».
+7. [Bilan](bilan.md), « Ce qui revient à l'utilisateur seul ». Ajouter deux points : « - Compter ou non les **faits datés comme observations** (M3-1 bis). » et « - Répondre à la question de M3-2 : dans une situation qui a un temps, une chose peut-elle exister sans avoir été, être ni devoir être présente à aucun instant ? »
+8. [Index](index.md), ligne M3-1 bis. Remplacer « aucun ; les deux camps sont privés d'épreuve » par « aucun ; à part, des épreuves perdues, surtout pour des prémisses de routes vers `G`, et des données perdues des deux côtés ([débat](debat.md), SD5) ».
+9. [Index](index.md), ligne M3-12. Remplacer « sert `G` avec (b) et les prémisses de L7 » par « prémisse de routes vers `G`, avec (b) et les prémisses de L7 ; clause 4 de « sert » non établie ».
+10. Selon le contrôle de la route miroir : [hypothèses](hypotheses.md), ligne Préc du tableau, T44 et le [registre](../../socle/registre.md), ligne Préc. Rien à changer avant.
