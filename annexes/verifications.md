@@ -9317,3 +9317,638 @@ exit=1 target alone [T45: eleven conjunctions in five groups | one_per_line]
 exit=1 target alone [figures of the summary and the debate are those of the outputs | one_figure]
 mutants: 44 ; checks without a mutant: []
 ```
+
+## M3, troisième recontrôle (2026-12-23)
+
+Contrôles du vérificateur sur la route miroir de g7 (débat de M3, SD5, commit 4549690), sur la liste des épreuves perdues sous M3-1 bis (ii) (commit a6ed14a) et sur les corrections laissées au formalisateur. Verdicts : [vérificateur, troisième recontrôle](../modules/m3/tour2/verificateur-recontrole-3.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `count` est l'effectif de l'antécédent, ou le nombre d'objets lus ; un contrôle échoue si ce nombre est nul. Chaque mutant touche un seul contrôle, tourne dans son propre processus sur ce seul contrôle, et doit sortir en 1 sur un effectif non nul.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m3_recheck3.py DEPOT` | 0 | 18 contrôles, 0 échec |
+| `python3 -I check_m3_recheck3.py DEPOT --all-mutants` | 0 | 40 mutants, tous en 1 |
+
+Classe datée. Le temps de `r` est une suite de zéro à trois blocs : `P`, un instant ; `W`, une copie des `1/n`, sans premier instant ; `U`, en tête seulement, une copie des entiers jusqu'à `0`, passé sans borne. Une chose est présente sur des blocs entiers, ou hors du temps. Les blocs `W` sont nécessaires : sur des temps finis, HT0 et Cnt_1 donnent déjà la conclusion.
+
+Bornes. Route : deux choses et une cause hors de tout domaine, trois blocs ; trois choses, deux blocs. Épreuves : deux noms, `a` et `b`, une troisième chose hors du temps ou toujours présente, trois blocs ; hypothèses lues dans `r`. Une observation est la valeur, vraie ou fausse, de `E`, `Cause`, `Avec` et `Avant` sur `a` et `b` ; une hypothèse est réfutée si aucun modèle de la classe ne la rend vraie avec elles. Les trois nombres de chaque ligne comptent les diagrammes qui la réfutent : avec les énoncés datés ; avec eux, sans `¬Avec(a, a)` ni `¬Avec(b, b)` ; sans eux.
+
+Un échec du premier lancement, corrigé : trois contrôles sortaient en échec. Pour deux, la classe manquait de temps où `a` et `b` alternent, ce qui faisait paraître réfutées Deb_i, HT0 et Ct sans `¬Avec(a, a)` ; les diagrammes ont été tirés de trois blocs au lieu de deux, et trois temps de quatre blocs ajoutés. Pour le troisième, deux colonnes du tableau des camps étaient lues collées. Les résultats attendus n'ont pas été changés.
+
+Non contrôlé ici : `Dur_q`, maintenant, les propriétés, plus de deux noms, Préc_ε, Fin, les choix successifs, U0, Pr, Pr_i et Sv, l'inscription des prémisses et leurs refus. L'absence d'épreuve ne vaut que dans la classe. Dans `camps`, la place de Préc_ε en n3, n4, n5 et n8 et les renvois abrégés de Ct sont donnés au script, non lus.
+
+### `check_m3_recheck3.py` : route miroir de g7, épreuves perdues, camps (vérificateur)
+
+```python
+"""Third recheck of M3: the mirror of g7, and what M3-1 bis (ii) removes.
+
+Time of r: at most three blocks, in order. "P" is one instant; "W" is a
+copy of 1/n, n >= 1 (no first instant, bounded); "U", first only, is a
+copy of the integers up to 0 (no first instant, unbounded). A thing is
+present on whole blocks. The table of lost tests adds three times of four
+blocks, so that a and b may alternate after an empty block. Second situation: a domain only, no cause.
+Hypotheses are read in r. An outsider "o" exists in no situation.
+
+Usage: check_m3_recheck3.py REPOSITORY [--mutant NAME | --all-mutants]
+"""
+import itertools
+import pathlib
+import re
+import subprocess
+import sys
+
+REPO = pathlib.Path(sys.argv[1])
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, *mutants):
+    def add(f):
+        CHECKS[name] = f
+        MUTANTS.update({f"{name} | {m}": (name, m) for m in mutants})
+        return f
+    return add
+
+
+def subsets(items):
+    items = list(items)
+    return [frozenset(c) for n in range(len(items) + 1)
+            for c in itertools.combinations(items, n)]
+
+
+def times(size):
+    out = [""]
+    for n in range(1, size + 1):
+        out += ["".join(t) for t in itertools.product(
+            "PWU", *["PW"] * (n - 1))]
+    return out
+
+
+class M:
+    """pres: thing of r -> blocks; cause: pairs (cause, effect)."""
+    def __init__(self, time, pres, second, cause):
+        self.time, self.pres, self.cause = time, pres, cause
+        self.dom = frozenset(pres)
+        self.inev = self.dom & second
+        self.cont = self.dom - second
+        self.timed = frozenset(x for x in pres if pres[x])
+        self.occ = sorted(set().union(*pres.values()) if pres else ())
+        self.nec = frozenset(
+            x for x in self.inev if not any(e == x for _c, e in cause))
+
+    def causes(self, x):
+        return {c for c, e in self.cause if e == x}
+
+    def begun(self, x, i):
+        if x not in self.timed:
+            return False
+        first = min(self.pres[x])
+        return self.time[first] == "P" if i == 1 else first > 0
+
+    def precedes(self, c, x):
+        return min(self.pres[c]) < min(self.pres[x])
+
+    def linked(self, x):
+        seen, todo = set(), [x]
+        while todo:
+            for c in self.causes(todo.pop()) - seen:
+                seen.add(c)
+                todo.append(c)
+        return seen
+
+    def empty_before_occupied(self):
+        return any(t not in self.occ and t < u
+                   for t in range(len(self.time)) for u in self.occ)
+
+
+def all_begun(m, things, i):
+    return all(m.begun(x, i) for x in things)
+
+
+def prec(m):
+    return all(m.precedes(c, x) for c, x in m.cause
+               if c in m.timed and x in m.timed)
+
+
+def precf(m):
+    return all(c in m.timed and x in m.timed and m.precedes(c, x)
+               for c, x in m.cause)
+
+
+def real(m):
+    return (bool(m.inev) or "U" not in m.time
+            or len(m.occ) < len(m.time))
+
+
+def cycle(m):
+    return any(x in m.linked(x) for x in m.dom)
+
+
+H = {
+    "Com_1": lambda m: all(m.causes(x) for x in m.dom if m.begun(x, 1)),
+    "Com_2": lambda m: all(m.causes(x) for x in m.dom if m.begun(x, 2)),
+    "Deb_c,1": lambda m: all_begun(m, m.cont, 1),
+    "Deb_c,2": lambda m: all_begun(m, m.cont, 2),
+    "Deb_1": lambda m: all_begun(m, m.dom, 1),
+    "Deb_2": lambda m: all_begun(m, m.dom, 2),
+    "Cnt_1": lambda m: all(x in m.cont for x in m.dom if m.begun(x, 1)),
+    "Cnt_2": lambda m: all(x in m.cont for x in m.dom if m.begun(x, 2)),
+    "MC_d or MC_v": lambda m: bool(m.time) and (
+        "U" not in m.time or 0 not in m.occ),
+    "MC_p": lambda m: bool(m.occ) and m.time[m.occ[0]] == "P",
+    "MC_c1": lambda m: all_begun(m, m.timed, 1),
+    "MC_c2": lambda m: all_begun(m, m.timed, 2),
+    "PI_d": lambda m: "U" in m.time,
+    "Prec": prec,
+    "Prec_f": precf,
+    "Ct": lambda m: m.cont <= m.timed,
+    "HT0": lambda m: m.dom == m.timed,
+    "Nht": lambda m: not m.nec & m.timed,
+    "H2_d": lambda m: not m.nec or all(
+        m.causes(x) & m.nec for x in m.cont),
+    "H2_s": lambda m: not m.nec or all(
+        m.linked(x) & m.nec for x in m.cont),
+    "Real": real,
+    "Real_B": lambda m: bool(m.inev) or "U" not in m.time or 0 not in m.occ,
+    "Epu": lambda m: (bool(m.inev) or "U" not in m.time
+                      or m.empty_before_occupied()),
+    "Suiv": lambda m: not m.empty_before_occupied(),
+    "Rep": lambda m: m.dom != m.timed or not m.empty_before_occupied(),
+    "Us": lambda m: "U" not in m.time or 0 not in m.occ,
+    "Us_c": lambda m: "U" not in m.time or not any(
+        0 in m.pres[x] for x in m.cont),
+    "Perm": lambda m: all(len(m.pres[x]) in (0, len(m.time))
+                          for x in m.inev),
+    "Iso": lambda m: all(any(x in p for p in m.cause) for x in m.dom),
+    "Cst": lambda m: "U" not in m.time or all(
+        m.causes(x) & m.dom for x in m.dom),
+    "Pc": lambda m: all(c in m.dom for c, _x in m.cause),
+    "Pc_m": lambda m: all(
+        c in m.dom and (not m.pres[c] or m.pres[x] <= m.pres[c])
+        for c, x in m.cause),
+    "(b), (b_ens)": lambda m: not cycle(m),
+    "HTr": lambda m: bool(m.time),
+    "Now": lambda m: bool(m.occ),
+    "A contingent": lambda m: bool(m.cont),
+    "Good order": lambda m: set(m.time) <= {"P"},
+    "First occupied": lambda m: m.time[:1] == "P" and 0 in m.occ,
+    "Nec in r": lambda m: not m.cont,
+    "Cont in r": lambda m: not m.inev,
+    "Pr_c": lambda m: all(m.causes(x) for x in m.cont),
+}
+NAMES = list(H)
+G_ONLY = ["Deb_c,1", "Deb_c,2", "MC_d or MC_v", "Ct", "Real", "Real_B",
+          "Epu", "Suiv", "Rep", "Us_c", "Pc", "Pc_m", "(b), (b_ens)",
+          "Now", "First occupied", "Pr_c"]
+NOT_G_ONLY = ["Deb_1", "Deb_2", "Cnt_1", "Cnt_2", "Nht", "H2_d", "H2_s",
+              "Us", "Perm", "Iso", "Cst", "A contingent"]
+
+
+def models(things, size, outsider=True, fe=True):
+    """Every model of the class whose things exist in r, or not."""
+    for time in times(size):
+        states = [None] + subsets(range(len(time)))
+        for st in itertools.product(states, repeat=len(things)):
+            pres = {x: s for x, s in zip(things, st) if s is not None}
+            effects = list(pres) + (["o"] if not fe else [])
+            source = list(things) + (["o"] if outsider else [])
+            pairs = [(c, x) for x in effects for c in source if c != x]
+            for second in subsets(pres):
+                for cause in subsets(pairs):
+                    yield M(time, pres, second, cause)
+
+
+MIRROR = ["HT0", "Prec", "MC_p", "Cnt_1"]
+for h2 in ("H2_d", "H2_s"):
+    @check(f"mirror route, {h2}: no necessary being", *MIRROR, h2)
+    def route(mut, h2=h2):
+        kept = [H[p] for p in MIRROR + [h2] if p != mut]
+        hits = [m for m in models("xg", 3) if all(p(m) for p in kept)]
+        bad = [m for m in hits if m.nec]
+        first = (bad[0].time, bad[0].pres, bad[0].cause) if bad else ""
+        return len(hits), len(bad), first
+
+
+@check("mirror route, H2_s, three things, two blocks", *MIRROR, "H2_s")
+def route_three(mut):
+    kept = [H[p] for p in MIRROR + ["H2_s"] if p != mut]
+    hits = [m for m in models("xzg", 2, outsider=False)
+            if all(p(m) for p in kept)]
+    return len(hits), sum(bool(m.nec) for m in hits), ""
+
+
+@check("mirror route needs FE, not Pc: H2_s through a missing thing",
+       "FE_kept")
+def needs_fe(mut):
+    kept = [H[p] for p in MIRROR + ["H2_s"]]
+    hits = [m for m in models("xg", 2, fe=bool(mut))
+            if m.nec and all(p(m) for p in kept)]
+    missing = [m for m in hits if ("g", "o") in m.cause
+               and ("o", "x") in m.cause]
+    return 1, not missing, len(missing)
+
+
+@check("mirror route: premises true with Pc false", "Pc_joined")
+def without_pc(mut):
+    kept = [H[p] for p in MIRROR + ["H2_d", "H2_s"]]
+    hits = [m for m in models("xg", 2) if all(p(m) for p in kept)
+            and H["Pc"](m) == bool(mut)]
+    bad = [m for m in hits if m.nec or H["Pc"](m)]
+    return len(hits), len(bad), ""
+
+
+P0 = frozenset({0})
+ALL = frozenset({0, 1})
+ONE = frozenset({1})
+WITNESS = {
+    "none": M("P", {"a": P0}, frozenset(), frozenset()),
+    "HT0": M("P", {"x": P0, "g": frozenset()}, frozenset("g"),
+             frozenset({("g", "x")})),
+    "Prec": M("PW", {"x": P0, "g": ONE}, frozenset("g"),
+              frozenset({("g", "x")})),
+    "MC_p": M("UP", {"x": ONE, "g": ALL}, frozenset("g"),
+              frozenset({("g", "x")})),
+    "Cnt_1": M("P", {"a": P0}, frozenset("a"), frozenset()),
+    "H2": M("PW", {"x": P0, "g": ONE}, frozenset("g"), frozenset()),
+}
+SPOILT = {
+    "none": M("P", {"a": P0}, frozenset("a"), frozenset()),
+    "HT0": M("P", {"x": P0, "g": P0}, frozenset("g"),
+             frozenset({("g", "x")})),
+    "Prec": M("PP", {"x": P0, "g": ONE}, frozenset("g"),
+              frozenset({("g", "x")})),
+    "MC_p": M("PP", {"x": ONE, "g": ALL}, frozenset("g"),
+              frozenset({("g", "x")})),
+    "Cnt_1": M("P", {"a": P0}, frozenset(), frozenset()),
+    "H2": M("PW", {"x": P0, "g": ONE}, frozenset("g"),
+            frozenset({("g", "x")})),
+}
+for gone in WITNESS:
+    @check(f"witness, premise removed: {gone}", "spoilt")
+    def witness(mut, gone=gone):
+        m = (SPOILT if mut else WITNESS)[gone]
+        want = {p: p != gone for p in MIRROR}
+        want.update(H2_d=gone != "H2", H2_s=gone != "H2")
+        faults = [p for p in want if H[p](m) != want[p]]
+        if bool(m.nec) != (gone != "none"):
+            faults.append("G")
+        if gone != "HT0" and not all(H[p](m) for p in ("Pc",)):
+            faults.append("Pc")
+        return 1, len(faults), faults
+
+
+@check("good order: HT0 and Cnt_1 already give the conclusion",
+       "HT0", "Cnt_1", "Good order")
+def good_order(mut):
+    kept = [H[p] for p in ("HT0", "Cnt_1", "Good order") if p != mut]
+    hits = [m for m in models("xg", 2) if m.dom and all(p(m) for p in kept)]
+    return len(hits), sum(bool(m.nec) for m in hits), ""
+
+
+@check("HT0 and Nht give the conclusion", "HT0", "Nht")
+def two(mut):
+    kept = [H[p] for p in ("HT0", "Nht") if p != mut]
+    hits = [m for m in models("xg", 2) if m.dom and all(p(m) for p in kept)]
+    return len(hits), sum(bool(m.nec) for m in hits), ""
+
+
+@check("HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict", "HT0", "Prec",
+       "MC_p", "Cnt_1", "Pr_c", "Pc")
+def conjunction(mut):
+    need = ["HT0", "Prec", "MC_p", "Cnt_1", "Pr_c", "Pc"]
+    kept = [H[p] for p in need if p != mut]
+    count = bad = 0
+    for m in models("xg", 2):
+        rest = sum(not p(m) for p in kept)
+        count += rest <= 1
+        bad += not rest
+    return count, bad, ""
+
+
+def diagram(m):
+    """Truth of the ten atoms on the names a and b."""
+    d = m.dom
+    pa, pb = (m.pres.get(x, frozenset()) for x in "ab")
+    return ("a" in d, "b" in d, ("a", "b") in m.cause,
+            ("b", "a") in m.cause, bool(pa), bool(pb), bool(pa & pb),
+            bool(pa and pb) and max(pa) < min(pb),
+            bool(pa and pb) and max(pb) < min(pa))
+
+
+def build(change=None):
+    """diagram -> masks of the hypotheses true together above it."""
+    hyps = dict(H)
+    if change:
+        hyps.update(change)
+    tests = [hyps[n] for n in NAMES]
+    base = {diagram(m) for m in models("ab", 3, outsider=False)}
+    table = {d: set() for d in base}
+    for time in times(3) + ["PPPP", "WPPP", "UPPP"]:
+        free = (None,) if len(time) == 4 else (None, "out", "always")
+        blocks = subsets(range(len(time)))
+        whole = frozenset(range(len(time)))
+        for sa, sb, sg in itertools.product(
+                [None] + blocks, [None] + blocks, free):
+            if sg == "always" and not time:
+                continue
+            pres = {x: s for x, s in (("a", sa), ("b", sb)) if s is not None}
+            if sg:
+                pres["g"] = whole if sg == "always" else frozenset()
+            pairs = [(c, x) for x in pres for c in "abg" if c != x]
+            for cause in subsets(pairs):
+                d = diagram(M(time, pres, frozenset(), cause))
+                if d not in table:
+                    continue
+                for second in subsets(pres):
+                    m = M(time, pres, second, cause)
+                    table[d].add(sum(1 << i for i, t in enumerate(tests)
+                                     if t(m)))
+    return table
+
+
+CACHE = {}
+
+
+def table(key="plain", change=None):
+    if key not in CACHE:
+        CACHE[key] = build(change)
+    return CACHE[key]
+
+
+def visible(d, mode):
+    """What is recorded: all; all but 'a is at no instant'; no dated atom."""
+    if mode == "dated":
+        return d
+    if mode == "no self-absence":
+        return d[:4] + (d[4] or None, d[5] or None) + d[6:]
+    return d[:4]
+
+
+def refuted(tab, wanted, mode):
+    """Diagrams above which no model of the class makes wanted true."""
+    out = []
+    want = sum(1 << NAMES.index(n) for n in wanted)
+    good = {d for d, ms in tab.items() if any(k & want == want for k in ms)}
+    for d in tab:
+        v = visible(d, mode)
+        if not any(all(p is None or p == q for p, q in zip(v, e))
+                   for e in good):
+            out.append(d)
+    return out
+
+
+def loses(tab, wanted):
+    """(refuted if dated, without self-absence, without dated atoms)."""
+    return tuple(len(refuted(tab, wanted, mode)) for mode in
+                 ("dated", "no self-absence", "undated"))
+
+
+FOUND = {"Deb_1": (1, 0, 0), "Deb_2": (1, 0, 0), "HT0": (1, 0, 0),
+         "Prec": (1, 1, 0), "Prec_f": (1, 1, 1), "Pc": (0, 0, 1),
+         "Pc_m": (1, 1, 1), "(b), (b_ens)": (0, 0, 1)}
+
+
+@check("lost tests, one hypothesis at a time", "Deb_out_of_time_allowed",
+       "HT0_as_Ct")
+def singles(mut):
+    change = {
+        None: None,
+        "Deb_out_of_time_allowed": {
+            f"Deb_{i}": (lambda m, i=i: all_begun(m, m.timed, i))
+            for i in (1, 2)},
+        "HT0_as_Ct": {"HT0": H["Ct"]}}[mut]
+    tab = table(mut or "plain", change)
+    bad, shown = 0, []
+    for n in NAMES:
+        dated, noself, undated = loses(tab, [n])
+        more = dated > undated
+        got = (int(more), int(noself > undated), int(undated > 0))
+        want = FOUND.get(n, (0, 0, 0))
+        if got != want:
+            bad += 1
+            shown.append(f"{n}: {got}, expected {want}")
+        elif any(got):
+            shown.append(f"{n}: {dated}, {noself}, {undated}")
+    return len(tab), bad, "\n      ".join([""] + shown)
+
+
+PAIRS = ["Deb_c,1", "Deb_c,2", "Ct", "Cnt_1", "Cnt_2", "Perm", "Nht",
+         "H2_d", "H2_s", "Com_1", "Com_2", "Iso", "Cst", "Us", "Us_c"]
+
+
+def pairs(tab, goal):
+    out = {}
+    for n in PAIRS:
+        got = loses(tab, [n, goal])
+        if got[0] > got[2]:
+            out[n] = int(got[1] > got[2])
+    return out
+
+
+@check("dated data that give an inevitable, one hypothesis joined",
+       "Ct_dropped")
+def give_inevitable(mut):
+    change = {"Ct": lambda m: True} if mut else None
+    got = pairs(table(mut or "plain", change), "Cont in r")
+    want = {"Deb_c,1": 0, "Deb_c,2": 0, "Ct": 0}
+    return len(PAIRS), got != want, got
+
+
+@check("dated data that give a contingent, one hypothesis joined",
+       "Perm_dropped")
+def give_contingent(mut):
+    change = {"Perm": lambda m: True} if mut else None
+    got = pairs(table(mut or "plain", change), "Nec in r")
+    want = {"Cnt_2": 1, "Perm": 1}
+    return len(PAIRS), got != want, got
+
+
+TOKENS = {
+    "Com_i": r"Com_", "Deb_c,i": r"Deb_c", "Deb_i": r"Deb_[i2]",
+    "Cnt_i": r"Cnt_", "« MC_d ou MC_v »": r"MC_d ou MC_v",
+    "MC_p": r"MC_p", "MC_ci": r"MC_ci", "PI_d": r"PI_d",
+    "Préc": r"Préc(?!_)", "Préc_f": r"Préc_f", "Préc_ε": r"Préc_ε",
+    "Ct": r"\bCt\b", "HT0": r"HT0", "Nht": r"Nht",
+    "H2 (M0, M2)": r"\bH2\b", "Réal": r"Réal(?!_)", "Réal_B": r"Réal_B",
+    "Épu": r"Épu", "Suiv": r"Suiv", "Rep": r"\bRep\b",
+    "Us": r"\bUs\b(?!_)", "Us_c": r"Us_c", "Perm": r"Perm",
+    "Iso": r"\bIso\b", "Cst": r"Cst", "Fin": r"\bFin\b",
+    "Une chose présente maintenant": r"une chose présente maintenant",
+    "Un contingent existe": r"\bun contingent\b(?! hors)"}
+INDIRECT = {"Préc_ε": {"n3", "n4", "n5", "n8"}, "H2 (M0, M2)": set()}
+
+
+@check("camps: the table and the routes of T44 agree", "Deb_i_to_G",
+       "n4_dropped")
+def camps(mut):
+    text = (REPO / "modules/m3/resultats.md").read_text()
+    lines = re.findall(r"^\| ([gn]\d+) \| ([^|]+) \|", text, re.M)
+    routes = {}
+    for name, premises in lines:
+        routes.setdefault(name, premises)
+    if mut == "n4_dropped":
+        del routes["n4"]
+    if mut == "Deb_i_to_G":
+        routes["g5"] = routes["g5"].replace("Deb_c,2", "Deb_2")
+    rows = re.findall(r"^\| ([^|]+) \| [^|]+ \| ([^|]+) \| ([^|]+) \|$",
+                      (REPO / "modules/m3/hypotheses.md").read_text(), re.M)
+    bad, shown = 0, []
+    for name, to_g, to_not in rows:
+        if name not in TOKENS:
+            continue
+        used = {r for r, p in routes.items() if re.search(TOKENS[name], p)}
+        used |= INDIRECT.get(name, set())
+        cited = set(re.findall(r"\b[gn]\d+", to_g + " " + to_not))
+        cited |= {"g4", "g10", "g13"} & used if name == "Ct" else set()
+        label = (bool({r for r in used if r[0] == "g"}),
+                 bool({r for r in used if r[0] == "n"}))
+        side = {(1, 0): "G", (0, 1): "not G", (1, 1): "both",
+                (0, 0): "none"}[label]
+        diff = used ^ cited
+        bad += bool(diff)
+        shown.append(f"{name}: {side} {sorted(used)}"
+                     + (f" DIFFERS {sorted(diff)}" if diff else ""))
+    return len(shown), bad, "\n      ".join([""] + shown)
+
+
+def main(mutant):
+    target, change = MUTANTS[mutant] if mutant else (None, None)
+    names = [target] if target and "--quick" in sys.argv else list(CHECKS)
+    failed = 0
+    for name in names:
+        count, bad, note = CHECKS[name](change if name == target else None)
+        ok = count > 0 and not bad
+        failed += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} {name}: count={count} "
+              f"bad={int(bad)} {note}".rstrip())
+    print(f"checks: {len(names)} ; checks failed: {failed}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    """Each mutant alone on its target: the others get no change."""
+    status = 0
+    for name, (target, _m) in MUTANTS.items():
+        p = subprocess.run([sys.executable, "-I", __file__, str(REPO),
+                            "--mutant", name, "--quick"],
+                           capture_output=True, text=True)
+        good = (p.returncode == 1 and not p.stderr
+                and p.stdout.startswith(f"FAIL {target}: count=")
+                and not p.stdout.startswith(f"FAIL {target}: count=0 "))
+        status |= not good
+        print(f"exit={p.returncode} {'fails' if good else 'WRONG'} "
+              f"[{name}] {p.stderr[-300:]}".rstrip())
+    missing = set(CHECKS) - {t for t, _m in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks without a mutant: "
+          f"{sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[2:3] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   mirror route, H2_d: no necessary being: count=2168 bad=0
+ok   mirror route, H2_s: no necessary being: count=2168 bad=0
+ok   mirror route, H2_s, three things, two blocks: count=734 bad=0
+ok   mirror route needs FE, not Pc: H2_s through a missing thing: count=1 bad=0 4
+ok   mirror route: premises true with Pc false: count=152 bad=0
+ok   witness, premise removed: none: count=1 bad=0 []
+ok   witness, premise removed: HT0: count=1 bad=0 []
+ok   witness, premise removed: Prec: count=1 bad=0 []
+ok   witness, premise removed: MC_p: count=1 bad=0 []
+ok   witness, premise removed: Cnt_1: count=1 bad=0 []
+ok   witness, premise removed: H2: count=1 bad=0 []
+ok   good order: HT0 and Cnt_1 already give the conclusion: count=192 bad=0
+ok   HT0 and Nht give the conclusion: count=3087 bad=0
+ok   HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict: count=369 bad=0
+ok   lost tests, one hypothesis at a time: count=37 bad=0 
+      Deb_1: 16, 0, 0
+      Deb_2: 16, 0, 0
+      Prec: 6, 6, 0
+      Prec_f: 19, 13, 11
+      HT0: 16, 0, 0
+      Pc: 4, 4, 4
+      Pc_m: 13, 13, 4
+      (b), (b_ens): 7, 7, 7
+ok   dated data that give an inevitable, one hypothesis joined: count=15 bad=0 {'Deb_c,1': 0, 'Deb_c,2': 0, 'Ct': 0}
+ok   dated data that give a contingent, one hypothesis joined: count=15 bad=0 {'Cnt_2': 1, 'Perm': 1}
+ok   camps: the table and the routes of T44 agree: count=28 bad=0 
+      Com_i: both ['g13', 'g3', 'g4', 'n1', 'n3', 'n6', 'n7', 'n8']
+      Deb_c,i: G ['g12', 'g3', 'g5']
+      Deb_i: not G ['n1', 'n11', 'n2']
+      Cnt_i: not G ['n2', 'n3', 'n5', 'n6']
+      « MC_d ou MC_v »: G ['g1']
+      MC_p: both ['g11', 'g2', 'g7', 'n5']
+      MC_ci: both ['g4', 'n3', 'n6', 'n8']
+      PI_d: both ['g10', 'g6', 'g8', 'g9', 'n10', 'n9']
+      Préc: G ['g7']
+      Préc_f: both ['g11', 'g12', 'g2', 'n3', 'n4', 'n5', 'n8']
+      Préc_ε: both ['g1', 'n3', 'n4', 'n5', 'n8']
+      Ct: G ['g10', 'g13', 'g4']
+      HT0: both ['g7', 'n6', 'n7', 'n9']
+      Nht: not G ['n4']
+      H2 (M0, M2): not G ['n3', 'n4', 'n5']
+      Réal: G ['g10', 'g6']
+      Réal_B: G ['g10', 'g9']
+      Épu: G ['g10']
+      Suiv: G ['g6', 'g8', 'g9']
+      Rep: G ['g10']
+      Us: not G ['n9']
+      Us_c: G ['g10', 'g8']
+      Perm: not G ['n9']
+      Iso: not G ['n8']
+      Cst: not G ['n10']
+      Fin: G ['g10', 'g8']
+      Une chose présente maintenant: G ['g10', 'g6', 'g8', 'g9']
+      Un contingent existe: not G ['n3', 'n4']
+checks: 18 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 fails [mirror route, H2_d: no necessary being | HT0]
+exit=1 fails [mirror route, H2_d: no necessary being | Prec]
+exit=1 fails [mirror route, H2_d: no necessary being | MC_p]
+exit=1 fails [mirror route, H2_d: no necessary being | Cnt_1]
+exit=1 fails [mirror route, H2_d: no necessary being | H2_d]
+exit=1 fails [mirror route, H2_s: no necessary being | HT0]
+exit=1 fails [mirror route, H2_s: no necessary being | Prec]
+exit=1 fails [mirror route, H2_s: no necessary being | MC_p]
+exit=1 fails [mirror route, H2_s: no necessary being | Cnt_1]
+exit=1 fails [mirror route, H2_s: no necessary being | H2_s]
+exit=1 fails [mirror route, H2_s, three things, two blocks | HT0]
+exit=1 fails [mirror route, H2_s, three things, two blocks | Prec]
+exit=1 fails [mirror route, H2_s, three things, two blocks | MC_p]
+exit=1 fails [mirror route, H2_s, three things, two blocks | Cnt_1]
+exit=1 fails [mirror route, H2_s, three things, two blocks | H2_s]
+exit=1 fails [mirror route needs FE, not Pc: H2_s through a missing thing | FE_kept]
+exit=1 fails [mirror route: premises true with Pc false | Pc_joined]
+exit=1 fails [witness, premise removed: none | spoilt]
+exit=1 fails [witness, premise removed: HT0 | spoilt]
+exit=1 fails [witness, premise removed: Prec | spoilt]
+exit=1 fails [witness, premise removed: MC_p | spoilt]
+exit=1 fails [witness, premise removed: Cnt_1 | spoilt]
+exit=1 fails [witness, premise removed: H2 | spoilt]
+exit=1 fails [good order: HT0 and Cnt_1 already give the conclusion | HT0]
+exit=1 fails [good order: HT0 and Cnt_1 already give the conclusion | Cnt_1]
+exit=1 fails [good order: HT0 and Cnt_1 already give the conclusion | Good order]
+exit=1 fails [HT0 and Nht give the conclusion | HT0]
+exit=1 fails [HT0 and Nht give the conclusion | Nht]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | HT0]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | Prec]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | MC_p]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | Cnt_1]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | Pr_c]
+exit=1 fails [HT0, Prec, MC_p, Cnt_1, Pr_c, Pc contradict | Pc]
+exit=1 fails [lost tests, one hypothesis at a time | Deb_out_of_time_allowed]
+exit=1 fails [lost tests, one hypothesis at a time | HT0_as_Ct]
+exit=1 fails [dated data that give an inevitable, one hypothesis joined | Ct_dropped]
+exit=1 fails [dated data that give a contingent, one hypothesis joined | Perm_dropped]
+exit=1 fails [camps: the table and the routes of T44 agree | Deb_i_to_G]
+exit=1 fails [camps: the table and the routes of T44 agree | n4_dropped]
+mutants: 40 ; checks without a mutant: []
+```
