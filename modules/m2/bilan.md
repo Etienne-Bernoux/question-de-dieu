@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 ## État
 
-Brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). À l'étape 6, deux propositions demandées par l'utilisateur sont ajoutées, la définition d'« être » et Acyc, demandé comme amendement de D4 (décisions 7 et 8) ; elles ont passé devant la population et le vérificateur le 2026-11-12 ([débat](debat.md), « Être et Acyc »). Aucune décision n'est prise. Le cadre, le registre, le lexique et le journal ne sont pas modifiés ; ce que le module y ajouterait est listé à la fin.
+Brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). À l'étape 6, deux propositions demandées par l'utilisateur sont ajoutées, la définition d'« être » et Acyc, demandé comme amendement de D4 (décisions 7 et 8) ; elles ont passé devant la population et le vérificateur le 2026-11-12 ([débat](debat.md), « Être et Acyc »). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Le cadre, le registre et le lexique portent les reports listés à la fin ; le journal et le sommaire ne sont pas modifiés avant ratification. Le recontrôle du vérificateur reste à faire.
 
 ## Validité
 
@@ -22,6 +22,8 @@ Verdicts du vérificateur et des objections : [débat](debat.md). Le contrôle m
 ## Ce que le module établit
 
 Question : le contingent qui existe a-t-il une raison d'exister, et son existence exige-t-elle un être inévitable, puis un être nécessaire ?
+
+« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des routes signalées ([résultats](resultats.md), « Ce que la valeur fixée change »).
 
 Sous la valeur fixée en M1, « aucune retenue », M2 répond ainsi :
 
@@ -37,6 +39,8 @@ Sous la valeur fixée en M1, « aucune retenue », M2 répond ainsi :
 M2 n'établit ni `G` ni `¬G`, ni l'existence d'un inévitable, ni Pr_c, ni Pr_i, ni Pc, ni H2.
 
 ## Décisions à soumettre à l'utilisateur
+
+Les treize points sont décidés en provisoire le 2026-12-23 ; l'option retenue pour chacun est dans les [décisions provisoires](../../methode/decisions-provisoires.md), à ratifier. Le texte des options est gardé pour la ratification.
 
 Treize points, les points 2 à 14, à soumettre un par un, dans cet ordre ; aucune option n'est recommandée ; au point 3, l'option (a) est la place que propose le formalisateur, avec ses motifs ([définitions](definitions.md), « Place ») ; l'utilisateur n'a pas demandé de trancher la place. Le point 1 est une lecture écrite, non une décision. Ordre : la décision 7 avant la 8, dont elle fixe une variante de forme ; la décision 8 avant la 1, dont elle change les options et les coûts ; dans la décision 7, la forme du mot « chose » se soumet après le choix de l'option, sous (a) ou (b) seulement ; dans la décision 8, la lecture de « d'autre chose » ne se soumet que sous (b2), et la portée que si Acyc est admis ; l'option (c′) de la décision 8 est l'option (c) jointe à l'option (a′) de la décision 1, soumise après : l'ordre ne change pas ; la décision 1 avant la 2, qui en dépend ; la lecture de la clause d'asymétrie avant H2, parce que T30 en dépend pour une phrase ; la lecture de Q3 avant les deux axiomes ; la décision 6 avant la 5, leur conjonction rendant fausse la phrase de Q3 sous sa première lecture. Deux fusions sont possibles : le point 8 dans le point 7, le point 10 dans l'option (b) du point 12 ; faites, elles laissent onze questions. Les numéros de décision (1 à 8) sont ceux auxquels renvoient les autres notes du module ; les décisions 7 et 8, ajoutées à l'étape 6, gardent les numéros 1 à 6 inchangés et se soumettent les premières. Aucun paramètre nouveau n'est ouvert ; les paramètres fixés en M1 gardent leur valeur.
 

@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, debat, objections, verdicts]
 status: draft
-updated: 2026-11-12
+updated: 2026-12-23
 ---
 
 # M2, débat
@@ -70,6 +70,8 @@ Concessions : S3 entière (théiste, nécessitariste) ; T3 (iii) (nécessitarist
 Affirmations invalidées par le vérificateur au contrôle des preuves nouvelles : le camp proposé par T1 (« admise sous 6 (b), Pc ne sert pas `G` ») ; l'option (d) de N8 telle qu'écrite (exclusion de Pc du seul pont) ; dans la synthèse provisoire, « L4 n'emploie plus Pc » sous la variante de Pn_i, et trois rédactions de corrections (G8, G9, C10 amendée). Le vérificateur corrige aussi, dans son propre rapport sur les fiches, un rendu de FE (`¬∃x ∃y (Cause(y, x) ∧ ¬E(x))`) qui se démontre de la logique et de D8 seuls.
 
 ## Décisions de l'utilisateur
+
+Prises en provisoire le 2026-12-23 en son absence, à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md).
 
 À consigner au [journal](../../methode/journal.md). Objets, dans l'ordre où ils sont soumis : la cause par intermédiaires, avec ses deux options de forme (décision 1) ; l'extension de la clause d'asymétrie (décision 2), si la définition est admise ; la lecture de la clause d'asymétrie pour un énoncé à deux noms ; la lecture de H2, avec la portée de « il » (décision 3) ; la portée de (c′) (décision 4) ; la lecture de Q3, sans objet si la décision 5 n'admet pas Pn ; Pc comme axiome (décision 6) ; Pn, Pn_i ou sa variante comme axiome (décision 5) ; les stipulations de « varie » et de « exiger ». À consigner sans choix : la lecture R1 de (b_s), déjà suivie, qui découle du registre.
 
@@ -148,6 +150,8 @@ Concessions : V9 et V10 (théiste, nécessitariste, sceptique, naturaliste) ; N3
 Affirmations invalidées au contrôle : dans le rapport du vérificateur, « sous (b2), la transitivité et l'irréflexivité excluent les cycles » (autocorrection, sur la dichotomie du sceptique) ; dans la réplique du naturaliste, `Cause(a, a)` tiré d'un cycle sous (b2), « (b2) conforme à la règle de tri » sans condition, « un énoncé ne retire une réfutation qu'en rendant l'hypothèse vraie », et l'indépendance d'Épr à l'ordre ; dans la réplique du théiste, la prémisse « le contenu des hypothèses serait le même » sous un autre ordre, et « aucune route vers `G` n'entraîne un domaine infini », établi pour les quatre routes écrites seulement ; dans les répliques du théiste et du nécessitariste, la branche « contingent » du filtre sans la condition d'existence ; dans la synthèse provisoire, « charge qu'aucune route vers `G` ne porte » (quatre routes écrites), la condition « non vide » omise, le camp du filtre écrit sans « sert `G` comme (a) », la route vers `¬G` du filtre sans la condition d'existence ; dans les textes proposés, la glose d'O1 (circulaire), la prose d'O3 (sans borne), « (a″) garde l'autre motif » (non écrit).
 
 ### Décisions de l'utilisateur
+
+Prises en provisoire le 2026-12-23, à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md).
 
 Dans l'ordre : la décision 7 ; sous (a) ou (b), la forme du mot « chose » et la place des objets d'un modèle ; la décision 8, options (a), (b1), (b2), (b3), (c), (c′) ; sous (b2), la lecture de « d'autre chose » ; si Acyc est admis, sa portée (toute chose, ou les seuls contingents) ; puis les décisions 1 à 6 dans l'ordre du bilan. (c′) est l'option (c) jointe à (a′) à la décision 1 : l'ordre ne change pas.
 

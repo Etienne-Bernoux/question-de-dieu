@@ -39,7 +39,7 @@ Pc reste une hypothèse. Elle se réfute, sous réserve, par deux observations a
 - si Pc, Pn_i et (b_L4), alors « un inévitable existe » équivaut à `G` (L4, T26 (b)) ;
 - Pc n'est pas nécessaire à la route de E1 vers `G` : (b_s) la remplace (T27) ; la réfutation de Pc par l'observation laisse cette route intacte (T24, conséquences).
 
-Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md). Pc comme axiome : décision soumise ([bilan](bilan.md), décision 6).
+Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md). Pc comme axiome : non retenu, Pc reste une hypothèse ([bilan](bilan.md), décision 6, option (a) ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
 
 ## Pn_i, sa portée, et Pn
 
@@ -51,7 +51,7 @@ Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md). Pc comme axiome : d�
 
 Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md).
 
-**Pn**, qui entraîne Pn_i, ne se tranche pas davantage par l'observation (T23). Si Pn et Pc, alors un contingent `c` causé par `y` dans une situation dépend de `y` dans toute situation où `c` existe (Pn), donc `y` y est cause de `c` (T12 (e)) et y existe (Pc) : `c` n'existe nulle part sans `y`. Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md). Pn comme axiome : décision soumise ([bilan](bilan.md), décision 5).
+**Pn**, qui entraîne Pn_i, ne se tranche pas davantage par l'observation (T23). Si Pn et Pc, alors un contingent `c` causé par `y` dans une situation dépend de `y` dans toute situation où `c` existe (Pn), donc `y` y est cause de `c` (T12 (e)) et y existe (Pc) : `c` n'existe nulle part sans `y`. Paragraphe de refus : [m0-hypotheses](../m0/hypotheses.md). Pn comme axiome : non retenu, Pn reste une hypothèse ([bilan](bilan.md), décision 5, option (a) ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
 
 ## (b), (b_s), (b_L4)
 
@@ -72,7 +72,7 @@ M0 laisse à définir « se combinent librement » et la portée de (c′). M2 g
 - (c′_fin) et (c′_s), même avec ¬Sv, ne donnent pas d'inévitable (T28 (c)) ;
 - aucune lecture, ni (c′_tot), ni Sv, ne se tranche par l'observation (T22, T23).
 
-Le choix d'une lecture est soumis ([bilan](bilan.md), décision 4). (c′) sur tout ensemble garde le paragraphe de refus de M0. Les deux autres lectures reçoivent le leur.
+Lecture retenue : (c′_fin), sur les ensembles finis ; (c′_tot) garde sa ligne, (c′_s) est une variante ([bilan](bilan.md), décision 4, option (b) ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). (c′) sur tout ensemble garde le paragraphe de refus de M0. Les deux autres lectures reçoivent le leur.
 
 **(c′_fin)**, proposée comme lecture : pour tout ensemble fini d'objets contingents, une situation possible où aucun n'existe. Provenance : [m0-resultats](../m0/resultats.md), L6. **Si tu la nies**, tu poses qu'un ensemble fini de contingents est tel que, dans toute situation possible, l'un au moins existe. Aucune contradiction : construction γ de T23 (`p`, `q`). Le coût est métaphysique : il est nécessaire que l'un d'un nombre fini de contingents existe, sans qu'aucun soit inévitable. La négation ne tranche pas `G` : elle est vraie dans le contre-modèle de L4 de M0 (`a`, `b`), où `G` est faux, et le reste si l'on y ajoute un être qui existe dans les deux situations sans cause, où `G` est vrai ; elle ferme la route de L6, (c′_tot) entraînant (c′_fin). (c′_fin) **ne sert ni G ni ¬G** de façon démontrée : avec ¬Sv, elle ne donne pas d'inévitable (T28 (c)).
 
@@ -94,7 +94,7 @@ Condition de L4. Le socle, E1 et les observations admises ne le tranchent pas (T
 
 ## H2
 
-H2 : « si Dieu existe, il est cause ou raison du contingent ». Sous FE, la raison de l'existence d'un contingent en un autre être est sa cause (T12) : les deux branches coïncident. Le registre n'en écrit qu'une phrase ; M2 propose les deux lectures que M0 distingue ([m0-bilan](../m0/bilan.md), « Transmis »), H2_d et H2_s ([résultats](resultats.md), conventions). « Il » se lit : un être nécessaire, pour chaque contingent (lecture existentielle) ; la lecture universelle, « tout être nécessaire qui existe », est proposée comme variante (ci-dessous ; [bilan](bilan.md), décision 3) ; qu'un même être nécessaire soit, pour tout contingent, le dernier terme d'une suite finie de causes partie de ce contingent relève de l'unicité (M4). Ce qu'elles donnent :
+H2 : « si Dieu existe, il est cause ou raison du contingent ». Lecture retenue : aucune ; H2_d et H2_s sont consignées sous leurs noms ([bilan](bilan.md), décision 3, option (c) ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous FE, la raison de l'existence d'un contingent en un autre être est sa cause (T12) : les deux branches coïncident. Le registre n'en écrit qu'une phrase ; M2 propose les deux lectures que M0 distingue ([m0-bilan](../m0/bilan.md), « Transmis »), H2_d et H2_s ([résultats](resultats.md), conventions). « Il » se lit : un être nécessaire, pour chaque contingent (lecture existentielle) ; la lecture universelle, « tout être nécessaire qui existe », est proposée comme variante (ci-dessous ; [bilan](bilan.md), décision 3) ; qu'un même être nécessaire soit, pour tout contingent, le dernier terme d'une suite finie de causes partie de ce contingent relève de l'unicité (M4). Ce qu'elles donnent :
 
 - si `G` et H2, sous l'une ou l'autre lecture, alors Pr_c ; si H2 et la négation de Pr_c, alors `¬G` (T29 (a)) ;
 - si Pr_c, Pc, (b) et Pn_i, alors H2_s, non H2_d (T29 (b), (c)) ;

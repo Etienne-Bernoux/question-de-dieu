@@ -13,9 +13,13 @@ updated: 2026-12-23
 
 Question : le contingent qui existe a-t-il une raison d'exister, et son existence exige-t-elle un être inévitable (D20), puis un être nécessaire (D2) ?
 
-État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Aucune décision n'est prise ([bilan](bilan.md)).
+« Exiger » : entraîner avec le socle, E1 et des observations admises (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Sous cette lecture, non : le modèle 2 de T6 et T22 (b) rendent vrais le socle, E1 et des observations admises sans inévitable ; oui sous chacune des routes signalées ([résultats](resultats.md), « Ce que la valeur fixée change »).
+
+État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) et reportés ; le recontrôle du vérificateur reste à faire ([bilan](bilan.md)).
 
 Point de départ : ce que M1 transmet ([m1-bilan](../m1/bilan.md), « Transmis à la suite ») et les hypothèses que le [registre](../../socle/registre.md) renvoie à M2. Sous la valeur fixée en M1, « aucune retenue », un contingent a une raison d'exister si et seulement s'il a une cause, et un être nécessaire, s'il en existe un, n'en a pas (T16 de M1) : M2 ne traite plus cette seconde question comme une thèse. « Le contingent » (D9) se lit chose par chose ; sa lecture comme un tout demande « tout » et « partie » d'une chose, mots définis seulement en M4 ([prémisses](premisses.md)).
+
+Un énoncé varie s'il est vrai dans une situation possible et faux dans une autre (stipulation, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
 
 Ce que M2 établit :
 
@@ -27,7 +31,7 @@ Ce que M2 établit :
 - (c′) sur tout ensemble équivaut à (c′_tot), sous laquelle l'existence d'un inévitable se ramène à ¬Sv (T28) ;
 - `G` et H2 entraînent Pr_c ; Pr_c, Pc, (b) et Pn_i entraînent H2 lue par une suite, non lue directement (T29).
 
-M2 n'établit ni `G` ni `¬G`. Treize points sont à soumettre à l'utilisateur ; la lecture de (b_s) qui découle du registre est écrite, non soumise ([bilan](bilan.md)).
+M2 n'établit ni `G` ni `¬G`. Treize points, décidés en provisoire, attendent la ratification de l'utilisateur ; la lecture de (b_s) qui découle du registre est écrite, non soumise ([bilan](bilan.md)).
 
 Plan :
 
@@ -35,5 +39,5 @@ Plan :
 2. [M2, résultats démontrés](resultats.md) : L8, T22 à T24 (l'observation), T25 à T27 (Pr, Pr_c, Pr_i et les routes vers un être nécessaire), L9, T28 ((c′)), T29 et T30 (H2), la prémisse de possibilité sous la valeur fixée, la vérification mécanique.
 3. [M2, hypothèses examinées](hypotheses.md) : pour chaque hypothèse, ce qu'elle donne, si l'observation la tranche, « si H, alors… » ; les paragraphes de refus des hypothèses et lectures proposées.
 4. [M2, définitions et axiome proposés](definitions.md) : la cause par intermédiaires, ses clauses et leurs paragraphes de refus ; « Être » ; Acyc, aucun cycle de cause (demandé comme amendement de D4 ; retenu en provisoire comme axiome, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
-5. [M2, bilan, décisions et reports](bilan.md) : ce que le module établit, les décisions à soumettre, le transmis, les entrées à reporter après les verdicts.
+5. [M2, bilan, décisions et reports](bilan.md) : ce que le module établit, les décisions, prises en provisoire, le transmis, les entrées à reporter après les verdicts.
 6. [M2, débat](debat.md) : objections, verdicts, effets sur les notes.
