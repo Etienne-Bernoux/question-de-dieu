@@ -267,7 +267,7 @@ Une énumération bornée ne démontre pas un résultat : elle cherche un contre
 
 Contrôles mécaniques cités dans [m1-resultats](../modules/m1/resultats.md), exécutés le 2026-11-07 avec `python3 -I`, chaque script dans son dossier ; ceux du vérificateur lisent `check_m1.py` ou `check_t16_bases.py`, passés en argument ou placés à côté d'eux. Un contrôle borné ne démontre rien : il cherche un contre-exemple parmi les petits modèles. Les démonstrations sont dans les notes de M1.
 
-**Sous Acyc** (décision 8, provisoire (2026-12-23), à ratifier : [décisions provisoires](../methode/decisions-provisoires.md)) : les modèles à cycle des scripts de M1 ne sont plus des modèles du socle, à savoir le témoin « Pr et Pc, sans (b) » de T19 (b), la construction (iv) de T17, le modèle `cyc` de T18 (c) et le modèle `big` de T18 (d). Les contrôles ont été **refaits sous Acyc le 2026-12-23** : `check_m1_acyc.py`, `count_premises_acyc.py` et `check_t16_acyc.py`, en fin de section. Aucun contre-exemple. Les sorties rapportées sous chaque script d'origine restent celles des exécutions d'origine, sans Acyc. Deviennent non contrôlables sur des modèles finis : T19 (a), dont l'antécédent (Pr, Pc, E1) n'y est jamais rempli, et la négation de (b), qu'aucun modèle fini n'exhibe ; les témoins de T19 (b) et de T17 (iv) sont infinis, et seules leurs troncatures sont contrôlées. L'exécution d'origine garde un usage pour T19 (a) : elle a contrôlé l'énoncé, (b) fausse comprise, sur les modèles à cycle, qui vérifient FE et l'irréflexivité sans être des modèles du socle amendé.
+**Sous Acyc** (décision 8, provisoire (2026-12-23), à ratifier : [décisions provisoires](../methode/decisions-provisoires.md)) : les modèles à cycle des scripts de M1 ne sont plus des modèles du socle, à savoir le témoin « Pr et Pc, sans (b) » de T19 (b), la construction (iv) de T17, le modèle `cyc` de T18 (c) et le modèle `big` de T18 (d). Les contrôles ont été **refaits sous Acyc le 2026-12-23** : `check_m1_acyc.py`, `count_premises_acyc.py` et `check_t16_acyc.py`, en fin de section. Aucun contre-exemple. Les sorties rapportées sous chaque script d'origine restent celles des exécutions d'origine, sans Acyc. Deviennent non contrôlables sur des modèles finis : T19 (a), dont l'antécédent (Pr, Pc, E1) n'y est jamais rempli, et la négation de (b), qu'aucun modèle fini n'exhibe ; les témoins de T19 (b) et de T17 (iv) sont infinis, et seules leurs troncatures sont contrôlées. L'exécution d'origine garde un usage pour T19 (a) : elle a contrôlé l'énoncé, (b) fausse comprise, sur les modèles à cycle, qui vérifient FE et l'irréflexivité sans être des modèles du socle amendé. Acyc étant depuis hors du socle jusqu'à ratification, ce paragraphe et les trois scripts qu'il cite se lisent « si Acyc est admis au socle » ; T18 est recontrôlé dans ses deux états en fin de section M2, [Après le changement de statut d'Acyc](#après-le-changement-de-statut-dacyc-2026-12-23).
 
 ### `check_m1.py` : modèles écrits et contrôles bornés (formalisateur)
 
@@ -1749,13 +1749,15 @@ exec(compile(src, sys.argv[0], "exec"), {"__name__": "__main__"})
 
 Contrôles mécaniques de [m2-resultats](../modules/m2/resultats.md), exécutés le 2026-12-23 avec `python3 -I`, sous le socle amendé par Acyc (décision 8, provisoire (2026-12-23), à ratifier : [décisions provisoires](../methode/decisions-provisoires.md)). Les scripts cités par les notes de M2 (`check_m2.py` du 2026-11-09, ses mutants, `check_cycles.py`, `check_etre.py`) n'ont pas été versés et sont introuvables : ceux qui suivent sont **récrits**, non retrouvés. Ils portent les mêmes noms ; leurs effectifs ne se comparent pas à ceux que rapportent les notes. Les scripts du vérificateur, du nécessitariste et du sceptique cités par les mêmes notes ne sont pas récrits.
 
+Acyc est depuis, le même jour, une hypothèse hors du socle : ces sorties se lisent « si Acyc est admis au socle », et les contrôles refaits sans lui sont en fin de section, [Après le changement de statut d'Acyc](#après-le-changement-de-statut-dacyc-2026-12-23).
+
 Aucun contre-exemple à un résultat de M2 n'a été trouvé. Un contrôle borné ne démontre rien : il cherche un contre-exemple parmi les petits modèles. Les démonstrations sont dans les notes.
 
 Règles communes. Un contrôle conditionnel affiche son effectif (`count`, modèles où l'antécédent est vrai) et échoue si cet effectif est nul. Chaque contrôle a au moins un mutant, énoncé, modèle ou socle altéré en un point ; un mutant est exécuté dans son propre processus, doit sortir en 1 et faire échouer le contrôle visé et lui seul. Dans les sorties, ici comme dans les compléments de M1, la dernière ligne `exit=` est écrite par le shell : c'est le code de sortie du script.
 
 Ce qu'aucun de ces scripts ne contrôle :
 
-- la part de (b) et de (b_L4) dans les résultats. Sous Acyc, les deux sont vraies dans tout modèle fini (`check_cycles.py`, A3) : elles sont omises des antécédents, et aucun modèle fini ne montre ce que leur refus changerait. Retirer Acyc du socle fait échouer T26 (b), (c), (d) et T29 (b), ce qui montre que ces contrôles emploient l'absence de cycle ;
+- la part de (b) et de (b_L4) dans les résultats. Sous Acyc, les deux sont vraies dans tout modèle fini (`check_cycles.py`, A3) : elles sont omises des antécédents, et aucun modèle fini ne montre ce que leur refus changerait. Retirer Acyc du socle fait échouer T26 (b), (c), (d) et T29 (b), ce qui montre que ces contrôles emploient l'absence de cycle ; les hypothèses y sont remises, et leur refus éprouvé, dans `check_m2_hyp.py` ([Après le changement de statut d'Acyc](#après-le-changement-de-statut-dacyc-2026-12-23)) ;
 - les propriétés des témoins infinis : Pr avec Pc, U0, négation de (b), de (b_L4) (φ′ de T23), (c′_fin) avec ¬Sv sans inévitable (T28). Sur les troncatures, seuls sont contrôlés le socle, `Ω` et le fait que la propriété n'échoue qu'au dernier terme ; ce dernier contre-modèle, dont une troncature ne contrôle rien d'utile, n'est pas contrôlé du tout ;
 - T22 (d) (ii), étape 1 (U0 entraîne ¬G) : sous Acyc, U0 n'est vrai dans une situation finie que si elle est vide ;
 - la généralité en `Ω` (L8), les démonstrations par correction étendue (T22 (c), T23, T30 (a), (c1), (c2) sous Loi_n), les universels de T22 (d) (i), dont seule est contrôlée la raison : β laisse la situation désignée inchangée.
@@ -3584,6 +3586,784 @@ def all_mutants():
         print(f"exit={p.returncode} "
               f"{'target alone' if alone else 'NOT ALONE'} [{name}] {last}")
     return 1 if status else 0
+
+
+if sys.argv[2:3] == ["--all-mutants"]:
+    sys.exit(all_mutants())
+sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+### Après le changement de statut d'Acyc (2026-12-23)
+
+Acyc est une hypothèse signalée, hors du socle jusqu'à ratification ([définitions](../modules/m2/definitions.md), « Acyc » ; [débat](../modules/m2/debat.md), corrections C1 à C16). Un modèle du socle vérifie FE, l'irréflexivité de D4 et la rigidité ; il peut avoir un cycle de cause dans une situation. Les scripts ci-dessus encodent Acyc comme filtre du socle : leurs sorties se lisent « si Acyc est admis au socle ». Repassés ce jour sans modification, `check_m2.py`, `check_cycles.py`, `check_etre.py` et `check_m1_acyc.py` sortent en 0 ; `check_m1.py`, qui n'encode pas Acyc, aussi : ses témoins à cycle (T17 (iv), T18 (d), T19 (b)) sont de nouveau des modèles du socle.
+
+**1. Acyc retiré, antécédents inchangés** (`python3 -I check_m2.py --socle noacyc`) : 15 846 modèles, code de sortie 1, quatre contrôles en échec sur 40. Les 36 autres passent, T26 (a), les deux sens « `G` donne » de T26 (d), T27 et T29 (a) compris.
+
+| Contrôle en échec | Effectif | Contre-exemples | Condition portée par les notes ([m2-resultats](../modules/m2/resultats.md)) | Manque dans la note |
+|---|---|---|---|---|
+| T26 (b), sens « un inévitable existe » | 420 | 86 | (b_L4), dans l'énoncé et par L4 | rien |
+| T26 (c) | 8 498 | 2 003 | (b) dans `r`, dans l'énoncé ; employée à l'étape 3 | rien |
+| T26 (d), sens « `¬G` donne Pr_i et `¬`Pr_c » | 204 | 111 | (b) dans `r`, dans l'énoncé ; employée par L7 | rien |
+| T29 (b) | 210 | 86 | (b), dans toute situation, dans l'énoncé ; employée à l'étape 2 | rien |
+
+Le premier contre-exemple est le même pour les quatre, à une situation vide près : deux objets, chacun cause de l'existence de l'autre. L'échec vient du script, qui omettait (b) et (b_L4), vraies dans tout modèle fini sous Acyc ; aucun énoncé des notes n'est atteint.
+
+**2. Hypothèses remises dans les antécédents** : `check_m2_hyp.py`, ci-dessous, lit `check_m2.py`, retire Acyc partout (énumération, modèles écrits, constructions, T24, T30) et modifie :
+
+- les quatre antécédents du tableau, avec la condition des notes et elle seule : (b_L4), (b) dans `r`, (b) dans `r`, (b) partout ;
+- trois contre-modèles cherchés et quatre modèles écrits, où il exige de plus (b), que les notes y disent vraie (dans `r` seulement pour le deuxième) : T26 (d) sans H2, T26 (d) avec Pc dans `r` seulement, réciproque de T29 (c), les deux modèles de la lecture universelle de H2 ;
+- il ajoute : (b) lue sur les suites équivaut à l'absence de cycle dans un modèle fini ; (b) entraîne (b_L4), sans réciproque ; (b_s) entraîne (b) ; T19 (a) dans sa lettre, avec un effectif non nul ; T19 (b), Pr et Pc avec E1, par un cycle ; les deux modèles à cycle de la fiche du nécessitariste ; un cycle d'inévitables, où L4 échoue sans (b_L4).
+
+Bornes : 1 976 269 modèles, tailles (1, 1) à (3, 3) et (4, 1). La taille (4, 2) est omise : 43 millions de modèles sans Acyc ; ses modèles sans cycle sont ceux de `check_m2.py`. Constructions : 16 359 modèles de départ. T24 : 26 880 `Ω` avec un couple `Cause(a, b)`, `¬E(a′)`, et 96 704 sans. Environ une minute.
+
+Code de sortie : 0 ; 73 contrôles, aucun effectif nul. Mutants : 89, au moins un par contrôle, dont un par antécédent modifié qui en retire (b) ou (b_L4), tous en 1, le contrôle visé échouant seul ; `--all-mutants` sort en 0 (une dizaine de minutes, dix processus).
+
+**3. T18 et le lemme du modèle canonique** : `check_canonical.py`, ci-dessous. `Ω` parcourt tous les ensembles de littéraux, chaque atome étant absent, affirmé ou nié, sur deux familles : deux noms avec `E`, `F`, `Cause` et `=` sur tous les couples, `a = a` et `Cause(a, a)` compris (177 147 `Ω`) ; trois noms avec `E`, `Cause` entre noms distincts et `=`, pour les cycles de longueur 3 (531 441 `Ω`).
+
+- K1, K2 : sans Acyc, `Ω` n'a pas de modèle si et seulement s'il est dans l'un des quatre cas ; avec Acyc, si et seulement s'il est dans l'un des cinq. Chaque cas est seul en cause pour au moins un `Ω` : aucun n'est superflu ;
+- K3, K4 : pour tout `Ω` qui a un modèle, le modèle canonique est un modèle du socle où `Ω` et E1 sont vrais ; il est sans cycle si et seulement si `Ω` a un modèle sous Acyc ;
+- C : T18 (c), (b) fausse dans `s` partout où les deux couples sont vrais ;
+- D : T18 (d), relation réduite aux couples de `Ω`, (b) vraie, puis (b_s) avec l'objet ajouté ; (b_∃), entre les deux, suit de (b_s) ;
+- E1, E2 : T18 (e), sous Acyc, aucun modèle pour un `Ω` qui contient les deux couples ; tout `Ω` qui a un modèle en a un où (b) et (b_s) sont vraies ;
+- F : sans Acyc, un `Ω` qui a un modèle force la fausseté de (b) si et seulement si ses couples, pris sur les classes de noms, forment un cycle : « un ensemble fini ne la réfute que par un cycle ».
+
+Code de sortie : 0 ; 9 contrôles, chacun sur les deux familles. Mutants : 17, au moins un par contrôle, tous en 1, le contrôle visé échouant seul ; `--all-mutants` sort en 0. Une vingtaine de secondes.
+
+Ne couvrent pas, ni l'un ni l'autre :
+
+- les régressions infinies : un modèle fini n'exhibe la négation de (b) ou de (b_L4) que par un cycle ; T18 (b), φ′ (T23) et T22 (d) (ii) restent contrôlés par les seules troncatures de `check_cycles.py` ;
+- la généralité en `Ω` : plus de trois noms, plus d'une propriété, propriété et trois noms à la fois ; le lemme de réduction et la clause (2 bis) d'AO, qui portent des enregistrements à `Ω` ;
+- dans D, le modèle supposé réduit à sa situation désignée : les autres, dont la relation de cause est vidée, ne sont pas construites ;
+- les phrases des notes sur ce qu'Acyc « ferait » s'il était admis, qui se relisent et ne se calculent pas.
+
+Résultat (`python3 -I check_m2_hyp.py check_m2.py`, sans les modèles que l'énumération affiche) :
+
+```text
+sizes (objects, situations): ((1, 1), (2, 1), (3, 1), (4, 1), (1, 2), (2, 2), (3, 2), (1, 3), (2, 3), (3, 3))
+models enumerated: 1976269
+-- conditional checks: count = models of the antecedent
+ok   T25a Pr => Pr_c, Pr_i: count=270487 bad=0
+ok   T25a Pr_c, Pr_i => Pr: count=270487 bad=0
+ok   T25b Pr_i, an inevitable => not G: count=463805 bad=0
+ok   T25c Cont => Pr_i: count=228110 bad=0
+ok   T25e Pr, E1 => not G: count=266301 bad=0
+ok   L9 variant => Pn_i: count=55911 bad=0
+ok   L9 Pc, Pn_i => variant: count=10718 bad=0
+ok   T26a G => not Pr_i: count=50906 bad=0
+ok   T26a Pc, Pn_i, not Pr_i => G: count=7906 bad=0
+ok   T26b Pc, Pn_i, an inevitable => G, not Pr_i: count=7723 bad=0
+ok   T26b Pc, Pn_i, Cont => not G, Pr_i: count=26476 bad=0
+ok   T26c Pc in r, E1, Pr_c in r => not Pr_i: count=325218 bad=0
+ok   T26d H2_d, G => Pr_c, not Pr_i: count=2814 bad=0
+ok   T26d H2_s, G => Pr_c, not Pr_i: count=3642 bad=0
+ok   T26d H2, not G => Pr_i, not Pr_c: count=11400 bad=0
+ok   T27a => an uncaused inevitable in D[r]: count=386076 bad=0
+ok   T27b => G: count=5416 bad=0
+ok   T28a (c'_tot) => (c') on every set: count=1424981 bad=0
+ok   T28a not (c'_tot) => not (c') on every set: count=551288 bad=0
+ok   T28b (c'_tot) => exactly one of Sv, an inevitable: count=1424981 bad=0
+ok   T28b (c'_tot) => (Cont iff Sv): count=1424981 bad=0
+ok   T28c (c'_tot) => (c'_s): count=1424981 bad=0
+ok   T29a G, H2_d => Pr_c: count=8458 bad=0
+ok   T29a G, H2_s => Pr_c: count=12790 bad=0
+ok   T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being: count=1054 bad=0
+ok   T29c H2_d => H2_s: count=8458 bad=0
+ok   T30b cause of a contingent: not one where it is absent: count=1604516 bad=0
+ok   T30a no E(c), Cause(y, c) true in every situation: count=1604516 bad=0
+ok   encoding: (b) read off the suites iff no cycle: count=1975571 bad=0
+ok   (b) => (b_L4): count=308352 bad=0
+ok   (b_s) => (b): count=87656 bad=0
+ok   T19a Pr, Pc, E1 => not (b): count=32312 bad=0
+-- witnesses found by the enumeration: count = models found
+ok   T25c converse: Pr_i, not Cont: count=463805 bad=0
+ok   T25d Pr_c, E1, G: count=34396 bad=0
+ok   T25d Pr_c, E1, not G: count=1010861 bad=0
+ok   L9 without Pc: Pn_i, not variant: count=5608 bad=0
+ok   T26a without Pc: Pn_i, not Pr_i, not G: count=2902 bad=0
+ok   T26a without Pn_i: Pc, not Pr_i, not G: count=427354 bad=0
+ok   T26d without H2: G, Pc, Pn_i, E1, not Pr_c: count=3178 bad=0
+ok   T26d Pc in r only: H2, Pn_i, E1, equivalence false: count=968 bad=0
+ok   T27 with (b) for (b_s): E1, Pr_c, Cont: count=8972 bad=0
+ok   T28c (c'_s), not Sv, Cont: count=22808 bad=0
+ok   T29c converse: Pr_c, Pc, Pn_i, G, H2_s, not H2_d: count=402 bad=0
+ok   T24 consequence: not Pc with (b_s), Pr_c, Pn_i, E1, G: count=1098 bad=0
+ok   (b_L4) without (b): count=333276 bad=0
+ok   T19b with a cycle: Pr, Pc, E1: count=32312 bad=0
+-- models written in the notes
+ok   model T24 consequence: count=1 bad=[]
+ok   model T25c: count=1 bad=[]
+ok   model T25d, model 1 of T6: count=1 bad=[]
+ok   model T25d, not G: count=1 bad=[]
+ok   model T26a without Pc: count=1 bad=[]
+ok   model T26a without Pn_i: count=1 bad=[]
+ok   model T26d without H2: count=1 bad=[]
+ok   model T27 with (b): count=1 bad=[]
+ok   model T28c: count=1 bad=[]
+ok   model T29c: count=1 bad=[]
+ok   model L9: count=1 bad=[]
+ok   model H2, universal reading false: count=1 bad=[]
+ok   model H2, universal reading true: count=1 bad=[]
+ok   model of the necessitarian, cycle: (b) false, G and H2_s true: count=1 bad=[]
+ok   model of the necessitarian, cycle: Pr_c true, G false: count=1 bad=[]
+ok   model of an inevitable cycle: L4 without (b_L4): count=1 bad=[]
+-- constructions: count = base models with E1
+ok   alpha (T22a, T23): count=16359 bad=[]
+ok   beta (T22b, T22d(i), T23): count=16359 bad=[]
+ok   rho (T23): count=16359 bad=[]
+ok   gamma (T23): count=16359 bad=[]
+ok   delta (T23): count=16359 bad=[]
+ok   epsilon (T24b): count=16359 bad=[]
+ok   eta (T23): count=16359 bad=[]
+-- T24 on three names, T30 on one situation
+ok   T24a Cause(a, b), not E(a') => not Pc: count=26880 bad=0
+ok   T24c canonical model with Pc everywhere: count=96704 bad=0
+ok   T30c2 base of F(a) without Loi_n: count=296 bad=[]
+ok   T30 base {U, ...} of Cause(g, c): count=9000 bad=[]
+checks failed: 0
+exit=0
+```
+
+Mutants (`python3 -I check_m2_hyp.py check_m2.py --all-mutants` ; extrait : ceux des contrôles modifiés ou ajoutés, et la dernière ligne) :
+
+```text
+exit=1 target alone [T26b-1 no Pc] -> ['T26b Pc, Pn_i, an inevitable => G, not Pr_i']
+exit=1 target alone [T26b-1 no Pn_i] -> ['T26b Pc, Pn_i, an inevitable => G, not Pr_i']
+exit=1 target alone [T26c no Pc] -> ['T26c Pc in r, E1, Pr_c in r => not Pr_i']
+exit=1 target alone [T26c no E1] -> ['T26c Pc in r, E1, Pr_c in r => not Pr_i']
+exit=1 target alone [T26c no Pr_c] -> ['T26c Pc in r, E1, Pr_c in r => not Pr_i']
+exit=1 target alone [T26d-3 no E1] -> ['T26d H2, not G => Pr_i, not Pr_c']
+exit=1 target alone [T29b no Pc] -> ['T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being']
+exit=1 target alone [T29b no Pn_i] -> ['T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being']
+exit=1 target alone [T29b no Pr_c] -> ['T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being']
+exit=1 target alone [X T26d H2] -> ['T26d without H2: G, Pc, Pn_i, E1, not Pr_c']
+exit=1 target alone [X T26d Pc] -> ['T26d Pc in r only: H2, Pn_i, E1, equivalence false']
+exit=1 target alone [X T29c H2_s] -> ['T29c converse: Pr_c, Pc, Pn_i, G, H2_s, not H2_d']
+exit=1 target alone [W T26d] -> ['model T26d without H2']
+exit=1 target alone [W T29c] -> ['model T29c']
+exit=1 target alone [W H2-1] -> ['model H2, universal reading false']
+exit=1 target alone [W H2-2] -> ['model H2, universal reading true']
+exit=1 target alone [T26b-1 no (b_L4)] -> ['T26b Pc, Pn_i, an inevitable => G, not Pr_i']
+exit=1 target alone [T26c no (b) in r] -> ['T26c Pc in r, E1, Pr_c in r => not Pr_i']
+exit=1 target alone [T26d-3 no (b) in r] -> ['T26d H2, not G => Pr_i, not Pr_c']
+exit=1 target alone [T29b no (b)] -> ['T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being']
+exit=1 target alone [T29b (b) in r only] -> ['T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being']
+exit=1 target alone [W T26d with a cycle] -> ['model T26d without H2']
+exit=1 target alone [W T29c with a cycle] -> ['model T29c']
+exit=1 target alone [encoding (b) by (b_L4)] -> ['encoding: (b) read off the suites iff no cycle']
+exit=1 target alone [(b_L4) from (b) in r] -> ['(b) => (b_L4)']
+exit=1 target alone [(b) from (b_s) in r] -> ['(b_s) => (b)']
+exit=1 target alone [T19a no Pc] -> ['T19a Pr, Pc, E1 => not (b)']
+exit=1 target alone [X (b_L4) from (b)] -> ['(b_L4) without (b)']
+exit=1 target alone [X T19b with (b)] -> ['T19b with a cycle: Pr, Pc, E1']
+exit=1 target alone [W necessitarian 1 cut] -> ['model of the necessitarian, cycle: (b) false, G and H2_s true']
+exit=1 target alone [W necessitarian 2 cut] -> ['model of the necessitarian, cycle: Pr_c true, G false']
+exit=1 target alone [W inevitable cycle cut] -> ['model of an inevitable cycle: L4 without (b_L4)']
+mutants: 89 ; checks: 73 ; checks without a mutant: []
+exit=0
+```
+
+Résultat (`python3 -I check_canonical.py check_m2.py`) :
+
+```text
+two names: 177147 Omega, 144 worlds ; with a model: 21568, under Acyc: 20416
+three names: 531441 Omega, 3375 worlds ; with a model: 123584, under Acyc: 101760
+ok   K1 Acyc outside: Omega has no model iff one of the four cases [two names]: count=155579 bad=[] ; in one case alone: {1: 26960, 2: 2048, 3: 4896, 4: 18096}
+ok   K1 Acyc outside: Omega has no model iff one of the four cases [three names]: count=407857 bad=[] ; in one case alone: {1: 2880, 2: 27648, 3: 87112, 4: 20160}
+ok   K2 Acyc admitted: Omega has no model iff one of the five cases [two names]: count=156731 bad=[] ; in one case alone: {1: 25520, 2: 2048, 3: 3456, 4: 16656, 5: 1152}
+ok   K2 Acyc admitted: Omega has no model iff one of the five cases [three names]: count=429681 bad=[] ; in one case alone: {1: 2880, 2: 21504, 3: 49536, 4: 17568, 5: 21824}
+ok   K3 Omega with a model: the canonical one is of the socle, E1, Omega [two names]: count=21568 bad=[]
+ok   K3 Omega with a model: the canonical one is of the socle, E1, Omega [three names]: count=123584 bad=[]
+ok   K4 the canonical model has no cycle iff Omega has a model under Acyc [two names]: count=21568 bad=[] ; with a cycle: 1152
+ok   K4 the canonical model has no cycle iff Omega has a model under Acyc [three names]: count=123584 bad=[] ; with a cycle: 21824
+ok   C Cause(a, b), Cause(b, a): (b) false in every model of the socle [two names]: count=8 bad=[]
+ok   C Cause(a, b), Cause(b, a): (b) false in every model of the socle [three names]: count=654 bad=[]
+ok   D couples of Omega without a cycle: reduced model, (b) and (b_s) true [two names]: count=192 bad=[]
+ok   D couples of Omega without a cycle: reduced model, (b) and (b_s) true [three names]: count=12465 bad=[]
+ok   E1 Acyc admitted: no model for Omega with Cause(a, b), Cause(b, a) [two names]: count=107163 bad=[]
+ok   E1 Acyc admitted: no model for Omega with Cause(a, b), Cause(b, a) [three names]: count=158193 bad=[]
+ok   E2 Acyc admitted: Omega with a model has one with (b) and (b_s) true [two names]: count=20416 bad=[]
+ok   E2 Acyc admitted: Omega with a model has one with (b) and (b_s) true [three names]: count=101760 bad=[]
+ok   F Acyc outside: a satisfiable Omega forces not (b) iff its couples form a cycle [two names]: count=21568 bad=[] ; forced: 1152
+ok   F Acyc outside: a satisfiable Omega forces not (b) iff its couples form a cycle [three names]: count=123584 bad=[] ; forced: 21824
+checks failed: 0
+exit=0
+```
+
+Mutants (`python3 -I check_canonical.py check_m2.py --all-mutants`) :
+
+```text
+exit=1 target alone [K1 without case 1]
+exit=1 target alone [K1 without case 2]
+exit=1 target alone [K1 without case 3]
+exit=1 target alone [K1 without case 4]
+exit=1 target alone [K1 with case 5]
+exit=1 target alone [K2 without case 5]
+exit=1 target alone [K3 without d]
+exit=1 target alone [K3 without the effects in D[s]]
+exit=1 target alone [K4 with a cause of d]
+exit=1 target alone [C one of the two only]
+exit=1 target alone [D relation not reduced]
+exit=1 target alone [D without the added object]
+exit=1 target alone [D couples with a cycle]
+exit=1 target alone [E1 Acyc outside]
+exit=1 target alone [E2 Acyc outside]
+exit=1 target alone [E2 without the added object]
+exit=1 target alone [F cycles of length 2 only]
+mutants: 17 ; checks: 9 ; checks without a mutant: []
+exit=0
+```
+
+`check_m2_hyp.py` :
+
+```python
+"""check_m2.py with Acyc outside the socle: FE, irreflexivity, rigidity only.
+
+Reads check_m2.py (argv[1]) and reuses its encoding, its checks, its written
+models, its constructions and its mutants. Changes: a model of the socle may
+have a cycle in a situation; (b) and (b_L4) go back in the antecedents where
+the notes state them, no longer true in every finite model; checks on cycles
+are added. Size (4, 2) is left out (43 million models without Acyc).
+Usage: check_m2_hyp.py check_m2.py [--mutant NAME | --all-mutants]
+Exit code 0 iff every check passes (--all-mutants: iff each mutant exits 1
+and fails its target alone, and every check has a mutant).
+"""
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+ns = {"__name__": "m2"}
+exec(compile(open(sys.argv[1]).read(), "check_m2", "exec"), ns)
+Model, bits, M, Q = ns["Model"], ns["bits"], ns["M"], ns["Q"]
+ALL, EX, WRITTEN = ns["ALL"], ns["EX"], ns["WRITTEN"]
+MUTANTS = ns["MUTANTS"]
+ns["socle_ok"] = lambda s, socle="": s.irreflexive and s.fe
+ns["SIZES"] = tuple(z for z in ns["SIZES"] if z != (4, 2))
+
+T26B = "T26b Pc, Pn_i, an inevitable => G, not Pr_i"
+T26C = "T26c Pc in r, E1, Pr_c in r => not Pr_i"
+T26D = "T26d H2, not G => Pr_i, not Pr_c"
+T29B = "T29b Pr_c, Pc, Pn_i => contingents linked to a necessary being"
+X_H2 = "T26d without H2: G, Pc, Pn_i, E1, not Pr_c"
+X_PC = "T26d Pc in r only: H2, Pn_i, E1, equivalence false"
+X_29 = "T29c converse: Pr_c, Pc, Pn_i, G, H2_s, not H2_d"
+
+
+def b_L4(m):
+    """An inevitable that depends on something is linked, by a finite suite,
+    to a thing that depends on nothing."""
+    return all(any(not s.cause[y] for y in bits(s.anc[x]))
+               for s in m.S for x in bits(m.inter) if s.cause[x])
+
+
+def b_by_suites(m):
+    """(b) read off the suites: none has more terms than there are objects."""
+    def endless(s, x, left):
+        return left == 0 or any(endless(s, y, left - 1)
+                                for y in bits(s.cause[x]))
+    return not any(endless(s, x, m.n) for s in m.S for x in range(m.n))
+
+
+Model.bL4 = property(b_L4)
+Model.b_r = property(lambda m: m.S[0].acyclic)
+
+STATED = {T26B: lambda m: m.bL4, T26C: lambda m: m.b_r,
+          T26D: lambda m: m.b_r, T29B: lambda m: m.b}
+STATED_EX = {X_H2: lambda m: m.b, X_PC: lambda m: m.b_r,
+             X_29: lambda m: m.b}
+
+
+def both(f, g):
+    return lambda m: f(m) and g(m)
+
+
+OLD = {name: ALL[name][0] for name in STATED}
+for name, hyp in STATED.items():
+    ALL[name] = (both(OLD[name], hyp), ALL[name][1])
+for name, hyp in STATED_EX.items():
+    EX[name] = both(EX[name], hyp)
+for name, (target, kind, new) in list(MUTANTS.items()):
+    hyp = STATED.get(target) or STATED_EX.get(target)
+    if hyp:
+        MUTANTS[name] = (target, kind, both(new, hyp))
+
+ALL.update({
+    "encoding: (b) read off the suites iff no cycle": (
+        lambda m: any(s.caused for s in m.S),
+        lambda m: b_by_suites(m) == m.b),
+    "(b) => (b_L4)": (
+        lambda m: m.b and any(s.cause[x] for s in m.S for x in bits(m.inter)),
+        lambda m: m.bL4),
+    "(b_s) => (b)": (
+        lambda m: m.bs and any(s.caused for s in m.S), lambda m: m.b),
+    "T19a Pr, Pc, E1 => not (b)": (
+        lambda m: m.Pr and m.Pc and m.E1, lambda m: not m.b),
+})
+EX.update({
+    "(b_L4) without (b)": lambda m: m.inev and m.bL4 and not m.b,
+    "T19b with a cycle: Pr, Pc, E1": lambda m: m.Pr and m.Pc and m.E1,
+})
+for name, extra in (("model T26d without H2", " b"),
+                    ("model T29c", " b"),
+                    ("model H2, universal reading false", " b"),
+                    ("model H2, universal reading true", " b")):
+    WRITTEN[name] = (*WRITTEN[name][:3], WRITTEN[name][3] + extra)
+for name in ("W T26d", "W T29c", "W H2-1", "W H2-2"):
+    target, kind, spec = MUTANTS[name]
+    MUTANTS[name] = (target, kind, (*spec[:3], spec[3] + " b"))
+WRITTEN.update({
+    "model of the necessitarian, cycle: (b) false, G and H2_s true": (
+        "gab", ("gab", "g"), ("ga ab ba", ""),
+        "not-b not-b_r bL4 G E1 Pc Pni Prc H2s not-Pri"),
+    "model of the necessitarian, cycle: Pr_c true, G false": (
+        "ab", ("ab", ""), ("ab ba", ""), "not-b Prc E1 Pc Pni not-G"),
+    "model of an inevitable cycle: L4 without (b_L4)": (
+        "ab", ("ab",), ("ab ba",), "not-bL4 inev Pc Pni E1 not-G Pri"),
+})
+MUTANTS.update({
+    "T26b-1 no (b_L4)": (T26B, *M(OLD[T26B])),
+    "T26c no (b) in r": (T26C, *M(OLD[T26C])),
+    "T26d-3 no (b) in r": (T26D, *M(OLD[T26D])),
+    "T29b no (b)": (T29B, *M(OLD[T29B])),
+    "T29b (b) in r only": (T29B, *M(both(OLD[T29B], lambda m: m.b_r))),
+    "W T26d with a cycle": ("model T26d without H2", "spec", (
+        "gvab", ("gvab", "g"), ("ab ba", ""),
+        "G Pc Pni E1 not-Prc not-H2d not-H2s b")),
+    "W T29c with a cycle": ("model T29c", "spec", (
+        "gwc", ("gwc", "g"), ("gw wc cw", ""),
+        "Prc Pc Pni G E1 H2s not-H2d b")),
+    "encoding (b) by (b_L4)": (
+        "encoding: (b) read off the suites iff no cycle",
+        *Q(lambda m: b_by_suites(m) == m.bL4)),
+    "(b_L4) from (b) in r": ("(b) => (b_L4)", *M(lambda m: m.b_r)),
+    "(b) from (b_s) in r": ("(b_s) => (b)", *M(lambda m: m.bs_r)),
+    "T19a no Pc": ("T19a Pr, Pc, E1 => not (b)",
+                   *M(lambda m: m.Pr and m.E1)),
+    "X (b_L4) from (b)": ("(b_L4) without (b)", *M(
+        lambda m: m.inev and not m.bL4 and m.b)),
+    "X T19b with (b)": ("T19b with a cycle: Pr, Pc, E1", *M(
+        lambda m: m.Pr and m.Pc and m.E1 and m.b)),
+    "W necessitarian 1 cut": (
+        "model of the necessitarian, cycle: (b) false, G and H2_s true",
+        "spec", ("gab", ("gab", "g"), ("ga ab", ""),
+                 "not-b not-b_r bL4 G E1 Pc Pni Prc H2s not-Pri")),
+    "W necessitarian 2 cut": (
+        "model of the necessitarian, cycle: Pr_c true, G false", "spec",
+        ("ab", ("ab", ""), ("ab", ""), "not-b Prc E1 Pc Pni not-G")),
+    "W inevitable cycle cut": (
+        "model of an inevitable cycle: L4 without (b_L4)", "spec",
+        ("ab", ("ab",), ("ab",), "not-bL4 inev Pc Pni E1 not-G Pri")),
+})
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(10) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] -> {failed} {err[-300:]}", flush=True)
+    names = (list(ALL) + list(EX) + list(WRITTEN) + list(ns["CONSTRUCTIONS"])
+             + ["T24a Cause(a, b), not E(a') => not Pc",
+                "T24c canonical model with Pc everywhere",
+                "T30c2 base of F(a) without Loi_n",
+                "T30 base {U, ...} of Cause(g, c)"])
+    targets = {t for t, _k, _n in MUTANTS.values()}
+    missing = [n for n in names if n not in targets]
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(names)} ; "
+          f"checks without a mutant: {missing}")
+    return 1 if status or missing else 0
+
+
+if sys.argv[2:3] == ["--all-mutants"]:
+    sys.exit(all_mutants())
+sys.exit(ns["run"](sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+`check_canonical.py` :
+
+```python
+"""Lemma of the canonical model, with four and five cases, and T18 (c) to (e).
+
+Reuses Sit and situations of check_m2.py (argv[1]). Omega runs over every set
+of literals, each atom absent, asserted or denied, on two families of atoms:
+  two names: E, F, Cause and = on every pair, a = a and Cause(a, a) included;
+  three names: E, Cause on distinct names, = (cycles of length 3 included).
+Omega has a model iff it has one whose objects are the named ones: every
+situation with as many objects as names, and every reference, are enumerated.
+Usage: check_canonical.py check_m2.py [--mutant NAME | --all-mutants]
+Exit code 0 iff every check passes (--all-mutants: iff each mutant exits 1
+and fails its target alone).
+"""
+import itertools
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+ns = {"__name__": "m2"}
+exec(compile(open(sys.argv[1]).read(), "check_m2", "exec"), ns)
+Sit, bits = ns["Sit"], ns["bits"]
+ns["socle_ok"] = lambda s, socle="": s.irreflexive and s.fe
+ALL_CASES = (1, 2, 3, 4, 5)
+
+
+class Family:
+    def __init__(self, n, atoms):
+        self.n, self.atoms = n, atoms
+        self.pow = [3 ** i for i in range(len(atoms))]
+        self.worlds = [(s, F, ref) for s in ns["situations"](n)
+                       for F in (range(1 << n) if ("F", 0) in atoms else (0,))
+                       for ref in itertools.product(range(n), repeat=n)]
+        self.sat = self.closure(self.worlds)
+        self.sat_acyc = self.closure(w for w in self.worlds if w[0].acyclic)
+
+    def values(self, s, F, ref):
+        def value(a):
+            if a[0] == "E":
+                return s.D >> ref[a[1]] & 1
+            if a[0] == "F":
+                return F >> ref[a[1]] & 1
+            if a[0] == "C":
+                return s.cause[ref[a[2]]] >> ref[a[1]] & 1
+            return ref[a[1]] == ref[a[2]]
+        return [bool(value(a)) for a in self.atoms]
+
+    def closure(self, worlds):
+        """Bytearray over base-3 codes: has Omega a model among worlds?"""
+        table = bytearray(3 ** len(self.atoms))
+        for w in worlds:
+            table[sum(p * (1 if v else 2)
+                      for p, v in zip(self.pow, self.values(*w)))] = 1
+        for p in self.pow:
+            for code in range(len(table)):
+                if not code // p % 3 and (table[code + p]
+                                          or table[code + 2 * p]):
+                    table[code] = 1
+        return table
+
+    def omegas(self):
+        for code in range(len(self.sat)):
+            yield code, [code // p % 3 for p in self.pow]
+
+    def split(self, signs):
+        pos = [a for a, v in zip(self.atoms, signs) if v == 1]
+        neg = [a for a, v in zip(self.atoms, signs) if v == 2]
+        return pos, neg
+
+
+def classes(n, pos):
+    cls = list(range(n))
+    for a in pos:
+        if a[0] == "I":
+            old, new = cls[a[2]], cls[a[1]]
+            cls = [new if c == old else c for c in cls]
+    return cls
+
+
+def cyclic(couples):
+    left = set(couples)
+    while left:
+        effects = {x for _y, x in left}
+        keep = {(y, x) for y, x in left if y in effects}
+        if keep == left:
+            return True
+        left = keep
+    return False
+
+
+def failing(n, pos, neg):
+    """The cases of the lemma met by Omega."""
+    cls = classes(n, pos)
+    on = lambda a: (a[0], *(cls[t] for t in a[1:]))
+    asserted = {on(a) for a in pos if a[0] != "I"}
+    found = set()
+    if any(a[0] == "I" and cls[a[1]] == cls[a[2]] for a in neg):
+        found.add(1)
+    if any(a[0] != "I" and on(a) in asserted for a in neg):
+        found.add(2)
+    couples = [(cls[a[1]], cls[a[2]]) for a in pos if a[0] == "C"]
+    if any(a[0] == "E" and cls[a[1]] == x for a in neg for _y, x in couples):
+        found.add(3)
+    if any(y == x for y, x in couples):
+        found.add(4)
+    if cyclic([(y, x) for y, x in couples if y != x]):
+        found.add(5)
+    return found
+
+
+def canonical(n, pos, drop="", supplement=False):
+    """Situation s of the canonical model, extension of F, classes. Object n
+    is d. supplement: an uncaused object, cause of each effect of which no
+    cause exists in s (T18 (d), for the variants of (b))."""
+    cls = classes(n, pos)
+    size = n + 2
+    cause, F, D = [0] * size, 0, 0 if drop == "d" else 1 << n
+    for a in pos:
+        if a[0] == "E":
+            D |= 1 << cls[a[1]]
+        elif a[0] == "F":
+            F |= 1 << cls[a[1]]
+        elif a[0] == "C":
+            cause[cls[a[2]]] |= 1 << cls[a[1]]
+            if drop != "effects":
+                D |= 1 << cls[a[2]]
+    if supplement:
+        for x in range(n):
+            if cause[x] and not cause[x] & D:
+                cause[x] |= 1 << n + 1
+        D |= 1 << n + 1
+    return Sit(size, D, cause), F, cls
+
+
+def holds(fam, signs, s, F, ref):
+    return all(v == 0 or t == (v == 1)
+               for v, t in zip(signs, fam.values(s, F, ref)))
+
+
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, *mutants):
+    def add(f):
+        CHECKS[name] = f
+        MUTANTS.update({f"{name.split()[0]} {m}": (name, m) for m in mutants})
+        return f
+    return add
+
+
+def lemma(fam, table, cases):
+    count, bad, alone = 0, [], dict.fromkeys(cases, 0)
+    for code, signs in fam.omegas():
+        found = failing(fam.n, *fam.split(signs)) & set(cases)
+        count += not table[code]
+        if len(found) == 1:
+            alone[min(found)] += 1
+        if bool(found) == bool(table[code]):
+            bad.append(signs)
+    return count, bad[:1], f" ; in one case alone: {alone}"
+
+
+@check("K1 Acyc outside: Omega has no model iff one of the four cases",
+       "without case 1", "without case 2", "without case 3",
+       "without case 4", "with case 5")
+def k1(fam, mut):
+    cases = set(ALL_CASES[:4])
+    if mut:
+        cases ^= {int(mut[-1])}
+    return lemma(fam, fam.sat, sorted(cases))
+
+
+@check("K2 Acyc admitted: Omega has no model iff one of the five cases",
+       "without case 5")
+def k2(fam, mut):
+    return lemma(fam, fam.sat_acyc, ALL_CASES[:4 if mut else 5])
+
+
+@check("K3 Omega with a model: the canonical one is of the socle, E1, Omega",
+       "without d", "without the effects in D[s]")
+def k3(fam, mut):
+    count, bad = 0, []
+    drop = {"without d": "d",
+            "without the effects in D[s]": "effects"}.get(mut, "")
+    for code, signs in fam.omegas():
+        if fam.sat[code]:
+            count += 1
+            s, F, cls = canonical(fam.n, fam.split(signs)[0], drop)
+            if not (s.irreflexive and s.fe and s.D
+                    and holds(fam, signs, s, F, cls)):
+                bad.append(signs)
+    return count, bad[:1], ""
+
+
+@check("K4 the canonical model has no cycle iff Omega has a model under Acyc",
+       "with a cause of d")
+def k4(fam, mut):
+    count, bad, cycles = 0, [], 0
+    for code, signs in fam.omegas():
+        if fam.sat[code]:
+            count += 1
+            s = canonical(fam.n, fam.split(signs)[0])[0]
+            if mut and s.caused:
+                x = bits(s.caused)[0]
+                s = Sit(fam.n + 2, s.D, [c | (1 << fam.n if i == x else 0)
+                                         | (1 << x if i == fam.n else 0)
+                                         for i, c in enumerate(s.cause)])
+            cycles += not s.acyclic
+            if s.acyclic != bool(fam.sat_acyc[code]):
+                bad.append(signs)
+    return count, bad[:1], f" ; with a cycle: {cycles}"
+
+
+def both_ways(pos):
+    return any(a[0] == "C" and ("C", a[2], a[1]) in pos for a in pos)
+
+
+@check("C Cause(a, b), Cause(b, a): (b) false in every model of the socle",
+       "one of the two only")
+def c18(fam, mut):
+    count, bad = 0, []
+    for w in fam.worlds:
+        pos = [a for a, v in zip(fam.atoms, fam.values(*w)) if v]
+        if any(a[0] == "C" for a in pos) if mut else both_ways(pos):
+            count += 1
+            if w[0].acyclic:
+                bad.append(w[0].cause)
+    return count, bad[:1], ""
+
+
+def reductions(fam):
+    """Every world, every set P of its true statements of cause: the largest
+    Omega true there whose positive statements of cause are P."""
+    for s, F, ref in fam.worlds:
+        true = fam.values(s, F, ref)
+        causes = [i for i, a in enumerate(fam.atoms)
+                  if a[0] == "C" and true[i]]
+        for r in range(len(causes) + 1):
+            for P in itertools.combinations(causes, r):
+                signs = [0 if i in causes and i not in P else 1 if v else 2
+                         for i, v in enumerate(true)]
+                couples = {(ref[fam.atoms[i][1]], ref[fam.atoms[i][2]])
+                           for i in P}
+                yield s, F, ref, signs, couples
+
+
+@check("D couples of Omega without a cycle: reduced model, (b) and (b_s) true",
+       "relation not reduced", "without the added object",
+       "couples with a cycle")
+def d18(fam, mut):
+    count, bad = 0, []
+    for s, F, ref, signs, couples in reductions(fam):
+        if cyclic(couples) and mut != "couples with a cycle":
+            continue
+        count += 1
+        cause = [0] * (fam.n + 1)
+        for y, x in couples:
+            cause[x] |= 1 << y
+        if mut == "relation not reduced":
+            cause = list(s.cause) + [0]
+        cut = Sit(fam.n + 1, s.D, cause)
+        D = s.D
+        for x in range(fam.n):
+            if cause[x] and not cause[x] & s.D:
+                cause[x] |= 1 << fam.n
+                D |= 1 << fam.n
+        plus = cut if mut == "without the added object" else Sit(
+            fam.n + 1, D, cause)
+        ok = (cut.fe and cut.irreflexive and cut.acyclic
+              and holds(fam, signs, cut, F, ref)
+              and plus.fe and plus.irreflexive and plus.bs
+              and holds(fam, signs, plus, F, ref))
+        if not ok:
+            bad.append((signs, s.D, s.cause, ref))
+    return count, bad[:1], ""
+
+
+@check("E1 Acyc admitted: no model for Omega with Cause(a, b), Cause(b, a)",
+       "Acyc outside")
+def e1(fam, mut):
+    count, bad = 0, []
+    for code, signs in fam.omegas():
+        if both_ways(fam.split(signs)[0]):
+            count += 1
+            if (fam.sat if mut else fam.sat_acyc)[code]:
+                bad.append(signs)
+    return count, bad[:1], ""
+
+
+@check("E2 Acyc admitted: Omega with a model has one with (b) and (b_s) true",
+       "Acyc outside", "without the added object")
+def e2(fam, mut):
+    count, bad = 0, []
+    table = fam.sat if mut == "Acyc outside" else fam.sat_acyc
+    for code, signs in fam.omegas():
+        if table[code]:
+            count += 1
+            s, F, cls = canonical(fam.n, fam.split(signs)[0], supplement=(
+                mut != "without the added object"))
+            if not (s.fe and s.irreflexive and s.D and s.acyclic and s.bs
+                    and holds(fam, signs, s, F, cls)):
+                bad.append(signs)
+    return count, bad[:1], ""
+
+
+@check("F Acyc outside: a satisfiable Omega forces not (b) iff its couples "
+       "form a cycle", "cycles of length 2 only")
+def f18(fam, mut):
+    count, bad, forced = 0, [], 0
+    for code, signs in fam.omegas():
+        if fam.sat[code]:
+            count += 1
+            pos = fam.split(signs)[0]
+            cls = classes(fam.n, pos)
+            pairs = {(cls[a[1]], cls[a[2]]) for a in pos if a[0] == "C"}
+            cycle = (any((x, y) in pairs for y, x in pairs) if mut
+                     else cyclic(pairs))
+            forced += not fam.sat_acyc[code]
+            if cycle == bool(fam.sat_acyc[code]):
+                bad.append(signs)
+    return count, bad[:1], f" ; forced: {forced}"
+
+
+def families():
+    two, three = range(2), range(3)
+    return {
+        "two names": Family(2, [("E", t) for t in two]
+                            + [("F", t) for t in two]
+                            + [("C", t, u) for t in two for u in two]
+                            + [("I", 0, 0), ("I", 1, 1), ("I", 0, 1)]),
+        "three names": Family(3, [("E", t) for t in three]
+                              + [("C", t, u) for t, u
+                                 in itertools.permutations(three, 2)]
+                              + [("I", t, u) for t, u
+                                 in itertools.combinations(three, 2)]),
+    }
+
+
+def main(mutant=None):
+    target, option = MUTANTS[mutant] if mutant else (None, None)
+    failed = []
+    fams = families()
+    for label, fam in fams.items():
+        print(f"{label}: {len(fam.sat)} Omega, {len(fam.worlds)} worlds ; "
+              f"with a model: {sum(fam.sat)}, under Acyc: "
+              f"{sum(fam.sat_acyc)}")
+    for name, f in CHECKS.items():
+        for label, fam in fams.items():
+            count, bad, note = f(fam, option if name == target else None)
+            ok = count > 0 and not bad
+            if not ok and name not in failed:
+                failed.append(name)
+            print(f"{'ok  ' if ok else 'FAIL'} {name} [{label}]: "
+                  f"count={count} bad={bad}{note}")
+    print(f"checks failed: {len(failed)}")
+    for name in failed:
+        print(f"failed: {name}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    def launch(name):
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        return name, p.returncode, [x[8:] for x in p.stdout.splitlines()
+                                    if x.startswith("failed: ")], p.stderr
+    status = 0
+    with ThreadPoolExecutor(8) as pool:
+        for name, code, failed, err in pool.map(launch, MUTANTS):
+            alone = code == 1 and failed == [MUTANTS[name][0]] and not err
+            status |= not alone
+            print(f"exit={code} {'target alone' if alone else 'NOT ALONE'} "
+                  f"[{name}] {err[-300:]}")
+    missing = [c for c in CHECKS if c not in {t for t, _m in
+                                              MUTANTS.values()}]
+    print(f"mutants: {len(MUTANTS)} ; checks: {len(CHECKS)} ; "
+          f"checks without a mutant: {missing}")
+    return 1 if status or missing else 0
 
 
 if sys.argv[2:3] == ["--all-mutants"]:
