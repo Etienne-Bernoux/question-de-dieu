@@ -13,73 +13,69 @@ updated: 2026-12-23
 
 Questions ([sommaire](../../sommaire.md)) : le monde a-t-il commencé ? Un passé infini est-il cohérent ?
 
-État : brouillon du formalisateur (2026-12-23), avant débat et avant contrôle du vérificateur. Aucune définition ni hypothèse nouvelle n'est admise ; le registre, le cadre et le lexique ne sont pas modifiés ([bilan](bilan.md), « À reporter »).
+État (2026-12-23) : débat rendu, corrections D-1 à D-33 appliquées ; le vérificateur recontrôle chaque pas modifié, et le module n'est pas clos. Aucune définition ni hypothèse nouvelle n'est admise. Treize décisions sont retenues à titre provisoire, en l'absence de l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M3). Bilan : [bilan](bilan.md).
 
 Point de départ : ce que M2 transmet ([m2-bilan](../m2/bilan.md), « Transmis à la suite ») : (b) et Pc, avec la régression infinie et la cause qui a cessé d'exister ; Pr_c et Pr_i, partagées avec M9 ; la prémisse de possibilité. S'y ajoutent le mot « temps », que D8 renvoie à M3, et la finitude, que M2 a laissée hors de ses options.
 
-Ce que M3 établit, si ses définitions sont admises :
+Ce que M3 établit, si ses définitions sont admises, sur les modèles datés ; tout énoncé sur le passé réel porterait « SOUS HYPOTHÈSES ligne 13 et HTr » :
 
-- les définitions du temps n'ajoutent aucun théorème sans terme de temps (L10) ; un commencement, comme un passé sans fin, en quelque sens que ce soit, est compatible avec `G` et avec `□¬G`, quelles que soient les observations admises compatibles avec le socle (T31) ;
+- les définitions du temps n'ajoutent aucun théorème sans terme de temps (L10) ; un commencement, comme un passé sans fin, en quelque sens que ce soit, est compatible avec `G` et avec `□¬G`, quels que soient `Ω` et les énoncés datés qui ont un modèle daté du socle ; aucun énoncé interne à `r` ne donne `G`, certains donnent `¬G` (T31) ;
 - commencer, être présent à tout instant, être contingent, être inévitable et être hors du temps ne se tirent pas l'un de l'autre, hors de ce que les définitions disent (T32) ;
 - « le passé est sans fin » a trois sens et « le monde a commencé » cinq ; « chaque chose a commencé » n'entraîne pas « le monde a commencé » (T33) ;
-- un passé sans fin est concevable, un commencement aussi ; l'argument de la traversée et son miroir supposent chacun ce qu'il conclut (T34) ; aucun ensemble fini d'observations datées ne tranche (T35) ;
-- une régression infinie de causes n'est pas un passé infini ; un délai minimal entre cause et effet, commun à toutes, fait passer de l'un à l'autre (T36) ; la finitude donne (b) sous Acyc (L11) ;
-- « tout ce qui commence a une cause » conduit vers `G` avec Deb_c, qui avec lui donne Pr_c, et vers `□¬G` avec Deb ; jointe au seul commencement, elle ne donne ni l'un ni l'autre (T37) ;
+- un passé sans fin est concevable, un commencement aussi ; l'argument de la traversée et son miroir ont chacun une prémisse qui n'est pas établie (T34) ; si M3-1 bis passe à (i), alors aucun ensemble fini d'observations datées ne tranche (L13, T35) ;
+- une régression infinie de causes n'est pas un passé infini ; un délai minimal entre cause et effet, commun à toutes, fait passer de l'un à l'autre (L12, T36) ; une première présence et Préc_f donnent une chose sans cause, sans délai (T40) ; la finitude donne (b) sous Acyc (L11) ;
+- « tout ce qui commence a une cause » conduit vers `G` avec Deb_c, qui avec lui donne Pr_c, et vers `□¬G` avec Deb ; jointe au seul commencement, elle ne donne ni l'un ni l'autre, et reste vraie dans un modèle où `G` l'est (T37 (b), (c)) ; selon que le contingent seul, ou toute chose, est dans le temps, elle mène vers `G` ou vers `□¬G` (T42) ;
+- relue dans le temps, H2 mène vers `□¬G` avec Préc_f (T41) ; (b) a deux variantes qui se passent des choix successifs (T43) ;
 - sous le complément de D8 que le cadre annonce, une cause passée ne réfute plus Pc (T38) ;
+- treize routes vers `G` et onze vers `¬G` passent par le temps, chacune sous hypothèses (T44) ; leur nombre ne mesure rien ; neuf conjonctions sont incompatibles, deux autres à recontrôler (T45) ;
 - l'ordre du temps ne donne pas celui des causes, ni l'inverse ; Acyc suit de Préc_f, hypothèse plus forte qu'elle (T39).
 
-M3 n'établit ni `G` ni `¬G`, ni que le monde a commencé, ni qu'il n'a pas commencé, ni aucune des hypothèses examinées. À la première question, la réponse du module est : ni le socle ni un ensemble fini d'observations datées ne le tranche ; à la seconde : oui, au sens de « concevable », et un commencement l'est aussi.
+M3 n'établit ni `G` ni `¬G`, ni que le monde a commencé, ni qu'il n'a pas commencé, ni aucune des hypothèses examinées. À la première question, la réponse du module est : ni le socle ni, si M3-1 bis passe à (i), un ensemble fini d'observations datées ne le tranche ; à la seconde : oui, au sens de « concevable », et un commencement l'est aussi.
 
 ## Plan
 
 1. [Définitions](definitions.md) : D21 à D27, avec leurs candidates.
-2. [Hypothèses](hypotheses.md) : Com, Deb_c, Deb, Cnt, MC et PI, Préc, Fin, Pc_m ; tableau des camps.
+2. [Hypothèses](hypotheses.md) : définition de « sert », tableau des camps, refus et coût de chaque hypothèse.
 3. [Prémisses](premisses.md) : provenance de chacune, lectures suivies.
-4. [Résultats](resultats.md) : L10, L11, T31 à T39 ; contrôle mécanique.
-5. [Débat](debat.md) : squelette.
-6. [Bilan](bilan.md) : squelette ; à reporter après les verdicts.
+4. [Résultats](resultats.md) : L10 à L13, T31 à T45 ; contrôle mécanique.
+5. [Débat](debat.md) : attaques, verdicts définitifs, corrections appliquées.
+6. [Bilan](bilan.md).
 
 ## Renvoyé à plus tard
 
 | Objet | Module | Motif |
 |---|---|---|
-| ce qu'est une cause hors du temps ; si elle est unique, si elle agit | M4 | M3 montre seulement où une telle chose est requise (T37 (d), (f)) |
+| ce qu'est une cause hors du temps ; si elle est unique, si elle a une propriété relevant de H3 | M4 | M3 montre seulement où une telle chose est requise (T37 (d), (f)) ; il n'établit ni qu'elle ait une telle propriété, ni qu'elle en soit privée |
+| Perm : un inévitable est-il présent à tout instant ? | M4 | prémisse de n9 (T44) ; refus écrit en [hypothèses](hypotheses.md) |
 | le monde pris comme une chose ; « tout » et « partie » d'une chose ; H3 | M4 | D27 évite cette lecture |
 | variation et accidents d'un être nécessaire dans le temps | M4, M8 | aucun résultat de M3 ne les emploie |
 | statut des instants, des nombres et de ce qui n'est pas un corps ; route Abs appliquée à un instant | M6 | D21 (b) y conduit, M3 ne la suit pas |
 | comparaison d'ensemble des coûts de Pr_c, Pr_i, U0, Com | M9 | M3 donne les coûts, il ne les pèse pas |
-| toute donnée mesurée sur l'âge du monde | aucun, faute de source au dépôt | contrainte 1 ; T35 dit ce qu'elle pourrait et ne pourrait pas établir |
+| toute donnée mesurée sur l'âge du monde | M3, dès qu'une source est fournie, aux conditions que l'utilisateur aura admises (décision 10) | contrainte 1 ; T35 : elle établirait « au moins `q` », jamais « pas davantage » ; neutre seule ; avec Réal_B et Suiv, `Dur_q(a, e)`, `q > B`, mènerait à un inévitable (T44) |
 
-## Décisions à soumettre
+## Décisions retenues à titre provisoire
 
-Aucune option n'est recommandée ici ; l'ordre est celui de la soumission. « Neutre » : ne sert aucun camp, selon L10 et T31.
+Arbitrées le 2026-12-23 en l'absence de l'utilisateur, à ratifier par lui ; options, motifs et coûts : [décisions provisoires](../../methode/decisions-provisoires.md), section M3. Camps au sens (r) ([hypothèses](hypotheses.md)). Aucune n'est une admission.
 
-**1. Le sens de « temps » (D21).**
+| N° | Objet | Option retenue à titre provisoire | Camp | Ce qui change si l'utilisateur choisit autrement |
+|---|---|---|---|---|
+| M3-1 | sens de « temps » (D21) | (a) instants du langage d'analyse, comme instrument | aucun | (b) : L10, T31, T35 et des témoins à refaire, une route vers `G` ouverte, une vers `¬G` fermée ; (c) : §1 à étendre ; (d) : contredit la première limite de « produire », demande Acyc |
+| M3-1 bis | énoncés datés (D23, D24) | (ii) relations définies, sans statut d'observation | aucun ; les deux camps sont privés d'épreuve | (i) : §1 et D18 à compléter ; L13, T35 et la part « observations » de T38 et de T44 entrent |
+| M3-1 ter | changement de propriété | (i) coût déclaré | aucun | propriétés à dater |
+| M3-2 | complément de D8 (D22) | (a), récrite en condition | aucun ; à part, ôte une épreuve à Pc et laisse ouverte la route de U0 vers `¬G` | (b) : D7, D8, D20, FE, Ac, E1 à dater ; seconde forme, sert `¬G` avec Deb_2 |
+| M3-3 | « commencer » (D25) | deux sens indicés | aucun | un seul sens : l'autre perd son nom |
+| M3-4 | « passé sans fin », « le monde a commencé » (D26, D27) | (a) noms séparés | aucun | un sens par défaut : les autres thèses à nommer autrement |
+| M3-5 | Pc dans le temps | (c) Pc et Pc_m, distinctes | Pc et Pc_m servent `G` avec les prémisses de L7 | (b) : Pc remplacée par Pc_m, plus exposée |
+| M3-6 | statut des hypothèses | (a) inscrites, aucune axiome | aucun | un axiome : les routes de T44 où il figure perdent une prémisse à refuser |
+| M3-7 | thèse sur le passé réel | (a) aucune | aucun | MC_d ou PI_d : une source est à fournir (contrainte 1) |
+| M3-8 | « sert un camp » | (r) | sans objet | tableau des camps à refaire |
+| M3-9 | la situation réelle a un temps | (i) HTr, hypothèse | aucune route trouvée | non inscrite : aucun énoncé sur le passé réel |
+| M3-10 | donnée mesurée | (iii) attendre une source | aucun | une donnée entre avec sa source, sous M3-1 bis (i) |
+| M3-11 | forme de (b) | (i) (b) gardée, (b_fin) et (b_ens) variantes | les trois formes servent `G` avec les prémisses de L7 | (b_fin) : les choix successifs sortent des statuts |
+| M3-12 | choix successifs | (i) hypothèse nommée au statut | sert `G` avec (b) et les prémisses de L7 | refusée : L7, T26 (c), T27, T37 (b), (d) à refaire avec (b_fin) |
 
-| Option | Sert | Coûte | Modules suivants |
-|---|---|---|---|
-| (a) instants du langage d'analyse | neutre | trois termes premiers ; extension de l'axiome du langage d'analyse (prémisse 13) ; ordre total posé | M4 et M8 parlent d'instants sans les compter parmi les choses ; M6 reprend l'exception |
-| (b) instants qui existent | ouvre une route vers `G`, sans l'entraîner | les instants font partie du monde, Pr_c les atteint, Fin borne le passé | M6 hérite de leur statut ; M4, du monde qui les comprend |
-| (c) relation `Avant` entre choses | neutre | §1 à étendre ; T33, T34, T36 et une part de T35 à reprendre ; pas de temps sans choses | M4 et M8 se passent d'instants |
-| (d) ordre tiré de la cause | `G` | contredit la première limite de « produire » ; demande Acyc ; tranche la question du passé par définition | M4 : rien ne serait cause hors de cet ordre |
-
-Avec (a), (b) ou (d), une question jointe : `Avant`, `Avec` et `Dur_q` entrent-ils au langage objet (D23) ? Oui : des observations peuvent porter sur le temps, et la condition d'usage de T12 est à étendre. Non : T35 n'a plus d'objet. Neutre.
-
-**2. Le complément de D8 (D22).** (a) « à un instant quelconque, ou hors du temps », annoncé par le cadre et appuyé sur les mots de l'utilisateur : ôte à Pc une épreuve, ce qui sert `G`. (b) « à l'instant considéré » : ferme L7 et T27 dès qu'un effet survit à sa cause, ce qui sert `¬G`, et oblige à dater D7, D8, D20 et le §3. Modules suivants : sous (a), M5 et M8 disent d'une chose passée qu'elle existe ; sous (b), « nécessaire » serait à redéfinir avant M4.
-
-**3. Le sens de « commencer » (D25).** (1) premier instant ; (2) instant antérieur ; (1) et (2) jointes ; ou garder les deux indices. Aucun n'est un choix de camp à lui seul. Sous (1), ce qui est présent au premier instant tombe sous Com, et, avec Préc et Pc, demande une cause hors du temps (T37 (f)) : appui à qui cherche une telle cause en M4, coût à qui la refuse. Sous (2), rien ne commence avec le temps, et Com ne dit rien du premier instant. Garder les indices ne ferme rien et alourdit chaque énoncé.
-
-**4. Le sens de « le monde a commencé » et de « passé infini » (D26, D27).** (a) garder les noms séparés, sans sens par défaut : neutre, plus lourd. (b) MC_t et PI_s, négations l'une de l'autre : simple ; laisse hors du mot la durée, dont T36 a besoin. (c) MC_d et PI_d, négations l'une de l'autre : ce que T36 emploie ; laisse dire « commencé » d'un temps sans premier instant (les `1/n`). (d) MC_p : le plus proche de « quelque chose a été là, et rien avant » ; compatible avec un passé sans premier instant. M4 emploiera le sens retenu s'il traite le monde comme une chose.
-
-**5. Pc dans le temps (T38).** (a) garder Pc, relue sous la décision 2 ; (b) la remplacer par Pc_m, qui l'entraîne, s'expose à l'observation et sert `G` ; (c) garder les deux, distinctes. Sous (a), L7 ne donne pas un inévitable présent aujourd'hui ; M4 devra le dire de la cause qu'il étudie. Sans objet sous 2 (b).
-
-**6. Le statut des hypothèses de M3.** Pour chacune de Com, Deb_c, Deb, Cnt, Préc (trois formes), Fin et Pc_m : (a) hypothèse signalée au registre ; (b) axiome ; (c) non inscrite. Sous (a), rien n'est tranché, et M4 et M9 les citent avec leur camp. Sous (b), Deb_c, Préc_f, Préc_ε, Fin et Pc_m servent `G`, Deb et Cnt servent `¬G`, Com sert l'un ou l'autre selon ce qu'on y joint ; admettre Com et Deb ensemble donne `□¬G`. Sous (c), les arguments qui les emploient n'ont pas de nom.
-
-**7. Une thèse sur le passé réel.** (a) aucune ; (b) MC_d ou MC_t comme hypothèse, avec une source ; (c) PI_d ou PI_s, de même. Sous (b), MC_d sert `G` avec Préc_ε ; sous (c), aucun camp de façon démontrée. Aucune source n'est au dépôt : sous (b) comme sous (c), elle est à fournir (contrainte 1).
+Conditions d'entrée d'une donnée mesurée, consignées (M3-10) : une source, contrôlée et citée ; M3-1 bis passée à (i) ; D14 pour la valeur mesurée ; ligne 13 et HTr pour ce qui en est dit du passé réel ; la limite de T35.
 
 ## Contrôle par énumération de modèles finis
 
-Détail : [résultats](resultats.md), « Contrôle mécanique ».
-
-- **Contrôlable** : L10 ; la table de T31 sur τ1 et τ3, et les constructions α et β sur des temps finis ; T32, sauf (b) au sens (1) ; T33 (d), sens (1) sans (2) ; L11 (a) ; T37 (a) à (f) ; T38 ; T39 ; le raccourcissement de T35 ; les conséquences de Cnt.
-- **Échappe au fini** : tout temps sans premier instant et tout temps qui a un ensemble sans premier terme (T33, T34, une part de T31 et de T32, l'allongement de T35) ; les régressions infinies de causes et le délai minimal (T36) ; le témoin de T37 (a) sans cycle ; la généralité en `Ω`, en 𝒱 et en Θ.
+Ce qui est contrôlable, et ce qui échappe au fini : [résultats](resultats.md), « Contrôle mécanique ». Scripts et nombres : [vérifications](../../annexes/verifications.md), sections M3.
