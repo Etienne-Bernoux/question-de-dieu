@@ -142,6 +142,8 @@ Preuve. (a) RC ; c'est l'argument du paragraphe de Pr en M0 ([m0-hypotheses](../
 
 Repose sur T12, T16, D4, D19, FE, Acyc (témoin « Pr et Pc, sans (b) » ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), §1, B, S, RC ; modèles 1 et 2 de T6.
 
+Statut : DÉMONTRÉ ; (a) : DÉMONTRÉ SOUS HYPOTHÈSE [choix successifs](../m3/hypotheses.md).
+
 **Remarque sur la lecture de (b).** Si les termes d'une suite doivent exister dans la situation considérée, lecture notée (b_s), alors, sous « aucune retenue », Pr et (b_s) sont incompatibles avec `∃x (x = x)` sans Pc : la suite des termes qui existent, partie de `x0`, ou bien ne s'arrête jamais, ou bien s'arrête sur un terme dont aucune cause n'existe et qui dépend pourtant d'une cause (Pr) ; dans les deux cas, (b_s) est fausse. Le deuxième modèle de (b) ci-dessus rend (b) vraie et (b_s) fausse : sous FE, les termes d'une suite infinie existent dans `s` ; (b_s) équivaut à (b) jointe à « toute chose qui existe dans `s` et y dépend d'une chose y dépend d'un être qui existe dans `s` ». Entre les deux, la lecture (b_∃) : les termes existent dans au moins une situation possible ; (b_s) entraîne (b_∃), qui entraîne (b). Sous (b_s), L4 et L7 restent démontrés, Pc y donnant déjà l'existence de chaque terme. (b_s) est signalée, sert G : elle garde L7 et, sous « aucune retenue », ferme sans Pc la route de Pr vers ¬G. (b_∃) est signalée, sert G comme (b) ; sous « aucune retenue », Pr, (b_∃) et E1 sont compatibles : elle ne ferme pas cette route. Sous FE et Pc, les trois lectures portent sur les mêmes suites. La lecture suivie est (b), proposée par ses tenants ; elle est consignée par la décision de l'utilisateur (2026-11-07, point 3), (b_∃) et (b_s) restant des variantes signalées.
 
 ## T20. Mêmes hypothèses, quatre issues selon la valeur
@@ -158,6 +160,8 @@ Soient Pr_c, Pc et (b), chacune dans toute situation, et Pn_i, avec E1 : G sous 
 Preuve. Première ligne : sous cette valeur, Pr équivaut à Pr_c (T16 (a) et (c) : tout inévitable qui existe a une raison) ; L7, avec E1, Pr_c, Pc dans `r` et partout, (b) dans `r` et Pn_i, donne G. Deuxième et troisième : « Pr entraîne ¬G » (prémisse 25) et T19 (a). Quatrième (modèle) : sous « toutes retenues », Pr est démontrée (M0) ; dans les modèles 1 et 2 de T6, Pc et (b) sont vraies, la relation de cause étant vide, et Pn_i aussi, rien ne dépendant de rien ; G est vrai dans le premier, faux dans le second. Seconde liste : sous les deux premières valeurs nommées, L7 ; sous « toutes retenues » et « retenues pour les seuls contingents », le modèle 1 de T6 n'a aucun contingent, Pr_c y est vraie à vide, Pc, (b) et Pn_i aussi, et G est vrai ; dans le modèle 2, Pr_c est vraie par définition, Pc et (b) aussi, Pn_i à vide, E1 aussi, et G est faux.
 
 Repose sur L7, T16, T19, prémisse 25, modèles 1 et 2 de T6, B, S, RC.
+
+Statut : DÉMONTRÉ ; les issues qui donnent `G`, par L7, et la contradiction, par T19 (a) : DÉMONTRÉ SOUS HYPOTHÈSE [choix successifs](../m3/hypotheses.md).
 
 Conséquence. Pour qui pose Pr, Pc, (b) et Pn_i, la valeur du paramètre donne G, ¬G, une contradiction ou rien ; pour qui pose Pr_c, Pc, (b) et Pn_i, elle donne G sous « retenues pour les seuls inévitables » et « aucune retenue », rien sous les deux autres. La contrainte 9 n'est pas déclenchée : sans ces hypothèses, aucune valeur ne tranche G (modèles 1 et 2 de T6). Le choix de la valeur n'est pourtant pas neutre pour les tenants de ces hypothèses : le signalement de chaque valeur est repris dans [paramètres](parametres.md).
 

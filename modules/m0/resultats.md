@@ -98,7 +98,7 @@ RC. Par (c′_tot), il existe une situation possible `s` où n'existe aucun obje
 
 ## L7. Pr_c, Pc et (b), avec E1, donnent un être inévitable
 
-Énoncé : sous « aucune retenue » ou « retenues pour les seuls inévitables », valeurs sous lesquelles Pr_c équivaut à « tout contingent qui existe a une cause » (T12), E1, Pr_c, Pc dans la situation réelle et (b) dans la situation réelle entraînent qu'un être inévitable existe ; avec, de plus, Pc dans toute situation et Pn_i, `G`. Pr_c, Pc, (b) et Pn_i sont des hypothèses signalées : elles servent la conclusion. Statut : DÉMONTRÉ SOUS HYPOTHÈSES, établi avec observation (D16). RC.
+Énoncé : sous « aucune retenue » ou « retenues pour les seuls inévitables », valeurs sous lesquelles Pr_c équivaut à « tout contingent qui existe a une cause » (T12), E1, Pr_c, Pc dans la situation réelle et (b) dans la situation réelle entraînent qu'un être inévitable existe ; avec, de plus, Pc dans toute situation et Pn_i, `G`. Pr_c, Pc, (b) et Pn_i sont des hypothèses signalées : elles servent la conclusion. Statut : DÉMONTRÉ SOUS HYPOTHÈSES Pr_c, Pc, (b), [choix successifs](../m3/hypotheses.md), et Pn_i pour `G` ; établi avec observation (D16). RC.
 
 1. Par E1, une chose `x0` existe dans la situation réelle `r`. Si elle est inévitable, la conclusion est atteinte.
 2. Sinon, elle est contingente (D3) ; par Pr_c et T12, elle a dans `r` une cause `u`, distincte d'elle (D4), dont elle dépend (D19), et qui existe dans `r` (Pc).

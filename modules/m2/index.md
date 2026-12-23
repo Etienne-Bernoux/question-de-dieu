@@ -19,12 +19,13 @@ Question : le contingent qui existe a-t-il une raison d'exister, et son existenc
 
 Points encore ouverts ([débat](debat.md)) :
 
-- le principe de choix successifs des constructions « et ainsi de suite », dans les preuves de T19 (a), L7, T26 (c), T27 et T29 (b) ;
+- les choix successifs, dans les preuves de T19 (a), L7, T20 (par L7 et T19 (a)), T26 (c) et (d), T27, T29 (b), et dans « (b) entraîne (b_L4) » : HYPOTHÈSE, à admettre ou non par l'utilisateur (M3, décision 12), portée au statut de ces résultats ;
 - les propriétés infinies des témoins, non contrôlées mécaniquement ;
 - les notes de débat non passées au crible des emplois d'« être » ;
 - les certifications croisées des fiches, en attente ;
-- l'argument sur D17, conditionnel ;
-- le cas général de T18 (c) et (e), à recontrôler par le vérificateur.
+- l'argument sur D17, conditionnel.
+
+Point levé par M3 (2026-12-23) : le cas général de T18 (c) et (e) est contrôlé, valide ; (e) est DÉMONTRÉ SOUS HYPOTHÈSES Acyc ([débat de M3](../m3/debat.md), D-25).
 
 État : brouillon du formalisateur (2026-11-08), corrigé après les verdicts définitifs du synthétiseur ([débat](debat.md)). Les treize points sont décidés en provisoire le 2026-12-23 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)) et reportés ; le vérificateur les a recontrôlés le 2026-12-23 ([débat](debat.md), « Recontrôle après les décisions provisoires ») ([bilan](bilan.md)).
 
@@ -49,6 +50,6 @@ Plan :
 1. [M2, prémisses](premisses.md) : les prémisses numérotées, leur statut et leur provenance ; la lecture de la question.
 2. [M2, résultats démontrés](resultats.md) : L8, T22 à T24 (l'observation), T25 à T27 (Pr, Pr_c, Pr_i et les routes vers un être nécessaire), L9, T28 ((c′)), T29 et T30 (H2), la prémisse de possibilité sous la valeur fixée, la vérification mécanique.
 3. [M2, hypothèses examinées](hypotheses.md) : pour chaque hypothèse, ce qu'elle donne, si l'observation la tranche, « si H, alors… » ; les paragraphes de refus des hypothèses et lectures proposées.
-4. [M2, définitions et axiome proposés](definitions.md) : la cause par intermédiaires, ses clauses et leurs paragraphes de refus ; « Être » ; Acyc, aucun cycle de cause (demandé comme amendement de D4 ; retenu en provisoire pour sa place d'axiome, hypothèse candidate hors du socle jusqu'à ratification, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
+4. [M2, définitions et axiome proposés](definitions.md) : la cause par intermédiaires, ses clauses et leurs paragraphes de refus ; « Être » ; Acyc, aucun cycle de cause (demandé comme amendement de D4 ; retenu en provisoire pour sa place d'axiome, hypothèse candidate hors du socle tant que l'utilisateur ne l'a pas admise, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
 5. [M2, bilan, décisions et reports](bilan.md) : ce que le module établit, les décisions, prises en provisoire, le transmis, les entrées à reporter après les verdicts.
 6. [M2, débat](debat.md) : objections, verdicts, effets sur les notes.

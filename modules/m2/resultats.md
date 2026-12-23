@@ -118,11 +118,13 @@ Preuve. (a) RC. `a` et `a′` désignent le même objet (§1, sens de `=`) ; dan
 
 (c) Modèle. Le modèle canonique du lemme ([cadre](../../socle/cadre/4-termes-premiers.md), §4), où le domaine de `s` contient de plus la classe de chaque cause d'un énoncé positif de cause de `Ω`.
 
-1. Le lemme ne fait échouer le modèle que dans quatre cas, cinq si Acyc est admis au socle (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), dont chacun donne une contradiction de `Ω` et du socle ; aucun ne porte sur la cause d'un énoncé de cause, et le cinquième, s'il y a lieu, ne porte que sur les couples, que l'ajout ne change pas. L'ajout crée un seul cas de plus : `¬E(t′)` dans `Ω`, avec `t′` dans une classe ajoutée, c'est-à-dire relié à la cause `a` d'un énoncé `Cause(a, b)` de `Ω` ; ce cas est exclu par hypothèse.
+1. Le lemme ne fait échouer le modèle que dans quatre cas, cinq si Acyc est admis au socle (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), dont chacun donne une contradiction de `Ω` et du socle ; aucun ne porte sur la cause d'un énoncé de cause, et le cinquième, s'il y a lieu, ne porte que sur les couples, que l'ajout ne change pas (DÉMONTRÉ ; le cinquième cas : DÉMONTRÉ SOUS HYPOTHÈSES Acyc). L'ajout crée un seul cas de plus : `¬E(t′)` dans `Ω`, avec `t′` dans une classe ajoutée, c'est-à-dire relié à la cause `a` d'un énoncé `Cause(a, b)` de `Ω` ; ce cas est exclu par hypothèse.
 2. Les énoncés positifs de `Ω` sont vrais par construction ; ses négations aussi : une classe qui n'est ni celle d'un `t` dont `E(t)` est dans `Ω`, ni celle d'un effet, ni celle d'une cause, reste hors du domaine, et les autres négations se règlent comme dans le lemme (A1, A2, FE, irréflexivité de D4).
 3. Dans `s`, chaque couple de la relation de cause vient d'un énoncé positif de `Ω`, et la classe de sa cause est dans le domaine : Pc vaut dans `s`. Dans `s0`, la relation de cause est vide : Pc y vaut à vide.
 
 Repose sur §1 (sens de `=`, modèle du socle, sémantique des énoncés atomiques), D8, FE, Acyc (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), D4 (irréflexivité), T12 (e), A1, A2, L8, lemme du modèle canonique, B, S, RC.
+
+Statut : DÉMONTRÉ ; dans les conséquences, la phrase « elle est la seule dans ce cas » : DÉMONTRÉ SOUS HYPOTHÈSES Acyc.
 
 Conséquences. Admises sous réserve (AO), deux observations, `Cause(a, b)` et `¬E(a)`, rendent Pc fausse dans la situation réelle, sous la même réserve ; aucun ensemble d'observations admises n'établit Pc. Pc est, comme Acyc, (b), (b_∃) et (b_s) (T18 de M1), réfutable par l'observation, jamais établie par elle ; si Acyc est admis au socle, elle est la seule dans ce cas parmi les hypothèses de M2 (provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)). Une observation `Cause(a, b)` ne donne pas `E(a)` (complément d'« observation », §4) : elle n'est pas une instance observée de Pc, lecture que le cadre écarte. Le cas d'une cause qui a cessé d'exister relève de M3 ([m0-hypotheses](../m0/hypotheses.md), Pc), « temps » n'étant pas défini. La réfutation de Pc ne touche pas la route de T27 : `Cause(a, b)` et `¬E(a)` sont vrais avec (b_s), Pr_c, Pn_i, E1 et `G` (modèle : `r` désignée de domaine {`b`, `g`}, `s2` de domaine {`g`}, `a` hors de tout domaine ; dans `r`, `a` et `g` sont causes de l'existence de `b`) .
 
@@ -199,6 +201,8 @@ Pc est requise dans toute situation, à l'étape 5 de L7 et à l'étape 2 de (a)
 
 Repose sur Pc, Pn_i, (b_L4), (b), E1, H2, L4, L7, T29 (a), T12 (e), T16, T25, D1, D2, D3, D4, D19, D20, §1, A2, A3, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
 
+Statut : DÉMONTRÉ ; (c) : DÉMONTRÉ SOUS HYPOTHÈSES Pc, (b), Pr_c, [choix successifs](../m3/hypotheses.md), établi avec observation (E1) ; (d) : DÉMONTRÉ SOUS HYPOTHÈSES H2, Pc, (b), Pn_i, choix successifs, établi avec observation (E1).
+
 Conséquence. Sous Pc, Pn_i et E1, la question « faut-il un être nécessaire ? » est celle de Pr_i : un inévitable existe-t-il sans cause dans au moins une situation ? Avec (b), Pr_c répond non à Pr_i, donc oui à `G` (L7) ; Pr_i, elle, donne `¬G`. Pr_c et Pr_i sont deux thèses sur la cause, de même forme, l'une sur les contingents, l'autre sur les inévitables ; sous Pc, (b) et E1, elles s'excluent. Pour qui tient H2, la prémisse de possibilité est aussi une thèse sur la cause d'un contingent : sous Pc, (b), Pn_i et E1, `◇G` équivaut à Pr_c (T3d, (d)). Sous ces mêmes hypothèses sans H2, Pr_c est strictement plus forte que `G` (même modèle).
 
 ## T27. Une route de E1 vers un être nécessaire sans Pc
@@ -219,6 +223,8 @@ Preuve. Lemme, RC : sous (b_s) dans `s`, toute chose qui existe dans `s` et y d�
 Contre-modèle, (b) au lieu de (b_s) : `r` désignée de domaine {`x`}, `s2` vide ; un objet `a` qui n'appartient à aucun domaine est cause de l'existence de `x` dans `r`. Pr_c est vraie dans `r` (`x` a une cause), (b) aussi (la suite `x, a` s'arrête sur `a`, qui ne dépend de rien), E1 aussi ; aucun objet n'est inévitable (`s2` est vide). (b_s) est fausse dans `r` : `x` ne dépend que de `a`, qui n'existe pas dans `r`.
 
 Repose sur E1, (b_s), lecture R1 de (b_s), Pr_c, Pn_i, T12 (e), T16, D1, D2, D3, D19, D20, §1, A2, A3, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
+
+Statut : DÉMONTRÉ SOUS HYPOTHÈSES Pr_c, (b_s), [choix successifs](../m3/hypotheses.md) ; pour `G`, de plus Pn_i ; établi avec observation (E1).
 
 Conséquence. (b_s) fait dans L7 le travail de Pc et de (b) ensemble. M1 notait qu'elle ferme sans Pc la route de Pr vers `¬G` ; T27 montre qu'elle ouvre sans Pc la route de E1 vers `G`, avec Pr_c et Pn_i.
 
@@ -264,6 +270,8 @@ Preuve. (a) RC. Si `G` est vrai dans une situation, il l'est dans toutes (P1, se
 (c) H2_d est le cas `n = 1` de H2_s (RC). Réciproque, modèle ([m0-bilan](../m0/bilan.md), « Transmis », H2) : `s1` désignée de domaine {`g`, `w`, `c`}, `s2` de domaine {`g`} ; dans `s1`, `g` est cause de l'existence de `w`, `w` de celle de `c`. `g` est inévitable, sans cause : nécessaire ; `w` et `c` sont contingents. Pr_c est vraie (`w` et `c` ont une cause dans `s1` ; `s2` n'a pas de contingent), Pc aussi (`g` et `w` existent dans `s1`), (b) aussi (les suites `c, w, g` et `w, g` s'arrêtent sur `g`), Pn_i aussi (`g` ne dépend de rien), `G` aussi. H2_s est vraie ; H2_d est fausse : la seule cause de `c` est `w`, qui n'est pas nécessaire.
 
 Repose sur Pr_c, Pc, (b), Pn_i, P1, U, T, T12 (e), T16, T23, D1, D2, D3, D19, D20, §1, B, S, Acyc (contre-modèles ; provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)), RC.
+
+Statut : DÉMONTRÉ ; (b) : DÉMONTRÉ SOUS HYPOTHÈSES Pr_c, Pc, (b), Pn_i, [choix successifs](../m3/hypotheses.md).
 
 Conséquence. Qui tient `G` et H2 tient Pr_c : tout contingent qui existe a une cause. Un seul contingent sans cause, s'il existait, ferait tomber `G` ou H2. Réciproquement, Pr_c, avec Pc, (b) et Pn_i, donne la lecture par une suite sans rien supposer de `G`, et non la lecture directe.
 
