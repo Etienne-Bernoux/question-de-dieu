@@ -6,14 +6,14 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, lexique]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Lexique
 
 Cette page aide à lire les symboles et les identifiants de l'examen : pour chacun, une lecture en mots courants, son statut quand il en a un, et un lien vers l'endroit où il est énoncé. C'est un index de lecture, non une source : chaque énoncé vit à l'endroit lié, qui seul fait foi ; une lecture courte n'en donne jamais les clauses. Les statuts sont repris du [registre](socle/registre.md). Point d'entrée : [sommaire](sommaire.md).
 
-Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T45 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, et la série L1 à L13 ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. Le contexte tranche.
+Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T59 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, la série L1 à L16 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. Le contexte tranche.
 
 ## Symboles
 
@@ -79,6 +79,13 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`Γ`](modules/m3/hypotheses.md) | les prémisses qu'une hypothèse joint à elle pour servir un camp |
 | [`g1` à `g13`, `n1` à `n12`](modules/m3/resultats.md) | les routes par le temps, vers `G` et vers `¬G` (T44) |
 | [« Fin L4 », « fin L7 »](modules/m3/resultats.md) | les prémisses qui mènent d'un inévitable à `G` : Pn_i, Pc partout et (b_L4) ; Pn_i et Pc partout, si l'inévitable est sans cause ; à ne pas confondre avec l'hypothèse Fin |
+| [`Choisit(x, y)`, `Connaît(x, y)`](modules/m4/definitions.md) | `x` produit `y` par choix ; `x` connaît que `y` existe (D29, D30) |
+| [`Vise(x, y, z)`](modules/m4/definitions.md) | `x` produit `y` en vue de ce que `z` existe (D31) |
+| [`Partie(y, x)`](modules/m4/definitions.md) | `y` est une partie de `x` (D35) |
+| [Pers_L](modules/m4/definitions.md) | être personnel au sens de la lecture `L` : C, K, F, KV ou KC (D32) |
+| [GP_L, GI_L](modules/m4/definitions.md) | il existe un être nécessaire, et l'un au moins est Pers_L ; il en existe un, et aucun ne l'est (D33) |
+| [`m`, `k`](modules/m4/definitions.md) | un monde-chose ; le contingent pris comme une chose (D36) |
+| [`𝔑`, `𝔑⁺`, `𝔑⁻`](modules/m4/resultats.md) | un modèle où un être nécessaire cause un contingent ; le même, avec un être nécessaire personnel, ou sans rien de personnel en lui |
 
 ## Définitions
 
@@ -89,7 +96,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [D3](socle/cadre/4-definitions.md) | contingent : qui pourrait ne pas exister | définition |
 | [D4](socle/cadre/4-definitions.md) | cause : ce qui produit l'existence ou l'occurrence d'autre chose ; rien n'est cause de soi | définition |
 | [D5](socle/cadre/4-definitions.md) | raison : le pourquoi de l'existence d'une chose, au sens de ce qui la rend intelligible, non le comment, ni ce en vue de quoi elle existe (le dessein) ; sous « aucune retenue », valeur fixée en M1, une chose a une raison d'exister si et seulement si elle a une cause | définition |
-| [Dessein](modules/m1/bilan.md) | ce en vue de quoi une chose existe ; distinct de la raison (D5) et de la cause (D4) ; ses deux thèses, la providence (par une intention) et le hasard (sans intention, non sans cause), sont à examiner | à définir (M4) |
+| [Dessein](modules/m1/bilan.md) | ce en vue de quoi une chose existe ; distinct de la raison (D5) et de la cause (D4) ; ses deux thèses, la providence (par une intention) et le hasard (sans intention, non sans cause), sont examinées en M4 (D31) | définition proposée (D31), retenue à titre provisoire |
 | [D6](socle/cadre/4-definitions.md) | fait brut : ce qui existe ou a lieu sans cause ni raison ; pour l'existence, sous « aucune retenue », toute chose qui existe sans cause, dont tout être nécessaire qui existe | définition |
 | [D7](socle/cadre/4-definitions.md) | le monde : tout ce qui existe dans la situation réelle | définition |
 | [D8](socle/cadre/4-definitions.md) | exister : compter parmi ce qu'il y a dans une situation, sans restriction ; sans précision, dans la situation réelle | définition |
@@ -156,6 +163,32 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [D27](modules/m3/definitions.md) | le monde a commencé, en cinq sens nommés à part : MC_t, MC_d, MC_v, MC_p, MC_ci | définition proposée, retenue à titre provisoire |
 | [Modèle daté](modules/m3/definitions.md) | un modèle du socle dont chaque situation reçoit des instants ; instrument d'analyse | définition proposée, retenue à titre provisoire |
 | [Servir un camp](modules/m3/hypotheses.md) | figurer, sans y être superflue, dans une route démontrée vers `G` ou `¬G`, avec des prémisses dites `Γ` | définition proposée, retenue à titre provisoire |
+| [D28](modules/m4/definitions.md) | cause variable : qui cause une chose dans une situation, et non dans une autre où elle existe aussi ; varier n'est pas choisir | définition proposée, retenue à titre provisoire |
+| [D29, choisir](modules/m4/definitions.md) | produire une chose par choix ; terme premier, sans condition suffisante | définition proposée, retenue à titre provisoire |
+| [D30, connaître](modules/m4/definitions.md) | connaître qu'une chose existe ; ne couvre pas la connaissance d'un énoncé ; terme premier | définition proposée, retenue à titre provisoire |
+| [D31, viser](modules/m4/definitions.md) | produire une chose en vue de ce qu'une chose existe ; terme premier | définition proposée, retenue à titre provisoire |
+| [D31, dessein](modules/m4/definitions.md) | ce qu'une chose vise en en produisant une autre ; distinct de la raison et de la cause | définition proposée, retenue à titre provisoire |
+| [D31, providence, hasard](modules/m4/definitions.md) | d'un contingent : il a un dessein ; il n'en a aucun, ce qui ne dit pas qu'il est sans cause | définition proposée, retenue à titre provisoire |
+| [D32, personnel](modules/m4/definitions.md) | le mot nu n'entre dans aucune inférence ; chaque lecture a son nom, et aucune n'est élue | définition proposée, retenue à titre provisoire |
+| [Lecture C](modules/m4/definitions.md) | personnel : qui choisit une chose | définition proposée, retenue à titre provisoire |
+| [Lecture K](modules/m4/definitions.md) | personnel : qui connaît une chose, soi-même compris | définition proposée, retenue à titre provisoire |
+| [Lecture F](modules/m4/definitions.md) | personnel : qui vise une fin | définition proposée, retenue à titre provisoire |
+| [Lecture KV](modules/m4/definitions.md) | personnel : qui, dans une même situation, connaît, et choisit ou vise | définition proposée, retenue à titre provisoire |
+| [Lecture KC](modules/m4/definitions.md) | personnel : qui choisit une chose qu'il connaît | définition proposée, retenue à titre provisoire |
+| [Au moins une fois, exercée partout](modules/m4/definitions.md) | portées de « personnel » : dans une situation possible au moins où la chose existe ; dans toutes | définition proposée, retenue à titre provisoire |
+| [D33](modules/m4/definitions.md) | ce que H3 demande : H3_L, tout être nécessaire est personnel au sens `L` ; non-H3_L, aucun ne l'est ; vraies toutes deux s'il n'y a aucun être nécessaire | définition proposée, retenue à titre provisoire |
+| [D34, unique](modules/m4/definitions.md) | le mot nu n'entre dans aucune inférence ; ses formes ont chacune un nom | définition proposée, retenue à titre provisoire |
+| [Uniq, Un, Plur](modules/m4/definitions.md) | au plus un être nécessaire ; exactement un ; au moins deux | définition proposée, retenue à titre provisoire |
+| [Fond, Uniq_f, fondement](modules/m4/definitions.md) | un même être nécessaire à l'origine de tous les contingents d'une situation ; au plus un fondement ; fondement : être nécessaire relié à un contingent au moins | définition proposée, retenue à titre provisoire |
+| [Uniq_max](modules/m4/definitions.md) | au plus un être nécessaire qui n'est partie d'aucun autre | définition proposée, retenue à titre provisoire |
+| [D35, partie](modules/m4/definitions.md) | être une partie d'une chose ; terme premier, qui n'implique aucune cause | définition proposée, retenue à titre provisoire |
+| [D35, tout](modules/m4/definitions.md) | un tout : une chose qui a au moins une partie ; à ne pas confondre avec « toute chose » | définition proposée, retenue à titre provisoire |
+| [D36, monde-chose](modules/m4/definitions.md) | une chose dont tout le reste de ce qui existe dans la situation est une partie ; distinct du monde (D7) | définition proposée, retenue à titre provisoire |
+| [D36, le contingent pris comme une chose](modules/m4/definitions.md) | un tout dont les parties sont tous les autres contingents | définition proposée, retenue à titre provisoire |
+| [D37](modules/m4/definitions.md) | cause hors du temps : cause qui existe dans la situation sans y être dans le temps | définition proposée, retenue à titre provisoire |
+| [Route démontrée vers](modules/m4/hypotheses.md) | des prémisses inscrites, aucune superflue, dont on démontre une conclusion autre que `G` ou `¬G` | définition proposée, retenue à titre provisoire |
+| [Modèle étendu](modules/m4/definitions.md) | un modèle du socle où sont stipulés choisir, connaître, viser et être partie | définition proposée, retenue à titre provisoire |
+| [Clause M4-2 (a)](modules/m4/definitions.md) | choisir, connaître, viser et être partie n'entrent ni dans une base ni dans une observation | lecture de travail, provisoire |
 
 ## Axiomes et principes
 
@@ -265,6 +298,23 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T43](modules/m3/resultats.md) | trois formes de (b) et leurs rapports | démontré ; une partie sous hypothèses  |
 | [T44](modules/m3/resultats.md) | les routes par le temps, vers G et vers ¬G | démontré sous hypothèses  |
 | [T45](modules/m3/resultats.md) | des prémisses qui ne vont pas ensemble | démontré |
+| [L14](modules/m4/resultats.md) | les êtres nécessaires sont les mêmes dans toute situation | démontré |
+| [L15](modules/m4/resultats.md) | les mots nouveaux de M4 n'ajoutent aucun énoncé ancien | démontré, sous la clause M4-2 (a) |
+| [L16](modules/m4/resultats.md) | remonter les causes d'une propriété jusqu'à un être nécessaire, ou l'en exclure | démontré sous hypothèses ; (b) démontré ; (a) et (c), sous la clause M4-2 (a) |
+| [T46](modules/m4/resultats.md) | ce qu'affirment H3 et sa contraire | démontré |
+| [T47](modules/m4/resultats.md) | les lectures de « personnel » sont séparées | démontré, les modèles sous la clause M4-2 (a) ; première phrase sous hypothèses |
+| [T48](modules/m4/resultats.md) | ce qui ne donne ni « au plus un », ni « plusieurs » | démontré |
+| [T49](modules/m4/resultats.md) | routes vers au plus un être nécessaire | démontré sous hypothèses |
+| [T50](modules/m4/resultats.md) | vers plusieurs, et le regroupement | démontré sous hypothèses |
+| [T51](modules/m4/resultats.md) | un être nécessaire qui cause un contingent est cause variable | démontré sous hypothèses |
+| [T52](modules/m4/resultats.md) | sans mot nouveau, ni « personnel » ni « non personnel » | démontré, sous la clause M4-2 (a) ; (c) sous hypothèses |
+| [T53](modules/m4/resultats.md) | routes vers un être nécessaire personnel | démontré sous hypothèses |
+| [T54](modules/m4/resultats.md) | routes vers « aucun être nécessaire n'est personnel » | démontré sous hypothèses |
+| [T55](modules/m4/resultats.md) | des prémisses sur la personne qui excluent tout être nécessaire, ou ne vont pas ensemble | démontré sous hypothèses |
+| [T56](modules/m4/resultats.md) | le prix d'un choix exercé dans toute situation | démontré sous hypothèses |
+| [T57](modules/m4/resultats.md) | le monde pris comme une chose : vers G, vers ¬G | démontré sous hypothèses ; (c) démontré |
+| [T58](modules/m4/resultats.md) | Perm : ce dont elle ne suit pas, ce que donne sa négation | démontré ; (c) et (d) sous hypothèses |
+| [T59](modules/m4/resultats.md) | récapitulation des routes de M4 et des positions | statuts des résultats cités |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -331,9 +381,38 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Fin](modules/m3/hypotheses.md) | toute situation contient un nombre fini de choses | hypothèse, signalée (sert G) |
 | [Pc_m](modules/m3/hypotheses.md) | une cause est présente tant que son effet l'est, ou est hors du temps | hypothèse, signalée (sert G) |
 | [(b_fin), (b_ens)](modules/m3/hypotheses.md) | variantes de (b), qui se passent des choix successifs | hypothèse, signalée (sert G) |
-| [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) | hypothèse |
+| [Lim_K1e, Lim_C1e, Lim_F1e](modules/m4/hypotheses.md) | qui connaît, choisit ou vise existe là où il le fait | hypothèse, signalée (sert G) |
+| [Lim_K1o](modules/m4/hypotheses.md) | ce qui est connu existe là où il est connu | hypothèse ; aucun camp trouvé |
+| [Lim_C1c, Lim_F1c](modules/m4/hypotheses.md) | qui choisit une chose la cause directement ; qui vise en la produisant la cause, directement ou par intermédiaires | hypothèse, signalée (sert l'un ou l'autre camp, selon ce qu'on y joint) |
+| [Lim_K1, Lim_C1, Lim_F1](modules/m4/hypotheses.md) | abréviations : les deux moitiés de chaque limite, ensemble | conjonction d'hypothèses |
+| [Lim_C2](modules/m4/hypotheses.md) | qui choisit une chose aurait pu ne pas la causer | hypothèse, signalée (sert ¬G) |
+| [Lim_P1, Lim_P2, Lim_P3](modules/m4/hypotheses.md) | tout et partie existent ; rien n'est partie de soi ; la partie d'une partie est une partie | hypothèse, signalée (Lim_P2 sert G) ; aucun camp trouvé pour les deux autres |
+| [H2_u](modules/m4/hypotheses.md) | tout être nécessaire est relié à chaque contingent | hypothèse, signalée (mène à ¬G avec Sép) |
+| [Conn](modules/m4/hypotheses.md) | deux choses ont toujours un lien ou une origine commune par la cause | hypothèse, signalée (sert ¬G) |
+| [Uc](modules/m4/hypotheses.md) | une chose a au plus une cause directe | hypothèse ; aucun camp trouvé |
+| [Idn, Mn](modules/m4/hypotheses.md) | deux êtres nécessaires de même nature n'en font qu'un ; tous ont la même nature | hypothèse ; aucun camp trouvé |
+| [Sép](modules/m4/hypotheses.md) | deux contingents sans origine commune | hypothèse, signalée (sert ¬G) |
+| [Reg, Reg_i](modules/m4/hypotheses.md) | l'un des êtres nécessaires, ou des inévitables, a tous les autres pour parties | hypothèse ; aucun camp trouvé |
+| [Cnst, Cnst_i](modules/m4/hypotheses.md) | un être nécessaire, ou un inévitable, cause partout les mêmes choses | hypothèse, signalée (Cnst sert ¬G ; Cnst_i, les deux camps) |
+| [ChV, ChT](modules/m4/hypotheses.md) | un être nécessaire choisit ce qu'il cause ici et non partout ; tout ce qu'il cause directement | hypothèse ; aucun camp trouvé |
+| [Chx, Ag, Sav](modules/m4/hypotheses.md) | une chose de la situation réelle choisit ; choisit ce qu'elle connaît ; connaît | hypothèse ; aucun camp trouvé |
+| [Une chose vise ; un contingent connaît, vise](modules/m4/hypotheses.md) | dans la situation réelle | hypothèse ; aucun camp trouvé |
+| [Un contingent a commencé](modules/m4/hypotheses.md) | dans la situation réelle, un contingent a un premier instant | hypothèse |
+| [Pht_i](modules/m4/hypotheses.md) | une cause hors du temps choisit ce qui commence par elle | hypothèse ; aucun camp trouvé |
+| [Kdep, Cdep, Fdep](modules/m4/hypotheses.md) | ce qui connaît, choisit ou vise a toujours une cause | hypothèse, signalée (mène à ¬G avec H3_K, H3_C ou H3_F ; sa négation, à G) |
+| [Pt](modules/m4/hypotheses.md) | ce qui choisit, connaît ou vise est dans le temps | hypothèse, signalée (sert ¬G) |
+| [Prov](modules/m4/hypotheses.md) | providence : tout contingent a un dessein | hypothèse, signalée (sert G) |
+| [Has, Has_c](modules/m4/hypotheses.md) | hasard généralisé : rien n'a de dessein ; aucun être nécessaire ne vise en produisant un contingent | hypothèse, signalée (Has sert ¬G) |
+| [Tr, Tr∃, Or](modules/m4/hypotheses.md) | la cause d'une chose qui connaît, choisit ou vise fait de même : chaque cause ; une cause au moins ; une cause plus haut dans la suite | hypothèse ; aucun camp trouvé |
+| [Mo](modules/m4/hypotheses.md) | tout ce qui existe forme une chose | hypothèse, signalée (sert l'un ou l'autre camp, selon ce qu'on y joint) |
+| [Ptc, PdT, TP](modules/m4/hypotheses.md) | aucune partie ne cause son tout ; le tout cause ses parties ; chaque partie cause son tout | hypothèse, signalée (TP sert ¬G ; Ptc et PdT, les deux camps) |
+| [Mct](modules/m4/hypotheses.md) | le monde pris comme une chose est contingent | hypothèse, signalée (sert ¬G) |
+| [Existence de `k` ; deux choses dans `r`](modules/m4/hypotheses.md) | les contingents forment une chose ; la situation réelle contient au moins deux choses | hypothèse, signalée, camp dit « à part » |
+| [H3_L, non-H3_L](modules/m4/hypotheses.md) | tout être nécessaire est personnel au sens `L` ; aucun ne l'est | hypothèse ; aucune lecture élue |
+| [H3_C exercée partout](modules/m4/hypotheses.md) | tout être nécessaire choisit une chose dans toute situation | hypothèse, signalée (mène à ¬G) |
+| [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) ; examinée en M4, lue « tout être nécessaire l'est », en cinq sens nommés à part (D32, D33) | hypothèse |
 | [H4](socle/registre.md) | Dieu est bon | hypothèse |
-| [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? question transmise à M4 | |
+| [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? examinée en M4 sous des formes nommées à part ([D34](modules/m4/definitions.md)) ; ni « au plus un » ni « plusieurs » ne suit de `G` | |
 | [Circ](modules/m1/definitions.md) | critère de cercle proposé par le théiste : une base est circulaire si l'énoncé visé, avec le socle et ses identités, entraîne chacune de ses parties ; non adopté en M1 | contesté |
 | [Circ′](modules/m1/definitions.md) | critère de cercle proposé par le formalisateur : une base pour l'existence est circulaire si elle la donne sans FE ; non adopté en M1 | contesté |
 | [Pn-N](modules/m0/debat.md) | énoncé périmé : « ne dépendre de rien appartient à la nature de tout être nécessaire » ; sans objet sous D2 | |
@@ -370,7 +449,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M1](modules/m1/index.md) | toute chose qui existe a-t-elle une raison d'exister ? |
 | [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? clos à titre provisoire (2026-12-23), à ratifier |
-| [M4](sommaire.md) | le fondement est-il personnel, unique ? |
+| [M4](modules/m4/index.md) | le fondement est-il personnel, unique ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M5](sommaire.md) | le bien et le mal sont-ils objectifs ? |
 | [M6](sommaire.md) | qu'est-ce qui garantit la fiabilité de la raison ? |
 | [M7](sommaire.md) | que devient le but de l'existence selon chaque option ? |
