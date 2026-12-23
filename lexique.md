@@ -248,23 +248,23 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T30](modules/m2/resultats.md) | la cause d'un contingent ne l'est pas là où il manque | démontré ; (c2) sous Loi_n |
 | [L10](modules/m3/resultats.md) | dater un modèle ne change aucun énoncé sans terme de temps | démontré |
 | [L11](modules/m3/resultats.md) | un domaine fini, sans cycle, donne (b) ; il ne borne pas le passé | démontré ; (a) et (c) sous hypothèses |
-| [L12](modules/m3/resultats.md) | ce que dit « la durée du passé est bornée, ou un temps vide précède toute chose » | démontré ; à recontrôler |
-| [L13](modules/m3/resultats.md) | le lemme du modèle canonique, avec des énoncés datés en nombre fini | démontré ; un cas sous hypothèse Acyc ; à recontrôler |
+| [L12](modules/m3/resultats.md) | ce que dit « la durée du passé est bornée, ou un temps vide précède toute chose » | démontré  |
+| [L13](modules/m3/resultats.md) | le lemme du modèle canonique, avec des énoncés datés en nombre fini | démontré ; un cas sous hypothèse Acyc  |
 | [T31](modules/m3/resultats.md) | ni un commencement ni un passé sans fin ne tranche G | démontré |
 | [T32](modules/m3/resultats.md) | commencer, durer toujours et être contingent sont indépendants | démontré |
 | [T33](modules/m3/resultats.md) | rapports entre les sens de « passé sans fin » et de « commencé » | démontré |
 | [T34](modules/m3/resultats.md) | un passé sans fin est concevable, un commencement aussi | démontré |
 | [T35](modules/m3/resultats.md) | aucun ensemble fini d'énoncés datés ne tranche le commencement | démontré ; sa lecture sur les observations dépend de M3-1 bis |
-| [T36](modules/m3/resultats.md) | régression des causes et passé : ce qu'ajoute un délai minimal entre cause et effet | démontré ; (c) à (e) sous hypothèses ; à recontrôler |
+| [T36](modules/m3/resultats.md) | régression des causes et passé : ce qu'ajoute un délai minimal entre cause et effet | démontré ; (c) à (e) sous hypothèses  |
 | [T37](modules/m3/resultats.md) | ce que donne « tout ce qui commence a une cause », dans les deux sens | démontré sous hypothèses ; (c) démontré |
 | [T38](modules/m3/resultats.md) | une cause passée ne réfute pas Pc | démontré ; (e) sous hypothèse Pc_m |
 | [T39](modules/m3/resultats.md) | l'ordre du temps et l'ordre de la cause sont distincts | démontré ; (a) sous hypothèse Préc |
 | [T40](modules/m3/resultats.md) | une première présence, sans délai : vers G ou vers ¬G selon ce qu'on y joint | démontré sous hypothèses |
 | [T41](modules/m3/resultats.md) | H2 relue dans le temps, vers ¬G | démontré sous hypothèses |
 | [T42](modules/m3/resultats.md) | tout contingent, ou toute chose, dans le temps : vers G, vers ¬G | démontré sous hypothèses |
-| [T43](modules/m3/resultats.md) | trois formes de (b) et leurs rapports | démontré ; une partie sous hypothèses ; à recontrôler |
-| [T44](modules/m3/resultats.md) | les routes par le temps, vers G et vers ¬G | démontré sous hypothèses ; g7 à g13 et n8 à n11 à recontrôler |
-| [T45](modules/m3/resultats.md) | des prémisses qui ne vont pas ensemble | démontré ; (e) à recontrôler |
+| [T43](modules/m3/resultats.md) | trois formes de (b) et leurs rapports | démontré ; une partie sous hypothèses  |
+| [T44](modules/m3/resultats.md) | les routes par le temps, vers G et vers ¬G | démontré sous hypothèses  |
+| [T45](modules/m3/resultats.md) | des prémisses qui ne vont pas ensemble | démontré |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -320,10 +320,12 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [PI_n, PI_s, PI_d](modules/m3/hypotheses.md) | le passé est sans fin, dit de la situation réelle | hypothèse ; aucune posée par M3 |
 | [Préc, Préc_f, Préc_ε](modules/m3/hypotheses.md) | la cause avant l'effet ; tous deux dans le temps ; d'un délai minimal | hypothèse, signalée |
 | [Ct, HT0, Nht](modules/m3/hypotheses.md) | tout contingent est dans le temps ; toute chose l'est ; aucun être nécessaire ne l'est | hypothèse, signalée (sert G ; sert ¬G ; sert ¬G) |
-| [Réal, Réal_B, Épu](modules/m3/hypotheses.md) | si tout est contingent, un passé sans fin contient un instant vide | hypothèse, signalée (sert G ; les deux dernières à recontrôler) |
-| [Suiv, Rep](modules/m3/hypotheses.md) | après un instant vide, rien | hypothèse, signalée (sert G ; Rep à recontrôler) |
-| [Us, Us_c](modules/m3/hypotheses.md) | aucune chose, ou aucun contingent, ne remonte aussi loin qu'on veut | hypothèse ; camps à recontrôler |
-| [Perm, Iso, Cst](modules/m3/hypotheses.md) | tout inévitable du temps y est toujours ; toute chose est cause ou effet ; un passé sans fin donne une cause à toute chose | hypothèse ; camps à recontrôler |
+| [Réal, Réal_B, Épu](modules/m3/hypotheses.md) | si tout est contingent, un passé sans fin contient un instant vide | hypothèse, signalée (sert G) |
+| [Suiv, Rep](modules/m3/hypotheses.md) | après un instant vide, rien | hypothèse, signalée (sert G ; Rep, en g10) |
+| [Une chose présente maintenant](modules/m3/hypotheses.md) | à un instant donné de la situation réelle, une chose est présente | hypothèse, signalée (sert G) |
+| [Un contingent existe](modules/m3/hypotheses.md) | dans la situation considérée, un contingent existe | hypothèse, signalée (sert ¬G) |
+| [Us, Us_c](modules/m3/hypotheses.md) | aucune chose, ou aucun contingent, ne remonte aussi loin qu'on veut | hypothèse, signalée (Us sert ¬G ; Us_c sert G) |
+| [Perm, Iso, Cst](modules/m3/hypotheses.md) | tout inévitable du temps y est toujours ; toute chose est cause ou effet ; un passé sans fin donne une cause à toute chose | hypothèse, signalée (sert ¬G) |
 | [Bon ordre ; premier instant occupé](modules/m3/hypotheses.md) | des instants dont tout ensemble a un premier ; une chose présente au premier instant | hypothèse, signalée |
 | [Étp, Trav, Préd](modules/m3/resultats.md) | prémisses des arguments sur un passé parcouru (T34) | hypothèse ; aucun camp |
 | [Fin](modules/m3/hypotheses.md) | toute situation contient un nombre fini de choses | hypothèse, signalée (sert G) |
@@ -367,7 +369,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M0](modules/m0/index.md) | ce que le socle établit sans observation ; clos |
 | [M1](modules/m1/index.md) | toute chose qui existe a-t-elle une raison d'exister ? |
 | [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? décisions prises en provisoire, recontrôle à faire |
-| [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? décisions prises en provisoire, recontrôle à faire |
+| [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M4](sommaire.md) | le fondement est-il personnel, unique ? |
 | [M5](sommaire.md) | le bien et le mal sont-ils objectifs ? |
 | [M6](sommaire.md) | qu'est-ce qui garantit la fiabilité de la raison ? |

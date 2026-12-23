@@ -50,7 +50,7 @@ Quatre candidates ; (a) est retenue à titre provisoire (2026-12-23 : [décision
 **D21 (b), des instants qui existent.** Même structure, mais les instants de `s` sont des choses du domaine de `s` (D8).
 
 - Aucune extension d'axiome. Coût de l'acceptation : les instants de la situation réelle font partie du monde (D7) ; tout instant contingent qui existe tombe sous Pr_c ; un instant qui existerait dans toute situation serait inévitable (D20), et nécessaire s'il ne dépendait de rien (D2) ; Fin borne alors le passé (L11 (c)).
-- Deux variantes, selon qu'un instant est ou non présent à un instant. Ce qui suit est à recontrôler par le vérificateur.
+- Deux variantes, selon qu'un instant est ou non présent à un instant.
   - (b1) Un instant n'est présent à aucun instant. Alors, dans toute situation qui a un temps, HT0 et Deb_i sont fausses, Ct l'est si un instant y est contingent, T37 (a) n'a plus d'application, et la chose hors du temps de T37 (d) peut être un instant.
   - (b2) Un instant est présent à lui seul. Alors MC_v est fausse, MC_p équivaut à MC_t, et Com_1 demande une cause à chaque instant.
 - **Si tu la nies**, tu poses que rien de ce qui existe n'est un instant : la charge en revient à qui l'affirme (contrainte 7). Aucune contradiction ; coût métaphysique : un ordre du monde dont les termes n'existent pas.
@@ -69,7 +69,7 @@ Quatre candidates ; (a) est retenue à titre provisoire (2026-12-23 : [décision
 - **Si tu la nies**, tu gardes la première limite de « produire ». Aucune contradiction, et aucun coût propre.
 - Camp : signalé, du côté de `G` : elle demande Acyc, qui sert `G` avec Fin et les prémisses de L7, et elle fait de (b) la définition d'un passé qui a un début. M2 l'avait écrit : l'ordre de la cause par une suite « n'est pas un ordre de temps » ([m2-definitions](../m2/definitions.md)).
 
-Dans la suite, les énoncés sont écrits avec des instants, sous D21 (a) et D8 (a). Ne sont pas établis sous D21 (b) : L10, T31, T35, et les témoins de T33 (c), de T36 et de T37, le domaine y recevant des choses de plus. T33 (a), T34 (b) et T36 (c) à (e), comme implications, y valent ; le témoin de T36 (e) tombe sous (b1). L11 (c) y vaut. Cette phrase est à recontrôler par le vérificateur.
+Dans la suite, les énoncés sont écrits avec des instants, sous D21 (a) et D8 (a). Ne sont pas établis sous D21 (b) : L10, T31, T35, et les témoins de T33 (c), de T36, de T37 et de T40 à T44, le domaine y recevant des choses de plus. T33 (a), T34 (b) et T36 (c) à (e), comme implications, y valent ; le témoin de T36 (e) tombe sous (b1). L11 (c) y vaut.
 
 ## D22. Être présent à un instant, être dans le temps, être hors du temps
 

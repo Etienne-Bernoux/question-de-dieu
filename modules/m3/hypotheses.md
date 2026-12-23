@@ -24,46 +24,50 @@ Sens (r), retenu à titre provisoire (2026-12-23 : [décisions provisoires](../.
 
 `L` est l'ensemble des hypothèses, des axiomes proposés et des valeurs de paramètre inscrits au registre à une date dite. Ici : les hypothèses du [registre](../../socle/registre.md) au 2026-12-23, celles de M3 comprises. Le socle, la logique, les définitions admises et E1 forment le fond : ils ne se classent pas. « Sert `X` » ne s'écrit pas sans `Γ`.
 
+Une hypothèse énoncée « dans toute situation » y est inscrite aussi dans sa forme restreinte à une situation, que T44 emploie ; son refus vaut pour elle. Pc partout n'est non superflue en g1 et g2 que si Préc_ε et Préc_f sont lues dans `r`.
+
 Deux mentions sont obligatoires : « entraînée par `X` », si `X` donne la prémisse à elle seule ; « a `P` pour condition », si la prémisse n'est qu'un énoncé de la forme « si `P`, … ». En M3 : Réal, Réal_B et Épu sont entraînées par `G` ; H2_d, H2_s et Nht, par `¬G` ; Réal, Épu et Cst ont PI_d pour condition ; Us_c et Fin ne portent aucune mention. « Ferme une route » et « ôte une épreuve » s'écrivent à part, des deux côtés.
 
 « Sert `G` » vaut pour toute position qui affirme un être nécessaire, avec ou sans propriété relevant de H3 ; aucune de ces routes ne sert H3, ni sa négation ; celles vers `¬G` atteignent les deux positions également. Un camp est relatif au registre du jour : une hypothèse inscrite demain peut en donner un à une option neutre aujourd'hui.
 
 ## Tableau des camps
 
-Refait à partir des routes de T44 : g1 à g13 vers `G`, n1 à n11 vers `¬G`. Chaque case cite la route et toutes les prémisses jointes. « Fin L4 » : Pn_i, Pc partout et (b_L4) ; « fin L7 » : Pn_i et Pc partout. (*) : à recontrôler. « Aucune route trouvée » ne dit pas qu'il n'y en a pas. Réserve : pour g3, g4 et g13, la clause 4 n'est établie qu'avec (b_fin) à la place de (b) et des choix successifs, aucun témoin n'étant écrit où les choix manquent (T44, « Fins »). Ce tableau compte plus de routes vers `G` que vers `¬G` ; ce nombre ne mesure rien : une hypothèse se découpe en autant de formes qu'on veut.
+Refait à partir des routes de T44 : g1 à g13 vers `G`, n1 à n11 vers `¬G`. Chaque case cite la route et toutes les prémisses jointes. « Fin L4 » : Pn_i, Pc partout et (b_L4) ; « fin L7 » : Pn_i et Pc partout. « Aucune route trouvée » ne dit pas qu'il n'y en a pas. Réserve : pour g3, g4 et g13, la clause 4 n'est établie qu'avec (b_fin) à la place de (b) et des choix successifs, aucun témoin n'étant écrit où les choix manquent (T44, « Fins »). En g10, « une chose présente maintenant » n'entre dans `Γ` qu'avec Réal : avec Épu, Réal_B, ou Us_c et Fin, elle est superflue (T44). Ce tableau compte plus de routes vers `G` que vers `¬G` ; ce nombre ne mesure rien : une hypothèse se découpe en autant de formes qu'on veut.
 
 | Hypothèse | Énoncé, en bref | Sert `G`, avec | Sert `¬G`, avec |
 |---|---|---|---|
-| Com_i | tout ce qui a commencé a une cause | g3 : Deb_c,i, Pc, (b), choix successifs, fin L7 ; g4 : Ct, MC_ci, Pc, (b), choix successifs, fin L7 ; g13 (*), `i = 1` : Ct, bon ordre, Pc, (b), choix successifs, fin L7 | n1 : Deb_i ; n3 : Préc_f, MC_ci, H2, un contingent ; n6 : HT0, MC_ci ; n7, `i = 1` : HT0, bon ordre ; n8 (*) : Iso, Préc_f, MC_ci |
-| Deb_c,i | tout contingent qui existe a commencé | g3 : Com_i, Pc, (b), choix successifs, fin L7 ; g5, `i = 2` : premier instant occupé, fin L4 ; g12 (*), `i = 2` : Préc_f partout, premier instant occupé, Pn_i | aucune route trouvée |
-| Deb_i | toute chose qui existe a commencé | aucune route trouvée | n1 : Com_i ; n2 : Cnt_i ; n11 (*), `i = 2` : D8 (b) où chaque instant est une situation possible |
+| Com_i | tout ce qui a commencé a une cause | g3 : Deb_c,i, Pc, (b), choix successifs, fin L7 ; g4 : Ct, MC_ci, Pc, (b), choix successifs, fin L7 ; g13, `i = 1` : Ct, bon ordre, Pc, (b), choix successifs, fin L7 | n1 : Deb_i ; n3 : Préc_f, MC_ci, H2, un contingent ; n6 : HT0, MC_ci ; n7, `i = 1` : HT0, bon ordre ; n8 : Iso, Préc_f, MC_ci |
+| Deb_c,i | tout contingent qui existe a commencé | g3 : Com_i, Pc, (b), choix successifs, fin L7 ; g5, `i = 2` : premier instant occupé, fin L4 ; g12, `i = 2` : Préc_f partout, premier instant occupé, Pn_i | aucune route trouvée |
+| Deb_i | toute chose qui existe a commencé | aucune route trouvée | n1 : Com_i ; n2 : Cnt_i ; n11, `i = 2` : D8 (b) où chaque instant est une situation possible |
 | Cnt_i | tout ce qui a commencé est contingent | aucune route trouvée (avec Pr_c, elle donne Com_i) | n2 : Deb_i ; n3 : Préc_f, MC_ci, H2, un contingent ; n5, `i = 1` : MC_p, Préc_f, H2 ; n6 : HT0, MC_ci |
 | « MC_d ou MC_v » | la durée du passé est bornée, ou un temps vide précède toute chose | g1 : Pr_c, Préc_ε, fin L7 | aucune route trouvée |
-| MC_p | une chose est présente à un instant, et rien avant | g2 : Préc_f, Pr_c, fin L7 ; g7 (*) : HT0, Préc, Pr_c, Pc partout, Pn_i ; g11 (*) : Préc_f partout, Pr_c, Pn_i | n5 : Préc_f, Cnt_1, H2 |
-| MC_ci | toute chose qui est dans le temps a commencé | g4 : Ct, Com_i, Pc, (b), choix successifs, fin L7 | n3 : Préc_f, H2, un contingent, Com_i ou Cnt_i ; n6 : HT0, Com_i ou Cnt_i ; n8 (*) : Iso, Préc_f, Com_i |
-| PI_d | la durée du passé n'est pas bornée | g6 : Réal, Suiv, une chose présente maintenant, fin L4 ; g8 (*) : Us_c, Fin, Suiv, une chose présente maintenant, fin L4 ; g9 (*) : Réal_B, Suiv, une chose présente maintenant, fin L4 ; g10 (*) : Rep, Ct, et l'une de Épu, Réal, Réal_B, ou Us_c avec Fin, fin L4 | n9 (*) : Us, Perm, HT0 ; n10 (*) : Cst |
-| Préc | une cause dans le temps précède son effet dans le temps | seule, aucune route trouvée ; g7 (*) : HT0, MC_p, Pr_c, Pc partout, Pn_i | aucune route trouvée |
-| Préc_f | Préc, cause et effet étant dans le temps | g2 : MC_p, Pr_c, fin L7 ; g11 (*) ; g12 (*) | n3 : MC_ci, H2, un contingent, Com_i ou Cnt_i ; n4 : Nht, H2, un contingent ; n5 : MC_p, Cnt_1, H2 ; n8 (*) : Iso, MC_ci, Com_i |
-| Préc_ε | Préc_f, d'un délai minimal | g1 : « MC_d ou MC_v », Pr_c, fin L7 | à la place de Préc_f, qu'elle entraîne, en n3, n4, n5 et n8 (*) |
-| Ct | tout contingent est dans le temps | g4, g10 (*), g13 (*) | aucune route trouvée |
-| HT0 | toute chose est dans le temps | g7 (*) : Préc, MC_p, Pr_c, Pc partout, Pn_i | n6 : MC_ci, Com_i ou Cnt_i ; n7 : Com_1, bon ordre ; n9 (*) : PI_d, Us, Perm |
+| MC_p | une chose est présente à un instant, et rien avant | g2 : Préc_f, Pr_c, fin L7 ; g7 : HT0, Préc, Pr_c, Pc partout, Pn_i ; g11 : Préc_f partout, Pr_c, Pn_i | n5 : Préc_f, Cnt_1, H2 |
+| MC_ci | toute chose qui est dans le temps a commencé | g4 : Ct, Com_i, Pc, (b), choix successifs, fin L7 | n3 : Préc_f, H2, un contingent, Com_i ou Cnt_i ; n6 : HT0, Com_i ou Cnt_i ; n8 : Iso, Préc_f, Com_i |
+| PI_d | la durée du passé n'est pas bornée | g6 : Réal, Suiv, une chose présente maintenant, fin L4 ; g8 : Us_c, Fin, Suiv, une chose présente maintenant, fin L4 ; g9 : Réal_B, Suiv, une chose présente maintenant, fin L4 ; g10 : Rep, Ct, et l'une de Épu, Réal, Réal_B, ou Us_c avec Fin, fin L4 | n9 : Us, Perm, HT0 ; n10 : Cst |
+| Préc | une cause dans le temps précède son effet dans le temps | seule, aucune route trouvée ; g7 : HT0, MC_p, Pr_c, Pc partout, Pn_i | aucune route trouvée |
+| Préc_f | Préc, cause et effet étant dans le temps | g2 : MC_p, Pr_c, fin L7 ; g11 ; g12 | n3 : MC_ci, H2, un contingent, Com_i ou Cnt_i ; n4 : Nht, H2, un contingent ; n5 : MC_p, Cnt_1, H2 ; n8 : Iso, MC_ci, Com_i |
+| Préc_ε | Préc_f, d'un délai minimal | g1 : « MC_d ou MC_v », Pr_c, fin L7 | à la place de Préc_f, qu'elle entraîne, en n3, n4, n5 et n8 |
+| Ct | tout contingent est dans le temps | g4, g10, g13 | aucune route trouvée |
+| HT0 | toute chose est dans le temps | g7 : Préc, MC_p, Pr_c, Pc partout, Pn_i | n6 : MC_ci, Com_i ou Cnt_i ; n7 : Com_1, bon ordre ; n9 : PI_d, Us, Perm |
 | Nht | tout être nécessaire est hors du temps | aucune route trouvée | n4 : Préc_f, H2, un contingent ; entraînée par `¬G` |
 | H2 (M0, M2) | relue dans le temps | (T29) | n3, n4, n5 ; entraînée par `¬G` |
-| Réal | si tout est contingent et si PI_d vaut, rien n'est présent à un instant passé | g6, g10 (*) ; entraînée par `G`, a PI_d pour condition | aucune route trouvée |
-| Réal_B | de même, une borne `B` étant commune aux intervalles | g9 (*), g10 (*) ; entraînée par `G` | aucune route trouvée |
-| Épu | si PI_d vaut et si tout est contingent, un instant vide précède un instant occupé | g10 (*) ; entraînée par `G`, a PI_d pour condition | aucune route trouvée |
-| Suiv | après un instant vide, rien | g6, g8 (*), g9 (*) | aucune route trouvée |
-| Rep | de même, si rien n'est hors du temps | g10 (*) | aucune route trouvée |
-| Us | aucune chose n'est présente aussi loin qu'on veut dans le passé | aucune route trouvée | n9 (*) : PI_d, Perm, HT0 |
-| Us_c | Us, pour les seuls contingents | g8 (*), g10 (*), avec Fin | aucune route trouvée |
-| Perm | tout inévitable est présent à tout instant, ou hors du temps | aucune route trouvée | n9 (*) : PI_d, Us, HT0 |
-| Iso | toute chose est cause ou effet | aucune route trouvée | n8 (*) : Préc_f, MC_ci, Com_i |
-| Cst | si PI_d vaut, toute chose a une cause qui existe | aucune route trouvée | n10 (*) : PI_d ; a PI_d pour condition |
-| Fin | le domaine d'une situation est fini | Acyc, E1, Pr_c, Pc, fin L7 (L11, L7) ; g8 (*), g10 (*), avec Us_c | aucune route trouvée |
+| Réal | si tout est contingent et si PI_d vaut, rien n'est présent à un instant passé | g6, g10 ; entraînée par `G`, a PI_d pour condition | aucune route trouvée |
+| Réal_B | de même, une borne `B` étant commune aux intervalles | g9, g10 ; entraînée par `G` | aucune route trouvée |
+| Épu | si PI_d vaut et si tout est contingent, un instant vide précède un instant occupé | g10 ; entraînée par `G`, a PI_d pour condition | aucune route trouvée |
+| Suiv | après un instant vide, rien | g6, g8, g9 | aucune route trouvée |
+| Rep | de même, si rien n'est hors du temps | g10 | aucune route trouvée |
+| Us | aucune chose n'est présente aussi loin qu'on veut dans le passé | aucune route trouvée | n9 : PI_d, Perm, HT0 |
+| Us_c | Us, pour les seuls contingents | g8, g10, avec Fin | aucune route trouvée |
+| Perm | tout inévitable est présent à tout instant, ou hors du temps | aucune route trouvée | n9 : PI_d, Us, HT0 |
+| Iso | toute chose est cause ou effet | aucune route trouvée | n8 : Préc_f, MC_ci, Com_i |
+| Cst | si PI_d vaut, toute chose a une cause qui existe | aucune route trouvée | n10 : PI_d ; a PI_d pour condition |
+| Fin | le domaine d'une situation est fini | Acyc, E1, Pr_c, Pc, fin L7 (L11, L7) ; g8, g10, avec Us_c | aucune route trouvée |
 | Pc_m | la cause est là tant que l'effet y est, ou hors du temps | par Pc, qu'elle entraîne | aucune route trouvée |
 | (b_fin), (b_ens) | variantes de (b) | à la place de (b), sans les choix successifs (T43) | aucune route trouvée |
-| Choix successifs | une suite infinie se construit pas à pas | g3, g4, g13 (*), et L7, T26 (c), (d), T27, par (b) | aucune route trouvée |
+| Choix successifs | une suite infinie se construit pas à pas | g3, g4, g13, et L7, T26 (c), (d), T27, par (b) | aucune route trouvée |
 | HTr, ligne 13 | la situation réelle a un temps, dont on parle sans compter les instants parmi les choses | aucune route trouvée | aucune route trouvée |
+| Une chose présente maintenant | à un instant donné, une chose est présente dans `r` | g6 : PI_d, Réal, Suiv, fin L4 ; g8 : PI_d, Us_c, Fin, Suiv, fin L4 ; g9 : PI_d, Réal_B, Suiv, fin L4 ; g10 : PI_d, Rep, Ct, Réal, fin L4 | aucune route trouvée |
+| Un contingent existe | dans la situation considérée | aucune route trouvée | n3 : Préc_f, MC_ci, H2, Com_i ou Cnt_i ; n4 : Préc_f, Nht, H2 ; entraînée par `¬G`, sur E1 |
 
 Aucune route trouvée où l'une de ces hypothèses, seule, tranche `G`. Témoins, pour chacun des deux camps. Pour Com, Deb_c, Deb_1, MC_d, Fin et Pc_m, modèles 1 et 2 de T6 avec, pour toute chose, un temps qui rend l'hypothèse vraie (Com_2 avec τ1 ; Com_1 avec τ2 ; Deb_1 et Deb_c,1 avec τ1 ; Deb_2 et Deb_c,2 avec τ3) ; pour Cnt_1, τ2, et Cnt_2, τ1 ; PI_d, τ2 ; Préc et ses formes, à vide, la cause étant vide. Pour les hypothèses du débat, T44 ne donne que les témoins de ses routes.
 
@@ -101,7 +105,7 @@ Ce sont, sur un modèle daté, des énoncés dont chacun est la négation d'un a
 
 **Si tu nies MC_d**, tu poses PI_d, sous HTr et une durée : pour toute durée, un instant précède maintenant de plus que cette durée. Aucune contradiction (T34). Coût métaphysique : aucun instant du passé n'est le premier, et aucune chose présente à un instant n'y a été la première de toutes si, à tout instant, quelque chose était présent. **Si tu nies PI_d**, tu poses MC_d. Aucune contradiction (T34). Coût métaphysique : une durée majore tout le passé ; si le temps a de plus un premier instant (MC_t), aucun instant ne le précède, et la question « qu'y avait-il avant ? » n'a pas d'objet. Ces deux coûts sont de même genre ; rien de démontré ne les ordonne.
 
-**MC_d, signalée, sert `G`** avec Préc_ε, Pr_c, Pc partout et Pn_i, sur E1 (T36 (d)). **PI_d, signalée** : route vers `G`, g6 ; routes à recontrôler dans les deux sens, g8 à g10, n9 et n10. Deux charges, de même forme. *Du côté de `¬G`* : `¬G`, E1, Pr_c dans `r`, Pc partout, Pn_i et Préc_ε dans `r` entraînent PI_d et la négation de MC_v, donc celles de MC_t et de MC_p (contraposée de T36 (d) ; DÉMONTRÉ SOUS HYPOTHÈSES celles-ci, établi avec observation). *De qui tient U0* : E1, U0 et Préc_ε dans `r` entraînent les mêmes (T36 (e)).
+**MC_d, signalée, sert `G`** avec Préc_ε, Pr_c, Pc partout et Pn_i, sur E1 (T36 (d)). **PI_d, signalée** : route vers `G`, g6 ; routes dans les deux sens aussi, g8 à g10, n9 et n10. Deux charges, de même forme. *Du côté de `¬G`* : `¬G`, E1, Pr_c dans `r`, Pc partout, Pn_i et Préc_ε dans `r` entraînent PI_d et la négation de MC_v, donc celles de MC_t et de MC_p (contraposée de T36 (d) ; DÉMONTRÉ SOUS HYPOTHÈSES celles-ci, établi avec observation). *De qui tient U0* : E1, U0 et Préc_ε dans `r` entraînent les mêmes (T36 (e)).
 
 ## Préc, Préc_f, Préc_ε : la cause avant l'effet
 
@@ -115,7 +119,7 @@ Accepter coûte aussi. Préc : un effet dans le temps dont une cause l'est aussi
 
 **Ct** : dans toute situation, tout contingent qui existe est dans le temps. Provenance : théiste. **Si tu la nies**, tu poses qu'en au moins une situation un contingent existe hors du temps. Aucune contradiction : modèle de T37 (c). Coût métaphysique : une chose qui peut ne pas exister et qui n'est présente à aucun instant là où elle existe. Accepter coûte aussi : toute chose hors du temps est inévitable, si bien qu'une seule en donnerait un. **Signalée, sert `G`** avec les prémisses de g4.
 
-**HT0** : dans toute situation, toute chose qui existe est dans le temps. Provenance : théiste ; le brouillon la donnait comme un refus de vocabulaire. HT0 entraîne Ct ; les situations non vides ont alors toutes un temps. **Si tu la nies**, tu poses qu'en au moins une situation une chose existe hors du temps. Aucune contradiction : modèle de T37 (b). Coût métaphysique : une chose existe sans être présente à aucun instant. Accepter coûte aussi : rien n'existe sans temps, et, sous Pc, une cause d'une chose présente au premier instant occupé n'est jamais avant elle ; avec MC_ci, Com_i, E1 et Pc, (b_fin) est fausse, et (b) avec les choix successifs (T42). **Signalée, sert `¬G`** avec les prémisses de n6 ou de n7. À recontrôler : g7, vers `G`.
+**HT0** : dans toute situation, toute chose qui existe est dans le temps. Provenance : théiste ; le brouillon la donnait comme un refus de vocabulaire. HT0 entraîne Ct ; les situations non vides ont alors toutes un temps. **Si tu la nies**, tu poses qu'en au moins une situation une chose existe hors du temps. Aucune contradiction : modèle de T37 (b). Coût métaphysique : une chose existe sans être présente à aucun instant. Accepter coûte aussi : rien n'existe sans temps, et, sous Pc, une cause d'une chose présente au premier instant occupé n'est jamais avant elle ; avec MC_ci, Com_i, E1 et Pc, (b_fin) est fausse, et (b) avec les choix successifs (T42). **Signalée, sert `¬G`** avec les prémisses de n6 ou de n7. Sert aussi `G` avec les prémisses de g7.
 
 **Nht** : dans toute situation, tout être nécessaire qui existe est hors du temps. Provenance : théiste, sceptique (le « HT » du sceptique ; un seul nom gardé). **Si tu la nies**, tu poses qu'un être nécessaire existe et est présent à un instant : la négation affirme `G`, et en porte la charge. Aucune contradiction : modèle 1 avec τ1 (T32 (e)). Coût métaphysique : celui de `G`, avec un être nécessaire présent à des instants. Accepter coûte aussi : avec Préc_f, aucun être nécessaire n'est cause. **Signalée, sert `¬G`** avec Préc_f, H2 et l'existence d'un contingent (T41) ; entraînée par `¬G`.
 
@@ -127,33 +131,33 @@ Accepter coûte aussi. Préc : un effet dans le temps dont une cause l'est aussi
 
 Faiblesse commune : de « chaque contingent peut manquer dans une situation » on ne tire ni « chacun manque à un instant » (T32 (c)), ni « tous manquent au même ».
 
-**Si tu nies l'une d'elles**, tu poses que toute chose de `r` est contingente, donc `Cont` restreinte à `r`, et que quelque chose est présent là où elle voulait un instant vide : pour Réal, à tout instant d'un passé sans fin ; pour Réal_B, sur des intervalles passés aussi longs qu'on veut ; pour Épu, avant tout instant occupé. Aucune contradiction : modèle 2 avec τ2. Coût métaphysique : des choses dont chacune peut ne pas exister occupent sans interruption un passé aussi long qu'on veut. Accepter coûte aussi : une régularité sur tout le passé, tirée de ce que chaque chose peut ne pas exister, que rien de démontré n'appuie. **Signalées, servent `G`** : Réal avec les prémisses de g6 ; les autres à recontrôler. Entraînées par `G`, qui rend leur antécédent faux. Réal et Épu ont PI_d pour condition.
+**Si tu nies l'une d'elles**, tu poses que toute chose de `r` est contingente, donc `Cont` restreinte à `r`, et que quelque chose est présent là où elle voulait un instant vide : pour Réal, à tout instant d'un passé sans fin ; pour Réal_B, sur des intervalles passés aussi longs qu'on veut ; pour Épu, avant tout instant occupé. Aucune contradiction : modèle 2 avec τ2. Coût métaphysique : des choses dont chacune peut ne pas exister occupent sans interruption un passé aussi long qu'on veut. Accepter coûte aussi : une régularité sur tout le passé, tirée de ce que chaque chose peut ne pas exister, que rien de démontré n'appuie. **Signalées, servent `G`** : Réal avec les prémisses de g6 ; Réal_B en g9 et g10, Épu en g10. Entraînées par `G`, qui rend leur antécédent faux. Réal et Épu ont PI_d pour condition.
 
 ## Suiv, Rep : après un instant vide
 
 - **Suiv** (sceptique) : dans `r`, après un instant où rien n'est présent, rien ne l'est.
 - **Rep** (théiste ; le « Suiv′ » du sceptique, mot pour mot) : dans `r`, si rien n'est présent à un instant et si rien n'est hors du temps, rien n'est présent ensuite.
 
-Suiv entraîne Rep. **Si tu nies Suiv**, tu poses que, dans `r`, une chose est présente après un instant vide. Aucune contradiction : modèle 2 avec τ3. Coût métaphysique : une présence que nulle présence ne précède. **Si tu nies Rep**, tu poses de plus que rien n'est hors du temps : même modèle, coût plus lourd, la chose ne pouvant avoir de cause hors du temps qui existe dans `r`. Accepter coûte aussi : Suiv exclut une chose hors du temps qui serait cause d'une chose commençant après un instant vide ; Rep réserve ce cas, et sa conclusion est plus faible. **Signalée, Suiv sert `G`** avec les prémisses de g6 ; Rep, à recontrôler (g10).
+Suiv entraîne Rep. **Si tu nies Suiv**, tu poses que, dans `r`, une chose est présente après un instant vide. Aucune contradiction : modèle 2 avec τ3. Coût métaphysique : une présence que nulle présence ne précède. **Si tu nies Rep**, tu poses de plus que rien n'est hors du temps : même modèle, coût plus lourd, la chose ne pouvant avoir de cause hors du temps qui existe dans `r`. Accepter coûte aussi : Suiv exclut une chose hors du temps qui serait cause d'une chose commençant après un instant vide ; Rep réserve ce cas, et sa conclusion est plus faible. **Signalée, Suiv sert `G`** avec les prémisses de g6 ; Rep, avec les prémisses de g10.
 
 ## Us, Us_c : l'éloignement borné
 
 - **Us** (théiste) : dans `r`, aucune chose n'est présente à des instants aussi éloignés qu'on veut dans le passé.
 - **Us_c** (théiste) : Us, pour les seuls contingents. Us entraîne Us_c.
 
-**Si tu nies Us**, tu poses qu'une chose de `r` est présente à des instants passés aussi éloignés qu'on veut ; **Us_c**, qu'un contingent l'est. Aucune contradiction : modèle 1 avec τ2 pour Us, modèle 2 avec τ2 pour Us_c. Coût métaphysique : une chose, contingente dans le second cas, sans commencement assignable à une durée finie. Accepter coûte aussi : une borne pour chaque chose, qu'aucun ensemble fini d'observations n'établit. À recontrôler : Us_c sert `G` (g8, g10), Us sert `¬G` (n9). Aucune mention.
+**Si tu nies Us**, tu poses qu'une chose de `r` est présente à des instants passés aussi éloignés qu'on veut ; **Us_c**, qu'un contingent l'est. Aucune contradiction : modèle 1 avec τ2 pour Us, modèle 2 avec τ2 pour Us_c. Coût métaphysique : une chose, contingente dans le second cas, sans commencement assignable à une durée finie. Accepter coûte aussi : une borne pour chaque chose, qu'aucun ensemble fini d'observations n'établit. Signalées : Us_c sert `G` (g8, g10), Us sert `¬G` (n9). Aucune mention.
 
 ## Perm, Iso, Cst
 
-**Perm** (nommée au débat, C23) : tout inévitable est présent à tout instant, ou hors du temps. **Si tu la nies**, tu admets un inévitable présent à certains instants seulement. Aucune contradiction (T32 (d)). Coût métaphysique : une chose qui ne manque dans aucune situation possible manque à un instant. Accepter coûte aussi : un inévitable du temps n'a commencé au sens (2) dans aucune situation. À recontrôler : sert `¬G` (n9). Transmise à M4.
+**Perm** (nommée au débat, C23) : tout inévitable est présent à tout instant, ou hors du temps. **Si tu la nies**, tu admets un inévitable présent à certains instants seulement. Aucune contradiction (T32 (d)). Coût métaphysique : une chose qui ne manque dans aucune situation possible manque à un instant. Accepter coûte aussi : un inévitable du temps n'a commencé au sens (2) dans aucune situation. Signalée : sert `¬G` (n9). Transmise à M4.
 
-**Iso** (sceptique) : toute chose qui existe dans `s` y est cause de l'existence d'une chose, ou effet. **Si tu la nies**, tu poses qu'en au moins une situation une chose existe sans être cause ni effet. Aucune contradiction : modèles 1 et 2 de T6. Coût métaphysique : une chose sans lien de production avec aucune autre. Accepter coûte aussi : aucune situation ne contient une chose seule ; un être nécessaire serait toujours cause. À recontrôler : sert `¬G` (n8), sans la mention « entraînée par `¬G` ».
+**Iso** (sceptique) : toute chose qui existe dans `s` y est cause de l'existence d'une chose, ou effet. **Si tu la nies**, tu poses qu'en au moins une situation une chose existe sans être cause ni effet. Aucune contradiction : modèles 1 et 2 de T6. Coût métaphysique : une chose sans lien de production avec aucune autre. Accepter coûte aussi : aucune situation ne contient une chose seule ; un être nécessaire serait toujours cause. Signalée : sert `¬G` (n8), sans la mention « entraînée par `¬G` ».
 
-**Cst** (nécessitariste) : si PI_d vaut dans `r`, toute chose de `r` y a une cause qui y existe. **Si tu la nies**, tu poses PI_d, et une chose de `r` sans cause qui y existe. Aucune contradiction : modèle 2 avec τ2. Coût métaphysique : un passé sans fin n'y donne pas à chaque chose sa cause. Accepter coûte aussi : elle passe de la durée du passé à l'ordre des causes, ce que T39 (c) n'autorise pas. À recontrôler : sert `¬G` avec PI_d (n10) ; a PI_d pour condition.
+**Cst** (nécessitariste) : si PI_d vaut dans `r`, toute chose de `r` y a une cause qui y existe. **Si tu la nies**, tu poses PI_d, et une chose de `r` sans cause qui y existe. Aucune contradiction : modèle 2 avec τ2. Coût métaphysique : un passé sans fin n'y donne pas à chaque chose sa cause. Accepter coûte aussi : elle passe de la durée du passé à l'ordre des causes, ce que T39 (c) n'autorise pas. Signalée : sert `¬G` avec PI_d (n10) ; a PI_d pour condition.
 
 ## Bon ordre ; premier instant occupé
 
-**Bon ordre** : dans la situation considérée, tout ensemble non vide d'instants a un premier terme. **Si tu le nies**, tu poses un ensemble d'instants sans premier terme. Aucune contradiction : τ2, ou les instants `1/n` et `0`. Coût métaphysique : des instants dont aucun n'est le premier. Accepter coûte aussi : MC_t, et l'exclusion de toute descente infinie d'instants, même bornée. Il sert `¬G` avec HT0 et Com_1 (n7) ; `G` avec Ct et Com_1 (g13), à recontrôler. **Premier instant occupé** : le temps de `r` a un premier instant, et une chose y est présente. **Si tu le nies**, tu poses que le temps de `r` n'a pas de premier instant, ou que rien n'y est présent. Aucune contradiction : τ2, τ3. Coût métaphysique : celui de PI_s, ou un temps vide. Il entraîne MC_t et MC_p ; il sert `G` avec Deb_c,2, Pn_i, Pc partout et (b_L4) (g5).
+**Bon ordre** : dans la situation considérée, tout ensemble non vide d'instants a un premier terme. **Si tu le nies**, tu poses un ensemble d'instants sans premier terme. Aucune contradiction : τ2, ou les instants `1/n` et `0`. Coût métaphysique : des instants dont aucun n'est le premier. Accepter coûte aussi : MC_t, et l'exclusion de toute descente infinie d'instants, même bornée. Il sert `¬G` avec HT0 et Com_1 (n7) ; `G` avec Ct et Com_1 (g13). **Premier instant occupé** : le temps de `r` a un premier instant, et une chose y est présente. **Si tu le nies**, tu poses que le temps de `r` n'a pas de premier instant, ou que rien n'y est présent. Aucune contradiction : τ2, τ3. Coût métaphysique : celui de PI_s, ou un temps vide. Il entraîne MC_t et MC_p ; il sert `G` avec Deb_c,2, Pn_i, Pc partout et (b_L4) (g5).
 
 ## Fin
 
@@ -174,13 +178,21 @@ Pc garde son énoncé ; le complément D8 (a) en change la portée (T38). Pc et 
 - **(b_fin)** (nécessitariste) : dans toute situation `s`, toute chose qui existe dans `s` ne dépend de rien dans `s`, ou y est reliée, par une suite finie de choses dont chacune dépend de la suivante dans `s`, à une chose qui n'y dépend de rien.
 - **(b_ens)** (vérificateur) : dans toute situation `s`, tout ensemble non vide de choses en contient une qui n'a, dans `s`, aucune cause dans cet ensemble.
 
-Rapports entre les trois, preuves et épreuves : T43, à recontrôler.
+Rapports entre les trois, preuves et épreuves : T43.
 
 **Si tu nies (b_fin)**, tu poses qu'en au moins une situation une chose dépend d'une autre sans qu'aucune suite finie la relie à une chose qui ne dépend de rien. **Si tu nies (b_ens)**, tu poses un ensemble non vide dont chaque membre a une cause dans l'ensemble. Aucune contradiction : modèle de T36 (a), pour l'une et l'autre. Coût métaphysique : une dépendance dont aucun terme n'est le dernier. Accepter coûte aussi : avec E1 et Pc, l'une et l'autre rendent U0 fausse. **Signalées, servent `G`** à la place de (b), avec les autres prémisses de L7, sans les choix successifs. Miroir : aucune route trouvée où l'une serve `¬G`.
 
 **Choix successifs** : si toute chose d'un ensemble non vide est en relation avec une chose de cet ensemble, il existe une suite infinie de choses de l'ensemble dont chacune est en relation avec la suivante. Provenance : laissé ouvert par M2. HYPOTHÈSE, à admettre ou non par l'utilisateur ; portée au statut de chaque résultat qui l'emploie (retenu à titre provisoire, 2026-12-23 : [décisions provisoires](../../methode/decisions-provisoires.md), M3-12, option (i)).
 
 **Si tu la nies**, tu poses qu'il existe un ensemble non vide où toute chose est en relation avec une autre, sans suite infinie qui les parcoure. Aucune contradiction avec le socle. Coût épistémique : les preuves qui prolongent une suite pas à pas sont à refaire avec (b_fin) ou (b_ens). Accepter coûte aussi : on affirme une suite que rien ne permet d'écrire. **Signalée, du côté de `G`**, avec (b) et les autres prémisses de L7 ; la clause 4 de « sert » n'y est pas établie (T44). Miroir : aucune route vers `¬G` trouvée qui l'emploie. T36 (d) atteint un inévitable sans ce principe ; L7, avec (b), non.
+
+## Une chose présente maintenant ; un contingent existe
+
+Deux prémisses de T44, inscrites après le [recontrôle](tour2/verificateur-recontrole.md), avec les mêmes réserves que les autres : ni admises, ni proposées comme axiomes.
+
+**Une chose présente maintenant** : à un instant donné de `r`, une chose est présente. Provenance : sceptique. Sans enregistrement donné, « maintenant » n'a pas d'emploi (D23) : y lire « un instant donné ». Sous M3-1 bis (ii), ce n'est pas une observation ; si M3-1 bis passe à (i), alors elle en est une. **Si tu la nies**, tu poses que rien n'est présent à l'instant donné. Aucune contradiction : `a` contingent, hors du temps, instants de τ2 vides. Coût métaphysique : à cet instant, rien de ce qui existe n'est là. Accepter coûte aussi : un instant est affirmé de la situation réelle, donc la ligne 13 et un temps non vide. **Signalée, sert `G`** avec les prémisses de g6, g8, g9, et de g10 avec Réal.
+
+**Un contingent existe**, dans la situation considérée (n3, n4). Provenance : nécessitariste. **Si tu la nies**, tu poses que tout ce qui existe est inévitable. Aucune contradiction : modèle 1. Coût métaphysique : rien de ce qui existe n'aurait pu manquer. Accepter coûte aussi : on affirme d'une chose qu'elle aurait pu manquer. **Signalée, sert `¬G`** avec les prémisses de n3 ou de n4 ; entraînée par `¬G`, sur E1.
 
 ## Hypothèses de M2, relues dans le temps
 

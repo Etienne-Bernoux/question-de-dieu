@@ -11,9 +11,9 @@ updated: 2026-12-23
 
 # Résultats démontrés
 
-Texte du formalisateur, après les corrections D-1 à D-33 du [débat](debat.md) ; le vérificateur recontrôle ensuite chaque pas modifié. Chaque résultat repose sur les définitions D21 à D27 ([définitions](definitions.md)), proposées, retenues à titre provisoire (2026-12-23 : [décisions provisoires](../../methode/decisions-provisoires.md)), non admises : son statut s'entend « si elles sont admises ». L10 et T31 à T45 sont établis sous D21 (a) et D8 (a). Ils portent sur des modèles datés ; aucun n'énonce rien du passé de la situation réelle. Un tel énoncé porterait « SOUS HYPOTHÈSES ligne 13 et HTr » ([prémisses](premisses.md), « Forme conditionnelle »).
+Texte du formalisateur, après les corrections D-1 à D-33 du [débat](debat.md) et celles du [recontrôle du vérificateur](tour2/verificateur-recontrole.md) (2026-12-23). Chaque résultat repose sur les définitions D21 à D27 ([définitions](definitions.md)), proposées, retenues à titre provisoire (2026-12-23 : [décisions provisoires](../../methode/decisions-provisoires.md)), non admises : son statut s'entend « si elles sont admises ». L10 et T31 à T45 sont établis sous D21 (a) et D8 (a). Ils portent sur des modèles datés ; aucun n'énonce rien du passé de la situation réelle. Un tel énoncé porterait « SOUS HYPOTHÈSES ligne 13 et HTr » ([prémisses](premisses.md), « Forme conditionnelle »).
 
-Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre mention, le statut est DÉMONTRÉ, sans observation (D15). « DÉMONTRÉ SOUS HYPOTHÈSES … » nomme toutes les hypothèses qu'une preuve emploie ; « établi avec observation » signale E1. « À recontrôler » : le pas attend le vérificateur. « Fin L4 » désigne Pn_i, Pc partout et (b_L4), à partir d'un inévitable (L4) ; « fin L7 », Pn_i et Pc partout, à partir d'un inévitable sans cause dans `r` (L7, étape 5). « Sert » a le sens (r) ([hypothèses](hypotheses.md)). Les choix successifs sont la ligne 12 des prémisses.
+Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre mention, le statut est DÉMONTRÉ, sans observation (D15). « DÉMONTRÉ SOUS HYPOTHÈSES … » nomme toutes les hypothèses qu'une preuve emploie ; « établi avec observation » signale E1. « Fin L4 » désigne Pn_i, Pc partout et (b_L4), à partir d'un inévitable (L4) ; « fin L7 », Pn_i et Pc partout, à partir d'un inévitable sans cause dans `r` (L7, étape 5). « Sert » a le sens (r) ([hypothèses](hypotheses.md)). Les choix successifs sont la ligne 12 des prémisses.
 
 Conventions. Valeur fixée en M1, « aucune retenue » : une chose qui existe dans `s` y a une raison d'exister si et seulement si elle y a une cause (T16). `r` est la situation réelle. `Ω` désigne, comme en M1, un ensemble d'énoncés atomiques ou de négations d'énoncés atomiques, sans universel. Sauf mention, chaque modèle écrit est un modèle daté du socle : FE (tout effet est dans le domaine), l'irréflexivité de la cause et la rigidité des noms y valent dans chaque situation, et la relation de cause y est vide là où rien n'en est dit ; Acyc y vaut aussi, sauf mention. Deux modèles reviennent :
 
@@ -136,11 +136,11 @@ Preuve. RC, modèle. Sans énoncé daté, c'est le lemme de M1 ; sa construction
 
 *Si `K` est vide*, Θ n'a pas de modèle, cas (7) : dans un modèle, les instants témoins, repérés par leur durée signée à l'un d'eux, ou, si Θ ne contient aucun `Dur_q`, par leur rang, seraient une solution.
 
-*Sinon*, chaque `¬Avec(a, b)` entre classes datées exclut les hyperplans où une variable de `a` égale une variable de `b` ; chaque `¬Dur_q(a, b)`, ceux où une variable de `b` dépasse de `q` une variable de `a`. Ces hyperplans sont en nombre fini. Un convexe non vide que recouvre un nombre fini d'hyperplans est contenu dans l'un d'eux. Si `K` est ainsi recouvert, un seul de ces énoncés est contredit par toutes les solutions : cas (8), et Θ n'a pas de modèle, ses instants témoins étant une solution. Sinon, prendre une solution hors de tous ces hyperplans : les instants sont ses valeurs, dans l'ordre des nombres, la durée est leur différence, chaque classe datée est présente aux seules valeurs de ses variables. Chaque énoncé de Θ y est vrai.
+*Sinon*, chaque `¬Avec(a, b)` entre classes datées exclut les hyperplans où une variable de `a` égale une variable de `b`, ou l'espace entier, si les deux variables sont la même ; `Θ` est alors dans le cas (8) ; chaque `¬Dur_q(a, b)`, ceux où une variable de `b` dépasse de `q` une variable de `a`. Ces hyperplans sont en nombre fini. Un convexe non vide que recouvre un nombre fini d'hyperplans est contenu dans l'un d'eux. Si `K` est ainsi recouvert, un seul de ces énoncés est contredit par toutes les solutions : cas (8), et Θ n'a pas de modèle, ses instants témoins étant une solution. Sinon, prendre une solution hors de tous ces hyperplans : les instants sont ses valeurs, dans l'ordre des nombres, la durée est leur différence, chaque classe datée est présente aux seules valeurs de ses variables. Chaque énoncé de Θ y est vrai.
 
 Pour un ensemble infini, le passage des parties finies au tout est faux : second exemple de T35.
 
-Repose sur le lemme du modèle canonique (M1), D22, D23, D24, L10, §1, S, RC. Niveau : RC, modèle. Statut : DÉMONTRÉ ; avec le cinquième cas, DÉMONTRÉ SOUS HYPOTHÈSE Acyc. À recontrôler. Dépend de M3-1 bis (i), qui n'est pas retenue. Camp : aucun.
+Repose sur le lemme du modèle canonique (M1), D22, D23, D24, L10, §1, S, RC. Niveau : RC, modèle. Statut : DÉMONTRÉ ; avec le cinquième cas, DÉMONTRÉ SOUS HYPOTHÈSE Acyc. Dépend de M3-1 bis (i), qui n'est pas retenue. Camp : aucun.
 
 ## T35. Aucun ensemble fini d'observations datées ne tranche le commencement
 
@@ -154,7 +154,7 @@ Preuve. Modèle ; raccourcir, puis allonger.
 
 *Allonger.* Si PI_d n'est pas déjà vraie dans `s`, soit `t*` un instant et `B` un majorant des `d(u, t*)`, `u < t*`. Ajouter avant tous les autres des instants `u(n)`, `n ≥ 1`, `u(n+1)` avant `u(n)`, avec `d(u(n), u(m)) = n - m` pour `m < n`, et `d(u(n), t) = n + B + e(t)`, où `e(t)` vaut `d(t*, t)` après `t*`, `0` en `t*`, `-d(t, t*)` avant. Ces durées sont positives (`B ≥ d(t, t*)`, `n ≥ 1`) et additives. Rien de ce qui est nommé n'y est présent : Θ ne change pas. PI_d et PI_s vraies, MC_t et MC_d fausses. Ajouter au seul domaine de `s` un objet nouveau sans nom, cause et effet de rien, présent à tout instant : `Ω` reste vrai (L8), FE, l'irréflexivité et la rigidité valent ; MC_p, MC_v, MC_c1 et MC_c2 sont fausses. (Si PI_d est déjà vraie, ajouter ce seul objet.)
 
-*« Fini » est nécessaire.* L'ensemble infini formé de `Avant(b, c)` et des `Dur_n(a(n), b)`, `n ≥ 1`, donne PI_d : soit `t` un instant de `c` ; pour chaque `n`, un instant de `a(n)` précède de `n` un instant de `b`, qui précède `t` ; la durée jusqu'à `t` dépasse `n`. Il est vrai dans un modèle : entiers jusqu'à `1`, `a(n)` à `-n`, `b` à `0`, `c` à `1`. (Sans `Avant(b, c)`, les présences de `b` pourraient s'étendre sans borne vers l'avenir.) Second exemple, à recontrôler : `Dur_1(c(n), c(n+1))`, `Avant(c(n), b)` et `¬Dur_q(c(n), c(n))`, pour tout `n ≥ 1` et tout `q > 0`. Chaque `c(n)` est présent à un seul instant, `c(n)` est à la durée `n - 1` après `c1`, et `b` est après `c1` d'une durée plus grande que tout nombre, contre la valeur finie (D24) : le tout n'a pas de modèle. Chaque partie finie en a un : `c(n)` à `n` jusqu'au plus grand indice `N` qui y figure, `b` à `N + 1`.
+*« Fini » est nécessaire.* L'ensemble infini formé de `Avant(b, c)` et des `Dur_n(a(n), b)`, `n ≥ 1`, donne PI_d : soit `t` un instant de `c` ; pour chaque `n`, un instant de `a(n)` précède de `n` un instant de `b`, qui précède `t` ; la durée jusqu'à `t` dépasse `n`. Il est vrai dans un modèle : entiers jusqu'à `1`, `a(n)` à `-n`, `b` à `0`, `c` à `1`. (Sans `Avant(b, c)`, les présences de `b` pourraient s'étendre sans borne vers l'avenir.) Cet exemple ne porte pas sur T35, l'ensemble n'ayant aucun modèle ; il montre que « fini » est nécessaire à L13. Second exemple : `Dur_1(c(n), c(n+1))`, `Avant(c(n), b)` et `¬Dur_q(c(n), c(n))`, pour tout `n ≥ 1` et tout `q > 0`. Chaque `c(n)` est présent à un seul instant, `c(n)` est à la durée `n - 1` après `c1`, et `b` est après `c1` d'une durée plus grande que tout nombre, contre la valeur finie (D24) : le tout n'a pas de modèle. Chaque partie finie en a un : `c(n)` à `n` jusqu'au plus grand indice `N` qui y figure, `b` à `N + 1`.
 
 Repose sur L8, L10, D22 à D27, §1, RC. Niveau : modèle. Statut : DÉMONTRÉ, conditionnel à M3-1 bis (i) dans sa lecture sur les observations. Camp : aucun.
 
@@ -204,7 +204,7 @@ Preuve. (a) Modèle. `s1` désignée de domaine {`c1`, `c2`, …}, `c(n+1)` caus
 
 (e) RC. Par E1, une chose `x0` existe dans `r` ; par U0, elle a une cause `x1`, qui y existe. Fixer `x1` et un instant `u1` de `x1`. Pour chaque `n`, U0, appliquée un nombre fini de fois, donne une suite de causes de longueur `n` qui commence par `x0, x1`. Par le calcul de (c), des instants occupés précèdent `u1` d'une durée aussi grande qu'on veut : « MC_d ou MC_v » est fausse (L12), d'où PI_d, la négation de MC_v, et celles de MC_t et de MC_p. U0 donne `□¬G` (T22 (d)). Les prémisses sont compatibles : `s1` de domaine {`c0`, `c1`, …}, `cn` présent à l'instant `-n`, `c(n+1)` cause de l'existence de `cn`, `s2` vide, `ε = 1`.
 
-Repose sur L7, L12, T10, T12 (e), T22 (d), FE, D4, D19, D22, D24, D26, D27, L10, RC, et sur les hypothèses de chaque ligne. Aucune ligne n'emploie les choix successifs. Niveau : RC, modèle. Statut : (a), (b) DÉMONTRÉ ; (c) DÉMONTRÉ SOUS HYPOTHÈSES Préc_ε, « MC_d ou MC_v » ; (d) DÉMONTRÉ SOUS HYPOTHÈSES Pr_c, Préc_ε, « MC_d ou MC_v » (et Pn_i, Pc partout pour `G`), établi avec observation ; (e) DÉMONTRÉ SOUS HYPOTHÈSES U0, Préc_ε, établi avec observation. Pas modifiés, à recontrôler : (c) à (e) sous « MC_d ou MC_v » et sans les choix. Camp : (d) sert `G` ; (e) est une charge de qui tient U0.
+Repose sur L7, L12, T10, T12 (e), T22 (d), FE, D4, D19, D22, D24, D26, D27, L10, RC, et sur les hypothèses de chaque ligne. Aucune ligne n'emploie les choix successifs. Niveau : RC, modèle. Statut : (a), (b) DÉMONTRÉ ; (c) DÉMONTRÉ SOUS HYPOTHÈSES Préc_ε, « MC_d ou MC_v » ; (d) DÉMONTRÉ SOUS HYPOTHÈSES Pr_c, Préc_ε, « MC_d ou MC_v » (et Pn_i, Pc partout pour `G`), établi avec observation ; (e) DÉMONTRÉ SOUS HYPOTHÈSES U0, Préc_ε, établi avec observation. Camp : (d) sert `G` ; (e) est une charge de qui tient U0.
 
 Conséquences. Une régression infinie de causes n'est pas un passé infini : elle peut tenir en un instant ou en une durée bornée. Le passage demande un délai minimal, commun aux causes de la situation. Avec lui, un commencement donne ce que (b) donne : dans `r`, une chose existe sans cause ; il ne dit pas de quelle classe elle est. Pr_c en fait un inévitable, Pr_i un contingent (T26 (c)). L7 atteint un inévitable par (b) et les choix successifs ; (d), sans ce principe. Contraposée de (d) : `¬G`, E1, Pr_c et Préc_ε dans `r`, et la fin L7, entraînent PI_d et la négation de MC_v (DÉMONTRÉ SOUS HYPOTHÈSES celles-ci, établi avec observation). **Coûte à** qui tient U0 et Préc_ε : un passé de durée non bornée lui est imposé ; **à** qui tient `¬G`, Pr_c, Préc_ε et la fin L7 : le même ; **à** qui tient `G` par (d) : Préc_ε exclut une cause hors du temps, ou présente aux seuls instants où l'effet l'est, donc qu'un être nécessaire soit cause sans être dans le temps.
 
@@ -247,7 +247,7 @@ Preuve. (a) RC. Si `G` était vrai dans cette situation `s`, un être nécessair
 
 (f) RC. Soit `t0` l'instant de MC_p et `x` présent à `t0` ; `x` n'est présent à aucun instant antérieur : il a commencé au sens (1). Com_1 lui donne une cause `y`. Si `y` est dans le temps, Préc le veut présent avant `t0`, contre MC_p ; `y` n'est donc pas dans le temps, et, existant dans la situation (Pc), il est hors du temps. Sous Préc_f, `y` est dans le temps : contradiction. Com_2 : modèle 2 avec τ1.
 
-Repose sur L7, T3d, T26 (c), T31 (c), T33 (d), D2, D3, D4, D19, D20, D22, D25, D27, RC ; D1 ; (b), parties 2 et 3, et (d), partie 1, sur E1 ; les choix successifs pour (b), parties 2 et 3, et pour (d) ; (f), première partie, sur Pc. Niveau : RC, modèle. Statut : (c) DÉMONTRÉ ; les autres DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme, choix successifs compris ; (b), parties 2 et 3, et (d), partie 1, établis avec observation. Partie 2 de (d), à recontrôler. (a), (b) partie 1, (c), (e) et (f) n'emploient pas les choix successifs. Avec (b_fin) ou (b_ens) à la place de (b), les autres s'en passent (T43).
+Repose sur L7, T3d, T26 (c), T31 (c), T33 (d), D2, D3, D4, D19, D20, D22, D25, D27, RC ; D1 ; (b), parties 2 et 3, et (d), partie 1, sur E1 ; les choix successifs pour (b), parties 2 et 3, et pour (d) ; (f), première partie, sur Pc. Niveau : RC, modèle. Statut : (c) DÉMONTRÉ ; les autres DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme, choix successifs compris ; (b), parties 2 et 3, et (d), partie 1, établis avec observation. (a), (b) partie 1, (c), (e) et (f) n'emploient pas les choix successifs. Avec (b_fin) ou (b_ens) à la place de (b), les autres s'en passent (T43).
 
 Conséquences.
 
@@ -287,7 +287,7 @@ Repose sur T3d, T26 (c), T33 (d), T37 (a), L7, D3, D19, D22, D25, D27, RC. Nivea
 
 ## T43. Trois formes de (b)
 
-À recontrôler. (b_fin) et (b_ens) : [hypothèses](hypotheses.md). Énoncé, dans toute situation.
+(b_fin) et (b_ens) : [hypothèses](hypotheses.md). Énoncé, dans toute situation.
 
 - (a) (b_ens) entraîne (b) et (b_fin), sans les choix successifs.
 - (b) (b) et les choix successifs entraînent (b_ens), donc (b_fin). (b_fin) n'entraîne pas (b).
@@ -302,15 +302,15 @@ Repose sur T12 (e), L8, FE, D4, D19, RC. Niveau : RC, modèle. Statut : DÉMONTR
 
 Énoncé. Sous D8 (a) :
 
-- (a) `Cause(a, b)`, `Avant(a, b)` et Pc sont compatibles : une cause qui a cessé d'être présente existe dans la situation.
-- (b) T24 (a) reste vrai : `Cause(a, b)` et `¬E(a)` rendent Pc fausse. Mais `¬E(a)` dit « `a` n'est présent à aucun instant et n'est pas hors du temps de `r` » ; aucun ensemble fini d'énoncés d'absence `¬Avec(a, e)`, joint à `Cause(a, b)`, ne rend Pc fausse, `a` n'étant relié à aucun des `e` ni à `b` par une identité.
+- (a) `Cause(a, b)`, `Avant(a, b)` et Pc sont compatibles : une cause qui a cessé d'être présente existe dans la situation. `Cause(a, b)` et `Avant(a, b)` donnent `E(a)` : c'est un cas de Pc, non Pc.
+- (b) T24 (a) reste vrai : `Cause(a, b)` et `¬E(a)` rendent Pc fausse. Mais `¬E(a)` dit « `a` n'est présent à aucun instant et n'est pas hors du temps de `r` » ; aucun ensemble, fini ou non, d'énoncés d'absence `¬Avec(a, e)`, joint à `Cause(a, b)`, ne rend Pc fausse, `a` n'étant relié à aucun des `e` ni à `b` par une identité. Jointe à HT0, Pc reste exposée à `Cause(a, b)` et `¬Avec(a, a)`.
 - (c) Pc_m est fausse là où `Cause(a, b)` et `Avant(a, b)` sont vrais ; et, sans `Avant`, là où `Cause(a, b)`, `Avec(a, c)`, `Avec(b, e)` et `¬Avec(a, e)` le sont.
 - (d) Sous D8 (b), soit `a` présent puis absent et `b` présent après lui. Si `a` est la seule cause de `b`, si `Cause(a, b)` est vrai à l'instant où `b` est présent sans `a`, si (b_s) est lue selon R1, et si l'extension de la cause ne change pas d'un instant à l'autre, alors Pc et (b_s) sont fausses à cet instant.
 - (e) Sous Pc_m dans `s`, si `x` est présent à `t` et relié à `z` par une suite finie de causes, `z` est présent à `t`, ou un terme de la suite après `x` est hors du temps de `s`.
 
-Preuve. (a) Modèle : `r` de domaine {`a`, `b`}, `s2` vide, `a` cause de l'existence de `b` ; instants `0` et `1`, `a` présent à `0`, `b` à `1`. (b) T24 (a) ne contient aucun terme de temps (L10). Pour les énoncés d'absence, modèle : le précédent, avec des objets `e1`, …, `en` de plus, cause et effet de rien, présents à `1`. (c) RC : `Avant(a, b)` place `a` dans le temps et absent à tout instant de `b`, qui en a au moins un (D23). Sans `Avant` : `Avec(a, c)` place `a` dans le temps ; `Avec(b, e)` donne un instant commun à `b` et à `e`, où `¬Avec(a, e)` veut `a` absent. (d) RC : à cet instant, sous D8 (b), `b` existe, `a` n'existe pas et en est la seule cause : Pc est fausse ; `b` y dépend d'une chose et d'aucune qui existe, contre le lemme de T27, donc (b_s) est fausse. (e) RC, récurrence finie sur la suite `x = z0, z1, …, zn = z` : si `zi` est présent à `t`, `z(i+1)`, sa cause, l'est aussi ou est hors du temps de `s` (Pc_m) ; tant qu'aucun terme n'est hors du temps, le suivant est présent à `t`.
+Preuve. (a) Modèle : `r` de domaine {`a`, `b`}, `s2` vide, `a` cause de l'existence de `b` ; instants `0` et `1`, `a` présent à `0`, `b` à `1`. (b) T24 (a) ne contient aucun terme de temps (L10). Pour les énoncés d'absence, modèle : le précédent, avec des objets `e1`, `e2`, … de plus, en nombre quelconque, cause et effet de rien, présents à `1`. Sous HT0, RC : `¬Avec(a, a)` veut `a` présent à aucun instant (D23), donc absent de la situation ; `Cause(a, b)` rend alors Pc fausse. (c) RC : `Avant(a, b)` place `a` dans le temps et absent à tout instant de `b`, qui en a au moins un (D23). Sans `Avant` : `Avec(a, c)` place `a` dans le temps ; `Avec(b, e)` donne un instant commun à `b` et à `e`, où `¬Avec(a, e)` veut `a` absent. (d) RC : à cet instant, sous D8 (b), `b` existe, `a` n'existe pas et en est la seule cause : Pc est fausse ; `b` y dépend d'une chose et d'aucune qui existe, contre le lemme de T27, donc (b_s) est fausse. (e) RC, récurrence finie sur la suite `x = z0, z1, …, zn = z` : si `zi` est présent à `t`, `z(i+1)`, sa cause, l'est aussi ou est hors du temps de `s` (Pc_m) ; tant qu'aucun terme n'est hors du temps, le suivant est présent à `t`.
 
-Repose sur T24, T27 (lemme), L10, D8 (deux lectures du complément), D22, D23, RC. Niveau : RC, modèle. Statut : (a) à (d) DÉMONTRÉ ; (e) DÉMONTRÉ SOUS HYPOTHÈSE Pc_m.
+Repose sur T24, T27 (lemme), L10, D8 (deux lectures du complément), D22, D23, RC. Niveau : RC, modèle. Statut : (a) à (d) DÉMONTRÉ, la dernière phrase de (b) DÉMONTRÉ SOUS HYPOTHÈSE HT0 ; (e) DÉMONTRÉ SOUS HYPOTHÈSE Pc_m.
 
 Portée. (b) et (c) sont ici des énoncés sur des relations définies (M3-1 bis, option (ii)). Si M3-1 bis passe à (i), alors ils disent quelles observations datées réfutent Pc ou Pc_m sous réserve (AO).
 
@@ -332,7 +332,7 @@ Conséquences. Des causes qui se maintiennent l'une l'autre au même instant ne 
 
 ## T44. Routes par le temps
 
-Deux listes, au même format. Prémisses dans `r`, sauf mention « partout ». Statut de chaque route : DÉMONTRÉ SOUS HYPOTHÈSES toutes celles de sa ligne, fin comprise ; établi avec observation là où E1 ou « une chose présente maintenant » figure. Une route « à recontrôler » n'est acquise qu'après le passage du vérificateur.
+Deux listes, au même format. Prémisses dans `r`, sauf mention « partout ». Statut de chaque route : DÉMONTRÉ SOUS HYPOTHÈSES toutes celles de sa ligne, fin comprise ; établi avec observation là où E1 figure. « Une chose présente maintenant » est une hypothèse de sa ligne ; si M3-1 bis passe à (i), alors elle est une observation. Sans enregistrement donné, « maintenant » n'a pas d'emploi (D23) : y lire « un instant donné ». « Une chose présente maintenant » et « un contingent existe » (n3, n4) sont des hypothèses, inscrites avec leur refus ([hypothèses](hypotheses.md)). La colonne « Contrôle » dit ce que le [recontrôle](tour2/verificateur-recontrole.md) a contrôlé.
 
 Vers `G` :
 
@@ -344,13 +344,13 @@ Vers `G` :
 | g4 | Ct, MC_ci, Com_i, E1, Pc, (b), choix successifs | un inévitable sans cause, hors du temps ; puis Pn_i et Pc partout, `G` | | contrôlée au fini |
 | g5 | Deb_c,2, premier instant du temps occupé | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | | contrôlée |
 | g6 | PI_d, Réal, Suiv, une chose présente maintenant | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | Réal entraînée par `G`, a PI_d pour condition | contrôlée |
-| g7 | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i | `G` | | à recontrôler |
-| g8 | PI_d, Us_c, Fin, Suiv, une chose présente maintenant | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | | à recontrôler |
-| g9 | PI_d, Réal_B, Suiv, une chose présente maintenant | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | Réal_B entraînée par `G` | à recontrôler |
-| g10 | PI_d, Rep, Ct, une chose présente maintenant, et l'une de : Épu ; Réal ; Réal_B ; Us_c avec Fin | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G`. Sans Ct : « un inévitable, ou un contingent hors du temps » | celles d'Épu, Réal, Réal_B | sans Ct, avec Épu : contrôlée ; le reste à recontrôler |
-| g11 | Préc_f partout, MC_p, Pr_c, Pn_i | `G` | | à recontrôler |
-| g12 | Préc_f partout, Deb_c,2, premier instant du temps occupé, Pn_i | `G` | | à recontrôler |
-| g13 | Ct, Com_1, « tout ensemble non vide d'instants a un premier terme », E1, Pc, (b), choix successifs | un inévitable sans cause ; puis Pn_i et Pc partout, `G` | | à recontrôler |
+| g7 | HT0, Préc, MC_p, Pr_c, Pc partout, Pn_i | `G` | | recontrôlée, mécanique |
+| g8 | PI_d, Us_c, Fin, Suiv, une chose présente maintenant | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | | recontrôlée : mécanique ; nombre fini quelconque, à la main |
+| g9 | PI_d, Réal_B, Suiv, une chose présente maintenant | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G` | Réal_B entraînée par `G` | recontrôlée, mécanique |
+| g10 | PI_d, Rep, Ct, une chose présente maintenant, et l'une de : Épu ; Réal ; Réal_B ; Us_c avec Fin | un inévitable ; puis Pn_i, Pc partout et (b_L4), `G`. Sans Ct : « un inévitable, ou un contingent hors du temps » | celles d'Épu, Réal, Réal_B | recontrôlée, mécanique |
+| g11 | Préc_f partout, MC_p, Pr_c, Pn_i | `G` | | recontrôlée, mécanique |
+| g12 | Préc_f partout, Deb_c,2, premier instant du temps occupé, Pn_i | `G` | | recontrôlée, mécanique |
+| g13 | Ct, Com_1, « tout ensemble non vide d'instants a un premier terme », E1, Pc, (b), choix successifs | un inévitable sans cause ; puis Pn_i et Pc partout, `G` | | recontrôlée au fini ; choix, à la main |
 
 Vers `¬G`, la conclusion étant chaque fois `□¬G`, les prémisses étant prises dans une même situation :
 
@@ -363,16 +363,16 @@ Vers `¬G`, la conclusion étant chaque fois `□¬G`, les prémisses étant pri
 | n5 | MC_p, Préc_f, Cnt_1, H2 | H2 entraînée par `¬G` | contrôlée |
 | n6 | HT0, MC_ci, et Com_i ou Cnt_i | | contrôlée |
 | n7 | HT0, Com_1, « tout ensemble non vide d'instants a un premier terme » | | contrôlée |
-| n8 | Iso, Préc_f, MC_ci, Com_i | | à recontrôler |
-| n9 | PI_d, Us, Perm, HT0 | | à recontrôler |
-| n10 | PI_d, Cst | Cst a PI_d pour condition | à recontrôler |
-| n11 | D8 (b) où chaque instant est une situation possible, Deb_2 | | à recontrôler |
+| n8 | Iso, Préc_f, MC_ci, Com_i | | recontrôlée, mécanique |
+| n9 | PI_d, Us, Perm, HT0 | | recontrôlée, mécanique |
+| n10 | PI_d, Cst | Cst a PI_d pour condition | recontrôlée, mécanique |
+| n11 | D8 (b) où chaque instant est une situation possible, Deb_2 | | recontrôlée, mécanique |
 
 Preuves vers `G`. RC. g1 : T36 (d). g2 : T40 (b). g3 : T37 (b). g4 : T42 (a). g5 : la chose présente au premier instant n'a aucun instant avant elle ; elle n'a pas commencé au sens (2), donc n'est pas contingente (Deb_c,2) ; L4. g6 : si toute chose de `r` était contingente, Réal et PI_d donneraient un instant passé vide, et Suiv rien de présent ensuite, contre la chose présente maintenant ; `r` contient donc un inévitable ; L4. g7 : `x`, présent à l'instant de MC_p ; une cause de `x` existerait (Pc), serait dans le temps (HT0), présente avant cet instant (Préc) ; `x` est donc sans cause, inévitable par Pr_c ; L7, étape 5. g8 : si toute chose était contingente, chacune serait à une distance bornée de maintenant dans le passé (Us_c) ; elles sont en nombre fini (Fin), une borne vaut pour toutes ; PI_d donne un instant plus éloigné, vide ; Suiv, comme en g6. g9 : PI_d donne un intervalle passé plus long que `B`, donc un instant vide ; de même. g10 : si toute chose était contingente, aucune ne serait hors du temps (Ct) ; l'hypothèse choisie donne un instant vide avant un instant occupé, comme en g6, g8 ou g9, ou directement (Épu) ; Rep l'exclut. g11 : g2, Pc partout venant de Préc_f partout (T39 (a)). g12 : la chose du premier instant est inévitable (g5), et sans cause, Préc_f voulant sa cause présente avant ; Pc partout, comme en g11 ; L7, étape 5. g13 : un contingent de `r` est dans le temps (Ct), y a commencé au sens (1) (T33 (d)) : Deb_c,1 dans `r` ; T37 (b).
 
-Preuves vers `¬G`. RC. n1 : T37 (a). n2 : tout ce qui existe est contingent, donc `¬G` ; T3d. n3, n4 : T41. n5 : T40 (c). n6, n7 : T42 (b), (c). n8 : si `G`, un être nécessaire `g` existe ; il n'est pas un effet (D2), donc est cause (Iso), donc dans le temps (Préc_f), a commencé (MC_ci), a une cause (Com_i), contre D2 ; T3d. n9 : si `G`, `g` est dans le temps (HT0), présent à tout instant (Perm), donc aussi loin qu'on veut (PI_d), contre Us ; T3d. n10 : toute chose de `r` a une cause ; aucune n'est nécessaire (D2) ; T3d. n11 : un être nécessaire existerait à chaque instant, pris pour une situation ; aucun instant où il manque ne le précéderait, contre Deb_2 ; T3d.
+Preuves vers `¬G`. RC. n1 : T37 (a). n2 : tout ce qui existe est contingent, donc `¬G` ; T3d. n3, n4 : T41. n5 : T40 (c). n6, n7 : T42 (b), (c). n8 : si `G`, un être nécessaire `g` existe ; il n'est pas un effet (D2), donc est cause (Iso), donc dans le temps (Préc_f), a commencé (MC_ci), a une cause (Com_i), contre D2 ; T3d. n9 : si `G`, `g` est dans le temps (HT0), présent à tout instant (Perm), donc aussi loin qu'on veut (PI_d), contre Us ; T3d. n10 : toute chose de `r` a une cause ; aucune n'est nécessaire (D2) ; T3d. n11 : un être nécessaire existerait à chaque instant, pris pour une situation ; aucun instant où il manque ne le précéderait ; hors du temps, il n'aurait pas commencé non plus ; contre Deb_2 ; T3d.
 
-**Témoins, un par prémisse retirée.** Ceux de n8, n9, n10, g7 (HT0), g8 et g9 viennent du débat ; les autres sont écrits ici, à la main, et sont tous à recontrôler. « m1 » et « m2 » : modèles 1 et 2 de T6. « Cp » : modèle où toutes les prémisses de la ligne sont vraies.
+**Témoins, un par prémisse retirée.** Ceux de n8, n9, n10, g7 (HT0), g8 et g9 viennent du débat ; les autres sont écrits ici, à la main. Le recontrôle les tient pour valides, les hypothèses étant lues dans `r`, avec les corrections ci-après. « m1 » et « m2 » : modèles 1 et 2 de T6. « Cp » : modèle où toutes les prémisses de la ligne sont vraies.
 
 | Route | Cp | Sans chaque prémisse |
 |---|---|---|
@@ -381,11 +381,11 @@ Preuves vers `¬G`. RC. n1 : T37 (a). n2 : tout ce qui existe est contingent, do
 | g3 | T37 (b) | Com_i : m2, τ1 (`i = 1`) ou τ3. Deb_c,i : m2, τ2. (b) : T36 (e). Pc : `r` de domaine {`x`}, `x` à `1` de τ3, un objet hors de tout domaine cause de `x` ; seconde situation vide |
 | g4 | T37 (b) | Ct : T37 (c). MC_ci : m2, τ2. Com_i : m2, τ1 ou τ3. (b), Pc : comme g3 |
 | g5 | m1, τ1 | Deb_c,2 : m2, τ1. Premier instant occupé : m2, τ3 |
-| g6 | m1, τ2 | PI_d : m2, τ1. Réal : m2, τ2. Suiv : `a` contingent, présent au seul instant `0` de τ2. Présence maintenant : `r` vide, instants de τ2 |
+| g6 | m1, τ2 | PI_d : m2, τ1. Réal : m2, τ2. Suiv : `a` contingent, présent au seul instant `0` de τ2. Présence maintenant : `a` contingent, hors du temps, instants de τ2 vides |
 | g7 | m1, τ1 | HT0 : témoin de T40. Préc : T36 (a), un seul instant. MC_p : T36 (e). Pr_c : m2, τ1. Pc : `x` à `0`, cause hors de tout domaine, seconde situation vide |
-| g8 | m1, τ2 | PI_d : m2, τ1. Us_c : m2, τ2. Fin : T36 (e). Suiv : comme g6 |
-| g9 | m1, τ2 | PI_d : m2, τ1. Réal_B : m2, τ2. Suiv : comme g6 |
-| g10 | m1, τ2 | PI_d : m2, τ1. Rep : `a` contingent, au seul instant `0` de τ2. Ct : le même, plus un contingent hors du temps. L'hypothèse choisie : m2, τ2. Avec Épu, « une chose présente maintenant » est superflue, Épu donnant un instant occupé |
+| g8 | m1, τ2 | PI_d : m2, τ1. Us_c : m2, τ2. Fin : T36 (e). Suiv : comme g6. Présence maintenant : `a` contingent, hors du temps, instants de τ2 vides |
+| g9 | m1, τ2 | PI_d : m2, τ1. Réal_B : m2, τ2. Suiv : comme g6. Présence maintenant : `a` contingent, hors du temps, instants de τ2 vides |
+| g10 | m1, τ2 | PI_d : m2, τ1. Rep : `a` contingent, au seul instant `0` de τ2. Ct : le même, plus un contingent hors du temps. L'hypothèse choisie : m2, τ2. Avec Épu, « une chose présente maintenant » est superflue, Épu donnant un instant occupé. Fin : T36 (e). E1 et Ct étant données, « une chose présente maintenant » est aussi superflue avec Réal_B, et avec Us_c jointe à Fin. Avec Réal elle ne l'est pas : `a` contingent, présent à chaque instant de τ2 jusqu'à `-5`, absent ensuite |
 | g12 | m1, τ1 | Deb_c,2 : m2, τ1. Premier instant occupé : m2, τ3. Préc_f partout : modèle sans Pc partout, ci-dessous |
 | g13 | T37 (b) | Ct : comme g4. Com_1 : m2, τ1. Bon ordre : m2, τ2. (b) : T36 (a), un seul instant. Pc : comme g3 |
 | n1 | T36 (e) | Deb_i : m1, τ2. Com_i : m1, τ3 |
@@ -395,15 +395,15 @@ Preuves vers `¬G`. RC. n1 : T37 (a). n2 : tout ce qui existe est contingent, do
 | n5 | m2, τ1 | MC_p : τ2, `w` nécessaire partout, cause de `c` à `0`. Préc_f : T37 (b). Cnt_1 : m1, τ1. H2 : `g` nécessaire hors du temps, `v` à `0`, seconde situation {`g`} |
 | n6 | T36 (e), m2 avec τ3 | HT0 : T37 (b). MC_ci : m1, τ2. Com_i ou Cnt_i : m1, τ3 |
 | n7 | T36 (a), un seul instant | HT0 : T37 (b). Com_1 : m1, τ1. Bon ordre : m1, τ2 |
-| n8 | T36 (e) | Iso : le même, plus `g` nécessaire, hors du temps, sans lien de cause. Préc_f : `w` nécessaire, hors du temps, cause de `c` ; instants `0` et `1`, `c` à `1`. MC_ci : τ2, `w` nécessaire à tout instant, cause de `c` à `0`. Com_i : `w` nécessaire à `0`, cause de `c` à `1`, avec un instant vide avant `0` si `i = 2`. HT0 suit d'Iso et de Préc_f |
+| n8 | T36 (e) | Iso : le même, plus `g` nécessaire, hors du temps, sans lien de cause. Préc_f : `w` nécessaire, hors du temps, cause de `c` ; instants `0` et `1`, `c` à `1`. MC_ci : τ2, `w` nécessaire à tout instant, cause de `c` à `0`. Com_i : `w` nécessaire à `0`, cause de `c` à `1`, avec un instant vide avant `0` si `i = 2`. HT0 suit d'Iso et de Préc_f. Témoins à une seule situation |
 | n9 | T36 (e) | PI_d : m1, τ1. Us : m1, τ2. Perm : `a` nécessaire, au seul instant `0` de τ2. HT0 : `a` nécessaire, hors du temps, instants de τ2 vides |
 | n10 | T36 (e) | PI_d : m1, τ1. Cst : m1, τ2 |
 
-Fins. Sans Pn_i : `r` de domaine {`z`}, seconde situation {`z`, `y`}, `y` cause de `z` dans la seconde, `y` à `0`, `z` à `1` ; `z` est inévitable, non nécessaire. Sans Pc partout : `r` et `s′` de domaine {`z`}, un objet hors de tout domaine cause de `z` en `s′` (L7). Sans (b_L4) : deux situations de domaine {`z`, `y`}, `y` et `z` causes l'un de l'autre dans chacune ; Pn_i et Pc y valent, Acyc non. Le temps de `r` y est, selon la route, celui de τ1 ou de τ2, tout étant présent à chaque instant ; en g3, g4 et g13, `z` est hors du temps de `r`. Pour les choix successifs, aucun témoin n'est écrit : qu'ils ne soient pas superflus en g3, g4 et g13 n'est pas démontré. La clause 4 de « sert » n'est donc établie pour ces trois routes qu'avec (b_fin) à la place de (b) et des choix (T43), le témoin de (b) y rendant aussi (b_fin) fausse. n11 change la définition D8 : ses témoins demandent la seconde forme de D8 (b), et ne sont pas écrits.
+Fins. Sans Pn_i : deux situations de domaine {`z`, `u`}, `z` cause de `u` dans l'une, `u` cause de `z` dans l'autre. Cause à `0`, effet à `1` (g1, g2, g5, g7, g11, g12) ; cause hors du temps, effet à `1`, instants `0` et `1` (g3, g4, g13) ; tous deux à chaque instant de τ2 (g6, g8, g9, g10). Ce témoin vaut dans les deux lectures, les hypothèses dans `r` ou dans toute situation. Sans Pc partout : `r` et `s′` de domaine {`z`}, un objet hors de tout domaine cause de `z` en `s′` (L7). Sans (b_L4) : deux situations de domaine {`z`, `y`}, `y` et `z` causes l'un de l'autre dans chacune ; Pn_i et Pc y valent, Acyc non. Le temps de `r` y est, selon la route, celui de τ1 ou de τ2, tout étant présent à chaque instant ; en g3, g4 et g13, `z` est hors du temps de `r`. Pour les choix successifs, aucun témoin n'est écrit, et, si le principe est vrai, aucun modèle ne le met en défaut : la clause 4 de « sert » n'est pas établie pour eux en g3, g4 et g13. Elle est établie avec (b_fin) à la place de (b) et des choix (T43), le témoin de (b) y rendant aussi (b_fin) fausse. n11 change la définition D8 : ses témoins demandent la seconde forme de D8 (b), et ne sont pas écrits.
 
 **Miroirs.** Paires : g3 et n1 ; g4 et n6 ; g2 et n5 ; g13 et n7 ; g8 et n9 ; g6 et n10, chacune avec sa mention. Sans miroir trouvé, sans dire qu'il n'y en a pas : g1, g5, g7, g9 à g12, n2 à n4, n8, n11.
 
-**Une donnée de durée.** Si M3-1 bis passe à (i), et si une source est fournie, alors une donnée `Dur_q(a, e)`, `q > B`, `e` étant présent maintenant, donne, avec Réal_B et Suiv, un inévitable : l'intervalle entre `a` et maintenant contiendrait, si tout était contingent, un instant vide, et rien ensuite. Statut : DÉMONTRÉ SOUS HYPOTHÈSES Réal_B, Suiv, établi avec observation ; à recontrôler. Miroir : avec Us, Perm et HT0, une telle donnée ne suffit pas, Us ne nommant aucune borne.
+**Une donnée de durée.** Si M3-1 bis passe à (i), et si une source est fournie, alors une donnée `Dur_q(a, e)`, `q > B`, `e` étant présent maintenant, l'instant de `e` à la durée `q` de `a` étant maintenant, donne, avec Réal_B et Suiv, un inévitable : l'intervalle entre `a` et maintenant contiendrait, si tout était contingent, un instant vide, et rien ensuite. Statut : DÉMONTRÉ SOUS HYPOTHÈSES Réal_B, Suiv, établi avec observation. Miroir : avec Us, Perm et HT0, une telle donnée ne suffit pas, Us ne nommant aucune borne.
 
 **Coûte à** chaque camp de la même manière : qui affirme toutes les prémisses d'une ligne en tient la conclusion ; qui refuse la conclusion doit dire laquelle il retire, et payer son refus ([hypothèses](hypotheses.md)). Le nombre de lignes de chaque liste ne mesure rien.
 
@@ -415,15 +415,15 @@ Fins. Sans Pn_i : `r` de domaine {`z`}, seconde situation {`z`, `y`}, `y` cause 
 - (b) Com_1, Préc_f, MC_p ; MC_p, Préc_f, Pr_c, Cnt_1.
 - (c) Préc_f, MC_ci, H2, un contingent, Com_i ou Cnt_i, `G` ; Préc_f, Nht, H2, un contingent, `G` ; MC_p, Préc_f, Cnt_1, H2, `G`.
 - (d) HT0, MC_ci, Com_i ou Cnt_i, `G` ; HT0, MC_ci, Com_i, E1, Pc, et (b_fin), ou (b) avec les choix successifs.
-- (e) À recontrôler : Iso, Préc_f, MC_ci, Com_i, `G` ; PI_d, Us, Perm, HT0, `G`.
+- (e) Iso, Préc_f, MC_ci, Com_i, `G` ; PI_d, Us, Perm, HT0, `G`.
 
 Preuve. RC. (a) n1, n2. (b) T37 (f) ; T40 (b), l'inévitable ayant commencé au sens (1), contre Cnt_1. (c) T41 ; T40 (c). (d) T42 (b), (d). (e) n8, n9.
 
-Repose sur les résultats cités, RC. Niveau : RC. Statut : DÉMONTRÉ, chaque ligne énonçant une contradiction dont toutes les prémisses sont dites ; celle de (b) nomme les choix successifs ; (e), à recontrôler. Camp : aucun. **Coûte à** qui tient toutes les prémisses d'une ligne sauf une : il est engagé à la négation de cette dernière.
+Repose sur les résultats cités, RC. Niveau : RC. Statut : DÉMONTRÉ, chaque ligne énonçant une contradiction dont toutes les prémisses sont dites ; celle de (b) nomme les choix successifs. Camp : aucun. **Coûte à** qui tient toutes les prémisses d'une ligne sauf une : il est engagé à la négation de cette dernière.
 
 ## Contrôle mécanique
 
-Les scripts, leurs nombres de modèles et leurs bornes sont aux sections M3 des [vérifications](../../annexes/verifications.md). Un contrôle borné n'est pas une preuve. Ce que le formalisateur a ajouté en appliquant les corrections (preuves de L12, L13, T36 (c) à (e), T43, g7 à g13, n8 à n11, témoins de T44, second exemple de T35) est fait à la main et n'a été exécuté par aucun script.
+Les scripts, leurs nombres de modèles et leurs bornes sont aux sections M3 des [vérifications](../../annexes/verifications.md). Un contrôle borné n'est pas une preuve. Ce que le formalisateur a ajouté en appliquant les corrections D-1 à D-33 a été recontrôlé le 2026-12-23 par le [vérificateur](tour2/verificateur-recontrole.md) (`check_m3_recheck.py`, `check_m3_witnesses.py`, `check_m3_other.py`), dans les bornes qu'il déclare ; ce qu'il n'a pas contrôlé est au [bilan](bilan.md). Les corrections issues de ce recontrôle n'ont pas été recontrôlées à leur tour.
 
 **Contrôlable par énumération de modèles datés finis** : L10 (valeurs avant et après datation) ; T31 (table, constructions α et β, sur des temps finis) ; T32 (a), (d) à (i), (b) au sens (2), et (c) avec τ1 ; T33 (d), sens (1) sans (2), et seconde partie de (b) ; L11 (a) ; L12 (ii) sur des temps finis, où MC_d vaut d'office ; L13, sur de petits Θ ; T36 (c), sous la seule forme « aucun cycle » ; T37 (a) à (f) ; T38 ; T39 ; T40 ; T41 ; T42, sans éprouver les choix ; T45 (a) à (d) ; le raccourcissement de T35 ; les routes g2 à g5, g7, g11 à g13 et n1 à n8.
 
