@@ -8863,3 +8863,457 @@ exit=1 target alone [D21 b1: an instant that exists, at no instant: not HT0, not
 exit=1 target alone [D21 b2: MC_v false, MC_p with MC_t, Com_1 asks each instant a cause | b1]
 mutants: 49 ; checks: 22 ; checks without a mutant: []
 ```
+
+## M3, second recontrôle (2026-12-23)
+
+Contrôles du vérificateur sur le commit c29133d, qui applique les corrections du recontrôle, et sur les chiffres du commit 6c0208b. Verdicts : [vérificateur, second recontrôle](../modules/m3/tour2/verificateur-recontrole-2.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `count` est l'effectif de l'antécédent, ou le nombre de modèles lus ; un contrôle échoue si ce nombre est nul. Chaque mutant touche un seul contrôle, tourne dans son propre processus, et doit sortir en 1 avec ce contrôle pour seul échec.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m3_recheck2.py DEPOT` | 0 | 19 contrôles, 0 échec |
+| `python3 -I check_m3_recheck2.py DEPOT --all-mutants` | 0 | 44 mutants, tous en 1, cible seule |
+| `check_m3_recheck.py`, `--build` puis lecture, relancé | 0, 0 | sortie identique à celle de la section précédente |
+| `check_m3_witnesses.py`, relancé | 0 | sortie identique |
+| `check_m3_other.py`, relancé | 0 | sortie identique |
+| les trois mêmes, `--all-mutants`, relancés | 0, 0, 0 | 167, 240 et 49 mutants |
+
+Les scripts relancés sont extraits de ce fichier, sans modification.
+
+Bornes. Classe datée : deux objets, trois instants, seuls ou après un passé sans borne où chaque chose est toujours présente ou jamais ; seconde situation absente, ou de domaine quelconque sur les deux objets ; Fin y est accordée. Mention de « un contingent existe » : deux objets, une ou deux situations, causes quelconques sous FE. T38 (b) : un à huit objets `e`, puis trois objets et deux instants. Donnée de durée : deux grilles de six instants, tout supposé contingent.
+
+Trois contrôles réussissent quand un contre-modèle existe, ou quand un modèle donné en est un : la mention « entraînée par `¬G`, sur E1 », le témoin « Sans Pn_i » lu contre elle, et la donnée de durée lue avec un intervalle passé qui s'arrête avant maintenant. `datum` cherche Réal_B et Suiv vraies ensemble ; la lecture « peut finir à maintenant » est celle que `check_m3_other.py` prenait sans le dire (`range(now + 1)`).
+
+Non contrôlé ici : les témoins infinis, les choix successifs, un ensemble infini d'énoncés d'absence, les statuts et les renvois. Le contrôle des chiffres compare les nombres, non leur attribution à chaque script, relue à la main.
+
+### `check_m3_recheck2.py` : témoins, mention, T38 (b), donnée de durée, T45, chiffres (vérificateur)
+
+```python
+"""Second recheck of M3: what commit c29133d wrote.
+
+Dated class: two objects, three instants, or the same three after an
+unbounded past where each thing is present always or never ("tail").
+Every property below is exact on that class.
+
+Usage: check_m3_recheck2.py REPOSITORY [--mutant NAME | --all-mutants]
+"""
+import itertools
+import pathlib
+import re
+import subprocess
+import sys
+
+REPO = pathlib.Path(sys.argv[1])
+CHECKS, MUTANTS = {}, {}
+
+
+def check(name, *mutants):
+    def add(f):
+        CHECKS[name] = f
+        MUTANTS.update({f"{name} | {m}": (name, m) for m in mutants})
+        return f
+    return add
+
+
+def subsets(items):
+    items = list(items)
+    return [frozenset(c) for n in range(len(items) + 1)
+            for c in itertools.combinations(items, n)]
+
+
+class Dated:
+    """pres: thing -> (present in all the tail, instants among 0, 1, 2)."""
+    def __init__(self, past, now, pres, second):
+        self.key = past, now, pres, second
+        dom = set(pres)
+        cont = dom if second is None else dom - second
+        cont = set() if second is None else cont
+        tails = [x for x in dom if pres[x][0]]
+        occ = {t for x in dom for t in pres[x][1]}
+        empty = [t for t in range(3) if t not in occ]
+        gap = past and not tails
+        timed = {x for x in dom if pres[x][0] or pres[x][1]}
+        every = cont == dom
+        before = any(t < u for t in empty for u in occ) or gap and bool(occ)
+        self.p = dict(
+            E1=bool(dom), PI=past, Now=now in occ,
+            Real=not (every and past) or gap or any(t < now for t in empty),
+            RealB=not every or not (past and tails),
+            Epu=not (every and past) or before,
+            Suiv=not before, Rep=bool(dom - timed) or not before,
+            Usc=not any(pres[x][0] for x in cont), Ct=cont <= timed,
+            Inev=bool(dom - cont))
+
+
+def dated():
+    for past in (False, True):
+        states = [(t, w) for t in ((False, True) if past else (False,))
+                  for w in subsets(range(3))]
+        for now in range(3):
+            for dom in subsets("ab"):
+                for st in itertools.product(states, repeat=len(dom)):
+                    for second in [None] + subsets("ab"):
+                        yield Dated(past, now, dict(zip(sorted(dom), st)),
+                                    second)
+
+
+CLASS = list(dated())
+
+
+def entails(premises, mut, goal="Inev"):
+    kept = [p for p in premises if p != mut]
+    hits = [m for m in CLASS if all(m.p[p] for p in kept)]
+    bad = [m for m in hits if not m.p[goal]]
+    return len(hits), len(bad), bad[0].key if bad else None
+
+
+ROUTES = {"g6": ["PI", "Real", "Suiv", "Now"],
+          "g8 (Fin granted)": ["PI", "Usc", "Suiv", "Now"],
+          "g9": ["PI", "RealB", "Suiv", "Now"]}
+OUTSIDE = {"a": (False, frozenset())}
+for route, prem in ROUTES.items():
+    @check(f"{route}: an inevitable", *prem)
+    def route_holds(mut, prem=prem):
+        return entails(prem, mut)
+
+    @check(f"{route}: witness without a thing present now", "at_0",
+           "r_empty")
+    def witness(mut, prem=prem):
+        pres = {None: OUTSIDE, "r_empty": {},
+                "at_0": {"a": (False, frozenset({2}))}}[mut]
+        m = Dated(True, 2, pres, frozenset()).p
+        faults = [p for p in prem + ["E1"] if m[p] == (p == "Now")]
+        return 1, len(faults) + m["Inev"], faults
+
+for form in ("Epu", "RealB", "Usc"):
+    @check(f"g10, {form}: with E1 and Ct, no thing present now needed",
+           "Ct", "Rep", form)
+    def superfluous(mut, form=form):
+        return entails(["PI", "Rep", "Ct", "E1", form], mut)
+
+
+@check("g10, Real: a thing present now is needed, witness until -5",
+       "present_now")
+def late(mut):
+    window = frozenset({2}) if mut else frozenset()
+    m = Dated(True, 2, {"a": (True, window)}, frozenset()).p
+    faults = [p for p in ("PI", "Rep", "Ct", "E1", "Real") if not m[p]]
+    return 1, len(faults) + m["Now"] + m["Inev"], faults
+
+
+def static():
+    objects = "zu"
+    out = []
+    for dom in subsets(objects):
+        pairs = [(y, x) for x in dom for y in objects if y != x]
+        out += [(dom, c) for c in subsets(pairs)]
+    return out
+
+
+def linked(cause, x):
+    """A finite sequence of causes from x to a thing without a cause."""
+    seen, todo = {x}, [x]
+    while todo:
+        y = todo.pop()
+        up = {a for a, b in cause if b == y}
+        if not up:
+            return True
+        todo += up - seen
+        seen |= up
+    return False
+
+
+def modal(st):
+    inev = frozenset.intersection(*[d for d, _c in st])
+    some = frozenset.union(*[d for d, _c in st])
+    nec = {x for x in inev if not any(x == b for _d, c in st for _a, b in c)}
+    return dict(
+        E1=bool(st[0][0]), notG=not nec, cont=bool(st[0][0] - inev),
+        Pni=all(len({(y, x) in c for _d, c in st}) == 1
+                for x in inev for y in some),
+        PcAll=all(y in d for d, c in st for y, _x in c),
+        bL4=all(linked(c, x) for d, c in st for x in inev))
+
+
+PAIRS = [(a, b) for a in static() for b in static()] + [
+    (a,) for a in static()]
+
+
+@check("mention 'entailed by not G, on E1' as written has a countermodel",
+       "Pni_PcAll_bL4_joined")
+def mention(mut):
+    joined = ["Pni", "PcAll", "bL4"] if mut else []
+    hits = [st for st in PAIRS if all(modal(st)[p]
+                                      for p in ["E1", "notG"] + joined)]
+    counter = [st for st in hits if not modal(st)["cont"]]
+    print(f"    antecedent {len(hits)}, countermodels {len(counter)}")
+    return len(hits), int(not counter), None
+
+
+@check("not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r",
+       "E1", "notG", "Pni", "PcAll", "bL4")
+def mention_joined(mut):
+    kept = [p for p in ("E1", "notG", "Pni", "PcAll", "bL4") if p != mut]
+    hits = [st for st in PAIRS if all(modal(st)[p] for p in kept)]
+    bad = [st for st in hits if not modal(st)["cont"]]
+    return len(hits), len(bad), bad[0] if bad else None
+
+
+@check("the witness 'without Pn_i' (z, u, cause reversed) is one of them",
+       "not_reversed")
+def reversed_pair(mut):
+    d = frozenset("zu")
+    m = modal(((d, frozenset({("z", "u")})),
+               (d, frozenset({("z", "u") if mut else ("u", "z")}))))
+    good = m["E1"] and m["notG"] and not m["cont"] and m["PcAll"] and m["bL4"]
+    return 1, int(not good or m["Pni"]), m
+
+
+@check("T38 (b): Cause(a, b), n denials not With(a, e), Pc true, HT0 true",
+       "a_at_1", "a_absent")
+def t38(mut):
+    count = bad = 0
+    for n in range(1, 9):
+        at = {"a": {1} if mut == "a_at_1" else {0}, "b": {1}}
+        at.update({f"e{i}": {1} for i in range(n)})
+        if mut == "a_absent":
+            del at["a"]
+        count += 1
+        denied = all(not at.get("a", set()) & at[f"e{i}"] for i in range(n))
+        bad += not (denied and "a" in at and all(at.values()))
+    return count, bad, None
+
+
+@check("T38 (b): under HT0, Cause(a, b) and not With(a, a) make Pc false",
+       "HT0", "cause", "denial")
+def t38_ht0(mut):
+    count = bad = 0
+    first = None
+    for dom in subsets("abc"):
+        pairs = [(y, x) for x in dom for y in "abc" if y != x]
+        for cause in subsets(pairs):
+            for st in itertools.product(subsets((0, 1)), repeat=len(dom)):
+                at = dict(zip(sorted(dom), st))
+                if mut != "HT0" and not all(at.values()):
+                    continue
+                if mut != "cause" and ("a", "b") not in cause:
+                    continue
+                if mut != "denial" and at.get("a"):
+                    continue
+                count += 1
+                if all(y in dom for y, _x in cause):
+                    bad += 1
+                    first = first or (at, sorted(cause))
+    return count, bad, first
+
+
+GRIDS = [(0, 1, 2, 3, 4, 5), (0, 1, 3, 4, 7, 9)]
+
+
+def datum(at_now, end_included):
+    """All contingent: is there a model of the datum, Real_B and Suiv?"""
+    count = bad = 0
+    first = None
+    for grid in GRIDS:
+        for now in grid[1:]:
+            for occ in subsets(grid[1:]):
+                if now not in occ:
+                    continue
+                occ = occ | {0}
+                empty = [t for t in grid if t not in occ]
+                suiv = not any(t < u for t in empty for u in occ)
+                past = [t for t in grid if t < now or
+                        end_included and t == now]
+                for b in range(1, grid[-1]):
+                    q = [u for u in occ if u > b and (not at_now or u == now)]
+                    if not q:
+                        continue
+                    count += 1
+                    real_b = all(any(lo <= t <= hi for t in empty)
+                                 for lo in past for hi in past if hi - lo > b)
+                    if real_b and suiv:
+                        bad += 1
+                        first = first or (grid, "now", now, "occupied",
+                                          sorted(occ), "B", b)
+    return count, bad, first
+
+
+@check("duration datum, past interval that may end now: an inevitable",
+       "clause_removed")
+def datum_closed(mut):
+    return datum(mut is None, True)
+
+
+@check("duration datum, past interval strictly before now: countermodel",
+       "end_included")
+def datum_strict(mut):
+    count, bad, first = datum(True, mut is not None)
+    print(f"    antecedent {count}, countermodels {bad}, first {first}")
+    return count, int(not bad), None
+
+
+def section(path, start, stop=None):
+    text = (REPO / path).read_text()
+    text = text[text.index(start):]
+    return text[:text.index(stop, len(start))] if stop else text
+
+
+@check("T45: eleven conjunctions in five groups", "one_per_line")
+def t45(mut):
+    text = section("modules/m3/resultats.md", "## T45.", "Preuve.")
+    lines = [x for x in text.splitlines() if re.match(r"- \([a-e]\)", x)]
+    total = len(lines) if mut else sum(1 + x.count(" ; ") for x in lines)
+    return len(lines), int(len(lines) != 5 or total != 11), total
+
+
+@check("figures of the summary and the debate are those of the outputs",
+       "one_figure")
+def figures(mut):
+    out = section("annexes/verifications.md",
+                  "## M3, recontrôle après corrections (2026-12-23)",
+                  "\n## " if "\n## M3, second" in (
+                      REPO / "annexes/verifications.md").read_text()
+                  else None)
+    wanted = [r"^situations pairs: (\d+)", r"^mutants: (\d+) ; checks: 32$",
+              r"^checks: (\d+) ; checks failed: 0$",
+              r"^witnesses: (\d+) ; clauses: (\d+) ; failed: 0$",
+              r"^mutants: (\d+)$", r"^mutants: (\d+) ; checks: 22 ;"]
+    found = []
+    for pattern in wanted:
+        for hit in re.findall(pattern, out, re.M):
+            found += hit if isinstance(hit, tuple) else (hit,)
+    count = bad = 0
+    for path in ("modules/m3/bilan.md", "modules/m3/debat.md"):
+        line = next(x for x in (REPO / path).read_text().splitlines()
+                    if x.startswith("Contrôles mécaniques du [recontrôle]"))
+        part = line[line.index("`check_m3_recheck.py`"):]
+        said = re.findall(r"(\d[\d ]*) (?:contrôles|couples|mutants|modèles"
+                          r"|clauses)", part)
+        said = [x.replace(" ", "") for x in said]
+        if mut:
+            said[0] = "33"
+        count += len(said)
+        bad += sorted(said) != sorted(found)
+        print(f"    {path}: {said}")
+    print(f"    outputs: {found}")
+    return count, bad, None
+
+
+def main(mutant):
+    failed = 0
+    for name, f in CHECKS.items():
+        hit = mutant and MUTANTS[mutant][0] == name
+        count, bad, first = f(MUTANTS[mutant][1] if hit else None)
+        wrong = bad or not count
+        failed += bool(wrong)
+        print(f"{'FAIL' if wrong else 'ok  '} {name}: "
+              f"count={count} bad={bad}")
+        if wrong:
+            print("    first:", first)
+    print(f"class: {len(CLASS)} ; pairs: {len(PAIRS)} ; "
+          f"checks: {len(CHECKS)} ; checks failed: {failed}")
+    return 1 if failed else 0
+
+
+def all_mutants():
+    status = 0
+    for name, (target, _m) in MUTANTS.items():
+        p = subprocess.run([sys.executable, "-I", __file__, sys.argv[1],
+                            "--mutant", name], capture_output=True, text=True)
+        lines = [x for x in p.stdout.splitlines() if x.startswith("FAIL")]
+        alone = (p.returncode == 1 and len(lines) == 1 and not p.stderr
+                 and lines[0].startswith(f"FAIL {target}: count="))
+        status |= not alone
+        print(f"exit={p.returncode} "
+              f"{'target alone' if alone else 'NOT ALONE'} [{name}] "
+              f"{p.stderr[-300:]}")
+    missing = set(CHECKS) - {t for t, _m in MUTANTS.values()}
+    print(f"mutants: {len(MUTANTS)} ; checks without a mutant: "
+          f"{sorted(missing)}")
+    return 1 if status or missing else 0
+
+
+if __name__ == "__main__":
+    if sys.argv[2:3] == ["--all-mutants"]:
+        sys.exit(all_mutants())
+    sys.exit(main(sys.argv[3] if sys.argv[2:3] == ["--mutant"] else None))
+```
+
+Sortie, code 0 :
+
+```text
+ok   g6: an inevitable: count=1260 bad=0
+ok   g6: witness without a thing present now: count=1 bad=0
+ok   g8 (Fin granted): an inevitable: count=852 bad=0
+ok   g8 (Fin granted): witness without a thing present now: count=1 bad=0
+ok   g9: an inevitable: count=1260 bad=0
+ok   g9: witness without a thing present now: count=1 bad=0
+ok   g10, Epu: with E1 and Ct, no thing present now needed: count=1710 bad=0
+ok   g10, RealB: with E1 and Ct, no thing present now needed: count=1710 bad=0
+ok   g10, Usc: with E1 and Ct, no thing present now needed: count=1206 bad=0
+ok   g10, Real: a thing present now is needed, witness until -5: count=1 bad=0
+    antecedent 58, countermodels 30
+ok   mention 'entailed by not G, on E1' as written has a countermodel: count=58 bad=0
+ok   not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r: count=8 bad=0
+ok   the witness 'without Pn_i' (z, u, cause reversed) is one of them: count=1 bad=0
+ok   T38 (b): Cause(a, b), n denials not With(a, e), Pc true, HT0 true: count=8 bad=0
+ok   T38 (b): under HT0, Cause(a, b) and not With(a, a) make Pc false: count=78 bad=0
+ok   duration datum, past interval that may end now: an inevitable: count=464 bad=0
+    antecedent 464, countermodels 29, first ((0, 1, 2, 3, 4, 5), 'now', 2, 'occupied', [0, 1, 2], 'B', 1)
+ok   duration datum, past interval strictly before now: countermodel: count=464 bad=0
+ok   T45: eleven conjunctions in five groups: count=5 bad=0
+    modules/m3/bilan.md: ['32', '109489024', '167', '240', '1630', '240', '22', '49']
+    modules/m3/debat.md: ['32', '109489024', '167', '240', '1630', '240', '22', '49']
+    outputs: ['109489024', '167', '32', '22', '240', '1630', '240', '49']
+ok   figures of the summary and the debate are those of the outputs: count=16 bad=0
+class: 5550 ; pairs: 90 ; checks: 19 ; checks failed: 0
+```
+
+Mutants, code de la série 0 :
+
+```text
+exit=1 target alone [g6: an inevitable | PI]
+exit=1 target alone [g6: an inevitable | Real]
+exit=1 target alone [g6: an inevitable | Suiv]
+exit=1 target alone [g6: an inevitable | Now]
+exit=1 target alone [g6: witness without a thing present now | at_0]
+exit=1 target alone [g6: witness without a thing present now | r_empty]
+exit=1 target alone [g8 (Fin granted): an inevitable | PI]
+exit=1 target alone [g8 (Fin granted): an inevitable | Usc]
+exit=1 target alone [g8 (Fin granted): an inevitable | Suiv]
+exit=1 target alone [g8 (Fin granted): an inevitable | Now]
+exit=1 target alone [g8 (Fin granted): witness without a thing present now | at_0]
+exit=1 target alone [g8 (Fin granted): witness without a thing present now | r_empty]
+exit=1 target alone [g9: an inevitable | PI]
+exit=1 target alone [g9: an inevitable | RealB]
+exit=1 target alone [g9: an inevitable | Suiv]
+exit=1 target alone [g9: an inevitable | Now]
+exit=1 target alone [g9: witness without a thing present now | at_0]
+exit=1 target alone [g9: witness without a thing present now | r_empty]
+exit=1 target alone [g10, Epu: with E1 and Ct, no thing present now needed | Ct]
+exit=1 target alone [g10, Epu: with E1 and Ct, no thing present now needed | Rep]
+exit=1 target alone [g10, Epu: with E1 and Ct, no thing present now needed | Epu]
+exit=1 target alone [g10, RealB: with E1 and Ct, no thing present now needed | Ct]
+exit=1 target alone [g10, RealB: with E1 and Ct, no thing present now needed | Rep]
+exit=1 target alone [g10, RealB: with E1 and Ct, no thing present now needed | RealB]
+exit=1 target alone [g10, Usc: with E1 and Ct, no thing present now needed | Ct]
+exit=1 target alone [g10, Usc: with E1 and Ct, no thing present now needed | Rep]
+exit=1 target alone [g10, Usc: with E1 and Ct, no thing present now needed | Usc]
+exit=1 target alone [g10, Real: a thing present now is needed, witness until -5 | present_now]
+exit=1 target alone [mention 'entailed by not G, on E1' as written has a countermodel | Pni_PcAll_bL4_joined]
+exit=1 target alone [not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r | E1]
+exit=1 target alone [not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r | notG]
+exit=1 target alone [not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r | Pni]
+exit=1 target alone [not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r | PcAll]
+exit=1 target alone [not G, E1, Pn_i, Pc everywhere, b_L4: a contingent in r | bL4]
+exit=1 target alone [the witness 'without Pn_i' (z, u, cause reversed) is one of them | not_reversed]
+exit=1 target alone [T38 (b): Cause(a, b), n denials not With(a, e), Pc true, HT0 true | a_at_1]
+exit=1 target alone [T38 (b): Cause(a, b), n denials not With(a, e), Pc true, HT0 true | a_absent]
+exit=1 target alone [T38 (b): under HT0, Cause(a, b) and not With(a, a) make Pc false | HT0]
+exit=1 target alone [T38 (b): under HT0, Cause(a, b) and not With(a, a) make Pc false | cause]
+exit=1 target alone [T38 (b): under HT0, Cause(a, b) and not With(a, a) make Pc false | denial]
+exit=1 target alone [duration datum, past interval that may end now: an inevitable | clause_removed]
+exit=1 target alone [duration datum, past interval strictly before now: countermodel | end_included]
+exit=1 target alone [T45: eleven conjunctions in five groups | one_per_line]
+exit=1 target alone [figures of the summary and the debate are those of the outputs | one_figure]
+mutants: 44 ; checks without a mutant: []
+```
