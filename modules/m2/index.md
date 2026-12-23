@@ -19,7 +19,7 @@ Point de départ : ce que M1 transmet ([m1-bilan](../m1/bilan.md), « Transmis �
 
 Ce que M2 établit :
 
-- aucune observation ne tranche `G`, `¬G`, la prémisse de possibilité, l'existence d'un inévitable, ni aucune des hypothèses examinées, sauf trois, que des observations peuvent réfuter sous réserve et qu'aucune n'établit : Pc, par une cause observée absente (T24), (b) et sa variante (b_s), par un cycle observé (T18 de M1 ; pour (b_s), FE met les termes du cycle dans la situation) (T22, T23) ;
+- aucune observation ne tranche `G`, `¬G`, la prémisse de possibilité, l'existence d'un inévitable, ni aucune des hypothèses examinées, sauf Pc, que des observations peuvent réfuter sous réserve, par une cause observée absente (T24), et qu'aucune n'établit ; (b) et sa variante (b_s) ne se réfutent par aucun ensemble fini d'observations admises (Acyc, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md) ; T18 de M1) (T22, T23) ;
 - sans `□` ni `◇`, aucun universel (O) joint à des observations admises ne donne `G` s'il a avec ces observations et `∃x (x = x)` un modèle du socle ; U0, « toute chose qui existe dans une situation y a une cause qui y existe », donne `□¬G` (T22 (d)) ;
 - la cause d'un contingent ne l'est dans aucune situation où il manque, même si c'est un être nécessaire ; qu'elle le soit dans toute situation où il existe n'est ni établi ni exclu ; tout comment de ce qu'elle le cause contient un énoncé atomique, ou sa négation, qui varie d'une situation à l'autre et qui porte sur ce contingent, son existence ou une cause de son existence (T30) ;
 - Pr se décompose en Pr_c, sur les contingents, et Pr_i, sur les inévitables ; Pr_i entraîne `□¬G` (T25) ; sous Pc et Pn_i, `G` équivaut à la négation de Pr_i ; sous Pc, (b) et E1, Pr_c et Pr_i s'excluent ; sous H2, Pc, (b), Pn_i et E1, `G`, Pr_c et la négation de Pr_i s'équivalent (T26) ;
@@ -34,6 +34,6 @@ Plan :
 1. [M2, prémisses](premisses.md) : les prémisses numérotées, leur statut et leur provenance ; la lecture de la question.
 2. [M2, résultats démontrés](resultats.md) : L8, T22 à T24 (l'observation), T25 à T27 (Pr, Pr_c, Pr_i et les routes vers un être nécessaire), L9, T28 ((c′)), T29 et T30 (H2), la prémisse de possibilité sous la valeur fixée, la vérification mécanique.
 3. [M2, hypothèses examinées](hypotheses.md) : pour chaque hypothèse, ce qu'elle donne, si l'observation la tranche, « si H, alors… » ; les paragraphes de refus des hypothèses et lectures proposées.
-4. [M2, définitions et axiome proposés](definitions.md) : la cause par intermédiaires, ses clauses et leurs paragraphes de refus ; « Être » ; Acyc, aucun cycle de cause (demandé comme amendement de D4).
+4. [M2, définitions et axiome proposés](definitions.md) : la cause par intermédiaires, ses clauses et leurs paragraphes de refus ; « Être » ; Acyc, aucun cycle de cause (demandé comme amendement de D4 ; retenu en provisoire comme axiome, provisoire (2026-12-23), à ratifier : [décisions provisoires](../../methode/decisions-provisoires.md)).
 5. [M2, bilan, décisions et reports](bilan.md) : ce que le module établit, les décisions à soumettre, le transmis, les entrées à reporter après les verdicts.
 6. [M2, débat](debat.md) : objections, verdicts, effets sur les notes.
