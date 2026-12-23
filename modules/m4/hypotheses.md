@@ -32,7 +32,7 @@ La mention ne réfute rien ; elle dit que `P` demande un appui propre.
 
 ## Table des camps
 
-La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propre de chaque option comptant comme inscrit, et au commit 693514f pour les décisions ouvertes au débat, M4-10 à M4-13. Chaque tableau dit sa date. Table refaite aux verdicts définitifs ([débat](debat.md), partie 3) ; une ligne y est corrigée ici, celle de Cnst_i vers `G`. « MÉC » : contrôlé par script sur des modèles finis ; « à la main » : non éprouvé par script. Les contrôles du vérificateur ont été faits quand les limites étaient encore dans les définitions : le rôle de chacune reste **à contrôler (R9)**.
+La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propre de chaque option comptant comme inscrit, et au commit 693514f pour les décisions ouvertes au débat, M4-10 à M4-13. Chaque tableau dit sa date. Table refaite aux verdicts définitifs ([débat](debat.md), partie 3) ; une ligne y est corrigée ici, celle de Cnst_i vers `G`. « MÉC » : contrôlé par script sur des modèles finis ; « à la main » : non éprouvé par script. Le rôle de chaque limite est contrôlé, par retrait ([recontrôle](tour2/verificateur-recontrole.md), partie 4).
 
 ### A. Au commit a737f43 : ce que servirait l'admission d'un énoncé de M4
 
@@ -40,22 +40,24 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 |---|---|---|---|
 | Cnst | `¬G` | H2_d, un contingent | T51 (c), MÉC |
 | Cnst_i | `¬G` | H2_s, un contingent | T51 (d), MÉC |
-| Cnst_i | `G` | E1, Pc, **Pr_c et (b), toutes trois dans toute situation**, choix successifs | T51 (f), à contrôler sous cette forme ; choix, à la main |
-| Prov | `G` | E1, Pc partout, (b), choix successifs, Pn_i, **et Lim_F1** | T53 (e), à la main |
+| Cnst_i | `G` | E1, Pc, **Pr_c et (b), toutes trois dans toute situation**, choix successifs | T51 (f), MÉC ; choix, à la main |
+| Prov | `G` | E1, Pc partout, (b), choix successifs, Pn_i, **et Lim_F1** | T53 (e), MÉC ; choix, à la main |
 | Sép | `¬G` | H2_u | T49 (h), MÉC |
 | Perm | `¬G` | PI_d, Us, HT0 | M3, n9 ; T58 (d) |
-| H3_C, H3_F, H3_KV, H3_KC | `¬G` | Nht, Préc_f, partout, et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) | T55 (f), à contrôler (R1) |
-| H3_C, H3_KC | `¬G` | Nec, Pn_i, Lim_C1, Lim_C2 | T55 (g), à contrôler (R1) |
+| H3_C, H3_F, H3_KV, H3_KC | `¬G` | Nht, Préc_f, partout, et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) | T55 (f), MÉC |
+| H3_C, H3_KC | `¬G` | Nec, Pn_i, Lim_C1, Lim_C2 | T55 (g), MÉC |
 | H3_C exercée partout | `¬G` | Pn_i, (c′_tot), Lim_C1, Lim_C2 | T55 (h), MÉC |
 | `¬`Kdep, `¬`Cdep, `¬`Fdep | `G` | Pr_c et Pc partout, Pn_i, et Lim_K1, Lim_C1, Lim_F1 dans l'ordre | T53 (f), MÉC avec les limites |
 | `¬`Cnst_i | `G` | Pn_i, Pc partout, (b_L4) | T51 (g), MÉC |
-| `¬`Perm | `G` | Pn_i, Pc partout, (b_L4) | T58 (c), à la main |
-| `¬`Uniq, `¬`Uniq_max, `¬`Idn, `¬`Mn, `¬`Reg, `¬`Cnst, `¬`ChV, `¬`ChT, `¬`H3_L, `¬`non-H3_L | `G` | rien : chacune affirme un être nécessaire | à la main |
+| `¬`Perm | `G` | Pn_i, Pc partout, (b_L4) | T58 (c), MÉC |
+| `¬`Uniq, `¬`Uniq_max, `¬`Idn, `¬`Mn, `¬`Reg, `¬`Cnst, `¬`ChV, `¬`ChT, `¬`H3_L, `¬`non-H3_L | `G` | rien : chacune affirme un être nécessaire | MÉC |
 | « Le contingent, tout de *tous* les contingents, existe » | `G` | Pn_i, Pc partout, (b_L4), Lim_P2 | T57 (f), MÉC |
-| « `k`, tout de tous les *autres* contingents, existe dans `r` » | aucun à cette date | sa route demande Ptc, non inscrite | T57 (g), à contrôler (R8) |
+| « `k`, tout de tous les *autres* contingents, existe dans `r` » | aucun à cette date | sa route demande Ptc, non inscrite | T57 (g), MÉC |
 | H3_K ; non-H3_L ; Uniq, Uniq_max ; Kdep, Cdep, Fdep ; Has, Has_c ; Pt ; Mo, Ptc, PdT, TP, Mct ; Conn, Uc, Reg, Reg_i, Idn, Mn ; Tr, Tr∃, Or ; Sav, Chx, Ag, ChV, ChT ; Pht_i | aucun trouvé | leurs routes demandent une hypothèse non inscrite à cette date | lecture |
 
-**H3_L n'est donc pas neutre, sauf K.** Ces routes disent qu'on ne tient pas `G` avec H3_C et ces prémisses ; elles ne disent pas que l'être nécessaire est impersonnel. Nht et H3_L sont entraînées par `¬G`.
+**Date des limites.** Sous M4-10 (b), les limites sont des hypothèses, et aucune n'était inscrite au commit a737f43. Les six lignes qui en nomment une (Prov ; H3_C, H3_F, H3_KV, H3_KC ; H3_C, H3_KC ; H3_C exercée partout ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; le tout de *tous* les contingents) ne remplissent la clause 1 de (r) que si ces limites appartiennent au sens des mots (M4-10 (a)). Sous (b), leur route est démontrée et leur camp se dit « à part ».
+
+**Si les limites sont admises, H3_L n'est donc pas neutre, sauf K.** Ces routes disent qu'on ne tient pas `G` avec H3_C et ces prémisses ; elles ne disent pas que l'être nécessaire est impersonnel. Nht et H3_L sont entraînées par `¬G`.
 
 ### B. Au commit 693514f : ce qui s'ajoute
 
@@ -68,24 +70,26 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 | TP, Mct | `¬G` | lignes de Mo | MÉC |
 | Kdep et H3_K ; Has et H3_F ; Pt, H3_L et Nht | `¬G` | l'une avec l'autre | T55, MÉC ou à la main |
 | Cdep et H3_C ; Fdep et H3_F | `¬G` | l'une avec l'autre | T55 (b), MÉC |
-| Cnst et H3_C (ou H3_KC) | `¬G` | l'une avec l'autre, Lim_C1, Lim_C2 | T55 (i), à contrôler (R2) |
+| Cnst et H3_C (ou H3_KC) | `¬G` | l'une avec l'autre, Lim_C1, Lim_C2 | T55 (i), MÉC |
 | Cnst_i, Sép, Prov, Perm, H3_L | comme en A | | |
-| Lim_F1 | `G` | Prov, E1, Pc partout, (b), choix successifs, Pn_i | à contrôler (R9) |
-| Lim_F1 | `¬G` | H3_F, Nht, Préc_f partout | à contrôler (R9) |
-| Lim_C1 | `¬G` | H3_C, Nht, Préc_f partout | à contrôler (R9) |
-| Lim_C1, Lim_C2 | `¬G` | H3_C, Nec, Pn_i ; ou H3_C, Cnst ; ou H3_C exercée partout, Pn_i, (c′_tot) | à contrôler (R9) |
-| Lim_K1, Lim_C1, Lim_F1 | `G` | dans l'ordre `¬`Kdep, `¬`Cdep, `¬`Fdep, avec Pr_c et Pc partout, Pn_i | ajout du formalisateur, à contrôler (R9) |
-| Lim_P2 | `G` | « le contingent, tout de *tous* les contingents, existe », Pn_i, Pc partout, (b_L4) | ajout du formalisateur, à contrôler (R9) |
+| Lim_F1 | `G` | Prov, E1, Pc partout, (b), choix successifs, Pn_i | MÉC |
+| Lim_F1 | `¬G` | H3_F, Nht, Préc_f partout | MÉC |
+| Lim_C1 | `¬G` | H3_C, Nht, Préc_f partout | MÉC |
+| Lim_C1, Lim_C2 | `¬G` | H3_C, Nec, Pn_i ; ou H3_C, Cnst ; ou H3_C exercée partout, Pn_i, (c′_tot) | MÉC |
+| Lim_K1, Lim_C1, Lim_F1 | `G` | dans l'ordre `¬`Kdep, `¬`Cdep, `¬`Fdep, avec Pr_c et Pc partout, Pn_i | ajout du formalisateur, MÉC |
+| Lim_P2 | `G` | « le contingent, tout de *tous* les contingents, existe », Pn_i, Pc partout, (b_L4) | ajout du formalisateur, MÉC |
 | Lim_P1, Lim_P3 | aucune route trouvée | | |
+
+**Non inscrits avec leur refus au commit 693514f** : Cdep, Fdep et leurs négations ; H3_KC ; H3_C exercée partout ; « deux choses dans `r` » ; l'existence du tout de *tous* les contingents. Les routes qui les emploient sont démontrées ; à cette date, leur camp se dit « à part ».
 
 ### C. Mentions, des deux côtés
 
-- **« Entraînée par `¬G` »** : Uniq, Uniq_max, Uniq_f(`s`), H2_d, H2_s, H2_u, Nht, Idn, Mn, Reg, Has_c, Cnst, ChV, ChT, H3_L et non-H3_L. Pht_i ne l'est pas. **À contrôler (R7)**, comme les trois points suivants.
+- **« Entraînée par `¬G` »** : Uniq, Uniq_max, Uniq_f(`s`), H2_d, H2_s, H2_u, Nht, Idn, Mn, Reg, Has_c, Cnst, ChV, ChT, H3_L et non-H3_L. Pht_i ne l'est pas.
 - **« Entraînée par `G` »** : E1.
 - **« Équivaut à sa conclusion sous `Γ` »**, vers `G` : E1, sous les autres prémisses de L7, de la route par Prov ou de la route par Cnst_i.
-- **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot) et les deux limites de C ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent.
+- **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot) et les deux limites de C ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1 et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1 (C, KC), Lim_F1 (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1 et Lim_C2 ; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h)).
 - **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence ; Or_K sous L7, Sav, Uniq ; Or_KC sous L7, Ag, Uniq (R5). **Vers « non personnel »** : Kdep, Cdep, Fdep. **Vers « au plus un »** : Conn dans `r`, sous L7.
-- **Sans cette mention, vers `¬G`** : T57 (e), Mo, PdT, Mct ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses. T58 (d) n'est pas classée (R7).
+- **Sans cette mention, vers `¬G`** : T57 (e), Mo, PdT, Mct ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses ; Perm, PI_d, Us et HT0 (T58 (d)).
 
 E1 a un appui propre : elle est établie avec observation. H3_L, H2, Nht et Cnst n'en ont pas dans M0 à M4 ; Or_K, Or_KC, Conn et Kdep non plus. L'écart entre `G` et `¬G` sur ce point est réel ; il ne supprime pas la charge de `G` : Pr_c et (b) restent sans appui.
 
@@ -109,8 +113,8 @@ Statut de chacune : DÉMONTRÉ SOUS HYPOTHÈSES celles de sa ligne ([résultats]
 | GP_C | `G`, H2_d, un contingent, ChV dans `r` | T53 (a) | ChV vraie si `¬G` |
 | GP_C | `G`, H2_s, un contingent, ChT | T53 (a) | ChT vraie si `¬G` |
 | GP_C | Chx, Or_C, L7 | T53 (g) | |
-| GP_KC | Ag, Or_KC, L7 | T53 (g) | Or_KC équivaut, sous Uniq (R5) |
-| GP_K | Sav, Or_K, L7 | T53 (b) | Or_K équivaut, sous Uniq (R5) |
+| GP_KC | Ag, Or_KC, L7 | T53 (g) | Or_KC équivaut, sous Uniq |
+| GP_K | Sav, Or_K, L7 | T53 (b) | Or_K équivaut, sous Uniq |
 | GP_K | `G`, H2_s, Tr_K, un contingent connaît | T53 (h) | |
 | GP_K | `G`, Conn, Sav, Tr_K | T53 (h) | |
 | GP_F | Prov, un contingent, Or_F, Pc partout, (b), choix successifs, Pn_i, Lim_F1 | T53 (c) | |
@@ -156,7 +160,7 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 - si (b), Reg_i : avec PdT, Uniq (T49 (g)) ; avec TP, un tout inévitable qui dépend de ses parties, donc pas nécessaire au sens de D2, et Uniq ne suit pas ;
 - si (c), façon de parler : aucun tout n'est demandé, et rien n'en suit sur le nombre.
 
-**Si tu nies Reg**, tu affirmes `G`, et plus d'un être nécessaire, sans qu'ils en forment un. **Si tu nies Reg_i**, plusieurs inévitables existent, sans qu'aucun ait les autres pour parties. Aucune contradiction. **Accepter coûte aussi** : Reg seule laisse Uniq fausse s'il y a plusieurs nécessaires (T50 (b)), et donne Uniq_max, qui n'est pas Uniq ; Reg et TP ne tiennent ensemble que s'il y a au plus un être nécessaire, et il n'y a alors rien à regrouper.
+**Si tu nies Reg**, tu affirmes `G`, et plus d'un être nécessaire, sans qu'ils en forment un. **Si tu nies Reg_i**, plusieurs inévitables existent, sans qu'aucun ait les autres pour parties. Aucune contradiction. **Accepter coûte aussi** : Reg seule laisse Uniq fausse s'il y a plusieurs nécessaires (T50 (d)), et donne Uniq_max, qui n'est pas Uniq ; Reg et TP ne tiennent ensemble que s'il y a au plus un être nécessaire, et il n'y a alors rien à regrouper.
 
 ## De « nécessaire » à « personnel », par le choix
 
@@ -172,7 +176,7 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **Cdep.** Dans toute situation, ce qui choisit une chose a une cause. **Si tu la nies**, une chose choisit sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_C1, c'est affirmer un être nécessaire qui choisit. **Accepter coûte aussi** : un universel sur tout ce qui choisit, possible compris, qu'aucune observation n'établit.
 
-**Pht_i.** Si `y` est cause hors du temps (D37) de `x`, et si `x` a commencé au sens (i), `y` choisit `x`. **Si tu la nies**, une chose hors du temps produit sans choix ce qui commence. Aucune contradiction : T52 (c). Coût épistémique : rien dans la cause ne répond à « pourquoi à cet instant ? » ; mais le choix, sous Lim_C1 et Lim_C2, n'y répond pas non plus. **Accepter coûte aussi** : sous Lim_C2, la cause aurait pu ne pas produire l'effet, et cela se tire d'un énoncé sur les seuls instants. Elle n'est pas entraînée par `¬G`.
+**Pht_i.** Si `y` est cause hors du temps (D37) de `x`, et si `x` a commencé au sens (i), `y` choisit `x`. **Si tu la nies**, une chose hors du temps produit sans choix ce qui commence. Aucune contradiction : T52 (a). Coût épistémique : rien dans la cause ne répond à « pourquoi à cet instant ? » ; mais le choix, sous Lim_C1 et Lim_C2, n'y répond pas non plus. **Accepter coûte aussi** : sous Lim_C2, la cause aurait pu ne pas produire l'effet, et cela se tire d'un énoncé sur les seuls instants. Elle n'est pas entraînée par `¬G`.
 
 ## Par la connaissance
 
@@ -206,7 +210,7 @@ Tr_Q entraîne Tr∃_Q, qui entraîne Or_Q ; aucune réciproque : `{g, p, c} / {
 
 ## Par le temps
 
-**Pt.** Dans toute situation, ce qui choisit, connaît ou vise est dans le temps. **Si tu la nies**, une chose hors du temps choisit, connaît ou vise. Aucune contradiction (T52 (c)). Coût épistémique : aucun énoncé du cadre ne dit ce que serait cet acte sans instant. **Accepter coûte aussi** : ni D29, ni D30, ni D31 ne contiennent d'ordre de temps ; l'hypothèse l'ajoute, et une absence d'exemple n'est pas une impossibilité. Miroir de Pht_i.
+**Pt.** Dans toute situation, ce qui choisit, connaît ou vise est dans le temps. **Si tu la nies**, une chose hors du temps choisit, connaît ou vise. Aucune contradiction (T52 (a)). Coût épistémique : aucun énoncé du cadre ne dit ce que serait cet acte sans instant. **Accepter coûte aussi** : ni D29, ni D30, ni D31 ne contiennent d'ordre de temps ; l'hypothèse l'ajoute, et une absence d'exemple n'est pas une impossibilité. Miroir de Pht_i.
 
 **« Un contingent a commencé »**, au sens (i), dans `r`. **Si tu la nies**, tout contingent de `r` est hors du temps ou sans commencement. Affirmation sur le passé réel : SOUS HYPOTHÈSES ligne 13 et HTr, comme en M3.
 
@@ -224,7 +228,7 @@ Tr_Q entraîne Tr∃_Q, qui entraîne Or_Q ; aucune réciproque : `{g, p, c} / {
 
 **Mct.** Si `r` a un monde-chose, il est contingent. **Si tu la nies**, le monde pris comme une chose est inévitable. Aucune contradiction : modèle 1. **Accepter coûte aussi** : elle ne se tire pas de « chaque partie est contingente » (T57 (c)). Miroir de Mct dans la route vers `G` : Pr_c et Ptc.
 
-**Existence de `k`.** Deux énoncés, distincts de Mo. **Au sens de D36** : une chose de `r` a pour parties tous les *autres* contingents de `r`, et eux seuls. **À l'ancien sens** : une chose de `r` a pour parties *tous* les contingents de `r`, et eux seuls. **Si tu les nies**, « le contingent » ne se dit que chose par chose (D9). **Les accepter coûte aussi** : une chose de plus, qu'aucune observation n'enregistre comme telle. L'ancien sens, sous Lim_P2, dit déjà qu'un inévitable existe dans `r` : `k` ne peut être l'un des contingents. Le sens de D36 ne le dit pas : `k` est contingent dans `{k, c} / ∅`, inévitable dans `{k, c} / {k}`. Routes vers `G` : T57 (f), (g). Aucun membre ne les prend.
+**Existence de `k`.** Deux énoncés, distincts de Mo. **Au sens de D36** : une chose de `r` a pour parties tous les *autres* contingents de `r`, et eux seuls. **À l'ancien sens** : une chose de `r` a pour parties *tous* les contingents de `r`, et eux seuls. **Si tu les nies**, « le contingent » ne se dit que chose par chose (D9). **Les accepter coûte aussi** : une chose de plus, qu'aucune observation n'enregistre comme telle. L'ancien sens, sous Lim_P2, dit déjà qu'un inévitable existe dans `r` : `k` ne peut être l'un des contingents. Le sens de D36 ne le dit pas : `k` est contingent dans `{k, c} / ∅`, inévitable dans `{k, c} / {k}`. Routes vers `G` : T57 (f), (g) ; vers `¬G` : T57 (h). Aucun membre ne les prend.
 
 **Deux choses dans `r`**, au moins. **Si tu la nies**, `r` contient au plus une chose. Employée par T57 (e) seulement.
 

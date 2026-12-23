@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 ## État
 
-Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées par le formalisateur (2026-12-23). **Le recontrôle du vérificateur vient ensuite : le module n'est pas clos.** Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
+Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées par le formalisateur (2026-12-23). Recontrôle du vérificateur fait ([recontrôle](tour2/verificateur-recontrole.md)). **Le module n'est pas clos.** Aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur.
 
 ## Validité
 
@@ -57,8 +57,8 @@ Aucune route n'a ses prémisses établies.
 
 Tables A à D des [hypothèses](hypotheses.md) : A au commit a737f43, B au commit 693514f, C les mentions, D les autres cibles. En bref, sans que le nombre mesure rien :
 
-- **Des deux côtés** : Cnst_i ; Mo, Ptc, PdT ; Lim_C1 et Lim_F1, selon ce qu'on leur joint.
-- **`G` seulement, à ce jour** : Prov ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; `¬`Cnst_i, `¬`Perm ; l'existence de `k` ; Lim_K1, Lim_P2.
+- **Des deux côtés** : Cnst_i ; Mo, Ptc, PdT ; l'existence de `k` au sens de D36, vers `¬G` s'il est contingent et n'est pas seul ; Lim_C1 et Lim_F1, selon ce qu'on leur joint.
+- **`G` seulement, à ce jour** : Prov ; `¬`Kdep, `¬`Cdep, `¬`Fdep ; `¬`Cnst_i, `¬`Perm ; l'existence de `k` à l'ancien sens ; Lim_K1, Lim_P2.
 - **`¬G` seulement, à ce jour** : Cnst, Conn, Sép, Perm, TP, Mct, Lim_C2 ; Has, Pt, Kdep, Cdep, Fdep et H3_L, prises ensemble selon les lignes.
 - **Des deux côtés aussi** : nier un énoncé que `¬G` rend vrai à vide, c'est affirmer `G`.
 - **Déséquilibres qui restent**, relevés au [débat](debat.md) : une prémisse vers GP peut ne valoir que dans `r`, une prémisse vers GI doit valoir partout ; vers « non personnel », des prémisses sans mot nouveau suffisent une fois les limites admises, vers « personnel » jamais ; plus de routes vers `¬G` que vers `G` reposent sur une prémisse que leur conclusion rend vraie.
@@ -96,14 +96,13 @@ Prises le 2026-12-23 en l'absence de l'utilisateur, **à ratifier**. Motifs, rè
 
 - Un sens de « personnel » dont M0 à M3 donneraient une part.
 - Une route vers « au plus un » dont aucune prémisse ne porte déjà sur le lien, la nature ou le tout.
-- Miroirs non trouvés : T49 (b) à (d), (f), (g) ; T49 (h) et T51 (c) ; T57 (f), (g).
+- Miroirs non trouvés : T49 (b) à (d), (f), (g) ; T49 (h) et T51 (c) ; T57 (f).
 - Une route où H3_K servirait un camp au commit a737f43.
 
 ## Reste à contrôler
 
-- **R1 à R12** du [débat](debat.md), chacun marqué au statut des résultats qu'il touche : T54 (g), (h), T55 (f), (g) (R1) ; T55 (i) (R2) ; T52 (c) (R3) ; (b_ens) avec Or_Q (R4) ; L16 (c) et les équivalences (R5) ; T53, T54, « fondement » (R6) ; les mentions (R7) ; T57 (g) (R8) ; le rôle de chaque limite et la suite sous M4-2 (b) (R9) ; D32 devant l'observation (R10) ; Ag et Pn_i, T57 (e), positions (R11) ; les textes (R12).
-- **T51 (f)**, écrite autrement que dans la table du débat.
-- Les choix successifs et les modèles infinis ne sont contrôlés qu'à la main.
+- Au-delà des classes finies du [recontrôle](tour2/verificateur-recontrole.md), tout repose sur les preuves écrites.
+- Les choix successifs, et la validité des modèles infinis pour tout `n`, ne sont contrôlés qu'à la main.
 
 ## Transmis à la suite
 

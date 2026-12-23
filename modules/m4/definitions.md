@@ -95,7 +95,7 @@ KC entraîne KV ainsi écrite, qui entraîne « Pers_K, et Pers_C ou Pers_F », 
 
 **Aucune lecture n'est élue** (M4-1, option (a′), lecture de travail). C, K et F sont logiquement séparées : aucune n'entraîne une autre (T47).
 
-**Devant l'observation**, sous la clause M4-2 (a). Aucune lecture, C, K, F, KV ou KC, n'est établie ni réfutée par des observations, pour une chose qui existe : l'extension vide et l'extension pleine, au besoin avec un effet ou une situation de plus, gardent toute observation. Il en va de même de H3_L, non-H3_L, GP_L et GI_L. La charge est égale. **À contrôler (R10).**
+**Devant l'observation**, sous la clause M4-2 (a). Aucune lecture, C, K, F, KV ou KC, n'est établie ni réfutée par des observations, pour une chose qui existe : l'extension vide et l'extension pleine, au besoin avec un effet ou une situation de plus, gardent toute observation. Il en va de même de H3_L, non-H3_L, GP_L et GI_L. La charge est égale.
 
 Note : si la clause tombait, et qu'on admît des observations en ces mots (option (c) de M4-2), l'état serait celui-ci. C : ni établie ni réfutée ; Lim_C2 parle d'une autre situation, ce qu'aucun enregistrement de `r` ne contient ; `Choisit` n'est donc pas pris pour un prédicat d'observation. S'il l'était, un cas observé établirait Pers_C, et ρ (T23) serait à remplacer. K et F : établies, sous réserve, par un cas observé ; non réfutées. KV : par K et F observées dans `r`.
 
@@ -162,7 +162,7 @@ Distinct de **monde** (D7), « tout ce qui existe dans la situation réelle », 
 
 **Définition.** `y` est **cause hors du temps** de `x` dans `s` si `y` existe dans `s`, y est hors du temps (D22), et y est cause de l'existence de `x`.
 
-Produire ne demande aucun ordre de temps (D4) : la définition ne joint que deux notions déjà écrites. Elle est relative à `s`. Elle n'est pas « avant le temps », qui supposerait un instant avant les instants. Elle ne dit pas « sans volonté » ni « doué de volonté » : les deux ajouts sont possibles (T52 (c)).
+Produire ne demande aucun ordre de temps (D4) : la définition ne joint que deux notions déjà écrites. Elle est relative à `s`. Elle n'est pas « avant le temps », qui supposerait un instant avant les instants. Elle ne dit pas « sans volonté » ni « doué de volonté » : les deux ajouts sont possibles (T52 (a)).
 
 **Si tu nies qu'il y en ait**, tu poses qu'une cause est dans le temps : c'est la part de Préc_f qui porte sur la cause ([m3-hypotheses](../m3/hypotheses.md)). Le reproche « produire sans être présent n'a pas de contenu décrit » vaut contre « produire » lui-même, laissé sans définition positive ; il reste ouvert.
 
