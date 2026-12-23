@@ -58,7 +58,7 @@ Deux de ces objections se retournent contre moi : SD1 vise des hypothèses que j
 - **Énoncé** : `¬G` dit qu'aucun être n'est nécessaire, non qu'aucun n'est inévitable. Un inévitable qui dépend d'autre chose n'est ni nécessaire (D2) ni contingent (D3) : c'est le cas que D9 met à part.
 - **Preuve** : modèle. Deux situations, de même domaine `c0, c1, c2, …` ; dans chacune, `c(n+1)` est cause de l'existence de `cn`, et rien d'autre n'est cause. FE, l'irréflexivité et Acyc valent. E1 y est vraie sous la forme `∃x (x = x)`. Chaque `cn` existe dans toute situation : aucun n'est contingent. Chacun dépend d'une cause : aucun n'est nécessaire, et `¬G` est vrai. Si Acyc n'est pas du socle, un modèle fini suffit : `a` et `b`, dans toute situation, chacun cause de l'existence de l'autre.
 - **Correction** : retirer « entraînée par `¬G`, sur E1 » de ces trois endroits. Écrire : « `¬G` et E1 ne la donnent pas : des inévitables dont chacun dépend d'un autre, sans fin ». Le reste de la ligne ne change pas.
-- **Fidélité** : la mention voulait garder la symétrie avec Réal, « entraînée par `G` ». Celle de Réal est juste : `G` rend son antécédent faux.
+- **Fidélité** : le [second recontrôle](verificateur-recontrole-2.md) trouve le même défaut, par un autre modèle ; je l'ai lu après avoir écrit ceci. La mention voulait garder la symétrie avec Réal, « entraînée par `G` ». Celle de Réal est juste : `G` rend son antécédent faux.
 - **Engagements** : le défaut chargeait `¬G` d'une prémisse qu'il ne donne pas ; la mention retirée, n3 et n4 demandent une prémisse que `¬G` n'accorde pas d'avance.
 
 ## M3-1. Sens de « temps »
@@ -109,7 +109,7 @@ Deux de ces objections se retournent contre moi : SD1 vise des hypothèses que j
 | donnée pour HTr | `Avant(a, b)` | aucun |
 | donnée pour « une chose présente maintenant » | `Avec(a, e)`, `e` l'enregistrement donné | `G` : g6, g8, g9, g10 |
 | donnée pour « un contingent existe », avec Cnt_2 | `Avant(a, b)` : `b` a commencé au sens (2) | `¬G` : n3, n4 |
-| donnée pour un inévitable, avec Réal_B et Suiv | `Dur_q(a, b)`, `q > B` : si tout était contingent, un instant vide entre `a` et `b`, puis rien, contre la présence de `b` | `G`, avec la fin L4 |
+| donnée pour un inévitable, avec Réal_B et Suiv | `Dur_q(a, b)`, `q > B`, si l'intervalle passé de Réal_B comprend l'instant final, ce que les notes n'écrivent pas ([second recontrôle](verificateur-recontrole-2.md), correction 8) : si tout était contingent, un instant vide entre `a` et `b`, puis rien, contre la présence de `b` | `G`, avec la fin L4 |
 
   Parmi les hypothèses qui perdent une épreuve directe, deux n'ont qu'un camp au tableau des hypothèses, Pc_m et Préc, et c'est `G`. Du côté de `¬G` seul : aucune trouvée, ce qui ne démontre pas qu'il n'y en a aucune.
 - **Correction** : au Signalement, remplacer « ce qui prive les deux camps d'épreuve sur le temps » par : « ce qui soustrait à l'observation Pc_m et Préc, qui n'ont de route que vers `G`, et Préc_f, Préc_ε et HT0, qui servent les deux ; et ce qui prive de données des routes des deux côtés : « une chose présente maintenant » et `Dur_q` vers `G`, « un contingent existe » vers `¬G` ». À M3-1 bis, renvoyer à cette liste.
