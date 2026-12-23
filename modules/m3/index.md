@@ -13,7 +13,7 @@ updated: 2026-12-23
 
 Questions ([sommaire](../../sommaire.md)) : le monde a-t-il commencé ? Un passé infini est-il cohérent ?
 
-État (2026-12-23) : débat rendu, corrections D-1 à D-33 appliquées ; le vérificateur recontrôle chaque pas modifié, et le module n'est pas clos. Aucune définition ni hypothèse nouvelle n'est admise. Treize décisions sont retenues à titre provisoire, en l'absence de l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M3). Bilan : [bilan](bilan.md).
+État (2026-12-23) : débat rendu, corrections D-1 à D-33 appliquées ; le vérificateur recontrôle chaque pas modifié, et le module n'est pas clos. Aucune définition ni hypothèse nouvelle n'est admise. Quatorze décisions sont retenues à titre provisoire, en l'absence de l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M3). Bilan : [bilan](bilan.md).
 
 Point de départ : ce que M2 transmet ([m2-bilan](../m2/bilan.md), « Transmis à la suite ») : (b) et Pc, avec la régression infinie et la cause qui a cessé d'exister ; Pr_c et Pr_i, partagées avec M9 ; la prémisse de possibilité. S'y ajoutent le mot « temps », que D8 renvoie à M3, et la finitude, que M2 a laissée hors de ses options.
 

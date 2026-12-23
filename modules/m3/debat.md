@@ -905,3 +905,41 @@ Ce que je n'ai pas pu juger :
 - la partie modale des témoins infinis de D-3 et D-4, que le contrôle mécanique n'atteint pas, et la charge de PI_d (D-6) ;
 - les chiffres donnés par le naturaliste pour g11 et g12, sans script au dépôt ;
 - si la définition de « sert » garde le même classement quand le registre s'étendra : elle est relative à une liste, et je ne peux pas le garantir.
+
+## Corrections D-1 à D-33 appliquées (2026-12-23)
+
+Par le formalisateur, sous les options retenues à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M3). « Fait » : le texte est écrit, non recontrôlé. « Écart » : ce que j'ai écrit à la place de la correction, et pourquoi.
+
+1. **D-1**, fait : D26, T33 (a).
+2. **D-2**, fait : « interne à `s` » défini avant T31 ; T31 (c), T37 (c).
+3. **D-3**, fait : T41, avec les prémisses compatibles.
+4. **D-4**, fait : T36 (c) à (e) sous « MC_d ou MC_v », L12, T40 ; MC_o non introduit. À recontrôler.
+5. **D-5**, fait : Ct et HT0 inscrites avec leur refus ; T42. La partie (d) est à recontrôler.
+6. **D-6**, fait : tableau refait sur T44 ; « aucune route trouvée ».
+7. **D-7**, fait : choix successifs à la ligne 12 et au statut ; T36 ne les emploie pas.
+8. **D-8**, fait, un écart : D8 (a) est écrite dans un seul sens (« ce qui est présent existe »). Le fichier des décisions la résume par « « existe » se lit « est présent à au moins un instant » », ce qui vaudrait HT0 ; je suis le texte du débat et je ne modifie pas ce fichier.
+9. **D-9**, fait : T38 (d), avec la lecture R1 et la constance de la cause ; D22.
+10. **D-10**, écart, dû à M3-1 bis (ii) : les deux clauses sont écrites au conditionnel ; le §1 et D18 ne changent pas.
+11. **D-11**, fait : durée nommée en D24, D26, D27 et Préc_ε.
+12. **D-12**, fait : ligne 13 et HTr aux prémisses, résultats énoncés sur les modèles datés.
+13. **D-13**, fait : deux variantes de D21 (b). À recontrôler.
+14. **D-14**, fait : D27, T33 (b).
+15. **D-15**, écart : la lettre du second exemple infini, `Dur_1(c(n+1), cn)`, a un modèle. Écrit à la place : `Dur_1(c(n), c(n+1))`, `Avant(c(n), b)`, `¬Dur_q(c(n), c(n))`. La part sur les observations est au conditionnel (M3-1 bis). À recontrôler.
+16. **D-16**, fait : T31 (b), T32, T37, T38.
+17. **D-17**, fait : T37 (d), (f) ; renvoi à M4. T37 (d), partie 2, à recontrôler.
+18. **D-18**, fait : T34, prémisses numérotées, Étp ajoutée.
+19. **D-19**, fait : Préc, conséquences de T36 et de T39.
+20. **D-20**, fait : refus de Deb_c,i, avec le témoin au sens (1).
+21. **D-21**, fait : « sert » au sens (r) ; prémisses et camps. Pour g3, g4 et g13, la clause 4 n'est établie qu'avec (b_fin) ; pour les choix successifs, elle ne l'est pas, faute de témoin.
+22. **D-22**, fait : statuts et mentions.
+23. **D-23**, fait, un écart dû à M3-1 bis (ii) : l'épreuve de Pc_m par des observations est au conditionnel.
+24. **D-24**, fait : renvoi « dès qu'une source est fournie » ; ce qui suppose une observation datée est au conditionnel.
+25. **D-25**, fait : point ouvert levé au bilan et à l'index de M2.
+26. **D-26**, fait : registre, cadre et résultats de M2.
+27. **D-27**, fait aux trois lieux ; fiches et textes datés signalés, non modifiés ([bilan](bilan.md), « Reports »).
+28. **D-28**, fait : L13, au conditionnel dans sa lecture sur les observations (M3-1 bis). À recontrôler.
+29. **D-29**, fait : T44, deux listes au même format ; un témoin par prémisse retirée, écrit à la main. Écart : avec Épu, « une chose présente maintenant » est superflue en g10 ; elle est gardée et signalée. g7 à g13 et n8 à n11 à recontrôler.
+30. **D-30**, fait : (b_fin), (b_ens), T43. Écart : le témoin de T43 (d) fait de la chose ajoutée une cause de chaque effet, et non des seules choses du cycle. À recontrôler.
+31. **D-31**, fait : T45 ; (e) à recontrôler.
+32. **D-32**, fait : L7, T19 (a), T20, T26 (c) et (d), T27, T29 (b), « (b) entraîne (b_L4) » ; T20 reçoit aussi la mention par T19 (a). Liste des emplois au [bilan](bilan.md).
+33. **D-33**, fait aux trois lieux, et en plus dans [m2-definitions](../m2/definitions.md), qui portait le même motif.
