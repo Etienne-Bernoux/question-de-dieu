@@ -37,7 +37,7 @@ La liste `L` de (r) se lit au commit **6de0cca**, dernier état avant le premier
 | `¬`Dép ; `¬`O_D ; `¬`Var_d | `G` | rien : chacune affirme un être nécessaire | comme `¬`H4_L |
 | H4_P ; non-H4_I | `¬G` | Nht, Préc_f partout | T66 (f) |
 | H4_F | `¬G` | Has, lue « `Vise` n'est vrai de rien, dans aucune situation » ; ou Fdep ; ou Nht et Pt ; ou Nht, Préc_f et Lim_F1c | T66 (g) |
-| Cb ; Cm | `¬G` | Cnst et H2_d ; ou Cnst_i et l'une de H2_s, H2_d, H2_u ; ou Nht, Préc_f et l'une de Pr_c, H2_s, H2_d, H2_u | la valeur n'y travaille pas : Cb et Cm y tiennent la place de « un contingent existe » (T51 (c), (d) ; T41) |
+| Cb ; Cm | `¬G` | Cnst et H2_d ; ou Cnst_i et l'une de H2_s, H2_d, H2_u ; ou Nht, Préc_f et l'une de H2_s, H2_d, H2_u | la valeur n'y travaille pas : Cb et Cm y tiennent la place de « un contingent existe » (T51 (c), (d) ; T41) |
 | Exv, Exb, Exm ; Fnd, Dép ; O_T, O_F, O_D, O_N ; Var_f, Var_d ; Bdep, Mdep, Bsc ; Or_B, Or_M ; Tdep ; H4_V, H4_I, H4_S ; non-H4_V, non-H4_P, non-H4_F, non-H4_S ; les limites | aucun camp | leurs routes demandent une autre hypothèse de M5, non inscrite à cette date | table B |
 
 **Ce que ferait un mot réduit** (D43), par le seul sens du mot :
@@ -84,19 +84,19 @@ Toutes ces lignes sont « **à part** » : leurs routes emploient une hypothèse
 | Lim_Be | `¬G` | Dép, O_D, H4_F |
 | Lim_Me, Lim_Te, Lim_Tv ; O_Nd ; Act | aucun camp trouvé | lecture |
 
-Lim_BM à T66 (c′) vient de la lecture S telle qu'écrite en D41 (texte du formalisateur, à contrôler). Les effets de Lim_Tp sont à contrôler.
+Lim_BM à T66 (c′) vient de la lecture S telle qu'écrite en D41 (texte du formalisateur). Contrôlé, ainsi que les effets de Lim_Tp.
 
 ### C. Mentions, des deux côtés
 
 - **« Entraînée par `¬G` »** : H4_L et non-H4_L, en toute lecture ; HM_V ; O_D ; Dép ; Var_d ; AG ; O_Nd ; « tout être nécessaire est mauvais », dans une situation ou partout.
 - **« Entraînée par `G` »** : Dép_F, SG.
-- **« Équivaut à `¬G` sous `Γ` »** : Dép et O_D ensemble, sous Exv ; Dép et Var_d ensemble, sous Exv et O_N ; H4_S sous O_D ; non-H4_S sous Exb, Dép et Lim_BM ; H4_I et H2_s ensemble, sous Cm ; non-H4_P et H2_s ensemble, sous Cb ; H4_V sous Bdep ; non-H4_V sous Bsc ; H4_P, non-H4_I sous Nht et Préc_f ; H4_F sous Has, sous Fdep ; AG, sous Exm. H4_S et O_D ensemble équivalent à `¬G`, sans autre prémisse : T66 (c) est `¬G` récrite.
-- **« Équivaut à `G` sous `Γ` »** : Dép_F, sous Exv et O_F ; SG, sous Exm.
+- **« Équivaut à `¬G` sous `Γ` »** : Dép et O_D ensemble, sous Exv ; Dép et Var_d ensemble, sous Exv et O_N ; H4_S sous O_D ; non-H4_S sous Exb, Dép et Lim_BM ; H4_I et H2_s ensemble, sous Cm ; non-H4_P et H2_s ensemble, sous Cb ; H4_V sous Bdep ; non-H4_V sous Bsc ; H4_P, non-H4_I sous Nht et Préc_f ; H4_F sous Has, sous Fdep ; AG, sous Exm. H4_S et O_D ensemble équivalent à `¬G`, sans autre prémisse : T66 (c) est `¬G` récrite. De même : H4_V sous Fnd, O_D et Tdep, ou sous Fnd_f et Tdep ; H4_S sous Lim_Tk et Kdep, ou sous Lim_Tk (ou Lim_Tp), Nht et Pt ; H4_F sous Nht et Pt, ou sous Nht, Préc_f et Lim_F1c ; HM_V sous Mdep ; O_D sous H4_V, Fnd et Tdep ; Nht sous H4_P et Préc_f ; Dép dans `r` sous ID ; Dép et non-H3_K ensemble, sous Exv et Lim_Tk. Liste des routes de T66, non close.
+- **« Équivaut à `G` sous `Γ` »** : Dép_F, sous Exv et O_F ; SG, sous Exm. Dép_F, sous Exv, O_N et Var_f ; O_F′, sous Exv et Dép_F.
 - **« Équivaut à Pr dans `r` »**, sans rien admettre de plus : Bdep et Bsc, ensemble, dans `r`.
 - **La même, vers un être nécessaire bon** : `¬`Bdep équivaut à GB_V sous le lot. **Vers un être nécessaire non bon** : Bdep, O_D, sous `G`, entraînent GN_V, GN_S.
 - **Redites, si l'on admet aussi d'autres prémisses** : Bdep, Bsc, Or_B, Or_M, Fnd, `¬`Bdep. Ce ne sont pas des équivalences à la lettre ; T71 donne les prémisses de chaque sens. Elles frappent les camps qui les emploient, des deux côtés.
 
-Les routes de T66 (a) à (h) ont chacune une prémisse au moins que leur conclusion rend vraie ; (i) et (l) n'en ont aucune ; (j), (k), (m) à (p) en ont une.
+Les routes de T66 (a) à (h) ont chacune une prémisse au moins que leur conclusion rend vraie ; (i) et (l) n'en ont aucune ; (j), (k), (m) à (p) en ont une au moins.
 
 **Ce que valent ces prémisses.** Texte des verdicts définitifs, partie 2 :
 
@@ -118,7 +118,7 @@ Les routes de T66 (a) à (h) ont chacune une prémisse au moins que leur conclus
 | Plur | les deux premières lignes, Lim_BM dans `r` | T67 (b) | |
 | GB_V ; GM_V | `¬`Bdep ; `¬`Mdep ; avec le lot | T65 (c) | équivaut à la conclusion sous le lot |
 | GB_V | `G`, Bsc | T67 (g) | |
-| GB_S | Exb, Fnd, O_F, Lim_BM dans `r` | T67 (c) | Lim_BM : à contrôler |
+| GB_S | Exb, Fnd, O_F, Lim_BM dans `r` | T67 (c) | |
 | GP_K | Exv, Fnd, O_F, Lim_Tk | T67 (c) | |
 | GB_P | `G`, H2_s, Cb | T67 (f) | |
 | GB_I | `G`, Nht, Préc_f | T67 (e) | |
@@ -144,7 +144,7 @@ Comme en M4-10 (b). Refuser une limite, ici, n'est contredit par rien : pour cha
 
 **Lim_Tk.** Celui à l'attitude de qui une valeur tient connaît quelque chose, dans cette situation. **Si tu la nies**, une valeur tient à une attitude aveugle. Aucune contradiction : modèle 1, `Bon(a)`, `Tient(a, a)`, sans connaissance. Coût épistémique : dire ce qu'est approuver sans rien connaître. **Accepter coûte aussi** : une tendance sans connaissance ne peut plus fonder de valeur ; et elle lie « bon », au sens S, à « personnel », au sens K. Camp : `¬G`, avec H4_S et Kdep, avec H4_S, Nht et Pt, ou avec Exv, Dép et non-H3_K ; route vers GP_K.
 
-**Lim_Tp.** Celui à l'attitude de qui une valeur tient connaît, choisit ou vise, dans cette situation. Provenance : nécessitariste, débat de M5 ; il l'assume seule, sans Lim_Tk. Entraînée par Lim_Tk ; plus faible qu'elle, elle ne la remplace pas (M5-11, provisoire). Elle suffit à tirer O_D et non-H4_S des trois thèses non-H3_K, non-H3_C et non-H3_F prises ensemble : à contrôler. **Avec Lim_Tp seule**, T66 (h) par Kdep et T66 (n) tombent : contre-modèle à la main du sceptique, modèle 1, `Bon(a)`, `Tient(a, a)`, `Vise(a, a, a)`, sans connaissance ; à contrôler. **Refus** : comme Lim_Tk ; une valeur tient à une attitude qui ne s'accompagne de rien de tel. Aucune contradiction : modèle 1, `Bon(a)`, `Tient(a, a)`. Coût épistémique : dire ce qu'est approuver sans rien connaître, ni choisir, ni viser. **Accepter coûte aussi** : une tendance sans connaissance, ni choix, ni fin ne peut plus fonder de valeur ; et elle lie « bon », au sens S, à « personnel », en l'un des sens K, C ou F. Camp : `¬G`, avec H4_S, Nht et Pt ; ou avec Exv, Dép et les trois thèses non-H3 (à contrôler).
+**Lim_Tp.** Celui à l'attitude de qui une valeur tient connaît, choisit ou vise, dans cette situation. Provenance : nécessitariste, débat de M5 ; il l'assume seule, sans Lim_Tk. Entraînée par Lim_Tk ; plus faible qu'elle, elle ne la remplace pas (M5-11, provisoire). Elle suffit à tirer O_D et non-H4_S des trois thèses non-H3_K, non-H3_C et non-H3_F prises ensemble. **Avec Lim_Tp seule**, T66 (h) par Kdep et T66 (n) tombent : contre-modèle du sceptique, modèle 1, `Bon(a)`, `Tient(a, a)`, `Vise(a, a, a)`, sans connaissance. **Refus** : comme Lim_Tk ; une valeur tient à une attitude qui ne s'accompagne de rien de tel. Aucune contradiction : modèle 1, `Bon(a)`, `Tient(a, a)`. Coût épistémique : dire ce qu'est approuver sans rien connaître, ni choisir, ni viser. **Accepter coûte aussi** : une tendance sans connaissance, ni choix, ni fin ne peut plus fonder de valeur ; et elle lie « bon », au sens S, à « personnel », en l'un des sens K, C ou F. Camp : `¬G`, avec H4_S, Nht et Pt ; ou avec Exv, Dép et les trois thèses non-H3.
 
 ## Qu'il y ait une valeur
 

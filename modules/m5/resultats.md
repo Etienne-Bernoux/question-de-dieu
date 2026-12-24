@@ -19,6 +19,8 @@ Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre me
 
 Ce que deviennent ces résultats, sous « **Si M5-8 change** ». *Dans une observation* : une observation n'ajoute qu'une prémisse établie, sous réserve ; aucune preuve ne change. *Dans une base* : `Bon(a)` pourrait rendre intelligible que `a` existe ; T12 (e), et avec elle l'équivalence entre « sans cause » et « ne dépend de rien », seraient à revoir. `Bon` et `Mauvais` seuls ne donneraient qu'une raison de soi. Si `Tient` entrait dans les bases, alors, avec Lim_Te, ou avec Lim_Tv et Lim_Be, un énoncé de valeur donnerait à une chose une raison d'exister en une autre. Il en va de même dès qu'une de ces limites est admise au socle.
 
+Un modèle commun ou un témoin où un être nécessaire porte `Bon`, `Mauvais` ou `Tient` emploie aussi cette lecture. La clause porte alors sur ce modèle, non sur la dérivation ; elle vaut pour T60 (c), T62 (d), T65, T66, T67 et T69 (a), (b), et n'y est pas répétée.
+
 Conventions de M4. `{A} / {B} / {C}` : domaines de `r`, `s2`, `s3` ; `x → y` : « `x` est cause de l'existence de `y` » ; causes et mots écrits pour `r`, sauf mention ; tout ce qui n'est pas dit est vide. `u` est hors de tout domaine. Modèles qui reviennent : **modèle 1**, `{a}` ; **modèle 2**, `{a} / ∅` ; **𝔑**, `{g, c} / {g}`, `g → c`. « L7 » dans une liste : Pr_c, (b), choix successifs, Pc partout, Pn_i. « Le lot » : Pr_c et Pc partout, Pn_i. « La chaîne » : `{c1, c2, …} / ∅`, `c(n+1) → cn`.
 
 ## L17. Les mots de M5 n'ajoutent aucun énoncé ancien
@@ -76,7 +78,7 @@ Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M5-8. Si M5-8 
 
 Preuve. RC. (a) Aucun être nécessaire : les deux universels sont vrais. (b) Un être nécessaire serait et ne serait pas Bon_L. (c) D42. (d) Un être nécessaire bon dans une situation existe dans toutes (D2) ; par O_Nd il est bon dans toutes ; l'autre sens est immédiat, une situation au moins étant donnée.
 
-Repose sur D2, D20, D42, forme de T46. Niveau : RC. Statut : (a) à (c) DÉMONTRÉ ; (d) DÉMONTRÉ SOUS HYPOTHÈSES O_Nd, plus faible que O_N (à contrôler). Témoin de (d), sans O_Nd : `{a} / {a}`, `Bon(a)` dans `r` seul. Conséquence. Tant que `G` n'est pas donné, défendre H4 n'est pas défendre Dieu ; et réfuter H4_L, c'est affirmer `G` ((c)) : qui tient `¬G` ne peut pas nier H4, il ne peut que la dire vraie à vide. De même pour non-H4_L. **Coûte à** qui compte H4, ou sa contraire, comme un pas vers son camp.
+Repose sur D2, D20, D42, forme de T46. Niveau : RC. Statut : (a) à (c) DÉMONTRÉ ; (d) DÉMONTRÉ SOUS HYPOTHÈSES O_Nd, plus faible que O_N. Témoin de (d), sans O_Nd : `{a} / {a}`, `Bon(a)` dans `r` seul. Conséquence. Tant que `G` n'est pas donné, défendre H4 n'est pas défendre Dieu ; et réfuter H4_L, c'est affirmer `G` ((c)) : qui tient `¬G` ne peut pas nier H4, il ne peut que la dire vraie à vide. De même pour non-H4_L. **Coûte à** qui compte H4, ou sa contraire, comme un pas vers son camp.
 
 ## T63. Les lectures de « bon » sont séparées, et séparées de « personnel »
 
@@ -91,13 +93,13 @@ Preuve. (a) Modèles, `g` étant l'être nécessaire :
 | P | `{g, c, d} / {g}`, `g → c`, `g → d`, `Bon(c)`, `Mauvais(d)` |
 | F | `{g, c, d} / {g}`, `g → c`, `Mauvais(c)`, `Bon(d)`, `Vise(g, c, d)` |
 | S | `{g, c, d} / {g}`, `g → c`, `Mauvais(c)`, `Bon(d)`, `Tient(d, g)` |
-| C | `{g, c, d} / {g}`, `g → c`, `Mauvais(c)`, `Bon(d)`, `Choisit(g, d)` ; Lim_C1c y est fausse, et avec elle C donne P (à contrôler) |
+| C | `{g, c, d} / {g}`, `g → c`, `Mauvais(c)`, `Bon(d)`, `Choisit(g, d)` ; Lim_C1c y est fausse, et avec elle C donne P |
 
-V, I, P, F et S vraies sans C : 𝔑, `Bon(g)`, `Bon(c)`, `Tient(c, g)`, `Vise(g, c, c)` (à contrôler).
+V, I, P, F et S vraies sans C : 𝔑, `Bon(g)`, `Bon(c)`, `Tient(c, g)`, `Vise(g, c, c)`.
 
 (b) D41 et D32 : Bon_F suppose une chose visée ; Bon_S donne `Tient(y, x)`, et Lim_Tk une chose connue de `x`. (c) 𝔑, `Bon(g)`, `Bon(c)`, `Tient(c, g)` ; 𝔑, `Mauvais(c)`, `Connaît(g, g)`, `Vise(g, c, c)`. (d) `{g, c}`, sans cause, `Bon(g)`, `Connaît(c, c)` : deux êtres nécessaires. Avec Uniq, l'être bon et l'être qui connaît sont le même. (e) D41 et D32 : Bon_C suppose une chose choisie par `x`, qui existe partout (D2). H4_C donne donc H3_C, et les routes contre H3_C passent, sauf (h), qui demande un choix dans toute situation : 𝔑, `Bon(c)`, `Choisit(g, c)` dans `r`. À contrôler.
 
-Niveau : modèle ; (b), (e), dérivation. Statut : (a), (c) DÉMONTRÉ, SOUS la lecture de travail M5-8 ; (b) DÉMONTRÉ, et pour F, dit d'une chose quelconque, DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1e, et pour S DÉMONTRÉ SOUS HYPOTHÈSES Lim_Tk ; (d) DÉMONTRÉ, SOUS la lecture de travail M5-8, et pour le second sens DÉMONTRÉ SOUS HYPOTHÈSES Uniq ; (e) à contrôler, chaque route gardant ses hypothèses de T55. Si M5-8 change : dans une observation, inchangé ; dans une base, les modèles de (a), (c), (d) où un être nécessaire porte ces mots sont à revoir.
+Niveau : modèle ; (b), (e), dérivation. Statut : (a), (c) DÉMONTRÉ, SOUS la lecture de travail M5-8 ; (b) DÉMONTRÉ, et pour F, dit d'une chose quelconque, DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1e, et pour S DÉMONTRÉ SOUS HYPOTHÈSES Lim_Tk ; (d) DÉMONTRÉ, SOUS la lecture de travail M5-8, et pour le second sens DÉMONTRÉ SOUS HYPOTHÈSES Uniq ; (e) DÉMONTRÉ SOUS HYPOTHÈSES celles de la route de T55 employée. Si M5-8 change : dans une observation, inchangé ; dans une base, les modèles de (a), (c), (d) où un être nécessaire porte ces mots sont à revoir.
 
 Conséquence. « Un Dieu bon et personnel » demande trois choses : GB_L, GP_L, et qu'il s'agisse du même. Toute route de T55 contre H3_F vaut contre H4_F ; toute route contre H3_K, contre H4_S sous Lim_Tk. H4, hors des sens F et C, n'entraîne donc H3 qu'avec une prémisse de plus. **Coûte à** qui passe de « il est bon » à « il est quelqu'un », hors des sens F et C, et **à** qui passe de « il n'est personne » à « il n'est pas bon ».
 
@@ -107,7 +109,7 @@ Conséquence. « Un Dieu bon et personnel » demande trois choses : GB_L, GP_L, 
 
 Preuve. RC, à partir d'un modèle de `Δ` et de L17. (a) Extensions vides : rien n'est bon, donc rien n'est Bon_V, Bon_P, Bon_F, Bon_S ni Bon_C ; rien n'est mauvais, donc tout est Bon_I. (b) `Bon` vraie de tout, `Mauvais` de rien, `Tient(y, y)` pour tout `y` : tout être nécessaire est Bon_V et Bon_S ; s'il n'y en a pas, GN_V et GN_S sont fausses aussi. (c) Si la condition vaut, cet être est Bon_I quelles que soient les extensions. Sinon, prendre un modèle où tout être nécessaire cause une chose qui existe, et `Mauvais` vraie de tout : aucun n'est Bon_I. (d) De même, avec `Bon` vraie de tout, choses absentes comprises : est Bon_P qui cause une chose, est Bon_F qui vise.
 
-Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M5-8 ; GB_C, et « `Mauvais` de rien » en (b), à contrôler. Si M5-8 change : dans une observation, un énoncé de valeur n'est pas dans `Δ`, inchangé ; dans une base, à revoir par L17. Conséquence. `G`, L7 et H2 ne donnent ni « bon » ni « pas bon », aux sens V et S. Au sens I, un être nécessaire sans effet n'a pas d'effet mauvais, faute d'effet : c'est peu, et ce n'est pas être bon au sens V. **Coûte à** tout passage de « il existe par soi » à « il est bon », et de « rien, dans l'idée de nécessaire, ne dit bon » à « il n'est pas bon ».
+Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M5-8. Si M5-8 change : dans une observation, un énoncé de valeur n'est pas dans `Δ`, inchangé ; dans une base, à revoir par L17. Conséquence. `G`, L7 et H2 ne donnent ni « bon » ni « pas bon », aux sens V et S. Au sens I, un être nécessaire sans effet n'a pas d'effet mauvais, faute d'effet : c'est peu, et ce n'est pas être bon au sens V. **Coûte à** tout passage de « il existe par soi » à « il est bon », et de « rien, dans l'idée de nécessaire, ne dit bon » à « il n'est pas bon ».
 
 ## T65. De la valeur vers `G`
 
@@ -143,13 +145,13 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (c), (e), SOUS la lect
 
 Pour (c), sans Pn_i, le témoin de `¬G` : `{a, b} / {a, b}`, `b → a` dans `s2`, `a → b` dans `r`, `Bon(a)` dans `r`.
 
-**La paire Dép_F et Dép.** Trois remarques (à contrôler).
+**La paire Dép_F et Dép.** Trois remarques.
 
 - **O_F′** : s'il n'existe aucun être nécessaire, aucune chose de `r` ne tient sa valeur de l'attitude d'une chose non nécessaire. Obtenue d'O_F en ajoutant une condition ; vraie si `G` ; elle suffit à (a′).
 - **Dép°** : dans toute situation, s'il existe un être nécessaire, toute chose qui a une valeur la tient de l'attitude d'une chose qui y existe. Plus faible que Dép : 𝔑, `Bon(c)`, `Tient(c, c)`. Alors Exv, O_T et Dép_F donnent `G` ; Exv, O_T et Dép° donnent `¬G`. Témoins, vers `G`, modèle commun modèle 1, `Bon(a)` : Exv, modèle 2 ; O_T, modèle 2, `Bon(a)`, `Tient(a, a)` ; Dép_F, modèle 2, `Bon(a)`. Vers `¬G`, modèle commun modèle 2, `Bon(a)` : Exv, modèle 1 ; O_T, modèle 1, `Bon(a)`, `Tient(a, a)` ; Dép°, modèle 1, `Bon(a)`. Dans chacune des deux, une prémisse et une seule est vraie si la conclusion l'est.
 - **Prix** : O_F suffit avec Dép_F, O_D ne suffit pas avec Dép° : 𝔑, `Bon(c)`, `Tient(c, c)`. Le signe de l'écart change avec l'écriture : c'est ce qui interdit d'en tirer un poids.
 
-**Sous M5-7 (b).** Si O_F se lit « d'aucune chose contingente », Exv et Fnd ne donnent qu'un inévitable ; puis `G`, avec Pn_i, Pc partout et (b_L4), par L4.
+**Sous M5-7 (b).** Si O_F se lit « d'aucune chose contingente », Exv et Fnd ne donnent qu'un inévitable ; puis `G`, avec Pn_i, Pc partout et (b_L4), par L4, SOUS la lecture de travail M5-8 (dans une base, à revoir par T12 (e)).
 
 **Le mot moral, effacé.** La mention vaut des prémisses telles qu'inscrites. En (c), pour `G`, le mot moral ne sert ici qu'à passer à un énoncé sur la cause ; pour GB_V, il travaille.
 
@@ -163,7 +165,7 @@ Conséquence. (a) demande ensemble que la valeur vienne d'une attitude et qu'auc
 
 **(b)** Exv ; Dép et Var_d dans `r` ; O_N. O_D dans `r` par T60 (c), puis (a).
 
-**(c)** H4_S et O_D partout. `g` est Bon_S : dans une situation, une chose bonne tient à lui, contre O_D. Réciproquement, `¬G` donne les deux : c'est `¬G` récrite ; (c) n'est pas comptée parmi les routes informatives. **(c′)** non-H4_S, Exb, Dép et Lim_BM dans `r`. Une chose est bonne (Exb), et non mauvaise (Lim_BM) ; elle tient à un être nécessaire (Dép), qui est donc Bon_S. Lim_BM est demandée par la lecture S, « bonne, et non mauvaise » (D41) : à contrôler.
+**(c)** H4_S et O_D partout. `g` est Bon_S : dans une situation, une chose bonne tient à lui, contre O_D. Réciproquement, `¬G` donne les deux : c'est `¬G` récrite ; (c) n'est pas comptée parmi les routes informatives. **(c′)** non-H4_S, Exb, Dép et Lim_BM dans `r`. Une chose est bonne (Exb), et non mauvaise (Lim_BM) ; elle tient à un être nécessaire (Dép), qui est donc Bon_S. Lim_BM est demandée par la lecture S, « bonne, et non mauvaise » (D41).
 
 **(d)** H4_I, H2_s dans `r`, Cm. Le contingent mauvais est relié à un être nécessaire par une suite de causes (H2_s) : celui-ci a un effet mauvais, il n'est pas Bon_I. **(d′)** non-H4_P, H2_s dans `r`, Cb. De même, il est Bon_P. Avec H4 lue au sens I_d, il faut H2_d dans `r` ; H2_s n'y suffit pas : `{g, c, d} / {g}`, `g → c → d`, `Mauvais(d)`.
 
@@ -173,7 +175,7 @@ Conséquence. (a) demande ensemble que la valeur vienne d'une attitude et qu'auc
 
 **(g)** H4_F, et l'une de : Has ; Fdep ; Nht et Pt ; Nht, Préc_f et Lim_F1c. `g` vise dans une situation (T63 (b)) : contre Has, lue « `Vise` n'est vrai de rien, dans aucune situation » ; lue des seules choses qui existent, il faut lui joindre Lim_F1c ; ou il y a une cause (Fdep), contre D2 ; ou il est dans le temps, par Pt, ou parce qu'il y est cause (Lim_F1c, Préc_f), contre Nht.
 
-**(h)** H4_S, Lim_Tk, et l'une de : Kdep ; Nht et Pt. `g` connaît (T63 (b)), et la suite est celle de (g). Avec Lim_Tp seule, (h) par Kdep tombe : modèle 1, `Bon(a)`, `Tient(a, a)`, `Vise(a, a, a)`, sans connaissance ; (h) par Nht et Pt tient, Pt couvrant « connaît », « choisit » et « vise » (à la main, à contrôler).
+**(h)** H4_S, Lim_Tk, et l'une de : Kdep ; Nht et Pt. `g` connaît (T63 (b)), et la suite est celle de (g). Avec Lim_Tp seule, (h) par Kdep tombe : modèle 1, `Bon(a)`, `Tient(a, a)`, `Vise(a, a, a)`, sans connaissance ; (h) par Nht et Pt tient, Pt couvrant « connaît », « choisit » et « vise ».
 
 **(i)** Bdep et Bsc dans `r`. `g` n'a pas de cause (D2) ; il est bon (Bsc) ; il a donc une cause (Bdep). Les deux ensemble équivalent à « toute chose qui existe a une cause » ; la valeur n'y fait rien. Naturaliste.
 
@@ -185,7 +187,7 @@ Conséquence. (a) demande ensemble que la valeur vienne d'une attitude et qu'auc
 
 **(m)** ID ; Dép dans `r`. La valeur que donne ID tient à un être nécessaire (Dép), contre ID. Moraliste.
 
-**(n)** Exv ; non-H3_K ; Dép et Lim_Tk dans `r`. non-H3_K et Lim_Tk donnent O_D dans `r`, puis (a). Dép et non-H3_K sont entraînées par `¬G`. Avec Lim_Tp à la place de Lim_Tk, (n) tombe, même modèle qu'en (h) ; elle tient si l'on y joint non-H3_C et non-H3_F (à la main, à contrôler). Nécessitariste.
+**(n)** Exv ; non-H3_K ; Dép et Lim_Tk dans `r`. non-H3_K et Lim_Tk donnent O_D dans `r`, puis (a). Dép et non-H3_K sont entraînées par `¬G`. Avec Lim_Tp à la place de Lim_Tk, (n) tombe, même modèle qu'en (h) ; elle tient si l'on y joint non-H3_C et non-H3_F. Nécessitariste.
 
 **(o)** H4_V ; Fnd_f et Tdep partout. `g` est bon dans `s` ; il tient sa valeur d'un `x` non nécessaire (Fnd_f), donc autre que `g`, donc cause de `g` (Tdep), contre D2. Naturaliste.
 
@@ -198,7 +200,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne. Niveau : RC.
 | (a) | modèle 2, `Bon(a)` | Exv : modèle 1 ; Dép : modèle 1, `Bon(a)` ; O_D : modèle 1, `Bon(a)`, `Tient(a, a)` |
 | (b) | modèle 2, `Bon(a)` | Exv, Dép : comme (a) ; O_N : `{a} / {a}`, `Bon(a)`, `Tient(a, a)` dans `r` seul ; Var_d : modèle 1, `Bon(a)`, `Tient(a, a)` |
 | (c) | modèle 2 | H4_S : modèle 1 ; O_D : modèle 1, `Bon(a)`, `Tient(a, a)` |
-| (c′) | modèle 2, `Bon(a)` | non-H4_S : modèle 1, `Bon(a)`, `Tient(a, a)` ; Exb : modèle 1 ; Dép : modèle 1, `Bon(a)` ; Lim_BM : modèle 1, `Bon(a)`, `Mauvais(a)`, `Tient(a, a)` (à contrôler) |
+| (c′) | modèle 2, `Bon(a)` | non-H4_S : modèle 1, `Bon(a)`, `Tient(a, a)` ; Exb : modèle 1 ; Dép : modèle 1, `Bon(a)` ; Lim_BM : modèle 1, `Bon(a)`, `Mauvais(a)`, `Tient(a, a)` |
 | (d) | modèle 2, `Mauvais(a)` | H4_I : 𝔑, `Mauvais(c)` ; H2_s : `{g, c} / {g}`, sans cause, `Mauvais(c)` ; Cm : modèle 1 |
 | (d′) | modèle 2, `Bon(a)` | les mêmes, `Bon` pour `Mauvais` |
 | (e) | modèle 2 | H4_V : modèle 1 ; Bdep : modèle 1, `Bon(a)` |
@@ -228,7 +230,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne. Niveau : RC.
 - Exv, Fnd_c, O_Fc donnent `G`. Modèle commun : 𝔑, `Bon(c)`. Témoins : Exv, modèle 2 ; Fnd_c, modèle 2, `Bon(a)` ; O_Fc, `{a, b} / ∅`, `b → a`, `Bon(a)`.
 - Exv, Dép_c, O_Dc donnent `□¬G`. Modèle commun : modèle 2, `Bon(a)`. Témoins : Exv, modèle 1 ; Dép_c, modèle 1, `Bon(a)` ; O_Dc, 𝔑, `Bon(c)`.
 
-DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; à contrôler ; hors compte. Fnd_c parle de la cause de la chose, non de la source de sa valeur. **Coûte à** qui passe de « le bien a une source nécessaire » à « quelqu'un le veut ».
+DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; hors compte. Fnd_c parle de la cause de la chose, non de la source de sa valeur. **Coûte à** qui passe de « le bien a une source nécessaire » à « quelqu'un le veut ».
 
 Conséquence. (a) demande à la valeur de tenir à un être nécessaire, et l'exclut ; T65 (a) lui demande de tenir à quelque chose, et exclut toute chose non nécessaire. Dans l'une comme dans l'autre, c'est l'ensemble qui conclut. (d) est la forme des routes qui partent d'un mal ; (d′), la même, part d'un bien : H4_I tombe sur un mal, non-H4_P sur un bien. (d) ne dit rien d'un être nécessaire mauvais ou neutre. **Si H4 affirmait `G`** (M5-4 (b)), voir D42. **Coûte à** qui tient `G`, une valeur, qu'elle dépende de l'attitude de Dieu et qu'elle en soit indépendante ; **à** qui tient un être nécessaire sans effet mauvais, cause de tout contingent, et un contingent mauvais.
 
@@ -246,7 +248,7 @@ Conséquence. (a) demande à la valeur de tenir à un être nécessaire, et l'ex
 - **(h)** `G`, non-H3_F : GN_F. Bon_F entraîne Pers_F (T63 (b)).
 - **(i)** `G`, non-H3_K, Lim_Tk : GN_S. Bon_S entraîne Pers_K avec Lim_Tk (T63 (b)). Sans `G`, non-H3_K et Lim_Tk donnent O_D.
 
-Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne, `G` comprise là où elle est nommée ; (a), (b), SOUS la lecture de travail M5-8 ; (c), pour Lim_BM, (h) et (i) à contrôler. Si M5-8 change : dans une observation, Exb ou Exm pourrait être établie ; dans une base, (a) et (b) sont à revoir, par T12 (e). Niveau : RC.
+Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne, `G` comprise là où elle est nommée ; (a), (b), SOUS la lecture de travail M5-8. Si M5-8 change : dans une observation, Exb ou Exm pourrait être établie ; dans une base, (a) et (b) sont à revoir, par T12 (e). Niveau : RC.
 
 | Route | Modèle commun | Prémisse retirée : témoin |
 |---|---|---|
@@ -284,7 +286,7 @@ Niveau : RC ; modèle. Statut : (a), (c) DÉMONTRÉ ; (b) DÉMONTRÉ, SOUS la le
 
 Preuve. RC. (a) La chose de valeur tient à l'attitude d'une chose qui existe, contre O_T. (b) Par T60 (c), (a), O_T vaut dans `r`. (c), (d) T65 (a), T66 (a), contraposés. (e) L7 relie le contingent mauvais (bon) à un être nécessaire, par une suite finie de causes : celui-ci a un effet mauvais (bon), contre H4_I (non-H4_P).
 
-Témoins de (a), chaque prémisse retirée : modèle 1 ; modèle 1, `Bon(a)` ; modèle 1, `Bon(a)`, `Tient(a, a)`. Témoins de (b) : Exv, modèle 1 ; Fnd, modèle 1, `Bon(a)` ; O_N, `{a} / {a}`, `Bon(a)`, `Tient(a, a)` dans `r` seul ; Var_f, modèle 2, `Bon(a)`, `Tient(a, a)` ; Var_d, modèle 1, `Bon(a)`, `Tient(a, a)`. Niveau : RC. Statut : (a) à (d) DÉMONTRÉ ; (e) DÉMONTRÉ, SOUS la lecture de travail M5-8, à contrôler (dans une base, à revoir par T12 (e)). Conséquence. Un bien indépendant de *toute* attitude n'est l'œuvre d'aucune attitude ; qu'il soit un fait dernier, ou qu'il vienne d'une chose autrement, T69 ne le dit pas. (c) et (d) disent chacune trois énoncés dont un camp doit refuser un. **Coûte à** qui oppose à l'autre camp un bien « sans source » tout en tenant Fnd.
+Témoins de (a), chaque prémisse retirée : modèle 1 ; modèle 1, `Bon(a)` ; modèle 1, `Bon(a)`, `Tient(a, a)`. Témoins de (b) : Exv, modèle 1 ; Fnd, modèle 1, `Bon(a)` ; O_N, `{a} / {a}`, `Bon(a)`, `Tient(a, a)` dans `r` seul ; Var_f, modèle 2, `Bon(a)`, `Tient(a, a)` ; Var_d, modèle 1, `Bon(a)`, `Tient(a, a)`. Niveau : RC. Statut : (a) à (d) DÉMONTRÉ ; (e) DÉMONTRÉ, SOUS la lecture de travail M5-8 (dans une base, à revoir par T12 (e)). Conséquence. Un bien indépendant de *toute* attitude n'est l'œuvre d'aucune attitude ; qu'il soit un fait dernier, ou qu'il vienne d'une chose autrement, T69 ne le dit pas. (c) et (d) disent chacune trois énoncés dont un camp doit refuser un. **Coûte à** qui oppose à l'autre camp un bien « sans source » tout en tenant Fnd.
 
 ## T70. Ce que rendent vrai les mots réduits
 
@@ -292,11 +294,11 @@ Témoins de (a), chaque prémisse retirée : modèle 1 ; modèle 1, `Bon(a)` ; m
 
 Preuve. (a) Une chose bonne est approuvée d'un être nécessaire, qui existe donc. Modèle 1, `Approuve` vide : `G`, et `a` n'est pas bon. (b) Même définition ; 𝔑 avec `Approuve(c, c)`, modèle 2 avec `Approuve(a, a)`. (c) Un être nécessaire existe partout (D2), donc est bon ; s'il n'y en a pas, H4_V est vraie à vide. Bdep : un être nécessaire existerait sans cause. (d) Une chose qui existe est bonne ou ne l'est pas (B) ; puis T65 (a), T66 (a) ; pour `¬G`, un être nécessaire existerait, donc aurait une valeur. (e) Modèles 1 et 2, `Approuve` et `Réprouve` vides. (f) Une chose mauvaise existe et n'existerait pas s'il existait un être nécessaire : il n'y en a pas.
 
-Niveau : RC ; modèle. Statut : DÉMONTRÉ ; (f) à contrôler ; les modèles, SOUS la lecture de travail M5-8, étendue à `Approuve` et `Réprouve`. Si M5-8 change : dans une observation, inchangé ; dans une base, les modèles sont à revoir. Conséquence. Sous Red_D, « il y a du bien, donc Dieu existe » est valide, et sa prémisse dit déjà sa conclusion ; sous Red_N, de même, « il y a du mal, donc Dieu n'existe pas ». Sous Red_E, « Dieu est bon » ne dit rien de plus que « Dieu ». **Coûte à** qui passe d'un sens de « bon » à l'autre entre la prémisse et la conclusion (contrainte 5).
+Niveau : RC ; modèle. Statut : DÉMONTRÉ ; les modèles, SOUS la lecture de travail M5-8, étendue à `Approuve` et `Réprouve`. Si M5-8 change : dans une observation, inchangé ; dans une base, les modèles sont à revoir. Conséquence. Sous Red_D, « il y a du bien, donc Dieu existe » est valide, et sa prémisse dit déjà sa conclusion ; sous Red_N, de même, « il y a du mal, donc Dieu n'existe pas ». Sous Red_E, « Dieu est bon » ne dit rien de plus que « Dieu ». **Coûte à** qui passe d'un sens de « bon » à l'autre entre la prémisse et la conclusion (contrainte 5).
 
 ## T71. Équivalences, si l'on admet aussi d'autres prémisses
 
-Énoncé. Chaque sens a ses prémisses. Aucune ligne, sauf (g), ne porte la mention « équivaut à … sous … » : le retour n'y va pas seul.
+Énoncé. Chaque sens a ses prémisses. L'énoncé 1 ne porte la mention « équivaut à … sous … » qu'en (g) : ailleurs, le retour vers lui n'y va pas seul. L'énoncé 2, en (a), (b) et (c), équivaut à l'énoncé 1 sous les prémisses du sens « de 2 à 1 ».
 
 | | Énoncé 1 | Énoncé 2 | De 1 à 2 | De 2 à 1 |
 |---|---|---|---|---|
@@ -313,7 +315,7 @@ Or_M : de même que (d) et (d′), « mauvais » pour « bon », et Exm pour Exb
 
 Preuve. RC. (a) Un être nécessaire bon serait causé (Bdep), contre D2 ; retour, une chose bonne sans cause serait un être nécessaire bon (T65 (c)). (b), (c) Un être nécessaire n'a pas de cause (D2) ; retour, une chose sans cause est un être nécessaire, comme en T65 (c). (d), (d′) T67 (a), et Uniq pour « tout » ; retour, L7 relie une chose bonne causée à un être nécessaire, qui est bon par l'énoncé 2, Uniq servant quand celui-ci ne parle que d'un seul. (e) T65 (a) ; retour, Dép et `G`. (f) T65 (c) ; retour, un être nécessaire est sans cause et bon. (g) Une chose sans cause serait bonne, donc causée ; retour, rien n'est sans cause.
 
-Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles du sens, d'après le [vérificateur](tour2/verificateur.md) ; les lignes qui emploient le lot ou L7, SOUS la lecture de travail M5-8 (dans une observation, inchangé ; dans une base, à revoir par T12 (e)). Rédaction à contrôler. Conséquence. **Coûte à** qui donne Bdep, Bsc, Or_B ou Fnd pour un appui indépendant de sa conclusion, sans dire les prémisses du retour.
+Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles du sens, d'après le [vérificateur](tour2/verificateur.md) ; (a) à (d′) et (f), SOUS la lecture de travail M5-8 (dans une observation, inchangé ; dans une base, à revoir par T12 (e)). Conséquence. **Coûte à** qui donne Bdep, Bsc, Or_B ou Fnd pour un appui indépendant de sa conclusion, sans dire les prémisses du retour.
 
 ## Récapitulation
 
@@ -324,15 +326,11 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles du sens, d'après le [vérificateur]
 
 Lettres de T65 pour `G`, de T66 pour `¬G`. Ce que chacun doit : vers `G`, un appui à Fnd, ou à Dép_F, et à O_F ; vers `¬G`, un appui à Dép et à O_D qui ne soit pas `¬G` ; les deux, un appui à Exv. Compte des routes : [bilan](bilan.md).
 
-## Pas fragiles, à contrôler d'abord
+## Pas fragiles
 
-1. T66 (c′) et T67 (c), Lim_BM : ajoutée parce que S demande une chose bonne et non mauvaise.
-2. Lim_Tp : ce qu'elle donne avec les trois thèses non-H3, et avec H4_S, Nht et Pt ; le contre-modèle qui la sépare de Lim_Tk.
-3. La paire Dép_F et Dép°, sous T65 ; la forme sans attitude, sous T66.
-4. T63 (e) et la lecture C ; T62 (d) sous O_Nd ; T67 (h), (i) ; T69 (e) ; T70 (f) ; T71.
 5. T65 (a), pas 3 et 4 : ce qui n'est pas non nécessaire est nécessaire, par définition ; sous M5-7 (b), on n'a qu'un inévitable.
 6. L18 (b) : ce que l'obligation demanderait de plus que cette forme.
 
 ## Contrôle mécanique
 
-Un contrôle borné n'est pas une preuve. Le brouillon avait été contrôlé par un script du formalisateur ; le vérificateur a refait et étendu ce contrôle aux deux tours, treize routes ajoutées comprises. Classes, commandes et codes : [vérifications](../../annexes/verifications.md), et ses rapports ([premier](tour1/verificateur.md), [second](tour2/verificateur.md)). Ne passent pas en script : les choix successifs, les chaînes infinies, L18 (b), les ensembles quelconques de T61 et T64. Rien de ce qui est marqué « à contrôler » n'a été contrôlé.
+Un contrôle borné n'est pas une preuve. Le brouillon avait été contrôlé par un script du formalisateur ; le vérificateur a refait et étendu ce contrôle aux deux tours, treize routes ajoutées comprises. Classes, commandes et codes : [vérifications](../../annexes/verifications.md), et ses rapports ([premier](tour1/verificateur.md), [second](tour2/verificateur.md)). Ne passent pas en script : les choix successifs, les chaînes infinies, L18 (b), les ensembles quelconques de T61 et T64. Les corrections ont été recontrôlées ([recontrôle](tour2/verificateur-recontrole.md)).

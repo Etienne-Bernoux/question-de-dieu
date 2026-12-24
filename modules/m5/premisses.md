@@ -85,7 +85,7 @@ Défini : inévitable, dans tous les domaines ; nécessaire, inévitable et sans
 | H4_L ; non-H4_L ; GB_L ; GN_L | `N ⊆ Bon_L` ; `N ∩ Bon_L = ∅` ; `N ∩ Bon_L ≠ ∅` ; `N ≠ ∅` et `N ∩ Bon_L = ∅` |
 | Lim_Tk | `∀s ∀y ∀x : Tient(y, x) → ∃z Connaît(x, z)` |
 | Lim_Tp | `∀s ∀y ∀x : Tient(y, x) → ∃z Connaît(x, z)`, ou `∃z Choisit(x, z)`, ou `∃z, w Vise(x, z, w)` |
-| Red_N | `Mauvais(y) ≝ y ∈ D(s)`, `∃x∈D(s) \ N : Réprouve(x, y)`, et `N = ∅` : comme `y` existe, « s'il existait un être nécessaire, `y` n'existerait pas » revient à dire qu'il n'y en a pas (à contrôler) |
+| Red_N | `Mauvais(y) ≝ y ∈ D(s)`, `∃x∈D(s) \ N : Réprouve(x, y)`, et `N = ∅` : comme `y` existe, « s'il existait un être nécessaire, `y` n'existerait pas » revient à dire qu'il n'y en a pas |
 
 « Dans `r` » : remplacer `∀s` par `r`. Mdep, Or_M, Pr_cM : `Mauvais` à la place de `Bon`. Non encodées : Act, Priv_d.
 

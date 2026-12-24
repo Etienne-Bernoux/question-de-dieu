@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## État
 
-**Corrigé après deux tours, 2026-12-24.** Brouillon du formalisateur, attaqué par les cinq membres, contrôlé deux fois par le vérificateur ([premier tour](tour1/verificateur.md), [second](tour2/verificateur.md)), puis corrigé d'après les [verdicts définitifs](debat.md) (corrections D-1 à D-26). Les corrections n'ont pas encore été recontrôlées : ce qui est écrit de neuf porte « à contrôler ». Les décisions sont provisoires ; deux ne sont pas arbitrées.
+**Corrigé après deux tours, 2026-12-24.** Brouillon du formalisateur, attaqué par les cinq membres, contrôlé deux fois par le vérificateur ([premier tour](tour1/verificateur.md), [second](tour2/verificateur.md)), puis corrigé d'après les [verdicts définitifs](debat.md) (corrections D-1 à D-26). Les corrections ont été recontrôlées ([recontrôle](tour2/verificateur-recontrole.md)). Les décisions sont provisoires ; deux ne sont pas arbitrées.
 
 ## Validité
 
@@ -34,11 +34,11 @@ Si D38 à D43 sont admises, et SOUS la lecture de travail M5-8 là où le statut
 | Sans mot de M5, pas de GB_V, GB_P, GB_F, GB_S, GB_C ; pas de GN_V, GN_S, GN_I | T64 | lecture de travail |
 | `G` par la valeur, huit routes | T65 | celles de chaque ligne ; (c), (e) : lecture de travail |
 | `□¬G` par la valeur, vingt-quatre routes | T66 | celles de chaque ligne |
-| Un être nécessaire est bon, ne l'est pas, est mauvais | T67 | table D des [hypothèses](hypotheses.md) |
+| Un être nécessaire est bon, ne l'est pas, est mauvais | T67 | table D des [hypothèses](hypotheses.md) ; (a), (b) : lecture de travail |
 | Trois cas pour la valeur d'un être nécessaire, aucun contre D2 | T68 | `G` ; lecture de travail |
 | Une valeur, sa source dans une attitude, et l'indépendance de toute attitude ne tiennent pas ensemble | T69 | aucune ; (e) : lecture de travail |
-| Ce que rend vrai chaque mot réduit | T70 | D43 |
-| Ce que valent les redites, prémisses de chaque sens | T71 | celles du sens |
+| Ce que rend vrai chaque mot réduit | T70 | D43 ; lecture de travail |
+| Ce que valent les redites, prémisses de chaque sens | T71 | celles du sens ; (a) à (d′), (f) : lecture de travail |
 
 Aucune route n'a ses prémisses établies.
 
@@ -90,17 +90,17 @@ Options, règles et suites d'un renversement : [décisions provisoires](../../me
 | M5-2 | sens de « bon » (D38, D43) : (a) terme premier ; (b) Red_D ; (c) Red_H ; (d) Red_E ; (e) conforme à la nature, ou souffrance | (a) aucun ; (b) `G`, avec Exb ; (c) aucun trouvé ; (d) les deux : GB_V vers `G`, non-H4_V vers `¬G` ; H4_V y est vraie par le sens du mot | Red_N : `¬G`, avec Exm | (b), (d) : l'esprit de la contrainte 9, le retrait de « bon » de D1 ; (e) : D11, ou M8 | (a) ; Red_N inscrite |
 | M5-3 | sens de « bon » dit d'un être (D41) : (a) lectures séparées ; (b) une seule | (a) aucun ; (b) `¬G`, si l'on élit P ou F, ou la contraire d'I | C : `¬G`, par les routes de T55 contre H3_C, sauf (h) | (b) : M4-1 (a′), par symétrie | (a) ; cinq lectures renommées, C inscrite avec son camp |
 | M5-4 | ce que H4 affirme (D42) : (a) tout être nécessaire l'est ; (b) il existe un être nécessaire bon ; (c) l'unique être nécessaire l'est | (a) `¬G`, par H4_P avec Nht et Préc_f, et par H4_F avec Fdep ; sous V et S, aucun camp à cette date. (b), (c) `G`, par leur énoncé | (a) V et S : `¬G` | (b), (c) : M4-4 ; la place de H4 hors de D1 | **non arbitrée, (a) lecture de travail** ; la suite sous (b) est en D42 |
-| M5-5 | portée de V, P, F, S : (a) une situation au moins ; (b) dans `r` ; (c) partout. Sous O_Nd, les trois reviennent au même pour V (T62) | aucun | (b) : T66 (e) se contente de Bdep dans `r` (à la main) | (b), (c) : M4-3 | (a) |
-| M5-6 | le mal : (a) terme premier, à côté de `Bon` ; (b) Priv ; (c) (a) avec Lim_BM admise | aucun | Lim_BM : `¬G`, avec Dép, Var_d et Bsc. Priv : Exv devient E1, une prémisse de moins des deux côtés | aucune | (a) ; Lim_BM inscrite, non admise |
+| M5-5 | portée de V, P, F, S : (a) une situation au moins ; (b) dans `r` ; (c) partout. Sous O_Nd, les trois reviennent au même pour V (T62) | aucun | (b) : T66 (e) se contente de Bdep dans `r` (contrôlé par script) | (b), (c) : M4-3 | (a) |
+| M5-6 | le mal : (a) terme premier, à côté de `Bon` ; (b) Priv ; (c) (a) avec Lim_BM admise | aucun | Lim_BM : `¬G`, avec Dép, Var_d et Bsc, et en T66 (c′). Priv : Exv devient E1, une prémisse de moins des deux côtés | aucune | (a) ; Lim_BM inscrite, non admise |
 | M5-7 | « fini » (D39) : (a) non nécessaire ; (b) contingent | aucun | (a) `G` : raccourcit T65 (a), la charge passe sur O_F. (b) : T65 (a) demande de plus Pn_i, Pc partout et (b_L4) | aucune | (a), le mot devient « non nécessaire » ; la suite sous (b) est sous T65 |
 | M5-8 | mots de M5 dans les bases et les observations : (a) exclus ; (b) admis dans les observations ; (c) admis aussi dans les bases | aucun | (b) : si un critère est donné et qu'un mal est constaté, Exm est établie, sous réserve : T65 (a), (b) et T66 (a), (b) y perdraient Exv ; T66 (c′), Exb, si le constat est d'un bien ; T66 (d) garderait Cm, dont aucune observation ne donne la contingence ; les autres routes ne changeraient pas. Deux constats contraires que rien ne départage se retireraient tous deux | (a), prise comme clause : les l. 74 et 104 du journal, pour `Bon` et `Mauvais` ; prise comme lecture de travail : aucune. (b) : la l. 104, puisqu'elle tient ces mots hors des bases. (c) : aucune des deux ; T12 (e) est à revoir. Pour `Tient`, une relation, la question est celle de M4-2 | **non arbitrée, (a) lecture de travail** |
 | M5-9 | obligation : (a) la forme seule, L18 (b) ; (b) un terme premier en M5 ; (c) renvoyée à M7 | aucun | (b) les deux, par L18 (b) | (a), (b) : le renvoi de M4 vers M7 | (a) : L18 (b) transporte une forme, non un appui ; « `y` est dû » suppose que `y` existe ; `Tenu` non inscrit |
 | M5-10 | ce qui porte une valeur : (a) des choses ; (b) aussi des énoncés ou des situations | aucun | aucun trouvé | (b) : D8 | (a), avec Act et son coût : dire « bon » d'un acte demande que les actes soient des choses |
-| M5-11 | statut des limites : (a) hypothèses ; (b) dans les définitions | aucun | (b) `¬G` : T66 (h) et (n) perdent une prémisse à nommer | (b) : M4-10 | (a) ; Lim_Tp inscrite à côté de Lim_Tk |
+| M5-11 | statut des limites : (a) hypothèses ; (b) dans les définitions | aucun | (b) `¬G` : T66 (c′), (h) et (n) perdent une prémisse à nommer | (b) : M4-10 | (a) ; Lim_Tp inscrite à côté de Lim_Tk |
 | M5-12 | statut des hypothèses : (a) aucune n'est admise ; (b) Exv en axiome | (a) aucun | (b) les deux ; Exb a de plus T66 (c′) et T65 (e) | (b) : la contrainte 8, qui demande que ce soit l'utilisateur | (a) ; hypothèses de D-13 inscrites avec leur refus |
-| M5-13 | dire « indépendant » : (a) par `Tient`, terme premier ; (b) par la variation seule | aucun | (b) : tombent 5 routes sur 8 vers `G` et 10 sur 24 vers `¬G` (compte à la main), la lecture S, et tous les énoncés écrits avec `Tient` | aucune | (a), `Tient` unique ; scission et `Vient` signalés |
+| M5-13 | dire « indépendant » : (a) par `Tient`, terme premier ; (b) par la variation seule | aucun | (b) : tombent 5 routes sur 8 vers `G` et 10 sur 24 vers `¬G` (compte par script), la lecture S, et tous les énoncés écrits avec `Tient` | aucune | (a), `Tient` unique ; scission et `Vient` signalés |
 
-**Effet du repli de M5-13, trouvé en l'écrivant** (à contrôler) : S se lit « une chose bonne, et non mauvaise, tient à l'attitude de `x` ». T66 (c′) et T67 (c), vers GB_S, partent d'une chose bonne, qui peut être aussi mauvaise ; elles demandent donc Lim_BM dans `r`. Témoin : modèle 1, `Bon(a)`, `Mauvais(a)`, `Tient(a, a)`. Le repli coûte ainsi une prémisse à une route vers `¬G` et à une route vers un être nécessaire bon ; la scission en deux termes les en dispenserait.
+**Effet du repli de M5-13, trouvé en l'écrivant** : S se lit « une chose bonne, et non mauvaise, tient à l'attitude de `x` ». T66 (c′) et T67 (c), vers GB_S, partent d'une chose bonne, qui peut être aussi mauvaise ; elles demandent donc Lim_BM dans `r`. Témoin : modèle 1, `Bon(a)`, `Mauvais(a)`, `Tient(a, a)`. Le repli coûte ainsi une prémisse à une route vers `¬G` et à une route vers un être nécessaire bon ; la scission en deux termes les en dispenserait.
 
 ## Ce qui revient à l'utilisateur seul
 
@@ -132,7 +132,7 @@ Quinze questions, reprises des [décisions provisoires](../../methode/decisions-
 
 ## Reste à contrôler
 
-- Tout ce qui porte « à contrôler » dans les [résultats](resultats.md) (liste : « Pas fragiles ») et les [hypothèses](hypotheses.md) ; l'encodage est dans la [signature](premisses.md).
+- Les choix successifs, les chaînes infinies, L18 (b), les ensembles quelconques de T61 et T64, le sens de `Vient`, la portée de la clause M5-8.
 - Les choix successifs, les modèles infinis, L17, L18, T64 et T70 (a), (b), (d) ne sont contrôlés qu'à la main.
 
 ## Transmis à la suite

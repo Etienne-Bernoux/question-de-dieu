@@ -22,7 +22,7 @@ Une hypothèse énoncée « dans toute situation » est inscrite aussi dans sa f
 Pour les autres cibles, on écrit « **route démontrée vers** `X` », `X` parmi Uniq, Uniq_max, Plur, GP_L, GI_L, sans prémisse superflue (M4-7, option (c), provisoire). Quatre mentions sont obligatoires :
 
 - « **entraînée par `X`** », si la conclusion donne la prémisse ;
-- « **équivaut à `X` sous `Γ`** » : si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ` ; le retour, de `X` à `P`, n'emploie pas `Γ`. S'il en a besoin, on écrit « équivaut à `X` **si l'on admet aussi** `Γ` » : c'est une équivalence démontrée, non cette mention (à contrôler, relecture du 2026-12-24) ;
+- « **équivaut à `X` sous `Γ`** » : si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ` ; le retour, de `X` à `P`, n'emploie pas `Γ`. S'il en a besoin, on écrit « équivaut à `X` **si l'on admet aussi** `Γ` » : c'est une équivalence démontrée, non cette mention (relecture du 2026-12-24) ;
 - « **`X` vraie si `¬G`** » ;
 - « **conclusion récrite** ».
 
@@ -93,7 +93,7 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 - **« Équivaut à sa conclusion sous `Γ` »**, vers `G` : E1, sous les autres prémisses de L7, de la route par Prov ou de la route par Cnst_i.
 - **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot), Lim_C1c et Lim_C2 ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1c et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1c (C, KC), Lim_F1c (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1c et Lim_C2 ; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h)).
 - **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence, Lim_K1e, Lim_C1e ou Lim_F1e.
-- **« Équivaut à sa conclusion si l'on admet aussi `Γ` »**, le retour employant `Γ` (à contrôler). Vers « personnel » : Or_K, avec L7, Sav, Uniq ; Or_KC, avec L7, Ag, Uniq (R5). Vers « non personnel » : Kdep, Cdep, Fdep, avec `G`, Pr_c et Pc partout, Pn_i et la limite d'existence ; sans elles, GI_K n'entraîne pas Kdep : `{g, c} / {g}`, sans cause, `Connaît(c, c)`. Vers « au plus un » : Conn dans `r`, avec L7.
+- **« Équivaut à sa conclusion si l'on admet aussi `Γ` »**, le retour employant `Γ`. Vers « personnel » : Or_K, avec L7, Sav, Uniq ; Or_KC, avec L7, Ag, Uniq (R5). Vers « non personnel » : Kdep, Cdep, Fdep, avec `G`, Pr_c et Pc partout, Pn_i et la limite d'existence ; sans elles, GI_K n'entraîne pas Kdep : `{g, c} / {g}`, sans cause, `Connaît(c, c)`. Vers « au plus un » : Conn dans `r`, avec L7.
 - **Sans cette mention, vers `¬G`** : T57 (e), Mo, PdT, Mct ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses ; Perm, PI_d, Us et HT0 (T58 (d)).
 
 E1 a un appui propre : elle est établie avec observation. H3_L, H2, Nht et Cnst n'en ont pas dans M0 à M4 ; Or_K, Or_KC, Conn et Kdep non plus. L'écart entre `G` et `¬G` sur ce point est réel ; il ne supprime pas la charge de `G` : Pr_c et (b) restent sans appui.
@@ -209,7 +209,7 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **Fdep.** Dans toute situation, ce qui vise a une cause. **Si tu la nies**, une chose vise sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_F1e, c'est affirmer un être nécessaire qui vise. **Accepter coûte aussi** : comme Cdep. Has l'entraîne ; la réciproque est fausse : `{g, c, d} / {g}`, `g → c → d`, `Vise(c, d, d)`.
 
-**Kdep_e, Cdep_e, Fdep_e.** Dans toute situation, ce qui y existe et y connaît (y choisit, y vise) une chose a une cause. Plus faibles que Kdep, Cdep et Fdep, qui les entraînent ; inscrites à côté d'elles, sans les remplacer, d'après le débat de M5 (D-25). T54 (a), (e), (f) et T55 (b) tiennent avec elles : un être nécessaire existe dans toute situation. T55 (a) demande alors Pc partout, d'après le vérificateur. **Si tu les nies**, une chose qui existe quelque part y connaît, choisit ou vise, sans cause. **Accepter coûte aussi** : comme Kdep, Cdep et Fdep, pour les seules choses présentes. À contrôler.
+**Kdep_e, Cdep_e, Fdep_e.** Dans toute situation, ce qui y existe et y connaît (y choisit, y vise) une chose a une cause. Plus faibles que Kdep, Cdep et Fdep, qui les entraînent ; inscrites à côté d'elles, sans les remplacer, d'après le débat de M5 (D-25). T54 (a), (e), (f) et T55 (b) tiennent avec elles : un être nécessaire existe dans toute situation. T55 (a) demande alors Pc dans `r`, sauf si l'on écrit que la source que donne Or_K existe. Kdep_e équivaut à non-H3_K si l'on admet aussi Pr_c et Pc partout et Pn_i, sans la limite d'existence ; de même Cdep_e et non-H3_C, Fdep_e et non-H3_F. **Si tu les nies**, une chose qui existe quelque part y connaît, choisit ou vise, sans cause. **Accepter coûte aussi** : comme Kdep, Cdep et Fdep, pour les seules choses présentes.
 
 Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énoncés que rien n'appuie dans M0 à M3.
 
