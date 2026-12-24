@@ -316,3 +316,25 @@ le texte corrigé de Fi_Φ (R-2), Fi_N et `Assure` ;
 - **Mon indépendance.** Je tiens `G`, position opposée à la sienne : c'est ce que la règle demande, et C-3 et C-4 chargent sa suspension. Et je viens du même modèle que lui : un même angle mort nous échapperait à tous deux.
 
 *Signé : le nécessitariste, 2026-12-24.*
+
+## Reprise de C-5 (2026-12-24)
+
+La contestation du sceptique est fondée : C-5 est reprise sans Ver_F. J'ai lu « ni pour Ver_F que j'ajoute » comme une proposition d'énoncé ; la phrase ajoute Ver_F à une liste de ponts sans appui. Le théiste l'a écrite et nommée au premier tour. Le reste de C-5 tient, et le sceptique l'accorde. Le texte qui suit remplace celui de C-5.
+
+Ancien, tel qu'il est aujourd'hui dans la fiche, l. 149, contestation comprise :
+
+```text
+Exec, Tri_0, Dn_r, Uf et Gar_nF (écrite Gar_n_F dans sa réplique) sont proposées par lui, et non tenues. Correction C-5 du certificateur contestée : elle dit Ver_F proposée par lui, or le théiste l'a écrite et nommée au premier tour (Th-1 ; « mon nom », dit sa [réplique](../modules/m6/tour2/theiste.md)), et « Ver_F que j'ajoute » (réplique, partie 4) l'ajoute à une liste de ponts sans appui ; le reste de C-5 est fondé : il a proposé aussi Gar_F (Sc-12), et le théiste a proposé aussi Gar_F et Gar_nF.
+```
+
+Nouveau :
+
+```text
+Exec, Tri_0, Dn_r et Uf sont proposées par lui, Gar_F (Sc-12) et Gar_nF (écrite Gar_n_F dans sa réplique) par lui et par le théiste ; il n'en tient aucune.
+```
+
+Source : [premier tour du théiste](../tour1/theiste.md), Th-1, et sa [réplique](theiste.md), « Ver_F, mon nom » ; [premier tour du sceptique](../tour1/sceptique.md), dont la liste des énoncés proposés est « Suivi, Tri_0, Exec, Dn_r, Uf, Gar_F », sans Ver_F, et Sc-12 pour Gar_F ; [débat](../debat.md), K1, pour Gar_nF.
+
+La ligne « Certification (2026-12-24, M6) » de sa fiche dit encore C-5 contestée : à mettre à jour par lui quand il aura reporté ce texte. Je n'ai pas modifié sa fiche.
+
+*Signé : le nécessitariste, 2026-12-24.*
