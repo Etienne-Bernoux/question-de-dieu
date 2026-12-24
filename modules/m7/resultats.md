@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Résultats de M7
 
-Écrits par le formalisateur ; ni attaqués, ni contrôlés par le vérificateur à ce jour. Chaque résultat repose sur D51 à D58 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L19 et de T85.
+Écrits par le formalisateur ; attaqués au [débat](debat.md) et contrôlés par le vérificateur dans leur forme antérieure aux corrections D-1 à D-30. Ce qui est marqué « à contrôler au recontrôle » n'a pas été contrôlé. Chaque résultat repose sur D51 à D58 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L19 et de T85.
 
 Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre mention, le statut est DÉMONTRÉ, sans observation. « DÉMONTRÉ SOUS HYPOTHÈSES … » nomme toutes les hypothèses qu'une preuve emploie ; énoncés et refus aux [hypothèses](hypotheses.md), encodage aux [prémisses](premisses.md). « Dans `r` » : dans la situation réelle ; « partout » : dans toute situation possible.
 
@@ -27,7 +27,7 @@ En clair : parler de but, de fonction, de devoir ou de parole ne fait, à soi se
 
 Preuve. (a) Comme L15, L17 et L19. 1. Aucune définition de M7 ne contraint les domaines, la cause, ni un mot ancien. 2. La lecture de travail tient ces mots hors des bases (D18), donc hors de la dépendance (D19) et de la nécessité (D2). 3. Tout énoncé sans ces mots garde donc sa valeur, par récurrence sur sa forme. (b) Cas particulier de (a). D51, D54 et D57 n'emploient que `Vise` et `Bon` : L15 et L17 y suffisent.
 
-Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M7-1. Conséquence. D51 à D58 ne donnent ni `G` ni `¬G`. **Coûte à** qui tirerait `G`, ou `¬G`, du seul fait qu'on se propose des buts.
+Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M7-1. Conséquence. D51 à D58 ne donnent ni `G` ni `¬G`. **Coûte à** qui tirerait `G`, ou `¬G`, des seuls mots de M7, sans autre prémisse.
 
 ## L21. Le carré
 
@@ -37,33 +37,33 @@ En clair : d'un même constat, « il y a un but » ou « il n'y en a pas », cha
 
 Preuve. Calcul propositionnel. (a) 1. `P`. 2. `¬G → ¬P`. 3. Supposons `¬G` ; par 2, `¬P`, contre 1. 4. Donc `G`. (b) De même, en échangeant `G` et `¬G`. (c), (d) : (a), (b), avec `¬P` pour `P`. (e) Dans (a), `G` rend l'antécédent faux, donc la conditionnelle vraie ; l'autre sens est (a). De même pour les autres.
 
-Niveau : RC. Statut : DÉMONTRÉ. Conséquence. Qui plaide par « il y a un but, donc … » ou « il n'y a pas de but, donc … » doit l'appui de sa conditionnelle, et cet appui ne peut être sa conclusion. **Coûte à** qui présente le constat comme l'argument.
+Niveau : RC. Statut : DÉMONTRÉ. Conséquence. Qui plaide par « il y a un but, donc … » ou « il n'y a pas de but, donc … » a à appuyer sa conditionnelle, et cet appui ne peut être sa conclusion. **Coûte à** qui présente le constat comme l'argument.
 
 ## T86. Chaque lecture, présente ou absente, avec et sans être nécessaire
 
-Énoncé. (a) Pour chaque choix des lectures D, A, Fo, V et O qui sont présentes et des autres qui sont absentes dans `r`, soit trente-deux choix, il y a un modèle où `G` est vraie et un où `¬G` l'est. (b) Donc aucune des lectures n'en entraîne une autre, ni la négation d'une autre ; et ni `G` ni `¬G` n'en donne ou n'en exclut une.
+Énoncé. (a) Pour chaque choix des lectures D, A, Fo, V et O qui sont présentes et des autres qui sont absentes dans `r`, soit trente-deux choix, il y a un modèle où `G` est vraie et un où `¬G` l'est. (b) Donc aucune des lectures n'en entraîne une autre, ni la négation d'une autre ; et le socle, les définitions et `G`, ou `¬G`, n'excluent la présence ni l'absence d'aucune. Une thèse de plus peut en exclure.
 
 En clair : on peut être là en vue de quelque chose sans rien se proposer, se proposer quelque chose sans être là en vue de rien, valoir sans l'un ni l'autre, être tenu sans que ce soit son but. Et cela, que Dieu existe ou non.
 
-Preuve. (a) 1. Pour `G`, prendre 𝔑 ; pour `¬G`, prendre ℭ. 2. Ajouter l'atome de chaque lecture choisie, et rien pour les autres :
+Preuve. (a) 1. Pour `G`, prendre `{g, c, d} / {g}`, `g → c`, `g → d` ; pour `¬G`, `{a, c, d} / ∅`, `a → c`, `a → d`. 2. Ajouter l'atome de chaque lecture choisie, et rien pour les autres :
 
-| Lecture | Dans 𝔑 (`G`) | Dans ℭ (`¬G`) |
+| Lecture | Avec `G` | Avec `¬G` |
 |---|---|---|
 | D | `Vise(g, c, c)` | `Vise(a, c, c)` |
 | A | `Adopte(c, c)` | `Adopte(c, c)` |
-| Fo | `Concourt(c, g)` | `Concourt(c, a)` |
+| Fo | `Concourt(c, d)` | `Concourt(c, d)` |
 | V | `Bon(c)` | `Bon(c)` |
 | O | `Doit(c, c)` | `Doit(c, c)` |
 
 3. Chaque atome rend vraie sa lecture et n'entre dans la définition d'aucune autre. 4. Lim_F1c, Lim_F1e, Pc, Pn_i, (b_L4) et H2_s sont vraies dans les soixante-quatre modèles : la séparation ne vient pas de leur absence. (b) Lecture de (a) : pour deux lectures, les quatre cas ont un modèle de chaque côté.
 
-Niveau : modèle. Statut : DÉMONTRÉ, sans hypothèse ; pour Fo avec `G`, SOUS la lecture de travail M7-1, l'être nécessaire étant le second terme de `Concourt(c, g)`. Conséquence. La question « que devient le but selon chaque option ? » n'a pas de réponse tirée de la seule option : elle demande une lecture, et une prémisse de pont. **Coûte à** qui dit « sans Dieu, pas de but », ou « avec Dieu, pas de but à soi », comme si le mot le disait.
+Niveau : modèle. Statut : DÉMONTRÉ, sans hypothèse ; avec `G`, pour D SOUS la lecture M4-2 (a). Sous Cc ([hypothèses](hypotheses.md)), et les modèles gardant Lim_F1c, 24 choix restent et 8 tombent, par camp : D présente et Fo absente. La séparation de (b) tient à ce que la glose de `Concourt` n'est pas prise au mot. Conséquence. La question « que devient le but selon chaque option ? » n'a pas de réponse tirée de la seule option : elle demande une lecture, et une prémisse de pont. **Coûte à** qui dit « sans Dieu, pas de but », ou « avec Dieu, pas de but à soi », comme si le mot le disait.
 
 ## T87. De quoi on demande le but
 
-Énoncé. (a) « Chacune des choses `c`, `d` a un but donné » n'entraîne pas « une même fin est un but donné des deux ». (b) Que le tout, pris comme une chose, ait un but donné n'entraîne pas que telle partie en ait un ; l'inverse non plus. (c) Si le monde-chose de `r` a un but donné, sous Lim_F1c et Lim_F1e, ce qui le lui donne en est une partie. (d) (a) à (c) valent avec `G` et avec `¬G`.
+Énoncé. (a) « Chacune des choses `c`, `d` a un but donné » n'entraîne pas « une même fin est un but donné des deux ». (b) Que le tout, pris comme une chose, ait un but donné n'entraîne pas que telle partie en ait un ; l'inverse non plus. (c) Si le monde-chose de `r` a un but donné, sous Lim_F1c, Lim_F1e et Acyc, ce qui le lui donne en est une partie. (d) (a) à (c) valent avec `G` et avec `¬G`.
 
-En clair : que chaque vie ait un but ne donne pas *un* but de la vie ; que le monde en ait un ne donne pas le tien. Et rien ne vise le tout du dehors : ce qui le viserait existe, donc en fait partie.
+En clair : que chaque vie ait un but ne donne pas *un* but de la vie ; que le monde en ait un ne donne pas le tien. Et, sous Lim_F1c, Lim_F1e et Acyc, rien ne vise le tout du dehors : ce qui le viserait existe, donc en fait partie.
 
 Preuve. (a), (b) Modèles.
 
@@ -77,15 +77,21 @@ Dans les deux dernières lignes, toute autre chose est partie de `m` dans `r`. (
 
 Niveau : modèle ; RC pour (c). Statut : (a), (b) DÉMONTRÉ ; (c) DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1c, Lim_F1e et Acyc. Conséquence. « Dieu a donné un but au monde », lu avec le monde-chose, demande soit que Dieu en soit une partie, soit un « monde » qui le laisse dehors : le contingent pris comme une chose (D36). C'est un choix de mot, non une route. **Coûte à** qui passe du but de tout à celui d'une vie, ou d'une vie à tout, dans les deux camps.
 
-## T88. Ce que `G` et `¬G` ôtent, chacune
+## T88. Ce que chaque cas ôte
 
-Énoncé. (a) `¬G` donne Aut_0 : rien n'a de but donné *par un être nécessaire*. (b) `G` et Lim_F1c donnent Nd : une chose, l'être nécessaire, n'a pas de but donné. (c) `G` ne donne aucun but donné, ni par un être nécessaire, ni par un autre. (d) `¬G` n'exclut un but donné à aucune chose : ℭ, `Vise(a, c, c)`.
+Énoncé. (a) `¬G` donne Aut_0 : rien n'a de but donné *par un être nécessaire*. non-H3_F le donne aussi, avec `G` ou sans (T94 (c), (d)). (b) Sous Lim_F1c, une chose sans cause n'a pas de but donné, qu'elle soit nécessaire ou non ; `G` donne donc Nd. (c) Ni `G` ni `¬G` ne donne un but à une chose causée. (d) Ni `G` ni `¬G` n'en exclut un. (e) E1, Pc, (b) (ou aucun cycle de causes) et Lim_F1c donnent Nd, avec `G` ou sans. (f) non-H3_F, Lim_F1c, Pr_c, Pn_i, Pc, (b) et « une chose causée existe dans `r` » donnent qu'une chose causée de `r` n'a pas de but donné.
 
-En clair : l'absence de Dieu retire un donneur possible ; elle ne retire pas les buts. Son existence laisse une chose sans but donné, lui ; elle n'en donne aucun aux autres.
+En clair : qu'aucun être nécessaire ne vise retire un donneur possible, qu'il en existe un ou non ; cela ne retire pas les buts. Ce qui retire un receveur est de n'avoir pas de cause, si viser demande de causer. Et (e) : si rien ne précède la première cause, s'il y en a une, elle n'a pas non plus de but donné.
 
-Preuve. (a) Un donneur nécessaire existerait partout, donc `G`. (b) 1. Soit `g` nécessaire. 2. S'il avait un but donné, ce qui le vise serait cause de lui, directement ou par intermédiaires (Lim_F1c). 3. Il aurait alors une cause directe, contre D2. (c) 𝔑, `Vise` vide. (d) Modèle.
+Preuve. (a) Un donneur nécessaire existerait partout, donc `G`, et il viserait. (b) 1. Soit `y` sans cause. 2. Ce qui le viserait serait cause de lui, directement ou par intermédiaires (Lim_F1c). 3. `y` aurait alors une cause. Avec `G`, l'être nécessaire n'a pas de cause (D2). (c) 𝔑 et ℭ, `Vise` vide. (d) 𝔑, `Vise(g, c, c)` ; ℭ, `Vise(a, c, c)`. (e) 1. Une chose existe (E1). 2. Remontant ses causes, qui existent (Pc ; Lim_F1e peut la remplacer), la suite s'arrête (b) à un terme sans cause. 3. (b) ci-dessus. Les choix successifs ne sont pas contrôlés. (f) 1. De la chose causée, remonter par des causes non nécessaires tant qu'il y en a. 2. La suite s'arrête : infinie, elle contredirait (b). 3. Son dernier terme `y` n'est pas nécessaire ; il a une cause, par Pr_c s'il est contingent, par Pn_i s'il est inévitable. 4. Toutes ses causes directes sont nécessaires, et sans cause. 5. Ce qui viserait `y` serait donc nécessaire (Lim_F1c), contre non-H3_F.
 
-Niveau : RC ; modèle. Statut : (a), (c), (d) DÉMONTRÉ ; (b) DÉMONTRÉ SOUS HYPOTHÈSES `G`, Lim_F1c. Témoin de (b) sans Lim_F1c : modèle 1, `Vise(a, a, a)`. Conséquence. Les deux pertes ne sont ni égales, ni comparées : l'une porte sur qui donne, l'autre sur qui reçoit. **Coûte à** qui tient `G`, Lim_F1c et « tout a un but donné ».
+| Route | Modèle commun | Prémisse retirée : témoin |
+|---|---|---|
+| (e) | ℭ | E1 : la situation vide ; Pc : `{a} / ∅`, `u → a`, `Vise(u, a, a)` ; (b) : `{a, c} / ∅`, `a → c`, `c → a`, `Vise(a, c, c)`, `Vise(c, a, a)` ; Lim_F1c : modèle 1, `Vise(a, a, a)` |
+
+Niveau : RC ; modèle. Statut : (a) DÉMONTRÉ ; (b) DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1c (et `G` pour Nd) ; (c), (d) DÉMONTRÉ ; (e), (f) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ([vérificateur, tour 2](tour2/verificateur-controles.md), E-2). La forme générale de (b), pour toute chose sans cause, est à contrôler au recontrôle. L4 et « une chose causée existe » donnent déjà `G` (E1 suffit) : (f) ne vise donc que des positions qui tiennent `G`. Témoin de (b) sans Lim_F1c : modèle 1, `Vise(a, a, a)`.
+
+Conséquence. Ce qui ôte un donneur est qu'aucun être nécessaire ne vise : `¬G` n'en est qu'un cas, GI_F en est un autre. `G`, ou (b), ôte un receveur. Ni l'un ni l'autre, sur une chose causée, ne donne ni n'ôte : deux mesures, deux cases à remplir des deux côtés. À côté de (a), T94 (b) : ce qu'ajoute un être nécessaire qui vise. **Coûte à** qui tient `G`, Lim_F1c et « tout a un but donné ».
 
 ## T89. Routes par la présence ou l'absence d'un but
 
@@ -106,10 +112,10 @@ En clair : « il y a un but, et sans Dieu il n'y en aurait pas » ; « il y a un
 | (b) A | ℭ, `Adopte(c, c)` | Eb_A : modèle 1 ; Avec_A : 𝔑, `Adopte(c, c)` |
 | (c) A | modèle 1 | Rb_A : ℭ, `Adopte(c, c)` ; Reste_A : modèle 2 |
 | (d) A | modèle 2 | Rb_A : 𝔑, `Adopte(c, c)` ; Don_A : modèle 1 |
-| (a) Fo | 𝔑, `Concourt(c, g)` | Eb_Fo : modèle 2 ; Sans_Fo : ℭ, `Concourt(c, a)` |
-| (b) Fo | ℭ, `Concourt(c, a)` | Eb_Fo : modèle 1 ; Avec_Fo : 𝔑, `Concourt(c, g)` |
-| (c) Fo | modèle 1 | Rb_Fo : ℭ, `Concourt(c, a)` ; Reste_Fo : modèle 2 |
-| (d) Fo | modèle 2 | Rb_Fo : 𝔑, `Concourt(c, g)` ; Don_Fo : modèle 1 |
+| (a) Fo | `G⁺`, `Concourt(c, d)` | Eb_Fo : modèle 2 ; Sans_Fo : `N⁺`, `Concourt(c, d)` |
+| (b) Fo | `N⁺`, `Concourt(c, d)` | Eb_Fo : modèle 1 ; Avec_Fo : `G⁺`, `Concourt(c, d)` |
+| (c) Fo | modèle 1 | Rb_Fo : `N⁺`, `Concourt(c, d)` ; Reste_Fo : modèle 2 |
+| (d) Fo | modèle 2 | Rb_Fo : `G⁺`, `Concourt(c, d)` ; Don_Fo : modèle 1 |
 | (a) V | 𝔑, `Bon(c)` | Eb_V : modèle 2 ; Sans_V : ℭ, `Bon(c)` |
 | (b) V | ℭ, `Bon(c)` | Eb_V : modèle 1 ; Avec_V : 𝔑, `Bon(c)` |
 | (c) V | modèle 1 | Rb_V : ℭ, `Bon(c)` ; Reste_V : modèle 2 |
@@ -119,7 +125,11 @@ En clair : « il y a un but, et sans Dieu il n'y en aurait pas » ; « il y a un
 | (c) O | modèle 1 | Rb_O : ℭ, `Doit(c, c)` ; Reste_O : modèle 2 |
 | (d) O | modèle 2 | Rb_O : 𝔑, `Doit(c, c)` ; Don_O : modèle 1 |
 
-Niveau : RC. Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; les modèles de Fo avec `G` valent SOUS la lecture de travail M7-1 (T86), les autres sans elle. Conséquence. Pour O, (a) est l'argument « sans Dieu tout est permis, or tout n'est pas permis » ; (b), « si Dieu commande tout, rien n'est dû pour soi-même, or quelque chose l'est ». **Coûte à** qui garde le constat et refuse la conclusion : il doit refuser la conditionnelle, dans les deux camps.
+`G⁺` est `{g, c, d} / {g}`, `g → c`, `g → d` ; `N⁺` est `{a, c, d} / ∅`, `a → c`, `a → d`.
+
+L21 vaut pour tout énoncé à la place de `G`. Avec GP_F, il sépare un être nécessaire qui vise de tous les autres cas (les formes `_P` des [hypothèses](hypotheses.md), et T96, R-15 et R-16).
+
+Niveau : RC. Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; les modèles de D avec `G` valent SOUS la lecture M4-2 (a). Conséquence. Pour O, (a) est, sous le pont entre dû et interdit ([définitions](definitions.md), D56), l'argument « sans Dieu tout est permis, or tout n'est pas permis » ; (b), « si Dieu commande tout, rien n'est dû pour soi-même, or quelque chose l'est ». **Coûte à** qui garde le constat et refuse la conclusion : il doit refuser la conditionnelle, dans les deux camps.
 
 ## T90. Routes par celui qui donne
 
@@ -145,13 +155,17 @@ En clair : vers `G`, « il y a un but reçu, et Dieu seul en donne », ou « nou
 | (e) | 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` | Eb_A : modèle 2 ; Ac_D : modèle 2, `Adopte(a, a)` ; Aut_n : ℭ, `Vise(a, c, c)`, `Adopte(c, c)` |
 | (f) | modèle 2, `Adopte(a, a)` | Eb_Ac : modèle 1 ; Inc_N : 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` ; Tb_N : 𝔑, `Adopte(c, c)` |
 
-Dans (d), le modèle commun a un cycle de causes ; qui tient Acyc prend la chaîne, `Vise(c(n+1), cn, cn)`, à la main.
+Dans (d), le modèle commun a un cycle de causes ; qui tient Acyc prend `{a} / ∅`, `u → a`, `Vise(u, a, a)`, où la cause n'existe pas ; qui tient aussi Pc prend la chaîne, `Vise(c(n+1), cn, cn)`, à la main : il n'y a alors aucun modèle fini.
 
-Niveau : RC. Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne. Conséquence. (c) et (d) partent d'un énoncé et de sa négation : « tout a-t-il un but donné ? » reçoit une route de chaque côté, avec des prémisses de M2 et M4. (a) est à deux prémisses et (b) à trois : Aut_n affirme d'un coup ce que Aut_d et Aut_0 disent à deux ; (a′) et (b′) sont, elles, à la même mesure. **Coûte à** qui tient Eb_D et Aut_n et refuse `G` ; à qui tient `G`, Tb_N, et trouve un seul contingent sans but voulu par lui.
+Niveau : RC. Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne. Conséquence. (c) et (d) partent d'un énoncé et de sa négation : « tout a-t-il un but donné ? » reçoit une route de chaque côté, avec des prémisses de M2 et M4. (a) est à deux prémisses et (b) à trois : Aut_n affirme d'un coup ce que Aut_d et Aut_0 disent à deux ; (a′) et (b′) ont chacune deux prémisses, mais `¬G` rend vraies les deux de (b′), alors que `G` ne rend vraie que Reste_D dans (a′). Telle qu'écrite, T90 (b′) a des prémisses équivalentes à sa conclusion ; (a′) le devient dès qu'on y borne Aut_n à `¬G`. **Coûte à** qui tient Eb_D et Aut_n et refuse `G` ; à qui tient `G`, Tb_N, et trouve un seul contingent sans but voulu par lui.
+
+**Ce qui donne GP_F.** GP_F suit de T90 (a) et (e), et de R-8 (T96) ; ni de T90 (a′) et (c), ni de T91 (a), T92 (a), T93 (a). R-15 et R-17 la donnent aussi.
+
+**Remarque : récriture des routes.** Chacune des sept routes vers `G` hors T89, ses autres prémisses écrites sous « si `¬G` », et T90 (d) sous « si `G` », reste valide, minimale, avec un modèle commun, et entre dans la même classe ([vérificateur, tour 2](tour2/verificateur-controles.md), E-19). L'écart entre les camps, sur les prémisses que la conclusion rend vraies, est donc d'écriture. La généralisation à toute route est faite à la main seulement.
 
 ## T91. La fin dernière
 
-Énoncé et preuve. RC. **(a)** Fde, Fdn : `G`. Une chose a une fin dernière (Fde) ; elle est nécessaire (Fdn). **(b)** Fdm, Fdt : `¬G`. Supposer `G` : la chose contingente de Fdm a une fin dernière (Fdt), ce que Fdm nie. **(c)** Eb_D ne donne pas Fde ; et Fde ne donne pas `G`. Modèles : 𝔑, `Vise(g, c, c)`, et ℭ, `Vise(a, c, c)`, où `c` est visé en vue de lui-même ; ℭ, `Vise(a, c, a)`, où `a`, contingent, est la fin dernière.
+Énoncé et preuve. RC. **(a)** Fde, Fdn : `G`. Une chose a une fin dernière (Fde) ; elle est nécessaire (Fdn). **(b)** Fdm, Fdt : `¬G`. Supposer `G` : la chose contingente de Fdm a une fin dernière (Fdt), ce que Fdm nie. **(c)** Eb_D ne donne pas Fde ; et Fde ne donne pas `G`. Modèles : `{g, c, d} / {g}`, `g → c`, `g → d`, `Vise(g, c, d)`, `Vise(g, d, c)`, et son pareil sans être nécessaire, `{a, c, d} / ∅`, `a → c`, `a → d`, `Vise(a, c, d)`, `Vise(a, d, c)`, où la suite des buts tourne entre deux choses ; ℭ, `Vise(a, c, a)`, où `a`, contingent, est la fin dernière.
 
 En clair : « en vue de quoi ? » peut s'arrêter à quelque chose qui aurait pu ne pas être, ou ne pas s'arrêter.
 
@@ -160,37 +174,39 @@ En clair : « en vue de quoi ? » peut s'arrêter à quelque chose qui aurait pu
 | (a) | 𝔑, `Vise(g, c, g)` | Fde : modèle 2 ; Fdn : ℭ, `Vise(a, c, a)` |
 | (b) | modèle 2 | Fdm : 𝔑, `Vise(g, c, g)` ; Fdt : 𝔑 |
 
-Niveau : RC ; modèle. Statut : (a), (b) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (c) DÉMONTRÉ. Conséquence. La route (a) est celle de la première cause, écrite pour les fins : l'arrêt et la nécessité du dernier terme y sont deux hypothèses. (b) (M1, M2) ne donne pas l'arrêt des fins : elle parle de causes. **Coûte à** qui passe de « il faut un dernier *en vue de quoi* » à « il est nécessaire ».
+**Effet de la clause « autre que lui-même »** (D57). Fde et Fdt sont plus faibles, Fdn et Fdm plus fortes : dans 𝔑 avec `Vise(g, c, c)`, `c` est sa propre fin dernière, donc Fdm et Fdn y sont fausses ; dans ℭ avec `Vise(a, c, c)`, Fdm reste vraie, `a` n'ayant pas de fin dernière. Fdt dit : toute chose contingente a une fin dernière, quels qu'en soient le donneur et le terme.
+
+Niveau : RC ; modèle. Statut : (a), (b) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (c) DÉMONTRÉ. Conséquence. La route (a) est celle de la première cause, écrite pour les fins : l'arrêt et la nécessité du dernier terme y sont deux hypothèses. L'hypothèse (b) de M1 et M2 ne donne pas l'arrêt des fins : elle parle de causes. **Coûte à** qui passe de « il faut un dernier *en vue de quoi* » à « il est nécessaire ».
 
 ## T92. Être tenu
 
 Énoncé et preuve. RC.
 
-- **(a)** Eb_O, Ov_e, Ov_F : `G`. 1. Une chose est tenue (Eb_O). 2. Elle l'est en vertu d'un `w` qui existe (Ov_e). 3. `w` n'est pas non nécessaire (Ov_F). C'est T65 (a), transportée par L18 (b).
+- **(a)** Eb_O, Ov_e, Ov_F : `G`. 1. Une chose est tenue (Eb_O). 2. Ce qu'elle doit, elle le doit en vertu d'un `w` qui existe (Ov_e). 3. `w` n'est pas non nécessaire (Ov_F). C'est T65 (a), transportée par L18 (b).
 - **(b)** Eb_O, Ov_d, Ov_0 : `¬G`. 1. Supposons `G`. 2. La chose d'Eb_O est tenue en vertu d'un être nécessaire (Ov_d), contre Ov_0. C'est T66 (a), de même.
-- **(c)** Np, Exa : Eb_O. **(d)** Np_c, Exa_c : Eb_O. Par application directe.
-- **(e)** Np entraîne Np_c ; Np_c n'entraîne pas Np : modèle 2, `Affirme(a)`. Les deux diffèrent exactement sur qui affirme sans examiner.
-- **(f)** Np et Exa sont compatibles avec `G` et avec `¬G` : modèle 1 et modèle 2, `Affirme(a)`, `Doit(a, a)`. Np_r, qui suit de D15, n'entraîne pas Eb_O : dans le modèle 1 et le modèle 2, `Affirme(a)`, `Examine(a)`, `Doit` vide.
+- **(c)** Np, Exa_d : Eb_O. **(d)** Np_c, Exa_cd : Eb_O. Par application directe, Np et Np_c étant prises dans leur forme encodée (Np_fd) ; dans leur texte, il y faut le pont dit aux [prémisses](premisses.md). Avec la forme faible Np_f, l'Exa d'origine suffit ; avec Np_fd, elle ne suffit pas (modèle 2, `Affirme(a)`).
+- **(e)** Np entraîne Np_c, les deux avec la demande ; Np_c n'entraîne pas Np : modèle 2, `Affirme(a)`, `Demande(a)`. Les deux diffèrent exactement sur qui affirme sans examiner.
+- **(f)** Np et Exa_d sont compatibles avec `G` et avec `¬G` : modèle 1 et modèle 2, `Affirme(a)`, `Demande(a)`, `Doit(a, a)`. Np_r, qui suit de D15 et D16, n'entraîne pas Eb_O : dans le modèle 1 et le modèle 2, `Affirme(a)`, `Examine(a)`, `Doit` vide.
 
-En clair : « tu dois prouver ce que tu affirmes » donne, si quelqu'un affirme, qu'il y a au moins un devoir. Ce devoir ne dit pas d'où il vient ; chaque camp a une route pour le dire, et chacune demande deux prémisses de plus.
+En clair : « à qui te le demande, donne ta preuve ou dis que tu n'en as pas » donne, si quelqu'un affirme et qu'on l'interroge, qu'il y a au moins un devoir. Ce devoir ne dit pas d'où il vient ; chaque camp a une route pour le dire, et chacune demande deux prémisses de plus.
 
 | Route | Modèle commun | Prémisse retirée : témoin |
 |---|---|---|
-| (a) | 𝔑, `Doit(c, c)`, `EnVertu(c, g)` | Eb_O : modèle 2 ; Ov_e : modèle 2, `Doit(a, a)` ; Ov_F : modèle 2, `Doit(a, a)`, `EnVertu(a, a)` |
-| (b) | modèle 2, `Doit(a, a)` | Eb_O : modèle 1 ; Ov_d : 𝔑, `Doit(c, c)` ; Ov_0 : 𝔑, `Doit(c, c)`, `EnVertu(c, g)` |
-| (c) | modèle 2, `Affirme(a)`, `Doit(a, a)` | Np : modèle 2, `Affirme(a)` ; Exa : modèle 2 |
-| (d) | modèle 2, `Affirme(a)`, `Examine(a)`, `Doit(a, a)` | Np_c : modèle 2, `Affirme(a)`, `Examine(a)` ; Exa_c : modèle 2 |
-| (e) | modèle 2 | Np : modèle 2, `Affirme(a)`, `Examine(a)` |
+| (a) | 𝔑, `Doit(c, c)`, `EnVertu(c, c, g)` | Eb_O : modèle 2 ; Ov_e : modèle 2, `Doit(a, a)` ; Ov_F : modèle 2, `Doit(a, a)`, `EnVertu(a, a, a)` |
+| (b) | modèle 2, `Doit(a, a)` | Eb_O : modèle 1 ; Ov_d : 𝔑, `Doit(c, c)` ; Ov_0 : 𝔑, `Doit(c, c)`, `EnVertu(c, c, g)` |
+| (c) | modèle 2, `Affirme(a)`, `Demande(a)`, `Doit(a, a)` | Np : modèle 2, `Affirme(a)`, `Demande(a)` ; Exa_d : modèle 2, `Affirme(a)` |
+| (d) | modèle 2, `Affirme(a)`, `Examine(a)`, `Demande(a)`, `Doit(a, a)` | Np_c : modèle 2, `Affirme(a)`, `Examine(a)`, `Demande(a)` ; Exa_cd : modèle 2, `Affirme(a)`, `Examine(a)` |
+| (e) | modèle 2 | Np : modèle 2, `Affirme(a)`, `Demande(a)` |
 
-Niveau : RC ; modèle. Statut : (a) à (d) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; le modèle commun de (a) et le témoin de (b) sans Ov_0, SOUS la lecture de travail M7-1 ; (e) DÉMONTRÉ ; (f) DÉMONTRÉ, son modèle 1 SOUS la même lecture. Conséquence. Np fait ici une différence de thèse : qui tient Np et Exa affirme qu'une chose est tenue ; qui ne tient que Np_r ne l'affirme pas. C'est la réponse à la question laissée par le [débat de M5](../m5/debat.md) : elle en fait une, mais elle ne penche vers aucun camp. **Coûte à** qui tient Np : dire si ce devoir tient à quelque chose, et à quoi ; à qui ne tient que Np_r : renoncer à dire « tu ne devrais pas ».
+Niveau : RC ; modèle. Statut : (a) à (d) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (c) et (d) pour le texte de Np et de Np_c, SOUS le pont des [prémisses](premisses.md) ; le modèle commun de (a) et le témoin de (b) sans Ov_0, SOUS la lecture de travail M7-1 ; (e) DÉMONTRÉ ; (f) DÉMONTRÉ, son modèle 1 SOUS la même lecture. Conséquence. Np fait ici une différence de thèse : qui tient Np et Exa_d, avec le pont, affirme qu'une chose est tenue ; qui ne tient que Np_r ne l'affirme pas. C'est la réponse à la question laissée par le [débat de M5](../m5/debat.md) : elle en fait une, mais elle ne penche vers aucun camp. Dans (a), l'être nécessaire oblige ; rien ne dit qu'il commande. **Coûte à** qui tient Np : dire si ce devoir tient à quelque chose, et à quoi ; à qui ne tient que Np_r : renoncer à dire, à ce titre, « tu ne devrais pas » ; le dire à un autre titre demande de nommer lequel. La même charge vaut pour quiconque dit « tu ne devrais pas » sans condition, quelle que soit sa position.
 
 ## T93. Du but au bien, au devoir, au savoir
 
 Énoncé. (a) Par_e, Par_n : `G`. (b) Par_s, Par_d : `¬G`. (c) Eb_D, Ob_D : Eb_O. (d) Eb_A, Ob_A : Eb_O. (e) Qu'une chose ait un but donné par ce qui est bon n'entraîne ni que cette fin soit bonne, ni que la chose y soit tenue, ni qu'elle la prenne pour but, ni qu'on la lui ait dite ; que le donneur soit nécessaire ou non.
 
-En clair : avoir été voulu pour quelque chose, même par un Dieu bon, ne dit pas encore que ce soit bien, qu'on le doive, qu'on le veuille, ni qu'on le sache. Avoir été voulu par ses parents non plus.
+En clair : avoir été voulu pour quelque chose, même par un Dieu bon, ne dit pas encore que ce soit bien, qu'on le doive, qu'on le veuille, ni qu'on le lui ait dit. Avoir été voulu par ses parents non plus.
 
-Preuve. RC. (a) 1. Une chose qui existe dit à une chose ce en vue de quoi elle existe (Par_e). 2. Elle est nécessaire (Par_n). (b) 1. Supposons `G`. 2. La chose de Par_s a reçu d'un être nécessaire une telle parole (Par_d), ce que Par_s nie. (c), (d) Application directe. (e) Modèles : 𝔑, `Vise(g, c, c)`, `Bon(g)` ; ℭ, `Vise(a, c, c)`, `Bon(a)`. Dans les deux, `c` n'est pas bon, et `Doit`, `Adopte`, `Dit` sont vides.
+Preuve. RC. (a) 1. Une chose qui existe dit à une chose que `z` est ce en vue de quoi elle existe (Par_e). 2. Elle est nécessaire (Par_n). (b) 1. Supposons `G`. 2. La chose de Par_s a reçu d'un être nécessaire une telle parole (Par_d), ce que Par_s nie. (c), (d) Application directe. (e) Modèles : 𝔑, `Vise(g, c, c)`, `Bon(g)` ; ℭ, `Vise(a, c, c)`, `Bon(a)`. Dans les deux, `c` n'est pas bon, et `Doit`, `Adopte`, `Dit` sont vides.
 
 | Route | Modèle commun | Prémisse retirée : témoin |
 |---|---|---|
@@ -199,15 +215,15 @@ Preuve. RC. (a) 1. Une chose qui existe dit à une chose ce en vue de quoi elle 
 | (c) | ℭ, `Vise(a, c, c)`, `Doit(c, c)` | Eb_D : modèle 2 ; Ob_D : ℭ, `Vise(a, c, c)` |
 | (d) | ℭ, `Adopte(c, c)`, `Doit(c, c)` | Eb_A : modèle 2 ; Ob_A : ℭ, `Adopte(c, c)` |
 
-Niveau : RC ; modèle. Statut : (a) à (d) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; le modèle commun de (a), où un être nécessaire parle, SOUS la lecture de travail M7-1 ; (e) DÉMONTRÉ. Conséquence. Un Dieu bon et personnel (`G`, H3_F, H4_V) ne donne un but bon qu'avec Bf, un but dû qu'avec Ob_D, un but su qu'avec une parole. Les mêmes ponts sont dus par qui remplace Dieu par une communauté, ou par soi. **Coûte à** qui passe de « voulu » à « bon » ou à « dû », des deux côtés.
+Niveau : RC ; modèle. Statut : (a) à (d) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; le modèle commun de (a), où un être nécessaire parle, SOUS la lecture de travail M7-1 ; (e) DÉMONTRÉ. Conséquence. Un Dieu bon et personnel (`G`, H3_F, H4_V) ne donne à lui seul, dans `r`, ni un but donné, ni un but bon, ni un but dû, ni un but su. Bf, Ob_D et une parole sont des ponts possibles ; il faut de plus que H3_F soit exercée dans `r`, et H4_V vraie dans `r`. Lim_F1c et Lim_F1e n'y changent rien (T94 (a′)). Un but dit n'est pas un but connu. Les mêmes ponts sont à fournir par qui remplace Dieu par une communauté, ou par soi. **Coûte à** qui passe de « voulu » à « bon » ou à « dû », des deux côtés.
 
 ## T94. Ce que devient le but pour chaque position
 
-Énoncé. (a) Les thèses du théiste ont un modèle où rien n'a de but donné. (b) `G`, « H3_F exercée partout » et Lim_F1c donnent qu'une chose de `r` a un but donné par un être nécessaire (`¬`Aut_0) ; elles ne donnent ni « toute chose contingente », ni que cette fin soit bonne, ni qu'une chose y soit tenue, même avec H4_V. (c) non-H3_F donne Aut_0. (d) `¬G` donne Aut_0. (e) `G`, H3_C et Chv donnent qu'un être nécessaire vise (GP_F). (f) non-H3_F, avec `G`, est compatible avec chacun des trente-deux choix de T86, et `¬G` aussi.
+Énoncé. (a) Les thèses de M0 à M6 du théiste qui sont contrôlées ont un modèle où rien n'a de but donné. (a′) `G`, H3_F et H4_V, même avec Lim_F1c, ne donnent aucun but donné dans `r` : c'est un des résultats que la question demande. (b) `G`, « H3_F exercée partout » et Lim_F1c donnent qu'une chose de `r` a un but donné par un être nécessaire (`¬`Aut_0) ; elles ne donnent ni « toute chose contingente », ni que cette fin soit bonne, ni qu'une chose y soit tenue, même avec H4_V. (c) non-H3_F donne Aut_0. (d) `¬G` donne Aut_0. (e) `G`, H3_C et Chv donnent qu'un être nécessaire vise (GP_F). (f) non-H3_F, avec `G`, est compatible avec chacun des trente-deux choix de T86, et `¬G` aussi.
 
-En clair : le nécessitariste impersonnel et le naturaliste disent la même chose du but, « rien n'en reçoit de Dieu », pour deux raisons opposées ; et tout le reste leur demeure ouvert. Le théiste ne gagne un but donné par Dieu que s'il ajoute que Dieu vise.
+En clair : le nécessitariste impersonnel et le naturaliste disent tous deux que rien ne reçoit de but d'un être nécessaire ; presque tout le reste leur demeure ouvert. Le théiste ne gagne un but donné par Dieu dans `r` que s'il ajoute que Dieu y vise.
 
-Preuve. (a) 𝔑, `Choisit(g, c)`, `Connaît(g, c)`, `Connaît(g, g)` partout, `Bon(g)` partout : `G`, H3_C, H3_K, H4_V, H2_s et L4 y sont vraies, `Vise` est vide ; seule la lecture V y est présente, par `Bon(g)`. (b) 1. Soit `g` nécessaire ; il existe dans `r`. 2. Il y vise une fin en produisant un `y` (« H3_F exercée partout »). 3. Il est cause de `y`, directement ou par intermédiaires (Lim_F1c), donc `y` existe dans `r` (FE). 4. `y` a un but donné par `g`. Non-conséquences : `{g, c, d} / {g, e}`, `g → c`, `g → d`, `g → e` dans `s2`, `Vise(g, c, c)`, `Vise(g, e, e)` dans `s2`, `Bon(g)` partout ; `d` n'est pas visé, `c` n'est pas bon, `Doit` est vide. (c) Un donneur nécessaire serait Pers_F. (d) T88 (a). (e) 1. `g` choisit une chose dans une situation (H3_C). 2. Il l'y vise (Chv). (f) `{g, b, c} / {g}`, `g → b`, `b → c`, et les atomes de T86, `Vise(b, c, c)` à la place de `Vise(g, c, c)` ; pour `¬G`, ℭ.
+Preuve. (a) `{g, c, d} / {g}`, `g → c`, `g → d`, `Choisit(g, c)`, `Connaît(g, c)`, `Bon(g)` partout, `Bon(c)`, `Mauvais(d)`, `Porte(g)` partout, `Fiable(c)`, `Vise` vide : `G`, H3_C, H3_K, H4_V, Lim_BM, Eb_V et Exf y sont vraies (Exm, Cb, Exr, Exf contrôlées ; Cm, Pd, L7, Ag et Or_KC ne sont pas encodées). (a′) `{g} / {g, c}`, dans `s2` `g → c` et `Vise(g, c, c)`, `Bon(g)` partout : H3_F est vraie, par `s2`, comme Lim_F1c et Lim_F1e, et rien dans `r` n'a de but donné. (b) 1. Soit `g` nécessaire ; il existe dans `r`. 2. Il y vise une fin en produisant un `y` (« H3_F exercée partout »). 3. Il est cause de `y`, directement ou par intermédiaires (Lim_F1c), donc `y` existe dans `r` (FE). 4. `y` a un but donné par `g`. Non-conséquences : `{g, c, d} / {g, e}`, `g → c`, `g → d`, `g → e` dans `s2`, `Vise(g, c, c)`, `Vise(g, e, e)` dans `s2`, `Bon(g)` partout ; `d` n'est pas visé, `c` n'est pas bon, `Doit` est vide. (c) Un donneur nécessaire serait Pers_F. (d) T88 (a). (e) 1. `g` choisit une chose dans une situation (H3_C). 2. Il l'y vise (Chv). (f) `{g, b, c} / {g}`, `g → b`, `b → c`, et les atomes de T86, `Vise(b, c, c)` à la place de `Vise(g, c, c)` et `Concourt(c, b)` à la place de `Concourt(c, d)` ; pour `¬G`, `{a, c, d} / ∅` avec les atomes de T86.
 
 | Route | Modèle commun | Prémisse retirée : témoin |
 |---|---|---|
@@ -216,27 +232,37 @@ Preuve. (a) 𝔑, `Choisit(g, c)`, `Connaît(g, c)`, `Connaît(g, g)` partout, `
 | (d) | modèle 2 | `¬G` : 𝔑, `Vise(g, c, c)` |
 | (e) | 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` | `G` : modèle 2 ; H3_C : modèle 1 ; Chv : 𝔑, `Choisit(g, c)` |
 
-Niveau : RC ; modèle. Statut : (b) à (e) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (f) DÉMONTRÉ.
+Niveau : RC ; modèle. Statut : (b) à (e) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (a′), (f) DÉMONTRÉ ; le modèle de (f), dans son atome Fo, à contrôler au recontrôle.
 
-| Position | But donné (D) | But pris (A) | Fonction (Fo) | Ce qui vaut (V) | Être tenu (O) | Ce qu'elle aurait à ajouter, et sa charge |
-|---|---|---|---|---|---|---|
-| [Théiste](../../population/ph-theiste.md) | ouvert : il suspend Prov et H3_F ; s'il tient Lim_F1c, Dieu n'en a pas (T88 (b)) | ouvert | ouvert | l'être nécessaire est bon (H4_V), donc Exb | ouvert ; il ne tire ni prescription ni promesse | H3_F exercée partout, ou Chv ; puis Bf, Ob_D, une parole |
-| [Nécessitariste](../../population/ph-necessitariste.md) | aucun par un être nécessaire (non-H3_F) ; par un autre : ouvert | ouvert | ouvert | ouvert | ouvert ; il ne tire ni sens ni fin de sa thèse | l'appui de non-H3_F, qu'il pose sans route |
-| [Naturaliste](../../population/ph-naturaliste.md) | aucun par un être nécessaire (`¬G`) ; par un autre : ouvert | ouvert | ouvert | ouvert | ouvert ; il a retiré « les normes de raisonnement obligent partout » | l'appui de `¬G` ; Np, ou une autre norme, s'il dit « tu ne devrais pas » |
-| [Sceptique](../../population/ph-sceptique.md) | suspendu | suspendu | suspendu | suspendu | suspendu ; il garde Np_r, une règle | rien ; il ne sait pas s'il est là en vue de quelque chose |
-| [Moraliste](../../population/ph-moraliste.md) | non pris | non pris | non pris | non pris | présent, par Np, si quelqu'un affirme (T92 (c)) | l'origine de ce devoir, qu'il dit ne pas savoir |
+Positions au 2026-12-24, [débat](debat.md), partie 6 ; révisions déclarées comprises.
 
-La table lit les fiches telles qu'elles sont à ce jour ; aucune n'a encore pris position sur M7. « Ouvert » : ni donné, ni exclu par ses thèses. **Coûte à** qui prête au théiste un but donné, ou au naturaliste l'absence de tout but : ni l'un ni l'autre ne suit.
+| Position | `G` ; un être nécessaire vise | But donné (D) | But pris (A) | Fonction (Fo) | Ce qui vaut (V) | Être tenu (O) | Ce qu'elle aurait à ajouter ou à appuyer |
+|---|---|---|---|---|---|---|---|
+| [Théiste](../../population/ph-theiste.md) | tient `G` ; oui, par Chv_r, assumée sans appui hors de sa conclusion | tient, par sa route | assume | suspend | tient | suspend | Chv_r, le pont dans `r`, Lim_F1c |
+| [Nécessitariste](../../population/ph-necessitariste.md) | tient `G` ; assume que non (non-H3_F) | tient ; aucun par un être nécessaire | tient | tient | suspend | suspend | non-H3_F, posée sans route |
+| [Naturaliste](../../population/ph-naturaliste.md) | assume `¬G` ; non, à vide | suspend ; aucun par un être nécessaire | assume sans appui | suspend | suspend | suspend | `¬G` ; Eb_A |
+| [Sceptique](../../population/ph-sceptique.md) | suspend ; suspend | suspend | suspend | suspend | suspend | suspend ; garde Np_r, une règle | rien ; il ne sait pas s'il est là en vue de quelque chose |
+| [Moraliste](../../population/ph-moraliste.md) | suspend ; écarte, et sa négation | écarte, et sa négation | assume | écarte | écarte | tient dans son texte (Np) ; la forme encodée demande un pont qu'il n'assume pas | l'origine de ce devoir, qu'il dit ne pas savoir |
+
+**Autres prises.** Théiste : Ac_D et Ac_N niées, ce qui lui ferme T90 (e) et R-8. Nécessitariste : sans Eb_D, sa thèse sur `G` et non-H3_F écartent Don_N ; avec Eb_D, aussi Aut_n, Aut_d et Avec_D ; il tient Aut_0 par non-H3_F, assume Lim_A, Lim_Dit et Lim_Af. Naturaliste : Ac_N niée ; Eb_D et Lim_F1c abandonnées comme prémisses. Sceptique : ne nie rien.
+
+**Conjonctions niées.** Naturaliste : Eb_D avec Aut_n ; Ch_D avec Aut_n ; Ac_D avec Aut_n ; Fde avec Fdn ; Eb_O, Ov_e et Ov_F ; Par_e avec Par_n ; Eb_L avec Sans_L ; Rb_L avec Reste_L ; les constats de R-4 à R-7, R-12 et R-14 avec leur « si ». Nécessitariste : Ch_D avec Lim_F1c ; Fdm avec Fdt ; Eb_O, Ov_d et Ov_0 ; Par_e avec Par_n ; Eb_V avec Avec_V ; Rb_V avec Don_V (de même pour O) ; les prémisses de R-1 ; de R-2 ; `¬`Ov_e avec Ov_d. Moraliste : Ov_e, Ov_F, Ov_d, Ov_0 ensemble ; Sans_O avec Avec_O ; Sans_A avec Avec_A. Théiste, par `G` : Tb_N avec Nob ; Fdm avec Fdt ; Par_s avec Par_d.
+
+**Routes dont toutes les prémisses suivent d'une position** (bases du [vérificateur, tour 2](tour2/verificateur-controles.md), provisoires et à refaire) : théiste, T89 (a) pour D, A, V ; nécessitariste, T89 (a) pour D, A, Fo ; naturaliste, T89 (b) pour A, T90 (b′), la sœur de R-8 ; sceptique et moraliste, aucune. Chacune passe par la thèse du membre sur `G`. La réplique du naturaliste n'en nomme que deux : à régler au recontrôle.
+
+La table lit des positions ; c'est une lecture, non un résultat. « Ouvert » : ni donné, ni exclu par ses thèses. **Coûte à** qui prête au théiste un but donné sans Chv_r ni parole, ou au naturaliste l'absence de tout but : ni l'un ni l'autre ne suit.
 
 ## T95. Le coût existentiel n'est pas une prémisse
 
-Énoncé. Soit `P` l'un des énoncés Eb_L ou Rb_L. (a) Que `P` soit insupportable, ou consolant, pour quelqu'un, n'entraîne ni `P`, ni `¬P`, ni `G`, ni `¬G`. (b) Une règle « ce qui est insupportable est faux » donne, de deux énoncés contraires tous deux insupportables à quelqu'un, une contradiction ; « ce qui console est faux » aussi, de deux énoncés contraires tous deux consolants.
+Énoncé. Soit `P` l'un des énoncés Eb_L ou Rb_L. (a) Que `P` soit insupportable, ou consolant, pour quelqu'un, n'entraîne ni `P`, ni `¬P`, ni `G`, ni `¬G`. (b) Une règle « ce qui est insupportable à quelqu'un est faux » donne une contradiction si et seulement si quelqu'un ne supporte pas `P` et quelqu'un ne supporte pas `¬P`, deux énoncés contradictoires ; « ce qui console quelqu'un est faux », de même.
 
-En clair : que l'absence de but accable ne montre pas qu'il y en a un ; qu'un but console ne montre pas qu'on l'a inventé. Les deux arguments ont la même forme, et tombent ensemble.
+En clair : que l'absence de but accable ne montre pas qu'il y en a un ; qu'un but console ne montre pas qu'on l'a inventé. Les deux arguments ont la même forme.
 
-Preuve. (a) 1. Ajouter un mot `Pèse(x)`, ou `Console(x)`, sans axiome, qui dit ce que quelqu'un éprouve à l'idée de `P`. 2. L20 (b) : il ne change la valeur d'aucun autre énoncé. 3. Par T86, `P` et `¬P` ont chacun un modèle avec `G` et un avec `¬G` ; dans les quatre, donner au mot l'extension que l'on veut. (b) 1. La règle, appliquée à `P`, donne `¬P`. 2. Appliquée à `¬P`, elle donne `P`. Les deux cas existent pour chaque ligne de la table du coût existentiel dès que deux personnes la reçoivent à l'inverse.
+Preuve. (a) 1. Ajouter un prédicat neuf `Pèse(x)`, ou `Console(x)`, sans axiome. 2. Aucun autre énoncé ne le contient : dans chacun des soixante-quatre modèles de T86, chaque lecture présente ou absente, on a les deux variantes, `Pèse` vrai de `c` ou de rien. (b) 1. La règle, appliquée à `P` qui pèse à quelqu'un, donne `¬P`. 2. Appliquée à `¬P` qui pèse à quelqu'un, elle donne `P`. Si `P` accable l'un et console l'autre, elle ne donne que `¬P`.
 
-Niveau : modèle ; RC. Statut : DÉMONTRÉ. Témoins : modèle 1 et modèle 2, `Pèse(a)`, `P` étant Rb_D ; 𝔑, `Vise(g, c, c)`, et ℭ, `Vise(a, c, c)`, `Pèse(c)`, `P` étant Eb_D. Conséquence. Le coût existentiel reste dû dans l'exposé d'une position (contrainte 3) ; il ne passe pas dans une route. **Coûte à** qui conclut de la détresse à `G`, et à qui conclut du soulagement à `¬G`.
+La règle bornée à « insupportable à tous » n'est touchée que si nul ne supporte ni `P` ni `¬P` ; contre elle reste (a). Qui veut aller du désir au vrai a à donner un pont ; rien ici ne dit qu'il n'y en a pas. Des ponts, mentionnés par paires et sans tenant : « ce qui est ainsi désiré existe » et « ce qui est ainsi désiré est inventé » ; « cru parce que cela console, donc sans autre appui » et « nié parce que cela pèse, donc sans autre appui ».
+
+Niveau : modèle ; RC. Statut : DÉMONTRÉ ([vérificateur, tour 2](tour2/verificateur-controles.md), E-16). Témoins : modèle 1 et modèle 2, `Pèse(a)`, `P` étant Rb_D ; 𝔑, `Vise(g, c, c)`, et ℭ, `Vise(a, c, c)`, `Pèse(c)`, `P` étant Eb_D. Conséquence. Le coût existentiel reste dû dans l'exposé d'une position (contrainte 3) ; il ne passe pas dans une route. **Coûte à** qui conclut de la détresse à `G`, et à qui conclut du soulagement à `¬G`.
 
 ## Récapitulation
 
@@ -245,19 +271,93 @@ Niveau : modèle ; RC. Statut : DÉMONTRÉ. Témoins : modèle 1 et modèle 2, `
 | `G` | T89 (a), (c) | T90 (a), (a′), (c) | T90 (e) | T91 (a) | T92 (a) | T93 (a) |
 | `¬G` | T89 (b), (d) | T90 (b), (b′), (b″), (d) | T90 (f) | T91 (b) | T92 (b) | T93 (b) |
 
-Aucune route n'a ses prémisses établies. Leur nombre dépend du découpage : T89 compte pour deux routes par camp et par lecture. Compte et réserve : [bilan](bilan.md).
+Les routes R-1 à R-18 et les routes par Fo sont en T96. Aucune route n'a ses prémisses établies. Le nombre des routes dépend du découpage, et celui des prémisses que la conclusion rend vraies dépend de l'écriture ; aucun n'est donné. La symétrie se juge paire par paire ([bilan](bilan.md)).
+
+## T96. Routes inscrites d'après le débat
+
+Énoncés et refus aux [hypothèses](hypotheses.md) ; validité, minimalité et témoins au [vérificateur, tour 2](tour2/verificateur-controles.md) (E-3 à E-11), dans ses bornes. Aucune n'est appuyée par personne. R-8 et R-15 disent plus que `G` : un être nécessaire vise. Sauf mention, le statut de chaque ligne est DÉMONTRÉ SOUS HYPOTHÈSES ses prémisses ; niveau RC. Lim_F1c, Lim_C1c, Lim_C2 sont des hypothèses des modules antérieurs.
+
+| Route | Prémisses | Conclut | Preuve | Sœur ; même mesure |
+|---|---|---|---|---|
+| R-1 | Fde ; si `G`, ce qui a une fin dernière en a une nécessaire ; aucune fin dernière n'est nécessaire | `¬G` | sous `G`, la chose de Fde aurait une fin nécessaire | T91 (a) ; non |
+| R-2 | Par_e ; si `G`, qui a reçu une parole en a reçu une d'un être nécessaire ; aucun être nécessaire ne dit à une chose son but | `¬G` | sous `G`, la chose de Par_e l'aurait reçue d'un tel être | T93 (a) ; non |
+| R-3 | Eb_A, Ac_D, Aut_d, Aut_0 | `¬G` | sous `G`, la chose qui prend un but en a un donné (Ac_D), par un être nécessaire (Aut_d), contre Aut_0 | T90 (e) ; non |
+| R-4 | Fdm ; si `¬G`, toute chose contingente a une fin dernière | `G` | sous `¬G`, la chose de Fdm en aurait une | T91 (b) ; oui |
+| R-5 | une chose contingente qui se propose un but n'a reçu aucune parole ; si `¬G`, toutes en ont reçu une | `G` | de même | T93 (b) ; oui |
+| R-6 | Eb_Ac ; ce qui a un but donné n'en prend aucun ; si `¬G`, tout contingent a un but donné | `G` | sous `¬G`, la chose d'Eb_Ac a un but donné, donc n'en prend aucun | T90 (f) ; non |
+| R-7 | une chose contingente n'a pas de but donné ; si `¬G`, tout contingent en a un | `G` | de même | T90 (b″) ; oui |
+| R-8 | Eb_A, Ac_N | GP_F, donc `G` | la chose qui prend un but en a un d'un être nécessaire, qui donc vise | ci-dessous ; non |
+| R-9 | Ac_D, le pont dans `r`, Lim_F1c dans `r`, « H3_F exercée dans `r` » | `¬G` | sous `G`, l'être nécessaire vise dans `r`, prend cette fin (pont), a donc un but donné (Ac_D), donc une cause (Lim_F1c), contre D2 | aucune écrite, non cherchée |
+| R-10 | tout être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c, Aut_0 | `¬G` | sous `G`, l'être choisit `y`, le vise (Chv_r), le cause (Lim_C1c) : `y` a un but donné par lui | aucune écrite ; R-17 |
+| R-11 | `¬`Ov_e, Ov_d | `¬G` | sous `G`, le devoir sans appui d'une chose existante viendrait d'un être nécessaire | R-12 ; oui |
+| R-12 | `¬`Ov_e ; si `¬G`, toute obligation l'est en vertu d'une chose qui existe | `G` | sous `¬G`, contre `¬`Ov_e | R-11 ; oui |
+| R-13 | Np ; si `G`, un être nécessaire affirme, et on l'interroge ; aucun être nécessaire n'est tenu à rien | `¬G` | sous `G`, l'être interrogé serait tenu | R-14 ; oui |
+| R-14 | Np ; si `¬G`, une chose affirme, et on l'interroge ; Sans_O | `G` | sous `¬G`, une chose est tenue, contre Sans_O | R-13 ; oui |
+| R-15 | Eb_L, Sans_LP ; ou Rb_L, Reste_LP | GP_F, donc `G` | contraposée de la forme en `_P` | R-16, qui n'atteint pas `¬G` ; non |
+| R-16 | Eb_L, Avec_LP ; ou Rb_L, Don_LP | non-H3_F, aucun camp | de même | R-15 |
+| R-17 | un être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c | `¬`Aut_0, et GP_F | comme R-10 ; avec Lim_C2 et Pn_i, la chose choisie est contingente | R-10 |
+| R-18 | Par_e, Par_n, Lim_Dit | un être nécessaire connaît, choisit ou vise, donc `G` | ce qui dit est nécessaire (Par_n), donc exerce l'une des trois (Lim_Dit) | ci-dessous |
+
+Np se prend dans sa forme encodée : Np_fd, avec `Demande`, ou Np_f, sans elle ; R-13 et R-14 valent avec les deux (E-8). La première prémisse de R-17 contient déjà `G`.
+
+| Route | Modèle commun | Prémisse retirée : témoin |
+|---|---|---|
+| R-1 | ℭ, `Vise(a, c, a)` | Fde : modèle 1 ; le « si » : `{g, b, c} / {g}`, `b → c`, `Vise(b, c, b)` ; la négation : 𝔑, `Vise(g, c, g)` |
+| R-2 | ℭ, `Dit(a, c, c)` | Par_e : modèle 1 ; le « si » : `{g, b, c} / {g}`, `b → c`, `Dit(b, c, c)` ; la négation : 𝔑, `Dit(g, c, c)` |
+| R-3 | ℭ, `Vise(a, c, c)`, `Adopte(c, c)` | Eb_A : modèle 1 ; Ac_D : modèle 1, `Adopte(a, a)` ; Aut_d : `{g, b, c} / {g}`, `b → c`, `Vise(b, c, c)`, `Adopte(c, c)` ; Aut_0 : 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` |
+| R-4 | 𝔑 | Fdm : `{a}`, `Vise(a, a, a)` ; le « si » : modèle 2 |
+| R-5 | 𝔑, `Adopte(c, c)` | le constat : modèle 2 ; le « si » : modèle 2, `Adopte(a, a)` |
+| R-6 | 𝔑, `Adopte(c, c)` | Eb_Ac : `{a}`, `Vise(a, a, a)` ; la deuxième : `{a}`, `Vise(a, a, a)`, `Adopte(a, a)` ; le « si » : modèle 2, `Adopte(a, a)` |
+| R-7 | 𝔑 | le constat : `{a}`, `Vise(a, a, a)` ; le « si » : modèle 2 |
+| R-8 | 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` | Eb_A : modèle 2 ; Ac_N : modèle 2, `Adopte(a, a)` |
+| R-9 | modèle 2 | Ac_D : 𝔑, `Vise(g, c, c)`, `Adopte(g, c)` ; le pont : 𝔑, `Vise(g, c, c)` ; Lim_F1c : modèle 1, `Vise(a, a, a)`, `Adopte(a, a)` ; H3_F dans `r` : modèle 1 |
+| R-10 | modèle 2 | le choix : modèle 1 ; Chv_r : 𝔑, `Choisit(g, c)` ; Lim_C1c : modèle 1, `Choisit(a, u)`, `Vise(a, u, u)` ; Aut_0 : 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` |
+| R-11 | modèle 2, `Doit(a, a)` | `¬`Ov_e : modèle 1 ; Ov_d : modèle 1, `Doit(a, a)` |
+| R-12 | modèle 1, `Doit(a, a)` | `¬`Ov_e : modèle 2 ; le « si » : modèle 2, `Doit(a, a)` |
+| R-13 | modèle 2 | Np : modèle 1, `Affirme(a)`, `Demande(a)` ; le « si » : modèle 1 ; la négation : modèle 1, `Affirme(a)`, `Demande(a)`, `Doit(a, a)` |
+| R-14 | modèle 1 | Np : modèle 2, `Affirme(a)`, `Demande(a)` ; le « si » : modèle 2 ; Sans_O : modèle 2, `Affirme(a)`, `Demande(a)`, `Doit(a, a)` |
+| R-15, Eb_L | `{g, b, c} / {g}`, `g → b`, `b → c`, `Vise(g, b, b)`, et l'atome de `L` sur `c` | Eb_L : modèle 1 ; Sans_LP : le même sans `Vise(g, b, b)` |
+| R-15, Rb_L | `{g} / {g}`, `Vise(g, u, u)` | Rb_L : ℭ avec l'atome ; Reste_LP : modèle 2 |
+| R-16, Eb_L | `{g, b, c} / {g}`, `g → b`, `b → c`, l'atome | Eb_L : `{g} / {g}`, `Vise(g, u, u)` ; Avec_LP : le même modèle avec `Vise(g, b, b)` et l'atome |
+| R-16, Rb_L | modèle 1 | Rb_L : 𝔑, `Vise(g, c, c)`, l'atome ; Don_LP : `{g} / {g}`, `Vise(g, u, u)` |
+| R-17 | 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` | le choix : 𝔑 ; Chv_r : 𝔑, `Choisit(g, c)` ; Lim_C1c : modèle 1, `Choisit(a, u)`, `Vise(a, u, u)` |
+| R-18 | 𝔑, `Dit(g, c, c)`, `Connaît(g, c)` | Par_e : modèle 1 ; Par_n : ℭ, `Dit(a, c, c)`, `Connaît(a, c)` ; Lim_Dit : 𝔑, `Dit(g, c, c)` |
+
+Atomes de `L` pour R-15 et R-16, sur `c` : D, `Vise(b, c, c)` ; A, `Adopte(c, c)` ; Fo, `Concourt(c, b)` ; V, `Bon(c)` ; O, `Doit(c, c)`.
+
+- **R-1 bis** : « si `G`, toute fin dernière est nécessaire » à la place des deux dernières prémisses de R-1 ; sa deuxième prémisse est strictement plus forte que celle de R-1. **R-2 bis**, de même, avec « si `G`, ce qui dit est nécessaire ».
+- **Sœur de R-8** : Eb_A ; si `G`, Ac_N ; Aut_0 : `¬G`. Modèle commun : modèle 2, `Adopte(a, a)`. Témoins : Eb_A, modèle 1 ; le « si », modèle 1, `Adopte(a, a)` ; Aut_0, 𝔑, `Vise(g, c, c)`, `Adopte(c, c)`.
+- **Sœurs de R-18** : Par_e, Lim_Dit et la négation de sa conclusion donnent `¬`Par_n ; avec « si `G`, un être nécessaire dit » à la place de Par_e, `¬G`.
+
+**Routes par Fo.** (Sans_Fo, Cc, « une chose causée existe dans `r` », Pc) : `G`. La chose causée a une cause qui existe (Pc) et y concourt (Cc) : Eb_Fo ; puis T89 (a). (Avec_Fo, les mêmes trois) : `¬G`, par T89 (b). Sœurs l'une de l'autre, même mesure.
+
+| Route | Modèle commun | Prémisse retirée : témoin |
+|---|---|---|
+| Sans_Fo | 𝔑, `Concourt(g, c)` | Sans_Fo : ℭ, `Concourt(a, c)` ; Cc : ℭ ; la chose causée : modèle 2 ; Pc : `{a} / ∅`, `u → a`, `Concourt(u, a)` |
+| Avec_Fo | ℭ, `Concourt(a, c)` | Avec_Fo : 𝔑, `Concourt(g, c)` ; Cc : 𝔑 ; la chose causée : modèle 1 ; Pc : `{g, a} / {g}`, `u → a`, `Concourt(u, a)` |
+
+R-9 et R-10 vont vers `¬G` sans sœur écrite ; elle n'a pas été cherchée, et cette absence n'est pas un fait sur `G`. Les modèles où un être nécessaire porte un mot de M7 valent sous la lecture de travail M7-1.
+
+## Ce qui ne se tire pas : quatre extensions NON VALIDES
+
+| Extension | Statut | Contre-modèle |
+|---|---|---|
+| T88 (f) avec « chose contingente » à la place de « chose causée » | NON VALIDE | `{a, b, c} / {b, c}`, partout `b → c`, `c → a`, `Vise(c, a, a)` |
+| R-9 avec H3_F au lieu de « H3_F exercée dans `r` » | NON VALIDE | `{g} / {g}`, dans `s2` seulement `Vise(g, g, g)` |
+| « Fdm devient fausse aussi dans ℭ » sous la clause de D57 | NON VALIDE | ℭ, `Vise(a, c, c)` : Fdm y reste vraie |
+| « rien n'est dû, donc rien n'est interdit », avec un pont en « si » seul | NON VALIDE | `{a} / ∅`, `Interdit(a, a)`, `Doit` vide |
 
 ## Pas fragiles
 
 1. T87 (c) et T88 (b) reposent sur Lim_F1c, une hypothèse : qui tient qu'on peut viser une chose sans en être cause les refuse.
 2. ℭ a un contingent sans cause. Avec Pr_c, il faut « la chaîne », contrôlée à la main seulement.
-3. `Adopte`, `Concourt`, `Doit` et `EnVertu` ont peu de contenu : une route valide n'y dit pas ce que l'on affirme.
-4. Np est encodée « qui affirme est tenu de quelque chose » : ce à quoi il est tenu, une preuve ou un aveu, n'est pas écrit dans la signature.
+3. `Adopte`, `Concourt`, `Doit`, `EnVertu` et `Demande` ont peu de contenu : une route valide n'y dit pas ce que l'on affirme.
+4. Np est encodée « tenu de quelque chose » (Np_fd, ou Np_f sans la demande) : ce à quoi il est tenu, une preuve ou un aveu, n'est pas écrit dans la signature ; son texte n'y mène que par un pont.
 5. T95 (a) traite « insupportable » comme un mot sans axiome ; qui lui donne un lien au vrai ajoute une prémisse, à inscrire.
 6. La table de T94 lit des fiches ; c'est une lecture, non un résultat.
 
 ## Contrôle mécanique
 
-Un contrôle borné n'est pas une preuve, et celui-ci est fait par l'auteur du texte : il ne remplace pas celui du vérificateur. Un script du formalisateur, non versé au dépôt, a contrôlé : le modèle commun et chaque témoin des tables de T89 à T94 (457 contrôles, 0 échec) ; les soixante-quatre modèles de T86, les trente-deux de T94 (f), les modèles de T87, T88, T91 (c), T92 (f), T93 (e), T94 (a), (b), ceux de la table A et des lignes ajoutées après elle (1570 contrôles, 0 échec) ; les réfutations de refus écrites aux [hypothèses](hypotheses.md), hors des six formes du carré (43 contrôles, 0 échec) ; et, sur un million de modèles tirés au hasard, d'au plus trois choses et deux situations, l'absence de contre-modèle à chaque route et à chaque ligne de la table A écrite sans Cnst, H2_s y étant prise pour H2, et Nht et Préc_f remplacées par ce qu'elles donnent ensemble, « aucun être nécessaire n'est cause ». Pour les six premières lignes « ci-dessous », la nécessité de Pn_i n'est sortie d'aucun tirage, ni celle de H2 et de Pc pour `¬`Bf : elle vient du témoin écrit. La table A a été cherchée en croisant chaque énoncé de M7 et sa négation avec quinze hypothèses antérieures, par quatre au plus, sur 150 000 modèles ; les pistes sorties de ce tirage ont été lues à la main, et celles qui avaient un contre-modèle, un cycle de causes le plus souvent, écartées. D'autres hypothèses du registre n'y étaient pas.
+Un contrôle borné n'est pas une preuve. Les contrôles du formalisateur ne sont pas versés au dépôt et ne sont pas invoqués ici. Ceux du vérificateur le sont, aux [annexes](../../annexes/verifications.md) : `check_m7.py`, section « M7, premier tour (2026-12-24) » (1819 contrôles, 0 échec, 40 mutants sur 40 détectés) ; `check_m7_t2.py`, section « M7, contrôles du tour 2 (2026-12-24) » (2674 contrôles, 0 échec, 42 mutants sur 42 ; 33 attentes au premier passage et 9 au second ont été changées après résultats ; les répliques n'ont pas été lues). Ils portent sur le texte antérieur aux corrections D-1 à D-30 : ce qui a été retouché ou ajouté depuis est à contrôler au recontrôle.
 
-À la main seulement : L20, L21 (calcul propositionnel), T87 (c), T95, les chaînes infinies, les lignes avec Cnst, celles avec H2_d ou H2_u, et la table des positions.
+À la main seulement : L20, L21 (calcul propositionnel), T87 (c), les chaînes infinies, les choix successifs, la table des positions.
