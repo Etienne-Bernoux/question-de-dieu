@@ -296,7 +296,9 @@ Règle de M4 : *écarter sans nier, ou suspendre, est un coût épistémique ; n
 | « Deux choses dans `r` » | sans objet | suspend | sans objet | suspend |
 | Reg_i | écarte | écarte | aucune position (inchangé) | suspend (inchangé) |
 
-Propres à chacun. *Théiste* : Uc et ChT écartés ; Ptc, Mct, Has_c, Fdep suspendus. *Naturaliste* : Chx, Ag, « une chose vise dans `r` », « un contingent connaît », « un contingent vise » suspendus ; Tr et Or restent écartés. *Sceptique* : « H3_C exercée partout » suspendue. *Nécessitariste* : Kdep, Cdep, Fdep récrites avec « ce qui y existe et » : Kdep_e, Cdep_e, Fdep_e. Le moraliste n'a pas pris position sur M0 à M4 ; il a rejoint en M5.
+Propres à chacun. *Théiste* : Uc et ChT écartés ; Ptc, Mct, Has_c, Fdep suspendus. *Naturaliste* : Chx, Ag, « une chose vise dans `r` », « un contingent connaît », « un contingent vise » suspendus ; Tr et Or restent écartés. *Sceptique* : « H3_C exercée partout » suspendue. *Nécessitariste* : Kdep, Cdep, Fdep récrites avec « ce qui y existe et » : Kdep_e, Cdep_e, Fdep_e. Le moraliste a rejoint en M5. Sur M0 à M4, il écarte, sans affirmer leur négation, « Pr_c, Pc, Pn_i, H2_s, Nht, Préc_f, Lim_C1c, Lim_Tk, H3_F, et les prémisses de M4 citées », et ne les emploie que dans des « si, alors » ([premier tour](tour1/moraliste.md), partie 4 ; Lim_Tk est de M5). Il n'en assume aucune. Sur le reste de M0 à M4 : position non prise, en attendant un tour.
+
+*Rectifié le 2026-12-24 après la certification croisée* ([naturaliste](tour2/certification-naturaliste.md), partie B, qui relève l'écart ; [théiste](tour2/certification-theiste.md), partie B, qui n'en dit rien) : la phrase disait que le moraliste n'avait pas pris position sur M0 à M4.
 
 **Lignes de fiche à récrire.** Ces réponses sont signées ; aucune fiche n'a changé ici.
 
@@ -754,6 +756,8 @@ Les lignes « (M4) » portent les réponses aux questions laissées par M4 (part
 **Ce qui reste de différence avec le sceptique.** Il en comptait cinq. Trois sont tombées avec la réplique de celui-ci : M5-9, cédée ; « aucun déséquilibre », retiré ; le coût le plus lourd, reclassé épistémique. Reste une différence de thèse, Np, qu'il assume comme une obligation et que l'autre tient pour une règle de l'examen ; et une de vocabulaire (`Vient`, la liste de M5-3). Np n'a encore de suite dans aucun résultat.
 
 **Constat pour l'utilisateur.** Par les objections, il n'a pas fait double emploi. Par la position, il fait presque double emploi en M5 : compter les deux voix comme deux avis serait compter deux fois le même. Sur `G`, il n'a pas pris position ; le sceptique, si. M7, sur l'obligation, est le module où Np devrait faire une différence, ou n'en faire aucune. Je ne propose ni son maintien ni son retrait.
+
+*Vérifié le 2026-12-24, après la rectification de la partie 5 des verdicts provisoires : le constat tient.* L'aveu porte sur les hypothèses de M5, non sur M0 à M4. Les énoncés de M0 à M4 que le moraliste écarte nommément, le sceptique les suspend ([fiche](../../population/ph-sceptique.md)) : aucun des deux ne les admet ni ne les nie, et aucune différence de plus n'en sort. Aucun texte signé ne compare leurs positions sur M0 à M4 : je n'en tire pas d'identité. Sur `G`, le moraliste n'a toujours pas pris position. Aucun compte ne change.
 
 ### 8. Questions pour l'utilisateur seul
 

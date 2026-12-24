@@ -162,7 +162,7 @@ Reportées telles quelles de la [réplique](../modules/m5/tour2/moraliste.md), p
 - la ligne « Ce qui le distingue encore du sceptique » : constat du synthétiseur ;
 - Lim_Tp et M4-14 : position non prise, aucune position certifiée sur le fond ;
 - le transport de Np par L18 (b) : signé, fait à la main, non vérifié ;
-- le point 4 des « Choix à ratifier » (« Positions sur M0 à M4 : non prises ») et la partie 5 du [débat de M5](../modules/m5/debat.md) disent encore le contraire de la ligne « M0 à M4 » : non récrits.
+- résolu le 2026-12-24 : le point 4 des « Choix à ratifier » et la partie 5 des verdicts provisoires du [débat de M5](../modules/m5/debat.md) sont rectifiés, et s'accordent avec la ligne « M0 à M4 ».
 
 **Questions que M5 lui laisse.**
 
@@ -189,6 +189,6 @@ Tout ce qui suit est provisoire. Les profils écartés sont décrits par leur th
    | Deux membres, l'un tenant que la morale demande un être nécessaire, l'autre le niant | symétrique, mais le journal prévoit un seul membre de plus |
 
 3. **Nom** : « le moraliste ». La population n'en imposait aucun. Le mot désigne ici qui examine la morale, non qui la prêche.
-4. **Positions sur M0 à M4** : non prises, et prises au cas par cas quand il emploie une prémisse (engagement 2). Autre option : lui soumettre toutes les questions de M0 à M4 avant M5 ; plus coûteux, sans effet sur M5 tant qu'il n'emploie pas ces prémisses.
+4. **Positions sur M0 à M4** : prises au cas par cas, quand il emploie une prémisse (engagement 2). Il écarte, sans les nier, celles que nomme la ligne « M0 à M4 » de sa fiche de position ; sur le reste : position non prise, en attendant un tour. Autre option : lui soumettre toutes les questions de M0 à M4 avant M5 ; plus coûteux, sans effet sur M5 tant qu'il n'emploie pas ces prémisses.
 5. **Certification** : la règle à cinq est dans [population](population.md), « Certification croisée ».
 6. **Maintien du membre** (ajouté le 2026-12-24) : voir le constat du synthétiseur, [débat de M5](../modules/m5/debat.md), partie 7, « Le moraliste : constat », et la question 10 de sa partie 8. La mesure annoncée au point 1 y est faite. Cette fiche ne conclut pas sur son maintien.
