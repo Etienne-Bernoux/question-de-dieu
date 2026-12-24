@@ -259,7 +259,7 @@ L19, T73, T74, T76, T77, T81 (a) à (c), T83 ; la validité de T72, T75, T79, T8
 
 | N° | Option demandée | Raison | Ce qu'elle me coûte |
 |---|---|---|---|
-| M6-1 | (a), avec « s'il y en a une » (Né-13) | sous (b), toute vérité amène une chose de plus ; sous (c), une thèse sur les situations possibles entre par le mot « valoir » | je perds (b) et (c), qui ôteraient T10 à `¬G`. Une validité qui ne tient à aucune chose reste chez moi un fait dernier |
+| M6-1 | (a), avec « s'il y en a une » (Né-13) | sous (b), toute vérité amène une chose de plus ; sous (c), une thèse sur les situations possibles entre par le mot « valoir » | je perds (b) et (c), qui ôteraient T10 à `¬G`. Je laisse sans réponse à quoi tient cette validité, si elle tient à quelque chose |
 | M6-2 | (a) | même clause qu'en M4-2 et M5-8 ; (c) toucherait T12 (e), que L7 emploie | rien de ce que je dis de la raison n'est éprouvé par une observation |
 | M6-3 | (a), avec H1_d (Né-12) | élire H1_u ou H1_p tranche une thèse ; élire (d) la rend fausse par un choix de mot | (b) m'aiderait vers `G`. J'y renonce |
 | M6-4 | (a) | sous (b), « il existe un abstrait » devient `G` par le mot ; sous (d), K_c devient gratuite | (b) et (d) me serviraient. « Abstrait » reste un mot que je n'explique pas |
@@ -280,7 +280,7 @@ Une seule option s'écarte de (a) : M6-10. Dans quatre décisions, une option qu
 | Énoncé | Choix | Coût, classé |
 |---|---|---|
 | Prémisses de L7, E1, thèse 2 | assumées, inchangées | ceux de ma fiche |
-| D44 (a), la logique vaut sans objet | assumée ; suite de Nb | épistémique : sa validité est un fait dernier, que je n'explique pas |
+| D44 (a), la logique vaut sans objet | assumée ; suite de Nb | épistémique : je ne dis pas si cette validité tient à quelque chose, ni à quoi |
 | Lim_J (Né-7) | **assumée** | épistémique : un universel dont le seul motif est le sens du mot. Je m'interdis un être nécessaire qui juge sans être personne |
 | Exf, Exr | **tenues**, employées dans aucune route | épistémique : une confiance de départ, non établie. Les nier coûterait davantage : Exr niée se contredit en se disant (contradiction performative) |
 | Fidep | tenue par conséquence : mes trois thèses, Lim_J et mes prémisses la donnent (Né-7) | métaphysique : aucune raison fiable n'est première. Elle ne compte pas comme un appui |
