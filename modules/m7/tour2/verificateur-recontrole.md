@@ -138,7 +138,7 @@ Refaits sur les répliques et la partie 6 du débat, bases fixées avant lanceme
 | Sceptique | 𝔑 et ℭ, `Affirme(c)`, avec les 32 choix de lectures dans chacun | `G`, les cinq lectures, Np, Aut_n, Aut_d, Aut_0, Ac_D, Ac_N, Par_e, Par_n |
 | Moraliste | `{g, b, c} / {g}` et `{a, b, c} / ∅`, la cause produisant les deux autres ; `b` affirme, examine, est interrogé, doit, et se propose un but | `G`, Eb_D, Eb_Fo, Eb_V, les quatre Ov |
 
-**Routes dont toutes les prémisses suivent d'une position.** Théiste : T89 (a) pour D, A, V. Nécessitariste : T89 (a) pour D, A, Fo. Naturaliste : T89 (b) pour A, T90 (b′), la sœur de la route R-8 ; **trois est le bon compte**, sa réplique n'en nommait que deux. Sceptique et moraliste : aucune. Sans la thèse du membre sur `G`, aucune n'est entière. Vers GP_F ou son refus, non dit au module : théiste, les routes R-15 (D, A, V) et R-17 ; nécessitariste, les routes R-16 (D, A, Fo) ; naturaliste, la route R-16 (A).
+**Routes dont toutes les prémisses suivent d'une position.** Théiste : T89 (a) pour D, A, V, et la sœur de la route R-10. Nécessitariste : T89 (a) pour D, A, Fo, et Lim_A, Lim_Af et Lim_Dit vers `G`. Naturaliste : T89 (b) pour A, T90 (b′), la sœur de la route R-8 ; **trois est le bon compte**, sa réplique n'en nommait que deux. Sceptique et moraliste : aucune. Sans la thèse du membre sur `G`, aucune n'est entière. Vers GP_F ou son refus, non dit au module : théiste, les routes R-15 (D, A, V) et R-17 ; nécessitariste, les routes R-16 (D, A, Fo) ; naturaliste, la route R-16 (A).
 
 ## 6. Conformité aux arbitrages provisoires
 

@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## État
 
-**Brouillon corrigé (2026-12-24).** Attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) dans sa forme antérieure aux corrections D-1 à D-30, reportées ensuite par le formalisateur et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). Le report des corrections que celui-ci demande n'est pas recontrôlé. Les décisions M7-2 à M7-12 sont arbitrées à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M7) ; M7-1 et M7-13 ne le sont pas, et (a) de M7-1 sert de lecture de travail. Rien n'est au registre ni au lexique.
+**Brouillon corrigé (2026-12-24).** Attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) dans sa forme antérieure aux corrections D-1 à D-30, reportées ensuite par le formalisateur et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). Le report des corrections que celui-ci demande n'est pas recontrôlé. Les décisions M7-2 à M7-12 sont arbitrées à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M7) ; M7-1 et M7-13 ne le sont pas, et (a) de M7-1 sert de lecture de travail. L'inscription au registre et au lexique est provisoire (commit `4d96817`) : aucune hypothèse n'y est admise.
 
 ## Validité
 
@@ -173,7 +173,7 @@ Aucune réponse n'admet rien d'office. À la fin de chacune, ce qu'elle décide,
 - Le report des corrections demandées par le [recontrôle](tour2/verificateur-recontrole.md) : les textes demandés sont contrôlés dans leur forme encodée, leur report ne l'est pas.
 - NON CONTRÔLÉ au recontrôle : les chaînes infinies, les choix successifs, L20, D55 et la lecture du tout hors des modèles de T87, T12 (e), L7 et M6-2 sous M7-1 (c′), les camps au-delà de trois énoncés inscrits en plus de l'énoncé cherché, les coûts et leur type.
 - La table des positions de T94, par chacun des cinq membres.
-- Les provenances : Np n'est pas au registre ; la formule « sans Dieu, tout est permis » est sans source vérifiée.
+- Les provenances : Np est au registre depuis `4d96817`, sans être élue ; la formule « sans Dieu, tout est permis » est sans source vérifiée.
 - Les noms Don_L, Don_N, Exa, Par_n, choisis libres au registre, à relire avec les notations existantes.
 
 ## Transmis à la suite
@@ -252,3 +252,12 @@ Ici, « R-n » en première colonne désigne un point du [recontrôle](tour2/ver
 | D-16 | hypothèses | écart levé par R-3, R-4 et R-5 | recherche des camps bornée à trois énoncés |
 | D-19 | résultats | écart levé par R-16 | rien |
 | D-23 | hypothèses | écart levé par R-15 | rien |
+
+## Corrections de la relecture du registre reportées (2026-12-24)
+
+Relecture : [vérificateur, registre](tour2/verificateur-registre.md). Ici, « G-n » désigne un de ses points.
+
+- Reportées : G-1 à G-25, soit les 56 remplacements. Refusées : aucune.
+- Ajouts : le « si » de G-9, inscrit avec son refus, non admis ([hypothèses](hypotheses.md)) et sa provenance au registre ; au registre, les rattachements de Lim_A, Lim_Dit et Lim_Af à une décision sont dits du formalisateur.
+- NON CONTRÔLÉ, d'après la partie 8 de la relecture : L20 et L21 par script ; D55 et la lecture du tout ; la dérivation de Np_r depuis D15 et D16 ; le texte de Np et de Np_c, et le pont qui les mène à leur forme encodée ; les chaînes infinies, les choix successifs, tout modèle au-delà de la borne ; les camps qui demandent plus de trois énoncés en plus (« aucun camp trouvé » ne vaut que dans cette borne) ; la table des positions et la colonne « sert » des décisions ; les coûts écrits aux refus et les provenances au-delà des renvois lus.
+- L'effet de ces corrections, ajouts compris, n'est pas recontrôlé.

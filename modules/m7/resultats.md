@@ -250,7 +250,7 @@ Positions au 2026-12-24, [débat](debat.md), partie 6 ; révisions déclarées c
 
 **Conjonctions niées.** Naturaliste : Eb_D avec Aut_n ; Ch_D avec Aut_n ; Ac_D avec Aut_n ; Fde avec Fdn ; Eb_O, Ov_e et Ov_F ; Par_e avec Par_n ; Eb_L avec Sans_L ; Rb_L avec Reste_L ; les prémisses de chacune des routes R-4 à R-7, R-12 et R-14, prises ensemble (pour R-6 et R-14, le constat et le « si » seuls ne contredisent pas `¬G`). Nécessitariste : Ch_D avec Lim_F1c ; Fdm avec Fdt ; Eb_O, Ov_d et Ov_0 ; Par_e avec Par_n ; Eb_V avec Avec_V ; Rb_V avec Don_V (de même pour O) ; les prémisses de R-1 ; de R-2 ; `¬`Ov_e avec Ov_d. Moraliste : Ov_e, Ov_F, Ov_d, Ov_0 ensemble ; Sans_O avec Avec_O ; Sans_A avec Avec_A. Théiste, par `G` : Tb_N avec Nob ; Fdm avec Fdt ; Par_s avec Par_d.
 
-**Routes dont toutes les prémisses suivent d'une position** (bases du [vérificateur, tour 2](tour2/verificateur-controles.md), refaites au recontrôle) : théiste, T89 (a) pour D, A, V ; nécessitariste, T89 (a) pour D, A, Fo ; naturaliste, T89 (b) pour A, T90 (b′), la sœur de R-8 ; sceptique et moraliste, aucune. Chacune passe par la thèse du membre sur `G`. La réplique du naturaliste n'en nomme que deux ; trois suivent de ses thèses.
+**Routes dont toutes les prémisses suivent d'une position** (bases du [vérificateur, tour 2](tour2/verificateur-controles.md), refaites au recontrôle) : théiste, T89 (a) pour D, A, V, la sœur de R-10 ; nécessitariste, T89 (a) pour D, A, Fo, Lim_A, Lim_Af et Lim_Dit vers `G` ; naturaliste, T89 (b) pour A, T90 (b′), la sœur de R-8 ; sceptique et moraliste, aucune. Chacune passe par la thèse du membre sur `G`. La réplique du naturaliste n'en nomme que deux ; trois suivent de ses thèses.
 
 La table lit des positions ; c'est une lecture, non un résultat. « Ouvert » : ni donné, ni exclu par ses thèses. **Coûte à** qui prête au théiste un but donné sans Chv_r ni parole, ou au naturaliste l'absence de tout but : ni l'un ni l'autre ne suit.
 
@@ -296,7 +296,7 @@ Les routes R-1 à R-18 et les routes par Fo sont en T96. Aucune route n'a ses pr
 | R-13 | Np ; si `G`, un être nécessaire affirme, et on l'interroge ; aucun être nécessaire n'est tenu à rien | `¬G` | sous `G`, l'être interrogé serait tenu | R-14 ; oui |
 | R-14 | Np ; si `¬G`, une chose affirme, et on l'interroge ; Sans_O | `G` | sous `¬G`, une chose est tenue, contre Sans_O | R-13 ; oui |
 | R-15 | Eb_L, Sans_LP ; ou Rb_L, Reste_LP | GP_F, donc `G` | contraposée de la forme en `_P` | R-16, qui n'atteint pas `¬G` ; non |
-| R-16 | Eb_L, Avec_LP ; ou Rb_L, Don_LP | non-H3_F, aucun camp | de même | R-15 |
+| R-16 | Eb_L, Avec_LP ; ou Rb_L, Don_LP | non-H3_F ; avec H3_F en plus, `¬G` | de même | R-15 |
 | R-17 | un être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c | `¬`Aut_0, et GP_F | comme R-10 ; avec Lim_C2 et Pn_i, la chose choisie est contingente. Lim_C1c n'est requise que pour `¬`Aut_0 ; sans elle, GP_F suit déjà | R-10 |
 | R-18 | Par_e, Par_n, Lim_Dit | un être nécessaire connaît, choisit ou vise, donc `G` | ce qui dit est nécessaire (Par_n), donc exerce l'une des trois (Lim_Dit) | ci-dessous |
 
@@ -366,4 +366,4 @@ Les modèles où un être nécessaire porte un mot de M7 valent sous la lecture 
 
 Un contrôle borné n'est pas une preuve. Les contrôles du formalisateur ne sont pas versés au dépôt et ne sont pas invoqués ici. Ceux du vérificateur le sont, aux [annexes](../../annexes/verifications.md) : `check_m7.py`, section « M7, premier tour (2026-12-24) » (1819 contrôles, 0 échec, 40 mutants sur 40 détectés) ; `check_m7_t2.py`, section « M7, contrôles du tour 2 (2026-12-24) » (2674 contrôles, 0 échec, 42 mutants sur 42 ; 33 attentes au premier passage et 9 au second ont été changées après résultats ; les répliques n'ont pas été lues). Ces deux-là portent sur le texte antérieur aux corrections D-1 à D-30. Ce qui a été retouché ou ajouté depuis est contrôlé dans la borne du recontrôle par `check_m7_rc.py`, section « M7, recontrôle après corrections (2026-12-24) » (dernier lancement : 3671 contrôles, 0 échec non expliqué, 6 contrôles démentis ; mutants 51 sur 51 ; [recontrôle](tour2/verificateur-recontrole.md)). Restent NON CONTRÔLÉS : les chaînes infinies, les choix successifs, L20, D55 et la lecture du tout hors des modèles de T87, les provenances, les coûts et leur type, T12 (e), L7 et M6-2 sous M7-1 (c′), les camps au-delà de trois énoncés inscrits en plus de l'énoncé cherché. Le report des corrections demandées par le recontrôle n'est pas recontrôlé.
 
-À la main seulement : L20, L21 (calcul propositionnel), T87 (c), les chaînes infinies, les choix successifs, la table des positions.
+À la main seulement : L20, L21 (calcul propositionnel), D55 et la lecture du tout, les chaînes infinies, les choix successifs, la table des positions.

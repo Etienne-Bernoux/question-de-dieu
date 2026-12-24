@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : que devient le but de l'existence selon chaque option ?
 
-**État : brouillon corrigé et recontrôlé ; le report des corrections du recontrôle n'est pas recontrôlé.** Écrit par le formalisateur (2026-12-24), attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) ; les corrections D-1 à D-30 sont reportées et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). Rien n'est au registre.
+**État : brouillon corrigé et recontrôlé ; le report des corrections du recontrôle n'est pas recontrôlé.** Écrit par le formalisateur (2026-12-24), attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) ; les corrections D-1 à D-30 sont reportées et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). L'inscription au registre est provisoire (commit `4d96817`).
 
 Point de départ : ce que les modules précédents transmettent.
 
