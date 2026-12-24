@@ -19,16 +19,19 @@ Chaque règle est appliquée aux mêmes tables, sous la convention de [resultats
 
 Les coûts sont énumérés, jamais comparés d'une position à l'autre.
 
-- **Donne** : la table, et C9-1 à C9-5. Aucun ordre.
+- **Donne** : la table, et C9-1 à C9-5. Les listes sont comparées par inclusion ; aucun ordre de préférence n'en est tiré (C-8).
+- **Sert** qui suspend.
 - **Si tu la nies**, tu poses qu'il existe une mesure commune à des coûts de positions différentes. Aucune charge n'est définie ([m6/bilan](../m6/bilan.md) l. 52).
 - **Accepter coûte aussi** : M9 ne départage rien, et qui attendait un verdict n'en a pas.
 - **Camp** : qui suspend y trouve la fin de son examen ; ni `G` ni `¬G` n'en tire rien.
+
+Refuser une règle ne donne aucun ordre, pas même l'ordre inverse.
 
 ## Pes_n. Compter tous les coûts
 
 La position qui a le moins de coûts métaphysiques et épistémiques est la moins coûteuse.
 
-- **Donne** : 51 : naturaliste ; 52 : moraliste ; 61 : sceptique ; 80 : nécessitariste ; 84 : théiste. Sur les 44 communes : 33 : naturaliste ; 43 : sceptique ; 44 : moraliste ; 52 : nécessitariste ; 56 : théiste.
+- **Donne** (brouillon) : 51 : naturaliste ; 52 : moraliste ; 61 : sceptique ; 80 : nécessitariste ; 84 : théiste. Sur les 44 communes : 33 : naturaliste ; 43 : sceptique ; 44 : moraliste ; 52 : nécessitariste ; 56 : théiste.
 - **Si tu la nies**, tu poses que deux coûts ne s'additionnent pas : rien d'étrange, mais plus de total.
 - **Accepter coûte aussi** : chaque coût vaut un, le plus mince comme le plus lourd ; le total suit le découpage (M9-10) et la longueur des fiches ; qui répond paie plus que qui se tait.
 - **Camp** : contre `G` ; sert le naturaliste ou les deux membres sans thèse, selon la convention.
@@ -39,7 +42,7 @@ On compare les métaphysiques ; les épistémiques ne départagent qu'à égalit
 
 - **Donne** : 0 : sceptique ; 1 : moraliste ; 3 : naturaliste ; 23 : nécessitariste ; 30 : théiste.
 - **Si tu la nies**, tu poses que laisser une chose inexpliquée peut peser autant qu'admettre une chose de plus.
-- **Accepter coûte aussi** : suspendre tout devient le meilleur choix par construction (C9-5), et l'inexpliqué ne coûte presque rien.
+- **Accepter coûte aussi** : suspendre tout devient le meilleur choix sur ces tables (C9-5), et l'inexpliqué ne coûte presque rien. Qui suspend n'admet rien : il a rarement un coût métaphysique. Ce n'est pas une règle (C-4).
 - **Camp** : qui suspend d'abord ; `¬G` ensuite ; contre `G`.
 
 ## Pes_E. La classe épistémique d'abord
@@ -49,7 +52,7 @@ La sœur de Pes_M, à la même mesure.
 - **Donne** : 48 : naturaliste ; 51 : moraliste ; 54 : théiste ; 57 : nécessitariste ; 61 : sceptique. Sur les 44 communes : 31 : naturaliste ; 38 : théiste, nécessitariste ; 43 : sceptique, moraliste.
 - **Si tu la nies**, tu poses que l'inexpliqué ne passe pas avant l'étrange.
 - **Accepter coûte aussi** : on pourrait admettre une existence de plus chaque fois qu'elle ôte une question ; aucune borne n'est écrite.
-- **Camp** : contre qui suspend, le sceptique d'abord ; entre `G` et `¬G`, `¬G` sur ces tables. En principe elle sert qui explique, donc `G` si un être nécessaire explique ; ici les fiches qui tiennent `G` écrivent aussi beaucoup d'inexpliqué.
+- **Camp** : sur ces tables, contre qui suspend, le sceptique d'abord ; entre `G` et `¬G`, `¬G`. Le camp de principe n'est pas établi (C-8, D-21).
 
 ## Pes_L. Comparer le coût le plus lourd
 
@@ -92,14 +95,46 @@ La sœur de Pes_A : seule la question sans réponse coûte.
 - **Accepter coûte aussi** : la règle semble aller de soi, et tout se joue dans la convention de comptage.
 - **Camp** : aucun, classes réunies ; qui suspend, sur la métaphysique seule.
 
-## Pvr. La position la moins coûteuse est vraie
+## Règles inscrites après le débat, toutes signées de personne (C-6)
 
-Le pont sans lequel aucune règle de pesée ne conclut.
+Aucune n'est inscrite seule : chacune porte son refus. Camps d'après [le vérificateur du tour 2](tour2/verificateur-controles.md), l. 230 à 242, qui les calcule sur des ensembles antérieurs aux définitives : **NON CONTRÔLÉ** après révisions. Textes et refus : [débat](debat.md), 3.2.
 
-- **Si tu la nies**, tu poses qu'une position peut être vraie et coûter plus. Aucune contradiction n'est inscrite.
-- **Accepter coûte aussi** : que le monde se règle sur l'économie de nos listes. Métaphysique, à mon sens ; type à contrôler.
-- **Camp** : celui de la règle de pesée jointe. Seul, aucun.
+| Règle | Texte | Proposée par | Refus | L'accepter coûte | Camp sur ces tables |
+|---|---|---|---|---|---|
+| Pes_r | « On divise les coûts attachés aux réponses par le nombre de réponses. » | T, M | « dire beaucoup ne rend pas chaque chose moins chère » | « une réponse gratuite de plus allège toutes les autres » | sceptique, ou nécessitariste sous D-23 large |
+| Pes_rt | « De deux positions, est moins coûteuse celle qui paie le moins de coûts, métaphysiques et épistémiques, par bifurcation à laquelle elle répond. » | A | « une position ne gagne rien à répondre à plus de questions » | « qui ne répond à rien n'a pas de moyenne » | `G` (théiste) |
+| Pes_h | « Est la moins coûteuse la position qui admet, sans appui, le moins d'énoncés. » | T | « une hypothèse de plus n'est pas, à elle seule, un défaut » | « qui nie sans appui n'est pas chargé, alors qu'une négation porte la même charge » | qui suspend (sceptique) ; entre `G` et `¬G`, `¬G`. La charge des négations reste à écrire : la contrainte 7 donne la même à `G` et à `¬G`, Pes_h ne la donne pas |
+| Pes_s | « Une thèse tenue sans aucune route dont son tenant assume les prémisses coûte plus que la thèse contraire tenue par une route assumée. » | A | « des prémisses sans appui n'allègent pas leur conclusion » | « il suffit d'assumer une prémisse plus forte que la conclusion pour l'alléger » | `G` (théiste, nécessitariste avant naturaliste) ; ne range ni sceptique ni moraliste ; l'inverse si un autre tenait `¬G` par Pr |
+| Pes_I | « Si les réponses affirmées ou niées d'une position sont toutes dans une autre, la première est la moins exposée, et préférable. » | N | « dire plus peut valoir l'exposition de plus » | « la position qui ne répond à rien l'emporte sur toutes » | qui suspend ; rien entre `G` et `¬G`. **À refaire après C-17** : avec la ligne *règle de tenue*, les réponses du sceptique ne sont plus dans les autres (C9-9) |
+| Pes_u | « Un coût qui suit d'une thèse déjà comptée ne compte pas une seconde fois. » | M | « tenir une suite coûte en plus de tenir la thèse » | « un doute sur une suite devient un doute sur le compte » | `G` sur ces tables, et le moraliste ; la part épistémique est **NON CONTRÔLÉE** |
+| Pes_c | « On ne compare deux positions que sur les bifurcations où toutes deux tiennent ou nient. » | M | « se taire peut se comparer à parler » | « presque rien ne se compare au sceptique, ni à moi » | **camp instable : `¬G` au brouillon, égalité ou `G` après corrections** ; contre qui suspend |
+
+## Ce qu'on doit faire quand rien ne départage, et le passage à la vérité (C-7, C-5)
+
+Inscrites par paires, toutes signées de personne. Pes_S et Pes_P se contredisent en pratique : l'une oblige, l'autre permet.
+
+| Règle | Texte | Proposée par | Refus | Camp |
+|---|---|---|---|---|
+| Pes_S | « Si aucune règle de pesée admise ne départage deux positions, il faut suspendre entre elles. » | S | « il est permis de tenir l'une des deux sans départage » | qui suspend |
+| Pes_P | « Si aucune règle de pesée admise ne départage deux positions, il est permis de tenir l'une ou l'autre. » | S | « un devoir de suspendre » | `G` et `¬G` à égalité |
+| Nm | on doit tenir la position la moins coûteuse, s'il y en a *une seule position la moins coûteuse* | M | « on peut tenir une position plus chère sans manquer à rien » | celui de la règle jointe. Sans la clause, deux devoirs incompatibles à égalité |
+| Pvr_f | « De deux positions, la moins coûteuse est plus crédible » | A | « tu poses que le coût d'une thèse ne dit rien de son crédit » | celui de la règle jointe ; « plus crédible » n'a pas de mesure dans le cadre |
+| Pvr_p | « un coût moindre donne une raison de préférer, non une raison de croire » | N, T en substance | « une économie ne donne aucune raison, même pratique » | celui de la règle jointe |
+
+**En attente, utilisateur seul (M9-6)** : « une erreur qui nuit à quelqu'un pèse plus qu'une erreur qui ne nuit pas », prémisse morale sans définition de « nuire » ; elle va dans les deux sens.
+
+## Pvr_R. Le pont
+
+Il remplace le pont Pvr du brouillon, « la position la moins coûteuse est vraie » (C-5, D-20). **Pvr est mal formé sans clause d'unicité** : il donne `G` et `¬G` dès que deux positions incompatibles sont à égalité (contrôlé par le vérificateur sur un cas écrit, [VC](tour2/verificateur-controles.md) l. 217 à 224). **Aucun membre ne signe de pont.**
+
+*Sous la règle R et la convention K, si une liste dite complète a une seule position la moins coûteuse, tout ce que cette position tient est vrai et tout ce qu'elle nie est faux ; rien n'est dit de ce qu'elle suspend.*
+
+*Pour toutes les règles à la fois, elle se contredit sur la table du brouillon. Pour une règle nommée, elle n'a pas d'appui.*
+
+- **Si tu la nies**, pour une règle nommée, tu poses qu'une position peut être vraie et coûter plus. Aucune contradiction n'est inscrite. La nier « pour toute R » n'a de coût pour personne : c'est la contradiction contrôlée.
+- **Accepter coûte aussi** : que le monde se règle sur l'économie de nos listes.
+- **Camp** : celui de la règle R. Seul, aucun.
 
 ## Ce que l'ensemble montre
 
-L'ordre dépend de la règle. Pes_n, Pes_X, Pes_M et Pes_A sont défavorables à `G` sur ces tables ; Pes_Q lui est favorable ; Pes_E charge le plus le sceptique, et reste un peu défavorable à `G` face à `¬G` ; Pes_0 et Pes_L ne rangent rien. **Aucune règle qui range n'est neutre** parmi celles écrites ici. Choisir une règle est donc choisir, en partie, le résultat : le choix revient à l'utilisateur (M9-6). Le compte des règles par camp n'est pas non plus un appui : la liste est de ma main.
+L'ordre dépend de la règle. Au brouillon, Pes_n, Pes_X, Pes_M et Pes_A étaient défavorables à `G` ; Pes_Q lui était favorable ; Pes_E chargeait le plus le sceptique, et restait un peu défavorable à `G` face à `¬G` ; Pes_0 et Pes_L ne rangent rien. **Aucune règle qui range n'est neutre** parmi celles écrites ici, et **aucune règle qui range n'est signée par un membre**. Les rangs écrits sous chaque règle sont ceux du brouillon ou d'ensembles antérieurs ; refaits sur les corrections définitives : **NON CONTRÔLÉ**. Choisir une règle est donc choisir, en partie, le résultat : le choix revient à l'utilisateur (M9-6). Ne pas en choisir laisse la suspension en l'état, ce qui sert qui suspend. Le compte des règles par camp n'est pas un appui.

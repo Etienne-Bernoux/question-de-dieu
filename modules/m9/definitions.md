@@ -43,7 +43,7 @@ Une **bifurcation** est un énoncé, ou un petit groupe d'énoncés que les fich
 
 ## D71. Cohérente, dans la borne
 
-Une position est **cohérente dans la borne** si une structure contrôlée la vérifie, sous la borne écrite avec elle, ou si un résultat inscrit donne une telle structure. Elle est **incohérente** si un résultat inscrit montre que ses réponses n'ont aucun modèle. Sinon, sa **cohérence est non contrôlée**.
+Texte corrigé (C-1, D-16), **à l'utilisateur pour l'admission**. Une position est *cohérente pour ce qu'elle tient et nie, si une structure le vérifie ; ouverte pour ce qu'elle suspend, si chaque énoncé suspendu est vrai dans une telle structure et faux dans une autre*. La structure est contrôlée sous la borne écrite avec elle, ou donnée par un résultat inscrit. La position est **incohérente** si un résultat inscrit montre que ses réponses n'ont aucun modèle. Sinon, sa **cohérence est non contrôlée**. La correction demande aussi de dire si un modèle infini démontré suffit : ni le débat ni l'arbitrage ne le disent ; non tranché, à l'utilisateur avec l'admission. Être compatible en tenant peu n'est pas un mérite.
 
 - La borne des contrôles du dépôt : trois choses nommables, une hors domaine, trois situations. Ce qui la dépasse (modèles infinis, choix successifs) n'est pas cherché : [m8/tour2/verificateur-controles](../m8/tour2/verificateur-controles.md) l. 196.
 - **Exclut** : « aucune contradiction trouvée », qui n'est pas « cohérente ». Et l'inverse : « non contrôlée » n'est pas « incohérente ».
@@ -52,7 +52,7 @@ Une position est **cohérente dans la borne** si une structure contrôlée la v�
 
 ## D72. Coût reconnu, coût imputé
 
-Un coût est **reconnu** s'il est écrit dans la colonne des coûts de la fiche qui porte la position. Il est **imputé** si une autre voix l'écrit contre la position, sans que la fiche le porte.
+Un coût est **reconnu** s'il est *écrit par le tenant dans sa fiche, où que ce soit* (C-2, D-10 ; **à l'utilisateur pour l'admission** ; le brouillon disait « dans la colonne des coûts », et la sixième colonne porte chez le sceptique quatorze existentiels de plus). Il est **imputé** si une autre voix l'écrit contre la position, sans que la fiche le porte.
 
 - **Exclut** : un coût déduit par le formalisateur. Il n'y en a aucun dans les tables.
 - **Si tu la refuses**, un coût dit par l'adversaire et un coût avoué ont le même poids.
@@ -72,7 +72,7 @@ Deux positions paient **le même coût** si elles ont, sur la même bifurcation,
 
 Une position est **dominée** par une autre, sous une convention de comptage écrite, si elle paie tous les coûts de l'autre et au moins un de plus.
 
-- **La convention est une partie du mot.** Elle dit : quelles classes, quel sens de « même coût » (D73), ce que l'on fait des coûts déjà comptés, vrais à vide, sous condition, sans type, et des bifurcations sans ligne.
+- **La convention est une partie du mot.** Elle dit : quelles classes, quel sens de « même coût » (D73), ce que l'on fait des coûts déjà comptés (D-23 de M8, cité dans son texte : « une existence, un `G` ou un `¬G` que la position de qui refuse contient déjà est compté une fois », [décisions provisoires](../../methode/decisions-provisoires.md) ; le brouillon l'avait rétréci à « contenu dans la réponse sur `G` », écart signalé, C-3), vrais à vide, sous condition, sans type, et des bifurcations sans ligne.
 - **Exclut** : une position qui a seulement moins de coûts. Dix coûts ne dominent pas onze autres.
 - **Si tu la refuses**, il faut une règle de pesée pour comparer ([hypotheses.md](hypotheses.md)).
 - **L'accepter coûte aussi** : être dominée semble déjà un reproche. Ici ce n'est qu'une inclusion de listes ; dire qu'une position dominée est moins bonne est une règle de plus, Pes_d.

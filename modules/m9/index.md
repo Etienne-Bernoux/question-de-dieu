@@ -35,10 +35,10 @@ Ce que les modules renvoient à M9. Tout M2 à M8 est **provisoire**, non ratifi
 
 ## Ce que le module propose, si ses définitions sont admises
 
-- 77 bifurcations, 18 positions, 13 conjonctions incohérentes.
+- 77 bifurcations, et des lignes nouvelles hors de leurs comptes ; 30 positions ; 13 conjonctions incohérentes, liste incomplète.
 - Chaque position tenue a des coûts reconnus. Suspendre `G` en a aussi, presque tous épistémiques.
-- 11 coûts sont communs aux cinq. Aucune des cinq n'en domine une autre, classes réunies.
-- Les deux positions qui tiennent `G` ont le plus de coûts écrits, et elles répondent à plus de questions. Ce sont des comptes, non des poids.
+- 12 coûts sont communs aux cinq. Aucune des cinq n'en domine une autre, classes réunies, sous les conventions essayées.
+- Les deux positions qui tiennent `G` ont le plus de coûts écrits sur les lignes du tableau des totaux, et elles répondent à plus de questions. Ce sont des comptes, non des poids. Aucun total n'est retenu, et les corrections qui les ont changés ne sont pas neutres.
 - L'ordre des positions change avec la règle de pesée. Aucune règle n'est retenue.
 - Rien ici ne conclut vers `G` ni vers `¬G`.
 
@@ -47,7 +47,7 @@ Ce que les modules renvoient à M9. Tout M2 à M8 est **provisoire**, non ratifi
 - [definitions.md](definitions.md) : D69 à D74 (position, bifurcation, cohérente, coût reconnu ou imputé, commun ou propre, dominée).
 - [premisses.md](premisses.md) : les bifurcations, les positions, leur cohérence.
 - [couts.md](couts.md) : les coûts, cités, par position ; les charges imputées.
-- [resultats.md](resultats.md) : la comparaison sans pesée, C9-1 à C9-8 ; ce que M9 ne conclut pas.
+- [resultats.md](resultats.md) : la comparaison sans pesée, les totaux sous chaque branche, C9-1 à C9-9 ; ce que M9 ne conclut pas.
 - [hypotheses.md](hypotheses.md) : les règles de pesée, inscrites, non admises.
 - [bilan.md](bilan.md) : points M9-1 à M9-11, non contrôlés, reprises sous réserve.
 
