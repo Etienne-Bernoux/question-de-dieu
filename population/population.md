@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, population, contradicteurs, orchestration]
 status: draft
-updated: 2026-11-08
+updated: 2026-12-24
 ---
 
 # Population d'agents
@@ -19,7 +19,7 @@ Les agents qui produisent et éprouvent chaque module. L'orchestrateur les lance
 |---|---|---|
 | Formalisateur | agent dédié, modèle le plus puissant ([formalisateur](formalisateur.md)) | le brouillon du module, dans le seul vocabulaire du cadre |
 | Vérificateur | le vérificateur formel ([verificateur-formel](verificateur-formel.md)) | un verdict par pas, les prémisses réellement utilisées, le contrôle du vocabulaire et de la cohérence des fiches |
-| Explorateur des refus et avocat | les quatre philosophes, chacun depuis sa position | des objections au gabarit, la certification de fidélité, leurs engagements |
+| Explorateur des refus et avocat | les philosophes, chacun depuis sa position : quatre de M0 à M4, cinq à partir de M5 (provisoire) | des objections au gabarit, la certification de fidélité, leurs engagements |
 | Synthétiseur | agent dédié, modèle le plus puissant, distinct du formalisateur ([synthetiseur](synthetiseur.md)) | un verdict par objection, la note de débat, les corrections que le formalisateur applique |
 
 Le synthétiseur ne juge jamais un texte qu'il a écrit ; un agent qui ne lit que les notes juge sur pièces, et ses erreurs signalent une décision non consignée.
@@ -27,7 +27,7 @@ Le synthétiseur ne juge jamais un texte qu'il a écrit ; un agent qui ne lit qu
 ## Déroulé d'un module
 
 1. Le formalisateur rédige le brouillon.
-2. Premier tour, en parallèle et à l'aveugle : les quatre philosophes et le vérificateur lisent le brouillon, chacun sans voir les autres contributions. Choix de méthode : des critiques qui ne se lisent pas ne peuvent pas s'aligner les unes sur les autres.
+2. Premier tour, en parallèle et à l'aveugle : les philosophes (quatre de M0 à M4, cinq à partir de M5, provisoire) et le vérificateur lisent le brouillon, chacun sans voir les autres contributions. Choix de méthode : des critiques qui ne se lisent pas ne peuvent pas s'aligner les unes sur les autres.
 3. Le synthétiseur rend des verdicts provisoires et repère les objections qui visent une prémisse défendue par un autre membre.
 4. Réplique, en un seul tour : chaque membre visé répond aux seules objections qui portent sur sa position. Retenir une objection sans entendre celui qu'elle vise serait unilatéral.
 5. Le synthétiseur rend ses verdicts définitifs ; le formalisateur applique les corrections retenues ; le vérificateur recontrôle les seuls pas modifiés.
@@ -39,7 +39,7 @@ Le synthétiseur ne juge jamais un texte qu'il a écrit ; un agent qui ne lit qu
 |---|---|---|
 | Formalisateur, synthétiseur | Opus | rédiger et juger sont les tâches les plus difficiles de l'examen |
 | Vérificateur formel | Opus | son verdict de validité ne se conteste que par une preuve, jugée par le synthétiseur (règles de décision) ; une erreur passerait sans contrôle |
-| Les quatre philosophes | Opus, à partir de M1 | chercher des failles ; le critère de bascule ci-dessous est rempli au passage de M0 |
+| Les philosophes | Opus, à partir de M1 ; le cinquième de même, à partir de M5 (provisoire) | chercher des failles ; le critère de bascule ci-dessous est rempli au passage de M0 |
 
 Critère de bascule : si la plupart des objections des philosophes sont rejetées, ou si le vérificateur trouve des failles qu'aucun philosophe n'a vues, les philosophes passent sur Opus. Au passage de M0, la seconde condition est remplie : failles vues du seul vérificateur au premier tour, en réplique et sur la consultation Q9 ([m0-debat](../modules/m0/debat.md)). Rien ne montre qu'Opus les aurait vues : la mesure est à refaire en M1, en comptant les failles vues du seul vérificateur. Volume mesuré le 2026-11-01 : environ 48 Ko d'entrée par agent, environ quatorze appels par module.
 
@@ -56,6 +56,17 @@ Chacun tranche là où son jugement est indépendant de l'enjeu.
 | Une autre prémisse est-elle admise ? | personne | Elle est démontrée, ou elle reste une hypothèse (contrainte 8 du [protocole](../methode/protocole.md)) |
 | Les choix d'un philosophe sont-ils cohérents ? | le philosophe | Le vérificateur signale une contradiction dans sa fiche ; le philosophe la résout au passage suivant et en assume les conséquences |
 
+### Certification croisée
+
+Elle applique la ligne « fidèle » ci-dessus aux lignes nouvelles ou révisées de chaque fiche.
+
+- **M0 à M4** : rien ne change. Les paires tenues en [M3](../modules/m3/tour2/certifications.md) et en M4 restent : le théiste et le naturaliste se certifient l'un l'autre, le nécessitariste et le sceptique de même.
+- **À partir de M5**, règle créée à titre provisoire le 2026-12-24, à ratifier :
+  1. les deux paires sont gardées ;
+  2. la fiche du moraliste est certifiée par le théiste et par le naturaliste, séparément, et il faut l'accord des deux : n'ayant pas pris position sur `G`, il n'a pas de « position opposée », et sa symétrie se contrôle depuis chaque camp. S'ils divergent, l'utilisateur tranche ;
+  3. le moraliste ne certifie seul aucune fiche tant qu'il n'a pas pris une position opposée à celle du membre ; dès qu'il en a pris une sur une ligne, il peut certifier cette ligne en plus du certificateur habituel, jamais à sa place.
+- **Écarté : un cycle à cinq**, où chacun certifie le suivant. Il éviterait que deux membres se certifient l'un l'autre, mais il ferait du moraliste le seul certificateur d'une fiche, ce que la règle de fidélité exclut tant qu'il n'a pas de position opposée. À rouvrir s'il en prend une en M5.
+
 ## Contradicteurs
 
 Chaque membre se définit par des thèses explicites, jamais par un nom ou un courant. Trois questions les distinguent.
@@ -66,11 +77,12 @@ Chaque membre se définit par des thèses explicites, jamais par un nom ou un co
 | Le nécessitariste impersonnel | oui | non : aucun être nécessaire n'a la propriété H3 | ce qui est établi sans observation établit des nécessités sans contenu existentiel ; une possibilité existentielle, seulement par une prémisse modale admise | [ph-necessitariste](ph-necessitariste.md) |
 | Le naturaliste | non, comme hypothèse assumée | sans objet | un énoncé établi sans observation ne conclut à aucun énoncé du langage objet de la forme `∃x F(x)`, ni à sa possibilité ou à sa nécessité ; il ne conclut à la négation de l'un d'eux que par la logique, les définitions, FE, l'irréflexivité de la cause et la rigidité des noms ; il peut conclure à des conditionnels et à des disjonctions entre eux (P1, T3e) ; une observation parmi les prémisses est nécessaire à toute autre conclusion de ces formes, non suffisante | [ph-naturaliste](ph-naturaliste.md) |
 | Le sceptique | suspend | suspend | rien n'est acquis sans démonstration, hors axiomes et définitions admis, et observations admises sous réserve (AO) | [ph-sceptique](ph-sceptique.md) |
+| Le moraliste (à partir de M5, provisoire) | position non prise | position non prise | une conclusion morale demande une prémisse morale déclarée ; aucune conviction, si forte ou si répandue soit-elle, n'établit ce qu'elle affirme | [ph-moraliste](ph-moraliste.md) |
 | Le vérificateur formel | aucune position | aucune position | la seule validité des inférences | [verificateur-formel](verificateur-formel.md) |
 
 Termes des profils, stipulations de vocabulaire soumises à l'accord de l'utilisateur (contrainte 6 du [protocole](../methode/protocole.md)) : une **possibilité existentielle** est un énoncé de la forme `◇∃x F(x)` ou `◇E(a)` ; une **prémisse modale admise** est un axiome nouveau de la forme `◇P`, admis selon la contrainte 8 avec son paragraphe de refus.
 
-Un cinquième philosophe, centré sur la morale et le sens, rejoindra la population à l'ouverture de M5.
+Le cinquième philosophe, [le moraliste](ph-moraliste.md), centré sur la morale et le sens, rejoint la population à l'ouverture de M5. Il n'est l'avocat ni de `G` ni de `¬G` : il examine chaque lecture de « objectif » et de « bon », et oppose au théiste et au naturaliste des objections appariées, en même nombre et de même forme. Créé à titre provisoire le 2026-12-24, à ratifier ; les profils écartés sont en fin de sa fiche.
 
 ## Règles communes
 
