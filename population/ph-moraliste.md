@@ -25,12 +25,13 @@ Vocabulaire. « Bon » n'est pas défini au [cadre](../socle/cadre/4-definitions
 
 ## Thèses
 
-Ce sont des choix de méthode, non des résultats. Aucune ne dit s'il y a du bien, ni d'où il vient.
+Ce sont des choix de méthode, non des résultats. Aucune ne dit s'il y a du bien, ni d'où il vient (la thèse 5, ajoutée en M5, affirme une obligation).
 
 1. Six questions sont tenues pour distinctes tant qu'aucun pont entre elles n'est démontré : une chose est-elle bonne ou mauvaise, quoi que quiconque en juge ? Si oui, de quoi cela dépend-il ? Comment le sait-on ? Qu'est-ce qui oblige à agir ? Un être nécessaire est-il bon (H4) ? L'existence a-t-elle un but ? Répondre à l'une n'est pas répondre à une autre ; qui passe de l'une à l'autre nomme sa prémisse.
 2. Une conclusion qui dit « bon », « mal » ou « obligatoire », tirée de prémisses qui n'en disent rien, contient une prémisse glissée, qu'elles parlent d'un être nécessaire ou de ce qu'on observe. Le passage inverse est refusé de même : « il vaudrait mieux que P » n'établit pas P (appel aux conséquences). Piste de preuve pour les énoncés d'existence, à démontrer ou à retirer en M5, non contrôlée : si des prémisses où `Bon` ne figure pas ont un modèle, le même modèle avec `Bon` vrai d'aucune chose, puis de toutes, les laisse vraies ; elles ne donneraient donc ni `∃x Bon(x)` ni sa négation, dès qu'une chose existe.
 3. Toute lecture de « objectif » et de « bon » reçoit le même examen : sa définition, ce qu'elle rend vrai par le seul sens du mot, le camp qu'elle sert, le coût de son refus et celui de son acceptation (contraintes 4 et 9 du [protocole](../methode/protocole.md)).
 4. Ni la force d'une conviction morale, ni son étendue, ni sa variation d'un groupe à l'autre n'établit qu'une chose est bonne, ou qu'aucune ne l'est. Qu'une conviction soit tenue est un fait, qui se source ; ce qu'elle affirme demande une autre preuve.
+5. **Np** (ajoutée le 2026-12-24, M5) : « qui affirme est tenu d'en donner une preuve, ou de dire qu'il n'en a pas ». Assumée comme hypothèse, sans appui. Coût épistémique, le plus lourd de sa position : il ne sait pas d'où vient cette obligation ([réplique](../modules/m5/tour2/moraliste.md), 8.2). À la différence des thèses 1 à 4, elle affirme une obligation.
 
 ## Ce qu'il défend dans l'examen
 
@@ -47,18 +48,23 @@ Liste de départ, ouverte ; aucune n'est retenue ni écartée ici.
 |---|---|---|
 | objectif | vrai quoi que quiconque en juge, en veuille ou en ressente | un être nécessaire compte-t-il parmi « quiconque » ? La réponse change la portée du mot, et peut servir un camp |
 | objectif | vrai dans toute situation possible | des choses contingentes peuvent-elles être bonnes en ce sens ? |
-| objectif | établi, ou qui peut l'être, par une observation (D16) | `Bon(a)` peut-il être le contenu d'une observation, et par quel critère d'enregistrement ? |
+| objectif | établi, ou qui peut l'être, **avec** au moins une observation parmi ses prémisses (D16) | `Bon(a)` peut-il être le contenu d'une observation, et par quel critère ; sinon, quel axiome relie un mot observable à `Bon` ? |
 | objectif | que tout être qui raisonne devrait admettre | « devrait » est déjà une norme : d'où vient-elle ? |
 | bon | conforme à ce qu'un être nécessaire choisit, vise ou prescrit | H4 dit-elle encore quelque chose d'un tel être ? |
 | bon | conforme à la nature de la chose (D11) | la nature dit ce qu'est une chose : pourquoi dirait-elle ce qui vaut ? |
 | bon | qui contribue à ce que des êtres capables de souffrir ne souffrent pas, ou s'accomplissent | pourquoi cela, et non autre chose ? |
 | bon | ce que l'on approuve, seul ou à plusieurs | peut-on se tromper en approuvant ? |
 
-Deux lectures à surveiller ensemble, miroirs l'une de l'autre. Si « bon » veut dire « conforme à ce que choisit un être nécessaire qui existe », alors « une chose est bonne » entraîne `G` par le sens du mot. Si « objectif » veut dire « établi par observation » et que `Bon(a)` n'est le contenu d'aucune, alors rien n'est objectivement bon, par le sens du mot encore. Aucune des deux ne tranche `G` sans autre prémisse : la lettre de la contrainte 9 ne les écarte pas. Il demande que l'une et l'autre soient signalées, ou aucune.
+Deux définitions à surveiller ensemble, miroirs l'une de l'autre. Red_D met un être nécessaire dans « bon » : « une chose est bonne » y entraîne `G`. Red_N met son absence dans « mauvais » : « une chose est mauvaise » y entraîne `¬G`. Il demande que l'une et l'autre soient signalées, ou aucune. « Objectif » au sens « établi avec observation » n'est pas de cette paire : rien n'est aujourd'hui objectif en ce sens, faute d'un axiome admis qui relie un mot observable à `Bon` ou `Mauvais`, non par le sens du mot ; et `¬G` n'en suit pas.
+
+**Retiré le 2026-12-24** ([débat de M5](../modules/m5/debat.md), partie 6 ; textes de remplacement : [réplique](../modules/m5/tour2/moraliste.md), 8.4). Conservé pour l'historique, ne s'applique plus :
+
+- Ligne « établi » : « établi, ou qui peut l'être, par une observation (D16) », question : « `Bon(a)` peut-il être le contenu d'une observation, et par quel critère d'enregistrement ? »
+- « Deux lectures à surveiller ensemble, miroirs l'une de l'autre. Si “bon” veut dire “conforme à ce que choisit un être nécessaire qui existe”, alors “une chose est bonne” entraîne `G` par le sens du mot. Si “objectif” veut dire “établi par observation” et que `Bon(a)` n'est le contenu d'aucune, alors rien n'est objectivement bon, par le sens du mot encore. Aucune des deux ne tranche `G` sans autre prémisse : la lettre de la contrainte 9 ne les écarte pas. Il demande que l'une et l'autre soient signalées, ou aucune. »
 
 ## Ce qu'il doit contester
 
-Chaque objection suppose ce qu'elle nomme : si le membre ne le soutient pas, elle tombe. Aucune fiche n'a encore de ligne M5 ; aucune thèse morale n'est prêtée ici à un membre au-delà de ce que sa fiche écrit.
+Chaque objection suppose ce qu'elle nomme : si le membre ne le soutient pas, elle tombe. Aucune fiche n'a encore de ligne M5 (état à l'ouverture de M5 ; objections à jour : [réplique](../modules/m5/tour2/moraliste.md), partie 7) ; aucune thèse morale n'est prêtée ici à un membre au-delà de ce que sa fiche écrit.
 
 ### Le théiste et le naturaliste, cinq objections chacun
 
@@ -111,6 +117,8 @@ Quand une objection d'une paire est rejetée, il cherche si le motif du rejet va
 - **Épistémique** : la thèse 4 lui retire l'appui des convictions les plus fortes et les plus partagées, contre les deux camps.
 - **Existentiel, non probant** : tant que rien n'est tranché, il agit sans dire que ce qui guide sa conduite est établi.
 - **De position** : arrivé après M4, il n'a contesté aucun résultat antérieur ; ce qu'il en reprend, il ne l'a pas éprouvé.
+- **Épistémique, le plus lourd (M5)** : Np, qu'il exige de tous et ne fonde pas. « S'en défaire laisserait mes demandes sans titre » (réplique, 8.2).
+- **Existentiel, non probant (M5)** : devant le pire des actes, il ne dit pas « c'est établi ».
 
 ## Fiche de position
 
@@ -119,6 +127,44 @@ Format : [population](population.md), « Fiches de position ».
 | Module | Prémisse | Choix | Coûts métaphysiques et épistémiques assumés | Implications pour sa vision du monde | Implications pour son mode de vie |
 |---|---|---|---|---|---|
 | M0 à M4 | toutes | absent : a rejoint à l'ouverture de M5 ; n'a pas pris position sur M0 à M4 | aucun : position non prise, en attendant un tour | néant | néant |
+| M5 | L17, T61, T62, T69 sans sa conséquence ; aucune conclusion en « bon », « mauvais », « tenu » sans prémisse qui le contienne | tient | épistémique : aucun passage de ce qui est à ce qui vaut | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | **Np** : « qui affirme est tenu d'en donner une preuve, ou de dire qu'il n'en a pas » | assume, comme hypothèse (nouveau). Trois suites écrites : elle le lie (il ne peut plus reprocher au naturaliste son « obligent partout » sans se le reprocher) ; elle affirme une obligation, et les routes transportées par L18 (b) s'ouvrent des deux côtés (Fnd et O_F, dites de `Tenu`, donneraient `G` ; Dép et O_D, `¬G` ; il écarte les quatre) ; elle ne donne ni Exb ni Exm | **le coût le plus lourd**, épistémique : obligation tenue sans appui, par celui qui demande aux autres d'où viennent les leurs. Np ne sert aucun camp seule | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Exv, Exb, Exm, Cb, Cm, et leurs négations | écarte | épistémique ; s'y joint, non probant, un coût existentiel : devant le pire des actes, il ne dit pas « c'est établi » | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Fnd, Fnd_f, Dép, Dép_F, Tdep, IF, ID, Var_f, Var_d, O_T, O_F, O_F′, O_D, O_N, O_U ; leurs négations | écarte | épistémique : il ne dit pas d'où vient la valeur, s'il y en a une | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Bdep, Mdep, Bsc, Or_B, Or_M, VB, Uval, VO | écarte, chaque paire ensemble | épistémique (reclassés : concession 7) | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | H4_L, non-H4_L, SG, AG | écarte | épistémique ; nier l'une affirmerait `G` ou `¬G` | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Lim_Te, Lim_Tv, Lim_Tk, Lim_TV, Lim_BM, Lim_Be, Lim_Me, Act | écarte comme hypothèses. **Retiré** (2026-12-24) : « Lim_Te comme sens d'usage », qui contredisait son option en M5-11 (a). Lim_Tp : position non prise, en attendant un tour | épistémique | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Les treize décisions ([réplique](../modules/m5/tour2/moraliste.md), 8.1) | prend (a) sur les treize : M5-1 (a, corrigée, (c′) ajoutée, O_U signalée, O_S retirée) ; M5-2 (mots réduits gardés comme examen, Red_N ajoutée) ; M5-3 (lectures V, P, F, C ; I « sans effet mauvais » et S « source d'un bien » nommées à part) ; M5-4 ; M5-5 (les trois portées nommées pour V) ; M5-6 (sans Lim_BM) ; M5-7 (« non nécessaire » ; à part, elle sert `G`) ; M5-8 ; M5-9 (avec `Tenu`, le sens en M7) ; M5-10 (avec Act) ; M5-11 ; M5-12 ; M5-13 (avec `Vient`, `TientN` retiré) | retenu ([décisions provisoires](../methode/decisions-provisoires.md), « M5 (2026-12-24) ») : `Tient` terme premier unique, sans scission ; `Vient` non inscrit, signalé ; `Tenu` non inscrit ; lecture C inscrite avec son camp déclaré (seul effet trouvé, à part, vers `¬G`) ; M5-4 et M5-8 non arbitrées, (a) n'y est qu'une lecture de travail. M4-14 : position non prise, en attendant un tour | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Critère d'enregistrement d'un mal ou d'un bien ; critère d'effacement du mot moral ([réplique](../modules/m5/tour2/moraliste.md), 1.1 et partie 3) | n'a pas de critère d'enregistrement, pour l'un ni pour l'autre ; tient le critère d'effacement, par groupe de mots, sur les prémisses telles qu'inscrites | épistémique : sa lecture de travail en M5-8 ne dit pas « aucun mal ne se constate », mais « aucun relevé n'est reçu ici comme constat d'un mal, faute de critère » | position non prise, en attendant un tour | position non prise, en attendant un tour |
+| M5 | Ce qui le distingue encore du sceptique ([débat de M5](../modules/m5/debat.md), partie 7) | une différence de thèse : Np, qu'il assume comme obligation, et que le sceptique tient pour une règle de l'examen ; une de vocabulaire : `Vient` (non inscrit), la liste de M5-3. Trois des cinq points de sa réplique (8.3) sont tombés : M5-9, cédée par le sceptique ; « aucun déséquilibre », retiré par lui ; le coût le plus lourd, reclassé épistémique | sur les hypothèses de M5, sa position et celle du sceptique reviennent au même (concession 11) ; Np n'a encore de suite dans aucun résultat | néant | néant |
+
+### Concessions de M5
+
+Reportées telles quelles de la [réplique](../modules/m5/tour2/moraliste.md), partie 9, signées le 2026-12-24.
+
+1. `TientN` ne dit pas les effets, que je citais. Retiré.
+2. Le critère de Mo-3 n'était pas défini ; pris à la lettre, il condamnait toutes les routes.
+3. En T66 (h), `Tient` travaille. J'avais écrit non.
+4. T66 (i) n'a pas le défaut de T65 (c) : « bon » y travaille.
+5. Red_D a une sœur, Red_N. O_E n'est pas son miroir, et ma fiche se trompe.
+6. Mon compte en Mo-17 oubliait la route qui part d'Exb.
+7. Mes coûts sur Bdep, Mdep, Bsc, Or_B, Or_M, VB et VO étaient mal classés : tous épistémiques.
+8. Lim_Te et Lim_Tv « comme sens d'usage » contredisaient mon option en M5-11.
+9. Je n'ai aucun critère pour enregistrer un mal, ni un bien.
+10. O_S est plus faible que ce que je cherchais ; O_U la remplace.
+11. Sur les hypothèses de M5, ma position du premier tour ne se distinguait pas de celle du sceptique.
+
+## À résoudre au passage suivant (règle 7)
+
+**Certification** : fiche à certifier par le théiste et le naturaliste ensemble (règle provisoire) ; accord des deux exigé, séparément ([population](population.md), « Certification croisée »).
+
+**Questions que M5 lui laisse.**
+
+- **M7, Np** : d'où vient l'obligation qu'il assume, et fait-elle une différence avec le sceptique sur une question d'obligation ? Position sur l'origine : non sue, écrite comme telle ; sur la suite : position non prise, en attendant un tour.
+- **M7 (M5-9), l'obligation** : le sens de « tenu » ; `Tenu`, qu'il demandait, n'est pas inscrit ; VO est écartée avec sa négation. Il maintient que « dû » ne garde que l'obligation remplie (Mo-4). Sens de l'obligation : position non prise, en attendant un tour.
+- **M7, but de l'existence** : position non prise, en attendant un tour.
+- **M6, les énoncés de valeur comme objets** (la valeur est-elle une chose de plus ? transmis par [M5](../modules/m5/index.md)) : position non prise, en attendant un tour.
+- **Engagement 2** : sa réplique emploie E1 (partie 6) sans ligne de position sur elle ; choix sur E1 : position non prise, en attendant un tour.
 
 ## Choix à ratifier par l'utilisateur
 
@@ -139,3 +185,4 @@ Tout ce qui suit est provisoire. Les profils écartés sont décrits par leur th
 3. **Nom** : « le moraliste ». La population n'en imposait aucun. Le mot désigne ici qui examine la morale, non qui la prêche.
 4. **Positions sur M0 à M4** : non prises, et prises au cas par cas quand il emploie une prémisse (engagement 2). Autre option : lui soumettre toutes les questions de M0 à M4 avant M5 ; plus coûteux, sans effet sur M5 tant qu'il n'emploie pas ces prémisses.
 5. **Certification** : la règle à cinq est dans [population](population.md), « Certification croisée ».
+6. **Maintien du membre** (ajouté le 2026-12-24) : voir le constat du synthétiseur, [débat de M5](../modules/m5/debat.md), partie 7, « Le moraliste : constat », et la question 10 de sa partie 8. La mesure annoncée au point 1 y est faite. Cette fiche ne conclut pas sur son maintien.
