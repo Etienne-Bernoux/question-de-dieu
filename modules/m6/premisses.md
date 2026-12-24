@@ -26,19 +26,19 @@ updated: 2026-12-24
 | 7 | D38, D39 ; Exv, Fnd, O_F, Dép, O_D, H4_V | `Bon`, `Tient` ; la source d'une valeur ; tout être nécessaire est bon | proposées, provisoires ; HYPOTHÈSE | M5 |
 | 8 | L4, L6, L7, L16, L18, T3d, T7, T9, T10, T12 (e), T65 (a), T66 (a), T67 (a) | résultats antérieurs | tels que le registre les porte | M0, M1, M4, M5 |
 | 9 | D44 | valoir ; exister comme chose | proposée | formalisateur, d'après le journal, l. 56 et 64 |
-| 10 | D45 | `Porte` ; lectures de H1 | proposée, terme premier, aucune lecture élue | formalisateur ; H1 : utilisateur |
+| 10 | D45 | `Porte` ; lectures de H1 | proposée, terme premier, aucune lecture élue | formalisateur ; H1 : utilisateur ; H1_c : théiste ; H1_d : nécessitariste |
 | 11 | D46 | `Abstrait`, `Énoncé`, `Loi`, `Valeur` | proposée, sans axiome | formalisateur, sur le modèle de `Nombre` |
-| 12 | D47, D48 | `Juge` ; raisonner ; lectures de « fiable » | proposées, aucune lecture élue | formalisateur |
-| 13 | D49, D50 | `Garantit` ; quatre options ; établi, trois cercles ; `Assure`, hors de toute inférence | proposées | formalisateur ; `Assure`, cercle d'emploi : débat |
-| 14 | H1_r, H1_p, H1_u ; Vid, En, Mth ; Po_n, Po_c, Pd ; Pd_F | la validité et ce qui la porte | HYPOTHÈSE | formalisateur ; Pd_F : théiste ; Vid : lecture d'une remarque de l'utilisateur |
+| 12 | D47, D48 | `Juge` ; raisonner ; lectures de « fiable » | proposées, aucune lecture élue | formalisateur ; Fi_H : naturaliste et moraliste ; Fi_Φ : naturaliste ; Fi_N, en remarque : moraliste |
+| 13 | D49, D50 | `Garantit` ; quatre options ; établi, trois cercles ; `Assure`, hors de toute inférence ; Suivi, prémisse d'aucun résultat | proposées | formalisateur ; `Assure`, cercle d'emploi, Suivi : débat |
+| 14 | H1_r, H1_p, H1_u, H1_d ; Vid, En, Mth ; Po_n, Po_c, Pd (c'est H1_c) ; Pd_F | la validité et ce qui la porte | HYPOTHÈSE ; H1_d à contrôler | formalisateur ; Pd_F : théiste ; H1_d : nécessitariste ; Vid : lecture d'une remarque de l'utilisateur |
 | 15 | K_e, K_i, K_c, K_p, K_t ; NecK, K_0 ; K_F, K_a, K_s, En_V | sortes de choses | HYPOTHÈSE | formalisateur, en décomposant Abs ; K_F : théiste ; K_a : nécessitariste ; K_s : vérificateur ; En_V : moraliste |
 | 16 | Exr, Exf, Exfc, Exfs, Exe, Exh ; Exec, V_R | il y a de la raison, juste ou non ; juger juste est un bien | HYPOTHÈSE | formalisateur ; Exec : sceptique ; V_R : moraliste |
 | 17 | Gar, Gar_n, Gar_d, Gar_0 ; Sds, Dn, Dv, Sh ; Gar_F, Gar_nF, Gar_N, Sds_F, Dv_n, Sh_0 ; Sds_c, Cg ; Dn_r | d'où vient la fiabilité | HYPOTHÈSE ; Gar_nF à contrôler | formalisateur, d'après des arguments connus, sans autorité ; les six suivantes : théiste ; Sds_c, Cg : nécessitariste ; Dn_r : sceptique |
 | 18 | Min, Min_P, Min′ ; Vrc, Ord, Tri ; Min_I, Min′_P, Min′_I ; Vrc_B ; Tri_0 | ce que chaque option donne ou ôte | HYPOTHÈSE | formalisateur, de même ; les trois suivantes : nécessitariste ; Vrc_B : moraliste ; Tri_0 : sceptique |
 | 19 | NF, Fidep, Or_Fi, Or_Er ; Fsc, Uf, Lim_J ; Rj1, Rj2 | fiabilité et cause ; ce que juger demande ; règle de justification | HYPOTHÈSE | formalisateur, sur le modèle de Kdep et Or_Q ; Fsc : théiste ; Uf : sceptique ; Lim_J : nécessitariste ; Rj1, Rj2 : Rj du formalisateur, scindée au débat |
-| 20 | Clause M6-2 (a) | aucun mot de M6 dans une base ni une observation | lecture de travail | sur le modèle de M4-2 (a) |
+| 20 | Lecture de travail M6-2 | aucun mot nouveau de M6 dans une base ni une observation ; `Nombre` n'y est pas compris | lecture de travail, non arbitrée | sur le modèle de M4-2 (a) |
 
-**Décisions provisoires employées.** M4-1 (a′) et M4-3 (a), pour Pers_K : T75 (b′), (c), T77, T78 (a), (b), T79 (d), (h), T80 (d) à (d″), et les quatre lignes de la table D ; pour Pers_F, T79 (b′), T80 (b″). M4-2 (a), pour `Connaît` et `Vise` : les modèles de ces résultats, T79 (b), (b′), (b″), (g) et T80 (b), (b′), (b″), (h). M4-4 (a), pour H3_K, « tout être nécessaire l'est » : T75 (b′), T78 (a), T80 (d) ; sous (b), « il existe un être nécessaire personnel », H3_K contient `G` : T80 (d) et T75 (b′) ne donnent plus `¬G`, mais seulement que leurs prémisses ne tiennent pas ensemble. M5-8, lecture de travail : T75 (e), (h), T79 (i), T80 (i), (j). Acyc, provisoire, n'est employé par aucune preuve de M6.
+**Décisions provisoires employées.** M4-1 (a′) et M4-3 (a), pour Pers_K : T75 (b′), (c), T77, T78 (a), (b), T79 (d), (h), T80 (d) à (d″), et les quatre lignes de la table D ; pour Pers_F, T79 (b′), T80 (b″). M4-2 (a), pour `Connaît` et `Vise` : les modèles de ces résultats, T79 (b), (b′), (b″), (g) et T80 (b), (b′), (b″), (h). M4-4 (a), pour H3_K, « tout être nécessaire l'est » : T75 (b′), T78 (a), T80 (d) ; sous (b), « il existe un être nécessaire qui connaît quelque chose », H3_K contient `G` : T80 (d) et T75 (b′) ne donnent plus `¬G`, mais seulement que leurs prémisses ne tiennent pas ensemble. M5-8, lecture de travail : T75 (e), (h), T79 (i), T80 (i), (j). Acyc, provisoire, n'est employé par aucune preuve de M6.
 
 ## Signature à encoder
 
@@ -84,13 +84,15 @@ Un domaine `D(s)` par situation, peut-être vide ; `r` est la première. `N` : l
 | Lim_J ; Cg | `∀s ∀x∈D(s) : Raisonne(x) → x` connaît, choisit ou vise dans `s` ; `∀x∈D(r) : Fiable(x)` et `y ⇝ x → Garantit(y, x)` |
 | NF ; Fidep | `N ⊆ Fiable` dans `r` ; `∀x∈D(r) : Fiable(x) → ∃y Cause(y, x)` |
 | Or_Fi | dans `r`, si `Fiable(x)` et `x` a une cause, un `z ⇝ x` avec `Fiable(z)` ; Or_Er : `Erre` |
+| H1_d ; Fi_H (à contrôler) | un `l ∈ D(r)`, qui est la logique, et un `y ≠ l` avec `Cause(y, l)` dans `r` ; `Fiable(x)`, et aucun `y ∈ D(r)` qui vise en produisant `x` |
 
-`z` peut être hors du domaine : une fin peut n'être pas atteinte (D31). Non encodés : Mth ; Rj1, Rj2, T81 à T83, qui parlent de démonstrations ; `Assure`, qui n'entre dans aucune inférence. Les encodages des hypothèses proposées au débat sont écrits par le formalisateur : à comparer à ceux des scripts du vérificateur.
+`z` peut être hors du domaine : une fin peut n'être pas atteinte (D31). H1_c a l'encodage de Pd. Non encodés : Mth ; Fi_Φ, qui demande `Juge` ; Suivi, qui n'entre dans aucun résultat ; Rj1, Rj2, T81 à T83, qui parlent de démonstrations ; `Assure`, qui n'entre dans aucune inférence. Les encodages des hypothèses proposées au débat sont écrits par le formalisateur : à comparer à ceux des scripts du vérificateur.
 
 ## Lectures suivies
 
 - **« La logique vaut »** n'est jamais « la logique existe ».
-- **« Dépend »**, dans H1, n'est jamais D19 : on écrit « porte », ou le nom d'une lecture.
+- **« Dépend »**, dans H1, n'est jamais D19, sauf en H1_d : on écrit « porte », ou le nom d'une lecture.
 - **« Fiable »** seul abrège Fi_J, et rien d'autre. « Garantir » (D49) n'est ni « assurer », ni « établir ». « Établi » n'est pas « vrai » ; « non établi » n'est pas « faux ».
 - **D1 est un prédicat** : on écrit « un être nécessaire », jamais « l'être nécessaire » sans Un.
-- **Personnel** : la lecture K sert d'exemple ; H3 nue n'est dans aucune route.
+- **Personnel** : la lecture K sert d'exemple, écrite « qui connaît quelque chose » ; les routes valent pour chacune des trois lectures, si c'est la même partout ; H3 nue n'est dans aucune route.
+- **Seuil** : « plus de la moitié » est une convention, la même dans toutes les prémisses d'une route (D48).

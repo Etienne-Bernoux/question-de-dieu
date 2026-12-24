@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## État
 
-**Attaqué et contrôlé en deux tours, corrigé (2026-12-24).** Les corrections D-1 à D-21 des verdicts définitifs ([débat](debat.md)) sont reportées dans les fichiers de M6, de M5 et du registre ; les textes modifiés sont à recontrôler. Les points M6-1 à M6-11 restent ouverts, et les corrections qui en dépendent ne sont pas faites. Définitions proposées, hypothèses inscrites avec leur refus, rien d'admis.
+**Attaqué et contrôlé en deux tours, corrigé (2026-12-24).** Les corrections D-1 à D-21 des verdicts définitifs ([débat](debat.md)) sont reportées dans les fichiers de M6, de M5 et du registre ; les textes modifiés sont à recontrôler. Des options sont retenues à titre provisoire pour M6-1 et M6-3 à M6-11 ([décisions provisoires](../../methode/decisions-provisoires.md), M6) ; M6-2 n'est pas arbitrée et sert de lecture de travail. Les corrections qui dépendent des options retenues sont reportées, et à contrôler ; celles des autres options ne sont pas faites. Tout revient à l'utilisateur. Définitions proposées, hypothèses inscrites avec leur refus, rien d'admis.
 
 ## Validité
 
@@ -21,24 +21,24 @@ Contrôle mécanique par les scripts du vérificateur ([annexes](../../annexes/v
 
 ## Ce que le module établit
 
-Si D44 à D50 sont admises, et SOUS la clause M6-2 (a) là où le statut le dit.
+Si D44 à D50 sont admises, et SOUS la lecture de travail M6-2 là où le statut le dit.
 
 | Énoncé, en bref | Résultat | Sous quelles hypothèses |
 |---|---|---|
-| Les mots de M6 n'ajoutent aucun énoncé ancien | L19 | clause |
-| La logique vaut dans une situation vide, s'il y en a une, sans qu'aucune chose y existe | T72 | aucune ; N |
-| Les lectures de H1 sont séparées ; aucune des trois formes écrites avec « porter » ne donne `G` seule | T73 | aucune ; clause |
+| Les mots de M6 n'ajoutent aucun énoncé ancien | L19 | lecture de travail M6-2 |
+| La logique vaut dans une situation vide, s'il y en a une, sans qu'aucune chose y existe | T72 | aucune ; N ; (d) : lecture de travail M6-2 |
+| Les lectures de H1 sont séparées ; aucune des quatre formes écrites avec « porter » ne donne `G` seule, ni H1_d | T73 | aucune ; lecture de travail M6-2 ; ce qui touche H1_c et H1_d est à contrôler |
 | `G`, ou `□¬G`, par ce qui porte la logique | T74 | celles de chaque ligne |
 | `G`, ou `□¬G`, par les abstraits, les nombres, les lois, les valeurs. Dire d'une chose qu'elle est bonne n'oblige pas à compter une chose de plus, et ne l'interdit pas ; de même pour la logique | T75 | celles de chaque ligne |
-| Les lectures de « fiable » sont séparées | T76 | aucune ; clause |
-| Chaque option est compatible avec une raison fiable et avec une raison qui erre | T77 | clause |
+| Les lectures de « fiable » sont séparées | T76 | aucune ; lecture de travail M6-2 ; ce qui touche Fi_H et Fi_Φ est à contrôler |
+| Chaque option est compatible avec une raison fiable et avec une raison qui erre | T77 | lecture de travail M6-2 |
 | Pour donner une raison fiable, avec ou sans être nécessaire, il faut une prémisse de pont ; aucune ne dit qui garantit | T78 | celles de chaque ligne |
 | `G` par la fiabilité | T79 | celles de chaque ligne |
 | `□¬G` par la fiabilité ou par l'erreur | T80 | celles de chaque ligne |
-| « Ta raison n'est pas prouvée fiable » vaut contre les deux camps, et ne réfute aucun | T81 (a) à (c) | clause |
+| « Ta raison n'est pas prouvée fiable » vaut contre les deux camps, et ne réfute aucun | T81 (a) à (c) | lecture de travail M6-2 |
 | Établir Exf par une conclusion qui l'emploie est un cercle, des deux côtés ; sous Rj1 et Rj2, et si les établissements ont un premier, rien n'est établi par raisonnement | T82 | aucune ; (d) : Rj1, Rj2 |
-| L'examen suppose que ses pas sont suivis correctement, non qu'une chose soit fiable ; aucun résultat de M0 à M5 n'a Exf ni Exr pour prémisse | T83 | aucune ; (a) : clause |
-| La justesse remonte à une source nécessaire ; l'erreur aussi | T84 | celles de la ligne ; clause |
+| L'examen suppose que ses pas sont suivis correctement (Suivi, D50), non qu'une chose soit fiable ; aucun résultat de M0 à M5 n'a Exf ni Exr pour prémisse | T83 | aucune ; (a) : lecture de travail M6-2 |
+| La justesse remonte à une source nécessaire ; l'erreur aussi | T84 | celles de la ligne ; lecture de travail M6-2 |
 | Ce qui ne tient pas ensemble | T85 | aucune |
 
 Aucune route n'a ses prémisses établies.
@@ -85,7 +85,7 @@ T74 (b) part de H1_p, de Vid ou de En. « Récrites selon Th-1 » ([théiste, to
 | T79 (b) : une raison fiable est voulue, par un être nécessaire | T80 (b) : elle ne l'est par rien, or elle le serait | un dessein est-il requis ? |
 | T79 (b″) : sans être nécessaire, un dessein quand même, et seul du nécessaire vise | T80 (b′) : avec lui, un dessein de lui, et il ne vise rien de fiable | qui vise ? |
 | T79 (c) : sans lui, rien de fiable | T80 (c) : avec lui, rien de fiable | ce que son existence change à la confiance |
-| T79 (d) : sans être nécessaire personnel, rien de fiable | T80 (d) : avec lui, rien n'errerait | la fiabilité, ou l'erreur |
+| T79 (d) : sans être nécessaire qui connaît quelque chose, rien de fiable | T80 (d) : avec lui, rien n'errerait | la fiabilité, ou l'erreur |
 | T79 (f) : sans être nécessaire, rien n'errerait ; or une chose erre | T80 (d′) : avec lui, rien n'errerait ; or une chose erre | ce que son existence change à l'erreur |
 | T79 (i) : juger juste est un bien, et tout bien tient à du nécessaire | T80 (i) : juger juste est un bien, et aucun ne tient à lui, or il le devrait | la source de la valeur (M5) |
 | T79 (e) : une raison fiable sans cause | T80 (e) : toute raison fiable a une cause | la fiabilité est-elle produite ? |
@@ -96,21 +96,21 @@ Sans sœur exacte inscrite : T74 (a), T75 (a′), dont le miroir est la négatio
 
 ## Points à trancher
 
-Aucun n'est arbitré dans ce fichier. « Sert » a le sens (r), au commit c07c6b2 ; « à part » : par une hypothèse de M6. « Rouvre » : ce que l'option toucherait au [journal](../../methode/journal.md), au socle ou aux [décisions provisoires](../../methode/decisions-provisoires.md). Le module est écrit sous l'option (a) partout ; aucune correction qui dépend d'une décision n'est faite.
+Aucun n'est arbitré dans ce fichier. La deuxième colonne donne l'option retenue à titre provisoire, avec ses motifs et ce que coûterait un renversement dans les [décisions provisoires](../../methode/decisions-provisoires.md), M6 ; chacune reste à ratifier par l'utilisateur. « Sert » a le sens (r), au commit c07c6b2 ; « à part » : par une hypothèse de M6. « Rouvre » : ce que l'option toucherait au [journal](../../methode/journal.md), au socle ou aux décisions provisoires. Le module est écrit sous l'option (a) partout, et les corrections qu'elle demande sont faites ; aucune de celles que demanderait une autre option ne l'est.
 
-| N° | Objet et options | Ce que l'option fait à chaque camp | Rouvre | Coût en corrections |
-|---|---|---|---|---|
-| M6-1 | valoir et exister (D44) : (a) deux notions ; (b) En, être vrai demande un énoncé qui existe ; (c) Vid, la logique ne vaut pas dans le vide | (a) aucun. (b), (c) `G`, avec (c′_tot), Pn_i, Pc partout, (b_L4) ; toutes deux ôtent T10 à `¬G` | (b), (c) : journal, l. 64 ; Sv, qui est de l'utilisateur, devient fausse | (a) aucun. (b), (c) : T72, tous les modèles à situation vide de M0 à M6, dont le modèle 2 ; si (c) s'entend contre N, le socle |
-| M6-2 | mots de M6 dans les bases et les observations : (a) exclus, lecture de travail, `Nombre` (Nb, au registre) lui échappant ; (b) admis dans les observations ; (c) admis aussi dans les bases | (a) aucun. (b) « une chose raisonne » pourrait être établie : Exr, non Exf ; aucun camp n'y gagne une route. (c) aucun trouvé | (b), (c) : M4-2 (a), par symétrie ; (c) : journal, l. 104 | (b) statut de Exr, T78. (c) T12 (e), donc T74 (a), (b), T75 (a), (a′), T79 (e), T84 |
-| M6-3 | sens de H1 (D45) : (a) lectures séparées, aucune élue ; (b) H1_u ; (c) H1_p ; (d) la lecture par D18 | (a) aucun. (b) `G`, avec Pn_i, Pc partout, (b_L4). (c) `G`, avec les mêmes et (c′_tot). (d) aucun : H1 est fausse par le mot, que `G` soit vrai ou non | (b), (c) : l'entrée H1 du registre. (d) fait perdre à l'utilisateur sa thèse par un choix de mot | (a) aucun. Autres : D45, T73, T74 |
-| M6-4 | sens d'« abstrait » (D46) : (a) prédicat sans axiome ; (b) « existe partout et ne dépend de rien » ; (c) hors du temps ; (d) sans cause ni effet | (a) aucun. (b) « il existe un abstrait » devient `G`. (c) aucun trouvé. (d) K_c vraie par le mot : une prémisse de moins à T75 (a), vers `G` | (b) : contrainte 5, un second nom de « nécessaire ». (c) : D22 et ses décisions provisoires | (a) aucun. (b) à (d) : T75, Abs |
-| M6-5 | sens de « fiable » (D48) : (a) lectures séparées, Fi_J dans les routes ; (b) Fi_P ; (c) Fi_D ; (d) Fi_E | (a) aucun. (b) aucun : Exf et Exe changent de poids des deux côtés. (c) `G` : Sds vraie par le mot, T79 (b) n'a plus qu'Exf et Dn ; et Sh équivaut à « rien n'est fiable », T80 (b) tombe. (d) aucun : Exf devient une thèse sur nos preuves | (c) : l'esprit de la contrainte 9 | (a) aucun. (b) T76 à T81. (c) T79, T80. (d) tout le module après D48 |
-| M6-6 | seuil de Fi_J : (a) plus de la moitié ; (b) tous les jugements ; (c) un seuil `k` non fixé, le même partout | aucun trouvé, si le seuil est le même dans toutes les prémisses d'une route ; à contrôler : T80 (d) demande que celui d'Exe ne dépasse pas celui de Vrc, T79 (c), que celui d'Exf ne soit pas au-dessous de celui de Min (D48). Que ce soit la moitié est une convention ; qu'une infinité de jugements justes et une infinité de faux comptent comme errer, aussi. Sous (b), Exe s'allège et Vrc s'alourdit : l'effet sur T80 (d) n'est pas tranché ; Exf devient presque intenable, des deux côtés | aucune | (a), (c) aucun. (b) relire Exf, Exe, Vrc ; les preuves tiennent |
-| M6-7 | sens de « garantir » (D49) : (a) terme premier ; (b) être cause ; (c) viser ; (d) servir de prémisse à une preuve | (a) aucun. (b) Gar devient, avec Pc, Fidep : elle sert les deux, vers `¬G` avec NF. (c) Gar devient Sds, Gar_n devient Dn : (a) et (b) de T79 se confondent, Gar_0 est entraînée par Sh. (d) garantir devient établir, et *établir* une garantie peut être un cercle (T82), des deux côtés | aucune | (b) à (d) : D49, T77, T79 (a), T80 (a), T85 |
-| M6-8 | Exf : (a) hypothèse, non admise ; (b) admise | (a) aucun. (b) les deux : retire une prémisse à T79 (a) à (d) et à T80 (a), (c), non à T80 (d) à (d″), ni à T79 (f), (g) | (b) : la contrainte 8, qui demande que ce soit l'utilisateur | (b) : statuts de T79, T80, T85 |
-| M6-9 | Rj1 et Rj2 : (a) inscrites, non admises ; (b) admises | (a) aucun. (b) aucun : si les établissements ont un premier, plus rien n'est établi par raisonnement | (b) : tout résultat établi depuis M0 | (b) : l'examen entier |
-| M6-10 | « personnel » dans Min_P, Min_I, Min′_P, Min′_I, Vrc, Ord : (a) la lecture K, en exemple ; (b) écrire chaque lecture | aucun ; les preuves valent pour toute lecture | élire K rouvrirait M4-1 (a′) | (a) aucun. (b) un tableau de plus en T78 à T80 |
-| M6-11 | mathématiques : (a) Mth inscrite, non admise ; (b) N étendue aux vérités mathématiques | aucun trouvé | (b) : N, axiome du socle | (b) : le socle, T9 et T72 à relire |
+| N° | Retenue à titre provisoire | Objet et options | Ce que l'option fait à chaque camp | Rouvre | Coût en corrections |
+|---|---|---|---|---|---|
+| M6-1 | (a) | valoir et exister (D44) : (a) deux notions ; (b) En, être vrai demande un énoncé qui existe ; (c) Vid, la logique ne vaut pas dans le vide | (a) aucun. (b), (c) `G`, avec (c′_tot), Pn_i, Pc partout, (b_L4) ; toutes deux ôtent T10 à `¬G` | (b), (c) : journal, l. 64 ; Sv, qui est de l'utilisateur, devient fausse | (a) aucun. (b), (c) : T72, tous les modèles à situation vide de M0 à M6, dont le modèle 2 ; si (c) s'entend contre N, le socle |
+| M6-2 | non arbitrée ; (a) sert de lecture de travail ; l'extension à `Nombre` revient à l'utilisateur (question 5) | mots de M6 dans les bases et les observations : (a) exclus, lecture de travail, `Nombre` (Nb, au registre) lui échappant ; (b) admis dans les observations ; (c) admis aussi dans les bases | (a) aucun. (b) « une chose raisonne » pourrait être établie : Exr, non Exf ; aucun camp n'y gagne une route. (c) aucun trouvé | (b), (c) : M4-2 (a), par symétrie ; (c) : journal, l. 104 | (b) statut de Exr, T78. (c) T12 (e), donc T74 (a), (b), T75 (a), (a′), T79 (e), T84 |
+| M6-3 | (a), avec H1_c et H1_d ; les mathématiques à part | sens de H1 (D45) : (a) lectures séparées, aucune élue ; (b) H1_u ; (c) H1_p ; (d) la lecture par D18 | (a) aucun. (b) `G`, avec Pn_i, Pc partout, (b_L4). (c) `G`, avec les mêmes et (c′_tot). (d) aucun : H1 est fausse par le mot, que `G` soit vrai ou non | (b), (c) : l'entrée H1 du registre. (d) fait perdre à l'utilisateur sa thèse par un choix de mot | (a) aucun. Autres : D45, T73, T74 |
+| M6-4 | (a) | sens d'« abstrait » (D46) : (a) prédicat sans axiome ; (b) « existe partout et ne dépend de rien » ; (c) hors du temps ; (d) sans cause ni effet | (a) aucun. (b) « il existe un abstrait » devient `G`. (c) aucun trouvé. (d) K_c vraie par le mot : une prémisse de moins à T75 (a), vers `G` | (b) : contrainte 5, un second nom de « nécessaire ». (c) : D22 et ses décisions provisoires | (a) aucun. (b) à (d) : T75, Abs |
+| M6-5 | (a), avec Fi_D et Fi_H ensemble, Fi_Φ, et Fi_N en remarque | sens de « fiable » (D48) : (a) lectures séparées, Fi_J dans les routes ; (b) Fi_P ; (c) Fi_D ; (d) Fi_E | (a) aucun. (b) aucun : Exf et Exe changent de poids des deux côtés. (c) `G` : Sds vraie par le mot, T79 (b) n'a plus qu'Exf et Dn ; et Sh équivaut à « rien n'est fiable », T80 (b) tombe ; élire Fi_H, son image, servirait `¬G` : Sh vraie par le mot, et Sds équivaut à « rien n'est fiable ». (d) aucun : Exf devient une thèse sur nos preuves | (c) : l'esprit de la contrainte 9 | (a) aucun. (b) T76 à T81. (c) T79, T80. (d) tout le module après D48 |
+| M6-6 | (a), le même seuil partout ; une infinité de justes et une infinité de faux : « erre », par convention, à dire par l'utilisateur (question 7) | seuil de Fi_J : (a) plus de la moitié ; (b) tous les jugements ; (c) un seuil `k` non fixé, le même partout | aucun trouvé, si le seuil est le même dans toutes les prémisses d'une route ; à contrôler : T80 (d) demande que celui d'Exe ne dépasse pas celui de Vrc, T79 (c), que celui d'Exf ne soit pas au-dessous de celui de Min (D48). Que ce soit la moitié est une convention ; qu'une infinité de jugements justes et une infinité de faux comptent comme errer, aussi. Sous (b), Exe s'allège et Vrc s'alourdit : l'effet sur T80 (d) n'est pas tranché ; Exf devient presque intenable, des deux côtés | aucune | (a) aucun. (b) relire Exf, Exe, Vrc ; les preuves tiennent. (c) `Fiable_k` et `Erre_k` dans chaque prémisse, un seul `k` par route |
+| M6-7 | (a), coûts écrits, `Assure` à part | sens de « garantir » (D49) : (a) terme premier ; (b) être cause ; (c) viser ; (d) servir de prémisse à une preuve | (a) aucun. (b) Gar devient, avec Pc, Fidep : elle sert les deux, vers `¬G` avec NF. (c) Gar devient Sds, Gar_n devient Dn : (a) et (b) de T79 se confondent, Gar_0 est entraînée par Sh. (d) garantir devient établir, et *établir* une garantie peut être un cercle (T82), des deux côtés | aucune | (b) à (d) : D49, T77, T79 (a), T80 (a), T85 |
+| M6-8 | (a), Exf et Exe traitées ensemble, Suivi nommé à part | Exf : (a) hypothèse, non admise ; (b) admise | (a) aucun. (b) les deux : retire une prémisse à T79 (a) à (d) et à T80 (a), (c), non à T80 (d) à (d″), ni à T79 (f), (g) | (b) : la contrainte 8, qui demande que ce soit l'utilisateur | (b) : statuts de T79, T80, T85 |
+| M6-9 | (a) | Rj1 et Rj2 : (a) inscrites, non admises ; (b) admises | (a) aucun. (b) aucun : si les établissements ont un premier, plus rien n'est établi par raisonnement | (b) : tout résultat établi depuis M0 | (b) : l'examen entier |
+| M6-10 | (a), « qui connaît quelque chose », « qui ne connaît rien » en toutes lettres | « personnel » dans Min_P, Min_I, Min′_P, Min′_I, Vrc, Ord : (a) la lecture K, en exemple ; (b) écrire chaque lecture | aucun ; les preuves valent pour toute lecture | élire K rouvrirait M4-1 (a′) | (a) quelques mots. (b) un tableau de plus en T78 à T80 |
+| M6-11 | (a) ; N reste l'axiome du socle, sans changement | mathématiques : (a) Mth inscrite, non admise ; (b) N étendue aux vérités mathématiques | aucun trouvé | (b) : N, axiome du socle | (b) : le socle, T9 et T72 à relire |
 
 ## Questions pour l'utilisateur
 
@@ -140,7 +140,7 @@ La question sur le maintien du cinquième philosophe, posée en M5 (n° 10), res
 
 - Un sens de « porter » et de « garantir » qui dise plus que « tenir à », sans trancher.
 - Une mesure qui permettrait d'écrire l'argument par les probabilités, et son miroir, sans choisir la mesure d'après la conclusion.
-- Un appui pour Exf, que les deux camps emploient, et pour les prémisses qui servent les deux dans des routes différentes : Exe, Exfc, Sds, Dn, Tri, Exh, V_R. Pour Gar, Gar_n, Gar_F, Gar_N, Sds_c, Sds_F, Min, Min_P, Min_I, Tri_0, Exec, Dn_r, Exfs, H1_r, H1_p, H1_u, Vid, En, Po_n, Pd_F, K_e, K_i, K_c, K_F, En_V d'un côté ; pour Gar_d, Gar_0, Dv, Dv_n, Sh, Sh_0, Min′, Vrc, Vrc_B, Ord, NF, Fidep, Fsc, Uf, Pd, Po_c, NecK, K_0, K_p, K_a de l'autre. La longueur des listes ne mesure rien.
+- Un appui pour Exf, que les deux camps emploient, et pour les prémisses qui servent les deux dans des routes différentes : Exe, Exfc, Sds, Dn, Tri, Exh, V_R, H1_d. Pour Gar, Gar_n, Gar_F, Gar_N, Sds_c, Sds_F, Min, Min_P, Min_I, Tri_0, Exec, Dn_r, Exfs, H1_r, H1_p, H1_u, Vid, En, Po_n, Pd_F, K_e, K_i, K_c, K_F, En_V d'un côté ; pour Gar_d, Gar_0, Dv, Dv_n, Sh, Sh_0, Min′, Vrc, Vrc_B, Ord, NF, Fidep, Fsc, Uf, Pd, Po_c, NecK, K_0, K_p, K_a de l'autre. La longueur des listes ne mesure rien.
 - Un dessein dont la fin soit de juger juste, et non seulement qu'une chose existe : D31 ne l'écrit pas.
 - Déduire, et pas seulement juger : non formalisé. Connaître des énoncés ou des possibles, transmis par M4 : `Juge` n'en donne que la moitié, tenir pour vrai.
 - Les énoncés dont la vérité varie (T30 (c2)) et le statut des instants (M3) : seul le schéma T75 leur est appliqué.
@@ -149,6 +149,7 @@ La question sur le maintien du cinquième philosophe, posée en M5 (n° 10), res
 
 - Les textes récrits après le tour 2 : T81 (d), T82, T83, L19 (b) et (c), T72 (d), T75 (f), Fi_J, D49, D50, et les refus des hypothèses ajoutées.
 - Les éléments inscrits « à contrôler » : les contre-modèles de seuil et la lecture d'une chaîne de démonstrations ([définitions](definitions.md), D48, D50) ; Gar_nF et sa route (T79) ; le contre-modèle de Vrc et de Vrc_B ; le camp de Cg.
+- Les énoncés écrits sous les options retenues à titre provisoire : H1_c et H1_d (D45, T73 (f), (g), T75 (f), tables A et B, encodage) ; Fi_H et Fi_Φ (D48, T76 (e), (f)) ; Suivi (D50) ; les routes lues avec « Pers_K, Pers_C ou Pers_F » (D49, T78, conséquence) ; les statuts qui nomment la lecture de travail M6-2 ; le critère des coûts et les huit coûts qu'il change ([hypothèses](hypotheses.md) : Min, Min_I, K_c, Pd, K_p, Exfc, Exec, K_s).
 - Les encodages des hypothèses ajoutées ([prémisses](premisses.md)), contre ceux des scripts du vérificateur.
 - La lecture au sens (r) de la table A, faite à la main contre le registre au commit c07c6b2.
 - Les noms Gar_d, Gar_0, K_0, choisis libres au registre, à relire avec les notations existantes.
