@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Cette page aide à lire les symboles et les identifiants de l'examen : pour chacun, une lecture en mots courants, son statut quand il en a un, et un lien vers l'endroit où il est énoncé. C'est un index de lecture, non une source : chaque énoncé vit à l'endroit lié, qui seul fait foi ; une lecture courte n'en donne jamais les clauses. Les statuts sont repris du [registre](socle/registre.md). Point d'entrée : [sommaire](sommaire.md).
 
-Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T59 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, la série L1 à L16 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. Le contexte tranche.
+Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T71 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, la série L1 à L18 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. En M5, `V`, `I`, `P`, `F`, `S` et `C` nomment les lectures de « bon » ; `O`, suivi d'un indice, une lecture d'« objectif » ; `g` y est un être nécessaire et `N` l'ensemble des nécessaires. Le contexte tranche.
 
 ## Symboles
 
@@ -86,6 +86,13 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [GP_L, GI_L](modules/m4/definitions.md) | il existe un être nécessaire, et l'un au moins est Pers_L ; il en existe un, et aucun ne l'est (D33) |
 | [`m`, `k`](modules/m4/definitions.md) | un monde-chose ; le contingent pris comme une chose (D36) |
 | [`𝔑`, `𝔑⁺`, `𝔑⁻`](modules/m4/resultats.md) | un modèle où un être nécessaire cause un contingent ; le même, avec un être nécessaire personnel, ou sans rien de personnel en lui |
+| [`Bon(y)`, `Mauvais(y)`](modules/m5/definitions.md) | `y` est bon ; `y` est mauvais (D38) |
+| [`Val(y)`](modules/m5/definitions.md) | `y` a une valeur : bon ou mauvais (D38) |
+| [`Tient(y, x)`](modules/m5/definitions.md) | la valeur de `y` tient, en tout ou en partie, à l'attitude de `x` (D39) |
+| [`Approuve(x, y)`, `Réprouve(x, y)`](modules/m5/definitions.md) | `x` approuve, réprouve `y` ; termes des mots réduits seulement (D43) |
+| [Bon_L](modules/m5/definitions.md) | être bon au sens de la lecture `L` : V, I, P, F, S ou C (D41) |
+| [GB_L, GN_L, GM_V](modules/m5/definitions.md) | il existe un être nécessaire, et l'un au moins est Bon_L ; il en existe un, et aucun ne l'est (D42) ; un être nécessaire est mauvais |
+| [« L7 », « le lot »](modules/m5/hypotheses.md) | Pr_c, (b), choix successifs, Pc partout, Pn_i ; Pr_c et Pc partout, Pn_i |
 
 ## Définitions
 
@@ -189,6 +196,30 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Route démontrée vers](modules/m4/hypotheses.md) | des prémisses inscrites, aucune superflue, dont on démontre une conclusion autre que `G` ou `¬G` | définition proposée, retenue à titre provisoire |
 | [Modèle étendu](modules/m4/definitions.md) | un modèle du socle où sont stipulés choisir, connaître, viser et être partie | définition proposée, retenue à titre provisoire |
 | [Clause M4-2 (a)](modules/m4/definitions.md) | choisir, connaître, viser et être partie n'entrent ni dans une base ni dans une observation | lecture de travail, provisoire |
+| [D38, bon, mauvais, valeur](modules/m5/definitions.md) | termes premiers, dits d'une chose ; « bon » dit que la chose a de la valeur, non qu'elle agit bien | définition proposée, retenue à titre provisoire |
+| [D38, neutre](modules/m5/definitions.md) | qui existe et n'a pas de valeur | définition proposée, retenue à titre provisoire |
+| [D39, tenir à une attitude](modules/m5/definitions.md) | la valeur d'une chose tient à ce que quelqu'un l'approuve, l'aime, la veut ; terme premier, qui n'est pas une cause | définition proposée, retenue à titre provisoire |
+| [D39, non nécessaire](modules/m5/definitions.md) | contingent, ou inévitable qui a une cause ; ne veut pas dire « nous » | définition proposée, retenue à titre provisoire |
+| [D40, objectif](modules/m5/definitions.md) | le mot nu n'entre dans aucune inférence ; aucune lecture n'est élue | définition proposée, retenue à titre provisoire |
+| [Lecture O_T](modules/m5/definitions.md) | la valeur ne tient à l'attitude d'aucune chose qui existe | définition proposée, retenue à titre provisoire |
+| [Lecture O_F](modules/m5/definitions.md) | elle ne tient à l'attitude d'aucune chose non nécessaire | définition proposée, retenue à titre provisoire |
+| [Lecture O_D](modules/m5/definitions.md) | elle ne tient à l'attitude d'aucun être nécessaire | définition proposée, retenue à titre provisoire |
+| [Lecture O_N](modules/m5/definitions.md) | invariable : la même dans toute situation où la chose existe | définition proposée, retenue à titre provisoire |
+| [O_E, O_R, O_H, O_U, O_S](modules/m5/definitions.md) | autres sens d'« objectif » : constatable ; dû par tout être qui raisonne ; indépendant des hommes ; même cas, même valeur ; mêmes situations, même valeur | signalés, non formalisés |
+| [D41, un être bon](modules/m5/definitions.md) | six lectures, aucune élue ; aucune ne vaut pour une autre | définition proposée, retenue à titre provisoire |
+| [Lecture V, valeur](modules/m5/definitions.md) | l'être est bon, au sens de D38 | définition proposée, retenue à titre provisoire |
+| [Lecture I, sans effet mauvais](modules/m5/definitions.md) | il n'est, dans aucune situation, cause d'une chose mauvaise ; I_d : directement | définition proposée, retenue à titre provisoire |
+| [Lecture P, à effet bon](modules/m5/definitions.md) | il est, dans une situation, cause d'une chose bonne | définition proposée, retenue à titre provisoire |
+| [Lecture F, fin](modules/m5/definitions.md) | il vise quelque chose, et tout ce qu'il vise est bon | définition proposée, retenue à titre provisoire |
+| [Lecture S, source d'un bien](modules/m5/definitions.md) | une chose bonne, et non mauvaise, tient à son attitude | définition proposée, retenue à titre provisoire |
+| [Lecture C, choix](modules/m5/definitions.md) | il choisit quelque chose, et tout ce qu'il choisit est bon | définition proposée, retenue à titre provisoire |
+| [D42](modules/m5/definitions.md) | ce que H4 demande : H4_L, tout être nécessaire est Bon_L ; non-H4_L, aucun ne l'est ; vraies toutes deux s'il n'y a aucun être nécessaire | définition proposée, retenue à titre provisoire |
+| [D43, mots réduits](modules/m5/definitions.md) | rechanges si « bon » ou « mauvais » n'est pas premier | définition proposée, retenue à titre provisoire |
+| [Red_D, Red_N](modules/m5/definitions.md) | bon : approuvé d'un être nécessaire ; mauvais : réprouvé d'une chose non nécessaire, sans être nécessaire qui existe | définition proposée, retenue à titre provisoire |
+| [Red_H, Red_E](modules/m5/definitions.md) | bon : approuvé d'une chose non nécessaire ; bon : qui existe | définition proposée, retenue à titre provisoire |
+| [Priv, Priv_d](modules/m5/definitions.md) | mauvais : qui n'est pas bon ; qui manque d'un bien dû | définition proposée, retenue à titre provisoire |
+| [Lecture de travail M5-4](modules/m5/definitions.md) | « Dieu est bon » se lit « tout être nécessaire l'est » | lecture de travail, non arbitrée |
+| [Lecture de travail M5-8](modules/m5/resultats.md) | les résultats de M5 sont écrits pour des bases et des observations sans `Bon`, `Mauvais` ni `Tient` | lecture de travail, non arbitrée |
 
 ## Axiomes et principes
 
@@ -315,6 +346,20 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T57](modules/m4/resultats.md) | le monde pris comme une chose : vers G, vers ¬G | démontré sous hypothèses ; (c) démontré |
 | [T58](modules/m4/resultats.md) | Perm : ce dont elle ne suit pas, ce que donne sa négation | démontré ; (c) et (d) sous hypothèses |
 | [T59](modules/m4/resultats.md) | récapitulation des routes de M4 et des positions | statuts des résultats cités |
+| [L17](modules/m5/resultats.md) | les mots nouveaux de M5 n'ajoutent aucun énoncé ancien | démontré, sous la lecture de travail M5-8 |
+| [L18](modules/m5/resultats.md) | un résultat vaut, bon et mauvais échangés, et pour des prédicats de même forme | démontré |
+| [T60](modules/m5/resultats.md) | les lectures d'« objectif » entre elles | démontré ; (c) sous hypothèses ; (d) sous la lecture de travail M5-8 |
+| [T61](modules/m5/resultats.md) | G ne décide pas de la valeur | démontré, sous la lecture de travail M5-8 |
+| [T62](modules/m5/resultats.md) | ce que H4 et sa contraire affirment | démontré ; (d) sous hypothèses |
+| [T63](modules/m5/resultats.md) | les lectures de « bon » sont séparées, et séparées de « personnel » | démontré, en partie sous hypothèses ou sous la lecture de travail M5-8 |
+| [T64](modules/m5/resultats.md) | sans mot de M5, « un être nécessaire est bon » ne se démontre pas | démontré, sous la lecture de travail M5-8 |
+| [T65](modules/m5/resultats.md) | de la valeur vers G | démontré sous hypothèses |
+| [T66](modules/m5/resultats.md) | de la valeur vers □¬G | démontré sous hypothèses |
+| [T67](modules/m5/resultats.md) | routes vers un être nécessaire bon, ou non bon | démontré sous hypothèses |
+| [T68](modules/m5/resultats.md) | la valeur d'un être nécessaire tient-elle à lui ? | démontré ; (b) sous la lecture de travail M5-8 |
+| [T69](modules/m5/resultats.md) | ce qui ne tient pas ensemble, que G soit vraie ou non | démontré ; (e) sous la lecture de travail M5-8 |
+| [T70](modules/m5/resultats.md) | ce que rendent vrai les mots réduits | démontré ; les modèles sous la lecture de travail M5-8 |
+| [T71](modules/m5/resultats.md) | équivalences, si l'on admet aussi d'autres prémisses | démontré sous hypothèses |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -400,9 +445,10 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Un contingent a commencé](modules/m4/hypotheses.md) | dans la situation réelle, un contingent a un premier instant | hypothèse |
 | [Pht_i](modules/m4/hypotheses.md) | une cause hors du temps choisit ce qui commence par elle | hypothèse ; aucun camp trouvé |
 | [Kdep, Cdep, Fdep](modules/m4/hypotheses.md) | ce qui connaît, choisit ou vise a toujours une cause | hypothèse, signalée (mène à ¬G avec H3_K, H3_C ou H3_F ; sa négation, à G) |
+| [Kdep_e, Cdep_e, Fdep_e](modules/m4/hypotheses.md) | ce qui existe et connaît, choisit ou vise a une cause | hypothèse, plus faible que Kdep, Cdep, Fdep |
 | [Pt](modules/m4/hypotheses.md) | ce qui choisit, connaît ou vise est dans le temps | hypothèse, signalée (sert ¬G) |
 | [Prov](modules/m4/hypotheses.md) | providence : tout contingent a un dessein | hypothèse, signalée (sert G) |
-| [Has, Has_c](modules/m4/hypotheses.md) | hasard généralisé : rien n'a de dessein ; aucun être nécessaire ne vise en produisant un contingent | hypothèse, signalée (Has sert ¬G) |
+| [Has, Has_c](modules/m4/hypotheses.md) | hasard généralisé : rien n'a de dessein et rien ne vise ; aucun être nécessaire ne vise en produisant un contingent | hypothèse, signalée (Has sert ¬G) |
 | [Tr, Tr∃, Or](modules/m4/hypotheses.md) | la cause d'une chose qui connaît, choisit ou vise fait de même : chaque cause ; une cause au moins ; une cause plus haut dans la suite | hypothèse ; aucun camp trouvé |
 | [Mo](modules/m4/hypotheses.md) | tout ce qui existe forme une chose | hypothèse, signalée (sert l'un ou l'autre camp, selon ce qu'on y joint) |
 | [Ptc, PdT, TP](modules/m4/hypotheses.md) | aucune partie ne cause son tout ; le tout cause ses parties ; chaque partie cause son tout | hypothèse, signalée (TP sert ¬G ; Ptc et PdT, les deux camps) |
@@ -410,8 +456,32 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Existence de `k` ; deux choses dans `r`](modules/m4/hypotheses.md) | les contingents forment une chose ; la situation réelle contient au moins deux choses | hypothèse, signalée, camp dit « à part » |
 | [H3_L, non-H3_L](modules/m4/hypotheses.md) | tout être nécessaire est personnel au sens `L` ; aucun ne l'est | hypothèse ; aucune lecture élue |
 | [H3_C exercée partout](modules/m4/hypotheses.md) | tout être nécessaire choisit une chose dans toute situation | hypothèse, signalée (mène à ¬G) |
+| [Lim_BM](modules/m5/hypotheses.md) | rien n'est à la fois bon et mauvais | hypothèse, signalée (sert ¬G) |
+| [Lim_Be, Lim_Me](modules/m5/hypotheses.md) | ce qui est bon, mauvais, existe | hypothèse, signalée (Lim_Be sert ¬G) ; aucun camp trouvé pour Lim_Me |
+| [Lim_Te, Lim_Tv](modules/m5/hypotheses.md) | le sujet de l'attitude existe ; seule tient à une attitude une chose qui a une valeur | hypothèse ; aucun camp trouvé |
+| [Lim_Tk, Lim_Tp](modules/m5/hypotheses.md) | qui a l'attitude connaît quelque chose ; connaît, choisit ou vise | hypothèse, signalée (sert ¬G) |
+| [Exv, Exb, Exm](modules/m5/hypotheses.md) | dans la situation réelle, une chose a une valeur, est bonne, est mauvaise | hypothèse, signalée (les deux camps) |
+| [Cb, Cm](modules/m5/hypotheses.md) | un contingent est bon, est mauvais | hypothèse, signalée (les deux camps) |
+| [Uval](modules/m5/hypotheses.md) | toute chose a une valeur | hypothèse, signalée (sert ¬G) |
+| [Act](modules/m5/hypotheses.md) | tout acte est une chose | hypothèse ; aucun camp trouvé |
+| [Fnd, Fnd_f](modules/m5/hypotheses.md) | toute valeur tient à une attitude ; à celle d'une chose non nécessaire | hypothèse, signalée (Fnd : les deux camps ; Fnd_f : ¬G) |
+| [Dép, Dép_F](modules/m5/hypotheses.md) | s'il existe un être nécessaire, toute valeur tient à lui ; s'il n'en existe aucun, à une chose non nécessaire | hypothèse, signalée (Dép sert ¬G ; Dép_F, G) |
+| [Tdep](modules/m5/hypotheses.md) | qui donne sa valeur à une autre chose en est la cause | hypothèse, signalée (sert ¬G) |
+| [O_F′, Dép°](modules/m5/hypotheses.md) | formes affaiblies d'O_F et de Dép, à T65 | hypothèse ; variantes hors compte |
+| [Fnd_c, O_Fc, Dép_c, O_Dc](modules/m5/resultats.md) | les formes sans attitude : la cause à la place de l'attitude | hypothèse ; hors compte |
+| [IF, ID](modules/m5/hypotheses.md) | une valeur ne tient à l'attitude d'aucune chose non nécessaire ; d'aucun être nécessaire | hypothèse, signalée (IF sert G ; ID, ¬G) |
+| [O_T, O_F, O_D, O_N, comme thèses](modules/m5/hypotheses.md) | les lectures d'« objectif », affirmées | hypothèse, signalée (O_D sert ¬G ; les autres, les deux camps) |
+| [O_Nd](modules/m5/hypotheses.md) | la valeur d'un être nécessaire ne varie pas | hypothèse ; aucun camp trouvé |
+| [Var_f, Var_d](modules/m5/hypotheses.md) | une attitude dont dépend une valeur aurait pu la changer | hypothèse, signalée (Var_f sert G ; Var_d, ¬G) |
+| [Bdep, Mdep](modules/m5/hypotheses.md) | ce qui est bon, mauvais, a une cause | hypothèse, signalée (servent ¬G ; leur négation, G) |
+| [Bsc](modules/m5/hypotheses.md) | ce qui est sans cause est bon | hypothèse, signalée (sert ¬G) |
+| [Or_B, Or_M](modules/m5/hypotheses.md) | un bien, un mal, causé descend d'un bien, d'un mal | hypothèse, signalée (servent G) |
+| [Pr_cB, Pr_cM](modules/m5/hypotheses.md) | tout contingent bon, mauvais, a une cause | hypothèse, signalée (servent G) |
+| [SG, AG](modules/m5/hypotheses.md) | sans être nécessaire, avec lui : rien n'est mauvais | hypothèse, signalée (SG sert G ; AG, ¬G) |
+| [H4_L, non-H4_L](modules/m5/hypotheses.md) | tout être nécessaire est bon au sens `L` ; aucun ne l'est | hypothèse ; aucune lecture élue |
+| [HM_V](modules/m5/hypotheses.md) | tout être nécessaire est mauvais | hypothèse, signalée (sert ¬G) |
 | [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) ; examinée en M4, lue « tout être nécessaire l'est », en cinq sens nommés à part (D32, D33) | hypothèse |
-| [H4](socle/registre.md) | Dieu est bon | hypothèse |
+| [H4](socle/registre.md) | Dieu est bon ; examinée en M5, lue « tout être nécessaire l'est » (lecture de travail), en six sens nommés à part (D41, D42) | hypothèse |
 | [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? examinée en M4 sous des formes nommées à part ([D34](modules/m4/definitions.md)) ; ni « au plus un » ni « plusieurs » ne suit de `G` | |
 | [Circ](modules/m1/definitions.md) | critère de cercle proposé par le théiste : une base est circulaire si l'énoncé visé, avec le socle et ses identités, entraîne chacune de ses parties ; non adopté en M1 | contesté |
 | [Circ′](modules/m1/definitions.md) | critère de cercle proposé par le formalisateur : une base pour l'existence est circulaire si elle la donne sans FE ; non adopté en M1 | contesté |
@@ -450,7 +520,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M2](modules/m2/index.md) | le contingent a-t-il une raison ? faut-il un être nécessaire ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M4](modules/m4/index.md) | le fondement est-il personnel, unique ? clos à titre provisoire (2026-12-23), à ratifier |
-| [M5](sommaire.md) | le bien et le mal sont-ils objectifs ? |
+| [M5](modules/m5/index.md) | le bien et le mal sont-ils objectifs ? clos à titre provisoire (2026-12-24), à ratifier |
 | [M6](sommaire.md) | qu'est-ce qui garantit la fiabilité de la raison ? |
 | [M7](sommaire.md) | que devient le but de l'existence selon chaque option ? |
 | [M8](sommaire.md) | les objections : souffrance, silence, cohérence des attributs |
