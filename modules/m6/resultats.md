@@ -83,7 +83,7 @@ Niveau : RC ; modèle. Statut : DÉMONTRÉ, les modèles SOUS la lecture de trav
 | (d) | modèle 2, `Porte(a)` | Pd : modèle 1 ; Po_c : modèle 1, `Porte(a)` |
 | (e) | modèle 1 | Pd_F : modèle 2 ; Po_n : modèle 2, `Porte(a)` |
 
-Contrôlée par le vérificateur ([registre](tour2/verificateur-registre.md)), non comptée comme route : H1_F donne `G` avec N. S'il n'existait aucun être nécessaire, la logique ne vaudrait pas dans `r` (H1_F) ; or elle y vaut (N) ; donc `G`. Modèle 1 ; sans H1_F, modèle 2. `G` rend H1_F vraie : sous N, elle équivaut à `G`. 
+Contrôlée par le vérificateur ([registre](tour2/verificateur-registre.md)), non comptée comme route : H1_F donne `G` avec N. S'il n'existait aucun être nécessaire, la logique ne vaudrait pas dans `r` (H1_F) ; or elle y vaut (N) ; donc `G`. Modèle 1 ; sans H1_F, modèle 2. `G` rend H1_F vraie : sous N, elle équivaut à `G`.
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (b), SOUS la lecture de travail M6-2, par L4 ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. Conséquence. (d) et (e) se répondent : (e) dit que seul du nécessaire porte, et que quelque chose porterait s'il n'y avait rien de nécessaire ; (d), que rien de nécessaire ne porte, et qu'un être nécessaire, s'il existait, le devrait. (d) n'emploie pas H1_r ; (c) l'emploie. `G` rend Pd_F vraie, comme `¬G` rend Pd vraie. Le miroir de (b) est déjà au registre : une situation vide donne `□¬G` (T10). **Coûte à** qui tient H1 pour un argument vers `G` sans dire Po_n, ou les prémisses de L4, ou qu'il prend H1_F, qui revient à affirmer `G`.
 
