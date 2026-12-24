@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Prémisses de M6
 
-Écrites par le formalisateur, corrigées d'après les verdicts définitifs du [débat](debat.md) ; ce qui a été ajouté ou modifié a été recontrôlé. Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6), puis la signature à encoder. Les lignes 9 à 20 sont propres à M6 et ne sont pas au registre, sauf mention. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
+Écrites par le formalisateur, corrigées d'après les verdicts définitifs du [débat](debat.md) ; ce qui a été ajouté ou modifié a été recontrôlé. Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6), puis la signature à encoder. Les lignes 9 à 20 sont propres à M6 ; définitions et hypothèses y sont inscrites au registre à titre provisoire. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
 
 **Ce qui vient de l'utilisateur** (contrainte 8) : H1 et Nb, au registre ; la remarque sur le vide (journal, l. 56), dont Vid n'est qu'une lecture ; les mots « sans son existence la logique ou les maths n'existent pas » (journal, l. 24), dont H1_F est la lecture la plus proche ; la distinction entre l'existence des substances et les éléments de la logique (journal, l. 64). Rien d'autre.
 
@@ -30,7 +30,7 @@ updated: 2026-12-24
 | 11 | D46 | `Abstrait`, `Énoncé`, `Loi`, `Valeur` | proposée, sans axiome | formalisateur, sur le modèle de `Nombre` |
 | 12 | D47, D48 | `Juge` ; raisonner ; lectures de « fiable » | proposées, aucune lecture élue | formalisateur ; Fi_H : naturaliste et moraliste ; Fi_Φ : naturaliste ; Fi_N, en remarque : moraliste |
 | 13 | D49, D50 | `Garantit` ; quatre options ; établi, trois cercles ; `Assure`, hors de toute inférence ; Suivi, prémisse d'aucun résultat | proposées | formalisateur ; `Assure`, cercle d'emploi, Suivi : débat |
-| 14 | H1_r, H1_p, H1_u, H1_d, H1_F ; Vid, En, Mth ; Po_n, Po_c, Pd (c'est H1_c) ; Pd_F | la validité et ce qui la porte | HYPOTHÈSE ; H1_F **à contrôler par le vérificateur** | formalisateur ; Pd_F : théiste ; H1_d : nécessitariste ; H1_F : sceptique, d'après les mots de l'utilisateur ; Vid : lecture d'une remarque de l'utilisateur |
+| 14 | H1_r, H1_p, H1_u, H1_d, H1_F ; Vid, En, Mth ; Po_n, Po_c, Pd (c'est H1_c) ; Pd_F | la validité et ce qui la porte | HYPOTHÈSE | formalisateur ; Pd_F : théiste ; H1_d : nécessitariste ; H1_F : sceptique, d'après les mots de l'utilisateur ; Vid : lecture d'une remarque de l'utilisateur |
 | 15 | K_e, K_i, K_c, K_p, K_t ; NecK, K_0 ; K_F, K_a, K_s, En_V | sortes de choses | HYPOTHÈSE | formalisateur, en décomposant Abs ; K_F : théiste ; K_a : nécessitariste ; K_s : vérificateur ; En_V : moraliste |
 | 16 | Exr, Exf, Exfc, Exfs, Exe, Exh ; Exec, V_R | il y a de la raison, juste ou non ; juger juste est un bien | HYPOTHÈSE | formalisateur ; Exec : sceptique ; V_R : moraliste |
 | 17 | Gar, Gar_n, Gar_d, Gar_0 ; Sds, Dn, Dv, Sh ; Gar_F, Gar_nF, Gar_N, Sds_F, Dv_n, Sh_0 ; Sds_c, Cg ; Dn_r | d'où vient la fiabilité | HYPOTHÈSE | formalisateur, d'après des arguments connus, sans autorité ; les six suivantes : théiste ; Sds_c, Cg : nécessitariste ; Dn_r : sceptique |
@@ -85,7 +85,7 @@ Un domaine `D(s)` par situation, peut-être vide ; `r` est la première. `N` : l
 | NF ; Fidep | `N ⊆ Fiable` dans `r` ; `∀x∈D(r) : Fiable(x) → ∃y Cause(y, x)` |
 | Or_Fi | dans `r`, si `Fiable(x)` et `x` a une cause, un `z ⇝ x` avec `Fiable(z)` ; Or_Er : `Erre` |
 | H1_d ; Fi_H | un `l ∈ D(r)`, qui est la logique, et un `y ≠ l` avec `Cause(y, l)` dans `r` ; `Fiable(x)`, et aucun `y ∈ D(r)` qui vise en produisant `x` |
-| H1_F (**à contrôler par le vérificateur**) | `N ≠ ∅` (avec l'axiome N) : `N = ∅ →` une vérité logique n'est pas vraie dans `r`, ce que cet axiome exclut |
+| H1_F | `N ≠ ∅` (avec l'axiome N) : `N = ∅ →` une vérité logique n'est pas vraie dans `r`, ce que cet axiome exclut |
 
 `z` peut être hors du domaine : une fin peut n'être pas atteinte (D31). H1_c a l'encodage de Pd. Non encodés : Mth ; Fi_Φ, qui demande `Juge` ; Suivi, qui n'entre dans aucun résultat ; Rj1, Rj2, T81 à T83, qui parlent de démonstrations ; `Assure`, qui n'entre dans aucune inférence. Les encodages des hypothèses proposées au débat sont écrits par le formalisateur, et comparés à ceux des scripts du vérificateur.
 

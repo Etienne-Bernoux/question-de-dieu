@@ -39,14 +39,14 @@ La liste de (r) se lit au commit **c07c6b2**, antérieur au brouillon de M6 ; l'
 |---|---|---|---|
 | H1_u | `G` | Pn_i, Pc partout, (b_L4) | T74 (a) ; la validité n'y travaille pas, l'existence partout suffit |
 | H1_p ; Vid ; En | `G` | (c′_tot), Pn_i, Pc partout, (b_L4) | T74 (b) ; elles y tiennent la place de `¬`Sv |
-| H1_F | `G` | rien, par N | T74, hors compte ; **à contrôler par le vérificateur** |
-| `¬`H1_F | `¬G` | rien : elle affirme `¬G` | sens de l'énoncé ; **à contrôler par le vérificateur** |
+| H1_F | `G` | rien, par N | T74, hors compte |
+| `¬`H1_F | `¬G` | rien : elle affirme `¬G` | sens de l'énoncé |
 | Exfs (soit `¬`Fidep) | `G` | Pr_c, Pc partout, Pn_i | T79 (e) ; la fiabilité n'y travaille pas, « une chose sans cause » suffit |
 | `¬`Pd ; `¬`NecK ; `¬`Gar_d ; `¬`Gar_0 ; `¬`Dv ; `¬`Min′ ; `¬`Vrc ; `¬`Ord ; `¬`NF | `G` | rien : chacune affirme un être nécessaire | sens de l'énoncé |
 | `¬`K_0 ; `¬`Po_c | `G` | Pn_i, Pc partout, (b_L4) | chacune affirme un inévitable ; L4 |
 | `¬`Min | `¬G` | rien : elle affirme `¬G` | sens de l'énoncé |
 | NecK, pour les nombres (« tout être nécessaire est un nombre ») | `¬G` | Nb | T75 (b) ; personne ne la tient |
-| `¬`Vid | `¬G` | rien | par N, elle affirme une situation vide ; T10 |
+| `¬`Vid | `¬G` | rien | elle affirme une situation vide ; T10 |
 | `¬`Min_P | `¬G` | H3_K | elle affirme qu'aucun être nécessaire n'est Pers_K |
 | Exfc ; Exh ; `¬`Tri ; `¬`K_i | `¬G` | Cnst et H2_d ; ou Cnst_i et H2 ; ou Nht, Préc_f et H2 | chacune affirme un contingent dans une situation : T51 (c), (d), T41, comme Cb et Cm en M5 |
 | `¬`Po_n ; `¬`K_c ; `¬`Gar_n ; `¬`Dn ; `¬`Or_Fi ; `¬`Or_Er | `¬G` | Nht, Préc_f, H2, Pn_i, Pc partout, (b_L4) | ci-dessous |
@@ -65,7 +65,7 @@ La liste de (r) se lit au commit **c07c6b2**, antérieur au brouillon de M6 ; l'
 
 Preuve des lignes marquées « ci-dessous ». Chacune affirme, dans une situation, une chose contingente, ou une chose qui a une cause dans une situation. Supposons `G`. Si la chose est contingente, H2 lui donne une cause nécessaire. Si elle est inévitable et causée, (b_L4), Pc et Pn_i donnent en tête de suite une chose nécessaire, qui est cause (L4). Dans les deux cas un être nécessaire est cause, donc dans le temps (Préc_f), contre Nht. Donc `¬G`. Témoin sans (b_L4), à la main : `{g, c1, c2, …}`, `c(n+1) → cn`, `g` hors du temps, `cn` à l'instant `−n`, l'énoncé nié sur `c1`.
 
-Compte : 25 énoncés vers `G` et 31 vers `¬G`, `¬`En_V des deux côtés ; 32 si Tri_0 et sa variante « tout ce qui raisonne est fiable » (Ver_F) portent deux noms, ce que D48 ne demande pas. H1_F et `¬`H1_F, **à contrôler par le vérificateur**, n'y entrent pas ; avec elles, 26 vers `G` et 32 vers `¬G`. L'écart ne mesure rien : nier « si `¬G`, … » affirme `¬G`, nier « si `G`, … » affirme `G`, et le nombre suit celui des formes écrites.
+Compte : 26 énoncés vers `G` et 32 vers `¬G`, H1_F et `¬`H1_F comprises, `¬`En_V des deux côtés ; 33 vers `¬G` si Tri_0 et sa variante, « s'il n'existe aucun être nécessaire, tout ce qui raisonne est fiable » (Ver_F), portent deux noms, ce que D48 ne demande pas. L'écart ne mesure rien : nier « si `¬G`, … » affirme `¬G`, nier « si `G`, … » affirme `G`, et le nombre suit celui des formes écrites.
 
 ### B. Avec les hypothèses de M6, toutes « à part »
 
@@ -109,7 +109,7 @@ Compte : 25 énoncés vers `G` et 31 vers `¬G`, `¬`En_V des deux côtés ; 32 
 
 ### C. Mentions, des deux côtés
 
-- **Équivaut à `G`** : Min, sous Exf ; Vid, sous (c′_tot), Pn_i, Pc partout et (b_L4) ; Pd_F, sous Po_n ; K_F, sous K_i et K_c ; Gar_F, sous Exf et Gar_n ; Sds_F, sous Exf et Dn ; Tri_0, sous Exe ; Gar_F, sous Exf et Gar_nF ; Gar_nF, sous Exf et Gar_F ; H1_F, par N (**à contrôler par le vérificateur**).
+- **Équivaut à `G`** : Min, sous Exf ; Vid, sous (c′_tot), Pn_i, Pc partout et (b_L4) ; Pd_F, sous Po_n ; K_F, sous K_i et K_c ; Gar_F, sous Exf et Gar_n ; Sds_F, sous Exf et Dn ; Tri_0, sous Exe ; Gar_F, sous Exf et Gar_nF ; Gar_nF, sous Exf et Gar_F ; H1_F, par N.
 - **Équivaut à `¬G`** : Min′, sous Exf ; Gar_d, sous Exf et Gar_0 ; Gar_0, sous Exf et Gar_d ; Dv, sous Exfc et Sh ; Pd, sous Po_c ; NecK, sous K_0, sous K_p et H3_L, sous K_a, H2_s et « un contingent existe », ou, pour les nombres, sous Nb ; H3_L, sous NecK et K_p ; H3_K, sous Exe et Vrc ; non-H3_K, sous Exe et Ord ; Dv_n, sous Exf et Sh_0 ; Sh_0, sous Exf et Dv_n ; Dv, sous Exfc, Dn et non-H3_F ; non-H3_F, sous Exfc, Dv et Dn ; NF, sous Sds et Lim_F1c ; Vrc_B, sous Exe et H4_V ; H4_V, sous Exe et Vrc_B ; NF, sous Fidep ; Vrc, sous Exe et H3_K, ou sous Exe et Ord ; Ord, sous Exe et Vrc, ou sous Exe et non-H3_K ; H2_s, sous NecK, K_a et « un contingent existe », ou sous Exfc, Cg et Gar_0 ; Gar_0, sous Exfc, Cg et H2_s ; Dép, sous Exf, V_R et O_D ; O_D, sous Exf, V_R et Dép ; Min′_P, sous Exf et Min′_I ; Min′_I, sous Exf et Min′_P ; NF, sous Lim_J, non-H3_K, non-H3_C et non-H3_F ; chacune de ces trois, sous NF, Lim_J et les deux autres.
 - **Équivaut à « il existe un être nécessaire Pers_K »** : Min_P, sous Exf.
 - **Équivaut à « il existe un être nécessaire non Pers_K »** : Min_I, sous Exf.
@@ -165,7 +165,7 @@ Les trois dernières lignes sont hors du compte des routes : elles ne donnent ni
 
 **H1_d** (lecture de H1, D45). La logique est une chose, et elle dépend (D19) d'une autre chose. **Si tu la nies**, la logique n'est pas une chose, ou c'en est une qui ne dépend d'aucune autre. Aucune contradiction : modèle 1, où aucune chose n'est la logique. Coût épistémique dans le premier cas : sa validité est un fait dernier, comme pour H1_r ; métaphysique dans le second : une chose de plus, sans cause ici. **Accepter coûte aussi** : une chose de plus, que D44 ne demande pas ; et dire laquelle. Camp : les deux, à part. Vers `G`, si cette chose existe dans toute situation : elle est inévitable, et n'est pas nécessaire, puisqu'elle dépend ; avec Pn_i, Pc partout et (b_L4), T75 (a′) donne `G`. Sans ces prémisses, non : `{a, l} / {b, l}`, `a → l` dans `r`, `b → l` dans `s2`, où `l` est la logique. Vers `¬G` : tables A et B. Pas de sœur : elle ne parle d'aucun être nécessaire. Écrite avec un nom pour la logique et jointe à la base de concevabilité, elle ferait tomber la condition de T9 si la base entraîne que la chose nommée existe (T75 (f)), et `¬G` perdrait la route par H1′ ; écrite sans nom, non.
 
-**H1_F** (lecture de H1, D45, la plus proche des mots de l'utilisateur ; **à contrôler par le vérificateur**). S'il n'existait aucun être nécessaire, la logique ne vaudrait pas. **Si tu la nies**, tu affirmes `¬G`, et que la logique vaut sans lui ; l'écarter sans la nier n'affirme rien de tel. Aucune contradiction : modèle 2. Coût métaphysique : aucun être nécessaire. **Accepter coûte aussi** : par N, la logique vaut ici ; l'admettre, c'est affirmer `G`, et elle doit à qui l'emploie un appui pris hors de `G`. Sans N, elle ne donne plus `G`. Vraie si `G`. Camp : `G`, avec N et sans autre prémisse, table A. Pas de sœur inscrite ; son image, « s'il existait un être nécessaire, la logique ne vaudrait pas », donnerait `¬G` de même.
+**H1_F** (lecture de H1, D45, la plus proche des mots de l'utilisateur). S'il n'existait aucun être nécessaire, la logique ne vaudrait pas. **Si tu la nies**, tu affirmes `¬G`, et que la logique vaut sans lui ; l'écarter sans la nier n'affirme rien de tel. Aucune contradiction : modèle 2. Coût métaphysique : aucun être nécessaire. **Accepter coûte aussi** : par N, la logique vaut ici ; l'admettre, c'est affirmer `G`, et elle doit à qui l'emploie un appui pris hors de `G`. Sans N, elle ne donne plus `G`. Vraie si `G`. Camp : `G`, avec N et sans autre prémisse, table A. Pas de sœur inscrite ; son image, « s'il existait un être nécessaire, la logique ne vaudrait pas », donnerait `¬G` de même.
 
 **H1′** ([registre](../../socle/registre.md)) reste ce qu'il est : « tout être nécessaire est nécessaire au sens logique » sert `¬G` par T9, dont la condition tient encore (T75 (f)).
 
