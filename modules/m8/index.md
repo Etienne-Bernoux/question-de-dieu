@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : « objections : souffrance, silence, cohérence des attributs ».
 
-**État : débattu ; corrections C-1 à C-41 et R-1 à R-25 reportées ; le report de R-1 à R-25 n'est pas recontrôlé.** Arbitrage provisoire ([décisions](../../methode/decisions-provisoires.md)), à ratifier. Aucune conclusion sur `G` ni sur `¬G`.
+**État : clos à titre provisoire (2026-12-24), un recontrôle et une relecture du registre.** Corrections C-1 à C-41 et R-1 à R-25 reportées ; [recontrôle](tour2/verificateur-recontrole.md) du vérificateur (743 contrôles, code 0 à la version finale, 99 mutants sur 99) ; registre et lexique relus ([registre](tour2/verificateur-registre.md)), corrections G-1 à G-18 reportées ; l'effet des reports R-n et G-n n'est pas recontrôlé. Cinq fiches certifiées sous réserve puis corrigées, non relues après correction. Arbitrage provisoire ([décisions](../../methode/decisions-provisoires.md)), à ratifier. Aucune conclusion sur `G` ni sur `¬G`.
 
 ## Point de départ
 
