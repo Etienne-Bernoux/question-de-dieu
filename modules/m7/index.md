@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : que devient le but de l'existence selon chaque option ?
 
-**État : brouillon corrigé et recontrôlé ; le report des corrections du recontrôle n'est pas recontrôlé.** Écrit par le formalisateur (2026-12-24), attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) ; les corrections D-1 à D-30 sont reportées et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). L'inscription au registre est provisoire (commit `4d96817`).
+**État : clos à titre provisoire (2026-12-24), un recontrôle et une relecture du registre.** Écrit par le formalisateur (2026-12-24), attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) ; les corrections D-1 à D-30 sont reportées et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md) (3671 contrôles, aucun échec non expliqué, 51 mutants sur 51), et ses corrections R-1 à R-20 reportées. Le registre et le lexique ont été relus par le vérificateur ([registre](tour2/verificateur-registre.md) : 409 contrôles, code 0 au dernier lancement), et ses corrections G-1 à G-25 reportées ; l'effet des reports R-n et G-n n'est pas recontrôlé. Fiches des cinq membres certifiées sous réserve et corrigées le 2026-12-24. Rien n'est admis ni ratifié : les options retenues à titre provisoire, les lectures de travail (M7-1, M7-8 pour `Doit`) et ce qui reste ouvert sont aux [décisions provisoires](../../methode/decisions-provisoires.md), section M7.
 
 Point de départ : ce que les modules précédents transmettent.
 
