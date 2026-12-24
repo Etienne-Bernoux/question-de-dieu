@@ -38725,3 +38725,1879 @@ def main_rc():
 if sys.argv[0].endswith("check_m8_rc.py"):
     main_rc()
 ````
+
+## M9, premier tour (2026-12-24)
+
+Contrôle du brouillon de M9 au commit 2e25d40 ; verdicts dans [le texte du vérificateur](../modules/m9/tour1/verificateur.md). Python 3.14.5, bibliothèque standard, `python3 -I`, lancé hors du dépôt.
+
+Dix scripts dans un même dossier. `pos_m9.py` charge quatre fichiers dont le texte est déjà dans ces annexes, copiés sans changement : `base_m7.py`, `check_m8.py`, `check_m8_t2.py` et `check_m8_rc.py` (sections de M7 et de M8). Les autres lisent `couts.md`, `premisses.md`, les autres textes de M9, le registre et les fiches ; la variable `M9DIR` leur fait lire une copie fautée.
+
+| Fichier | sha256 |
+|---|---|
+| `base_m7.py` | `9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0` |
+| `check_m8.py` | `de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852` |
+| `check_m8_t2.py` | `5ee09768fb757c578b1b1526ac86b5612a5d26c55264c3c20dc1fd03a05207fe` |
+| `check_m8_rc.py` | `8001f3616e8b32dee106e6529ae5de7364d554a54258e43a4e96c236fc2ace6e` |
+| `attentes.md` | `7b8de8ac4d4e8f16badd4193a51372b4169932b331706d1e38bf9c5bb9ce11c8` |
+| `count_m9.py` | `f331ab6751a76ebd30dac4b2d396f316a00a18e1dd228956929ae97a3170683a` |
+| `mutants_count.py` | `0536ce4a5272d3520dcbb008ad028c96ab727ee488141c30dfc360cc00bff24a` |
+| `cite_m9.py` | `35d437b283b4a151a5b8cefbef61f9b9e74d58529f322a8eba899fdfc25f62b3` |
+| `mutants_cite.py` | `42be47ab92da051d4d7069d333dcf520b302efcf9ba98fe7e335de78027136b3` |
+| `pos_m9.py` | `0f05b23022a8ddbc5e0f5357702743a914f645b4bfebfee1081acd1c48b81863` |
+| `code_m9.py` | `af29969896fa1ae368ef5ab015d1a33fc6f438eb795f9bba5479dd55bc9d71f6` |
+| `recode_m9.py` | `593997e6fbe7eeb4ab1633e221e0ef7f1bceaf204a2504b00ff312ce2a0de98a` |
+| `sym_m9.py` | `81c7e974906c26f7c55b96fe6d69a91f2e6ecbe0c2793cf62283ad5854a9c8b0` |
+| `mutants_rest.py` | `44dda36cacf0ff66cd2cd3f898d235ee826f3da5f959baf5d828a20eb5e35ca9` |
+| `susp_m9.py` | `6926f617529cf94463bc464161f2e8ec3d4eb07cf6aa269f74ac238ea4264630` |
+
+### Lancements
+
+Codes de retour réels, script par script. `attentes.md` est complété avant chaque lancement qui apporte une attente neuve ; les ajouts sont datés par leur texte. Aucune exécution refusée.
+
+| N° | Commande | Code | Résultat |
+|---|---|---|---|
+| 1 | `count_m9.py` | 1 | 67 contrôles, 11 écarts : trois fautes de mon script, la définition des 44 communes |
+| 2 | `count_m9.py` | 1 | 70 contrôles, 3 écarts : dominations au sens large, « de 51 à 58 » |
+| 3 | `count_m9.py` | 0 | 98 contrôles, 0 écart, les écarts constatés étant inscrits comme attendus |
+| 4 | `mutants_count.py` | 0 | 26 mutants, 26 tués |
+| 5 | `cite_m9.py` | 1 | 9 contrôles, 4 écarts |
+| 6 | `cite_m9.py` | 1 | 8 contrôles, 1 écart |
+| 7 | `cite_m9.py` | 0 | 8 contrôles, 0 écart ; relancé après l'ajout d'une garde, code 0 |
+| 8 | `mutants_cite.py` | 1 | arrêt sur `IndexError`, faute de mon script |
+| 9 | `mutants_cite.py` | 1 | 24 mutants, 23 tués |
+| 10 | `mutants_cite.py` | 0 | 24 mutants, 24 tués |
+| 11 | `pos_m9.py` | 0 | **aucune sortie** : la fonction principale n'était pas appelée ; aucun résultat |
+| 12 | `pos_m9.py` | 1 | 134 contrôles, 9 écarts |
+| 13 | `pos_m9.py` | 0 | 145 contrôles, 0 écart, les écarts constatés étant inscrits comme attendus |
+| 14 | `pos_m9.py`, mutants | 1 | 22 mutants, 19 tués ; 3 mal écrits (`TypeError`) : Sv_partout, OrKC_vrai, Conn_jamais |
+| 15 | `pos_m9.py`, second encodage ajouté | 0 | 146 contrôles, 0 écart |
+| 16 | `pos_m9.py`, mutants | 0 | 26 mutants, 26 tués |
+| 17 | `code_m9.py`, `recode_m9.py`, `sym_m9.py` | 0, 0, 0 | puis de même après l'ajout de valeurs attendues |
+| 18 | `mutants_rest.py` | 1 | 14 mutants tués, 2 mal écrits (mauvais numéro de ligne) |
+| 19 | `mutants_rest.py` | 1 | 15 tués, 1 mal écrit (de même) |
+| 20 | `mutants_rest.py` | 0 | 16 mutants, 16 tués |
+| 21 | `susp_m9.py` | 1 | 8, 7, 2 et 4 lignes : le script comptait celles « sous condition » |
+| 22 | `susp_m9.py` | 0 | 4 et 4 ; deux mutants à la main, code 1 chacun, tués |
+| 23 | `recode_m9.py`, ensemble V1 à V8 ajouté ; `mutants_rest.py` | 0, 0 | 16 mutants, 16 tués |
+| 24 | `pos_m9.py`, `count_m9.py`, `cite_m9.py` et leurs mutants (hors `pos_m9.py`), relancés à la fin | 0 partout | mêmes sorties |
+
+Un écart « inscrit comme attendu » reste un écart du brouillon ou de mes attentes : le code 0 final dit que la sortie est celle que l'on connaît, non que le brouillon est exact.
+
+### Ce que dit la recherche
+
+- Classes : (2, 2), (3, 2), (2, 3), (3, 3), soit choses nommables, puis situations ; plus une chose hors de tout domaine. Dans chaque classe, la recherche est exhaustive.
+- Encodage : 22 énoncés neufs, écrits deux fois, comparés sur 6000 structures au hasard ; aucun désaccord.
+- Camp des bifurcations dans `sym_m9.py` : seule la liste « lue à la main au registre » est employée. Le tri par motif qui la précède est indicatif, et faux par endroits.
+- Échantillon du codage : graine 9, 40 cellules sur 266 ; la relecture contre les fiches est faite à la main. Les 90 cellules de M8 : à la main, sans script.
+
+### Non contrôlé
+
+Les positions P15 et P16 ; Rj1, Np_r, Lj_n, Lj_t, les mots, l'évidence, la ligne 13 ; les énoncés datés et (c′) ; ce que les choix successifs excluent ; les modèles infinis ; X1, à la main ; X3, pour sa seule forme ; les cellules hors M8 hors de l'échantillon et des 49 relues ; la reconnaissance des charges imputées.
+
+### attentes.md
+
+````text
+# Attentes, M9, premier tour, vérificateur formel
+
+Écrites avant chaque lancement (2026-12-24). Une partie ajoutée plus tard le dit et précède le lancement qu'elle annonce.
+Le dossier des scripts du formalisateur n'est pas ouvert : les recomptes partent des seuls couts.md, premisses.md et fiches.
+
+## A. Comptes, `count_m9.py` (avant le premier lancement)
+
+- A1. 77 bifurcations dans premisses.md ; 77 par position en ajoutant réponses, suspendues, vides, sans ligne.
+- A2. La réponse de chaque ligne de couts.md est celle de la table de premisses.md, pour chaque paire (bifurcation, membre). J'attends 0 écart.
+- A3. Les listes P1 à P5 redonnent la table. J'attends un écart au moins : Irr, KM, VM, KM_e sont dites « niées » quand la table les code « conjonction niée » ; et Cnst pour P2-A.
+- A4. C9-1 : les nombres du brouillon se retrouvent. J'attends 0 écart, sauf peut-être « sans type écrit » et les 44 communes, dont la définition est ambiguë.
+- A5. C9-2 : 11 et 25. C9-3 : la table. C9-4 : aucune domination. C9-5 : six relations. C9-6, C9-7 : mêmes nombres.
+- A6. Domination sur l'épistémique seul et sur l'existentiel seul : aucune, comme écrit.
+- A7. Convention : le sens de « même coût » change-t-il C9-4 ? J'attends que non pour (bifurcation, classe) sans la sorte de réponse ; je ne sais pas pour l'épistémique seul.
+- A8. Ordres des règles de pesée : ceux du brouillon. J'attends que « contre `G` » tienne pour Pes_n, Pes_M, Pes_X, Pes_A, et que « contre qui suspend » soit démenti en partie pour Pes_E (le moraliste, qui suspend `G`, est deuxième).
+- A9. Charges imputées : 5, 5, 3, 3, 4 et 4 sans membre unique.
+
+## A bis. Après le premier lancement de `count_m9.py` (code 1, 67 contrôles, 11 écarts), avant le deuxième
+
+- Trois écarts viennent de moi : « aucune » lu comme un identifiant (entête du sceptique) ; sceptique et moraliste permutés pour Pes_Q sur les 44 ; l'ordre des charges imputées (le brouillon suit l'ordre de sa table, naturaliste avant nécessitariste).
+- Les « 44 communes » et « sans type écrit » ne se retrouvent que si « aucun de plus, ou néant » compte comme un type écrit. J'attends alors 44, et tous les nombres du brouillon sur les 44. Au sens strict (une classe de la contrainte 3) : 32, et sans type 10, 10, 20, 12, 1.
+- A7 démentie : sans la sorte de réponse (variante large de D73), une domination paraît sur les bifurcations renseignées des deux côtés. J'attends qu'elle reste avec la définition du brouillon.
+
+## A ter. Après le deuxième lancement (code 1, 70 contrôles, 3 écarts), avant le troisième
+
+- L'attente sur la domination est démentie dans le détail. Avec la définition du brouillon (« néant » vaut un type) et la variante large de D73, une seule relation : le moraliste dominé par le naturaliste, sur l'épistémique seul, bifurcations renseignées des deux côtés ou 44. Avec « renseigné » au sens strict (une classe de la contrainte 3) : le moraliste dominé par le sceptique, mét. et épist. réunis, et par les quatre autres sur l'épistémique seul. Je fixe ces deux résultats comme attendus.
+- « Comptées, elles portent son total de 51 à 58 » (resultats.md) : j'attends 56 avec les seules réponses vraies à vide, 58 avec les deux coûts « déjà comptés » en plus.
+- Retrait d'un module entier : j'attends que théiste et nécessitariste gardent les deux plus longs totaux, pour chacun des neuf retraits.
+- Mutants : une faute par copie de couts.md ou premisses.md ; j'attends que chacun fasse sortir le script en code 1. Je m'attends à un survivant possible : le changement de type d'une ligne « néant » en « type non écrit » sur une bifurcation hors des 44.
+
+## B. Citations, types, doublons, registre, `cite_m9.py` (avant le premier lancement)
+
+- B1. Chaque segment cité de couts.md (entre « et », coupé par […]) est un extrait de la quatrième colonne de la ligne de fiche dite, au gras près. J'attends 0 absence.
+- B2. Le type écrit dans la table est écrit dans la même cellule de fiche ; j'attends quelques écarts (type porté par un bloc, « néant »).
+- B3. Aucune paire de lignes de couts.md n'a même membre, même bifurcation, même type.
+- B4. La ligne de registre dite contient l'identifiant de la bifurcation. J'attends des écarts de forme (Vis, « passé », « ligne 13 », « évidence », « mots »).
+- B5. Le module de la bifurcation est celui de la ligne de fiche. J'attends des écarts : des énoncés de M0 sont retraités en M2 et M3.
+- B6. Une même cellule de fiche sert plusieurs bifurcations : j'attends que ce soit fréquent, et que des coûts comptés deux fois en viennent.
+- B7. Les autres citations de M9 (index, premisses, resultats, hypotheses, definitions, bilan) suivies d'un lien « l. N » se trouvent à la ligne dite. J'attends au plus trois écarts.
+- B8. Chaque « Type » est une classe de la contrainte 3, ou dit qu'il n'y en a pas. J'attends deux mentions qui n'en sont pas : « aucun de plus, ou néant », « sous condition ».
+
+## B bis. Après le premier lancement de `cite_m9.py` (code 1, 9 contrôles, 4 écarts), avant le deuxième
+
+- B1 : le seul écart (couts.md l. 320) vient de guillemets fermants en trop, laissés par la coupe ; le script les retire. J'attends 0.
+- B3 : la répétition d'une même citation sous deux types n'est pas un doublon ; le script ne garde que (membre, bifurcation, type), et compte ces paires à part. J'attends 9 paires, dont chacune porte ses deux types dans la cellule.
+- B4 : quatre écarts de forme (Deb, Lim, Eb_A, Eb_O) entrent dans la liste attendue.
+- B7 : deux faux positifs du script (majuscule, parenthèse dans un lien). J'attends qu'il en reste quatre ou cinq : le titre « Ce que chaque cas donne à vivre » (deux fois), « coût d'expression » de premisses.md l. 67, « plus attendu si » (terme), « métaphysique seul » (mot du brouillon).
+- Mutants : une faute par copie (mot changé dans une citation, ligne de fiche décalée, type échangé contre un type absent de la cellule, ligne doublée, registre décalé, lien au-delà du fichier, citation d'un autre fichier changée). J'attends tous tués ; survivant possible : un type échangé contre un autre que la cellule écrit aussi.
+- Après le deuxième lancement (code 1, 8 contrôles, 1 écart) : « Charge entière (contrainte 7) », premisses.md l. 148, n'est pas un faux positif. La source écrit « (contrainte 7 du protocole) » : la citation est coupée sans le dire. La liste attendue passe à six. J'attends le code 0.
+- Premier lancement de `mutants_cite.py` : code 1, erreur de mon script (citation de moins de trois mots longs). Je prends le mot le plus long de la citation.
+
+## C. Positions P1 a P17 et conjonctions X1 a X13 (ecrit avant pos_m9.py)
+
+Methode : pos_m9.py charge check_m8_rc.py (copie), ajoute les enonces manquants, construit l'ensemble de chaque position depuis les colonnes de premisses.md, cherche un modele en 2/2, 3/2, 2/3, 3/3 (une chose hors domaine en plus).
+Hors du langage : Rj1, Np_r, Lj_n, Lj_t, mots, evidence, ligne 13 (regles, definitions, extension). Dates (Com_i, Deb, Prec_f, HT0, passe, Perm) : aucun membre ne les admet ni ne les nie, donc hors des ensembles ; (c'), idem. Choix successifs : vrai dans toute structure finie, donc rien n'est eprouve de lui.
+- C1. P1 : modele en 3/3 ou moins. C2. P2-A et P2-B : modele, avec Savc et avec Sav sans Savc. P2-A (Cnst) et Nec niee, avec un contingent : il faut une chose inevitable causee, w (T51 (c) interdit H2_d) ; P2-A avec Savc : trois choses nommables au moins, g, w, c.
+- C3. P3 modele ; P5 modele avec G et avec non-G. P4 et P8 : chaque enonce encode suspendu a un modele vrai et un faux.
+- C4. Les reponses "vraie a vide ou par sa these sur G" et "tenue par consequence" suivent de la position. Attente contraire : O_T chez le naturaliste ne suit pas de non-G (seule O_D en suit) ; la fiche l. 173 dit O_T "ecarte sans nier", et l. 159 chez le necessitariste.
+- C5. Aucun enonce encode qu'un membre suspend n'est tranche par ce qu'il tient. J'attends quelques exceptions (Gar_*, Sds : non ; KM chez N : non niee seule, mais Exm libre).
+- C6. P9 : Pr, Pc, E1 ont un modele FINI, un cycle de deux causes, si Acyc n'est pas prise : le brouillon dit "infini donc hors de la borne". Avec Acyc ou (b) : aucun modele fini.
+- C7. P10, P11, P12, P13, P14 : modeles. P11 oblige non-G, P12 oblige G, P10 oblige G. P13 et P14 : avec G et avec non-G. P17 : modele des deux paires, dans les deux sens de G. P15, P16 : non encodables.
+- C8. X2, X4 a X13 : aucun modele, et retirer une premisse quelconque en rend un. X2 : (b) lue comme b, sans cycle. X1 : L3 se voit dans le cadre (tout modele a une seule valeur de G) mais n'est pas eprouvee : elle est dans la forme de D2. X3 : datee, reduite ici a "toute chose a commence et ce qui a commence a une cause", par un atome Com ; verifie la forme, pas D25.
+- (note) 1er lancement de pos_m9.py : code 0 sans aucune sortie, main9 non appelee (check_m8_t2.py redefinit __name__). Aucun resultat. Corrige.
+- (constat) 2e lancement pos_m9.py : code 1, 134 controles, 9 ecarts. Conforme : C1, C2, C3, C6, C7, C8. C4 : dementie pour N Vrc et Chv_r (suivent des trois non-H3, pas de G), N Kdep, T Bn ; N Acyc est un effet de mon encodage ((b) et Acyc ont le meme encodage fini). C5 : dementie : N, Ag est vraie des que Or_KC est niee ; A, H2_s, H1, Bn sont vraies sous non-G et codees ecartee ou non prise.
+- (avant le 3e lancement) les 8 ecarts constates (N Acyc retire : meme encodage que (b)) deviennent des attentes ecrites (KNOWN) ; ajout : Kdep_e (fiche N l. 136) suit de non-H3_K, Pr_c, Pc, Pn_i ; Bn de T suit de H4_V lue dans r et de O_Nd (non encode : je teste seulement que H4_V dans r ne suffit pas) ; ensemble corrige de N (Or_KC niee seulement si Ag, O_T non tenue, O_D tenue) : modele dans les deux branches, et Ag redevient ouverte ; O_D et Lim_Tp : O_D suit des trois non-H3 et de Lim_Tp, si l'on ajoute "ce a quoi la valeur tient existe" ou non : la fiche le laisse a controler, j'attends que cela suive sans cela, un inevitable existant partout.
+- (mutants) 22 mutants ; j'attends tous tues, sauf peut-etre Orkc_faux et Pr_contingents.
+- (avant le 4e lancement) second encodage par ensembles de 22 enonces ajoutes, 6000 structures au hasard : j'attends zero desaccord ; 26 mutants, tous tues.
+
+## D. Codage hors M8 (ecrit avant code_m9.py)
+D1 : pour chaque ligne typee de couts.md dont la ligne de fiche citee n'a pas l'enonce de tete dans sa colonne Premisse, code_m9.py cherche une autre ligne de la fiche qui l'y porte. J'attends : N O_T (l. 159), N Or_KC et Ag (l. 141), A O_T (l. 173), et quelques autres.
+D2 : echantillon de 40 cellules hors M8 tirees par graine 9 parmi les cellules non "-", relues a la main contre la fiche, plus toutes les cellules de D1. J'attends 2 a 5 ecarts de code.
+
+## E. Recompte avec codage releve (ecrit avant recode_m9.py)
+E1 : N perd 5 couts ou plus (Or_KC, Ag met., O_T met., Imm) ; A gagne O_T (epist.) et perd Bn, H1 ; M perd HT0. J'attends N 76, A 50 ou 51, M 51, T 84 : ordre des totaux inchange (A ou M premier selon la correction : A 50, M 51 ou ex aequo). E2 : C9-4 et C9-5 inchanges ; C9-3 perd Ag chez N et HT0 chez M. E3 : Irr suspendue au lieu de conjonction niee ajoute Irr aux communs etroits (12 au lieu de 11).
+## F. Pesee et symetrie (ecrit avant sym_m9.py)
+F1 : refuser une regle ne donne aucun ordre ; seul Pes_d, partiel, reste. F2 : Pes_A et Pes_Q ne sont pas l'inverse exact l'un de l'autre. F3 : bifurcations signalees "sert G" plus nombreuses que "sert non-G", ecart faible. F4 : la ligne de registre d'une bifurcation porte son identifiant dans la premiere cellule pour toutes sauf Deb, Lim, Eb_A, Eb_O (deja vus) et Sv.
+- (apres sym1) F3 dementie a la lecture des lignes du registre : j'avais ecrit "sert G" plus nombreuses ; classement a la main par premier enonce : G 13, non-G 24, les deux 24, aucun camp dit 15, plus G lui-meme. F2 confirmee, sauf si les bifurcations sans ligne sont comptees : Pes_Q devient l'inverse exact de Pes_A. F4 confirmee : Sv seule renvoi faux (l. 58 au lieu de l. 63). E1 : N 76, A 50, M 51, T 84 : confirmee. E3 : 12 communs etroits : confirmee.
+- G : mutants de code_m9, recode_m9 et sym_m9 (valeurs attendues ecrites dans chaque script, code 1 si l'une change) : 15 mutants, j'attends 15 tues.
+
+## H. Coûts métaphysiques d'une suspension, `susp_m9.py` (écrit avant le lancement)
+
+- resultats.md l. 74 dit que qui suspend n'a pas de coût métaphysique « par construction ». C9-6 laisse 84 - 58 - 22 = 4 chez le théiste et 80 - 45 - 31 = 4 chez le nécessitariste : j'attends 4 et 4 lignes « suspendue », « écartée » ou « non prise » de type métaphysique, 0 chez les trois autres. Code 0 si c'est ce qui sort.
+- (apres le 1er lancement, code 1 : 8, 7, 2, 4) mon script comptait les lignes « sous condition », que la convention ne compte pas. Retirees, j'attends 4 et 4. Deux mutants (type et reponse changes dans une copie), attendus tues.
+- (H, suite) recode_m9.py : ensemble V1 a V8, sans V9 ajoute. J'attends 84, 76, 51, 61, 51 : naturaliste et moraliste ex aequo, donc un ordre Pes_n qui change.
+````
+
+### count_m9.py
+
+````python
+"""M9, first round, formal verifier: recount of every number of modules/m9 from couts.md and premisses.md.
+Run: python3 -I count_m9.py [--dump]. Exit 0 when every expected value is met, 1 otherwise. Written apart from the drafter's scripts."""
+import itertools
+import os
+import re
+import sys
+
+REPO = "/Users/etiennebernoux/Perso/projets/question-de-dieu/"
+M9 = os.environ.get("M9DIR", REPO + "modules/m9/")
+WHO = ["T", "N", "A", "S", "M"]
+NAME = dict(zip(WHO, ["Théiste", "Nécessitariste", "Naturaliste", "Sceptique", "Moraliste"]))
+FICHE = dict(zip(WHO, ["theiste", "necessitariste", "naturaliste", "sceptique", "moraliste"]))
+CODE = {"admise": "t", "tenue par conséquence": "t′", "niée": "n", "conjonction niée": "n∧", "suspendue": "s", "écartée sans nier": "é", "position non prise": "p", "vraie à vide ou par sa thèse sur `G`": "v"}
+KIND = {"t": "tenir", "t′": "tenir", "n": "nier", "n∧": "nier", "s": "non", "é": "non", "p": "non", "v": "vide", "-": None}
+CL = {"métaphysique": "m", "épistémique": "e", "existentiel, non probant": "x", "existentiel": "x"}
+BAD, N = [], [0]
+
+
+def read(f):
+    return open(M9 + f, encoding="utf-8").read().split("\n")
+
+
+def cells(line):
+    return [c.strip() for c in re.split(r"(?<!\\)\|", line.strip().strip("|"))]
+
+
+def say(ok, name, got=""):
+    N[0] += 1
+    ok or BAD.append(name)
+    print("%s %s%s" % ("ok   " if ok else "ECART", name, "" if ok and not got else " : %s" % (got,)))
+
+
+def load():
+    pre, cou = read("premisses.md"), read("couts.md")
+    bif = {}
+    for l in pre:
+        c = cells(l) if l.startswith("|") else []
+        if len(c) == 11 and c[2].startswith("M") and c[2] != "Module":
+            bif[c[0]] = {"enonce": c[1], "mod": c[2], "reg": c[3], "refus": c[4], "etat": c[5], **dict(zip(WHO, c[6:]))}
+    rows, imp, sec, head = [], [], None, {}
+    for i, l in enumerate(cou, 1):
+        if l.startswith("## "):
+            sec = l[3:].strip()
+        m = re.match(r"Fiche : .*?(\d+) bifurcations sur 77 ont une ligne ; sans ligne trouvée : (.*)\.$", l)
+        if m:
+            head[sec] = (int(m[1]), [x.strip() for x in m[2].split(",") if x.strip() != "aucune"])
+        c = cells(l) if l.startswith("|") else []
+        if len(c) == 6 and c[0] not in ("Bifurcation",) and not c[0].startswith("---"):
+            w = next(k for k in WHO if NAME[k] == sec)
+            rows.append({"n": i, "w": w, "b": c[0].rstrip("°"), "deg": c[0].endswith("°"), "rep": c[1], "type": c[2], "cit": c[3], "fiche": c[4], "rem": c[5]})
+        if len(c) == 5 and sec == "Ce qu'un autre impute" and c[0] != "Contre" and not c[0].startswith("---"):
+            imp.append(dict(zip(("contre", "par", "charge", "source", "etat"), c), n=i))
+    return bif, rows, imp, head
+
+
+def units(rows, cls="me", vide=False, deja=False, cond=False, only=None, sorte=True):
+    out = {w: set() for w in WHO}
+    for r in rows:
+        t = r["type"]
+        c = t.endswith("sous condition")
+        base = t.replace(", sous condition", "")
+        if base not in CL or CL[base] not in cls or (c and not cond):
+            continue
+        k = KIND[CODE[r["rep"]]]
+        if k == "vide" and not vide or "déjà compté" in r["rem"] and not deja or only is not None and r["b"] not in only:
+            continue
+        out[r["w"]].add((r["b"], k if sorte else "", CL[base]))
+    return out
+
+
+def dom(u, seen=None):
+    """(a, b) : b is contained strictly in a, so a is dominated by b."""
+    r = []
+    for a, b in itertools.permutations(WHO, 2):
+        A, B = u[a], u[b]
+        if seen is not None:
+            ok = seen[a] & seen[b]
+            A, B = {x for x in A if x[0] in ok}, {x for x in B if x[0] in ok}
+        if B < A:
+            r.append((a, b))
+    return r
+
+
+def five(u):
+    return [len(u[w]) for w in WHO]
+
+
+def order(v):
+    return " ; ".join("%s : %s" % (k, ",".join(w for w in WHO if v[WHO.index(w)] == k)) for k in sorted(set(v)))
+
+
+def main():
+    bif, rows, imp, head = load()
+    dump = "--dump" in sys.argv
+    say(len(bif) == 77, "A1 77 bifurcations", len(bif))
+    have = {w: {r["b"] for r in rows if r["w"] == w} for w in WHO}
+    say(all(r["b"] in bif for r in rows), "A2 tout identifiant de couts.md est dans premisses.md", sorted({r["b"] for r in rows} - set(bif)))
+    dif = []
+    for w in WHO:
+        for b in bif:
+            reps = {CODE.get(r["rep"], r["rep"]) for r in rows if r["w"] == w and r["b"] == b} or {"-"}
+            if reps != {bif[b][w]}:
+                dif.append((w, b, sorted(reps), bif[b][w]))
+    say(not dif, "A2 réponses identiques dans les deux tables", dif)
+    for w in WHO:
+        n, miss = head[NAME[w]]
+        real = [b for b in bif if b not in have[w]]
+        say(n == len(have[w]) and sorted(miss) == sorted(real), "A2 entête %s : %d avec ligne" % (NAME[w], len(have[w])), (n, sorted(set(miss) ^ set(real))) if n != len(have[w]) or sorted(miss) != sorted(real) else "")
+    cnt = lambda f: [sum(f(bif[b][w]) for b in bif) for w in WHO]
+    ans, sus, vid, none = cnt(lambda c: c in ("t", "t′", "n", "n∧")), cnt(lambda c: c in "sép"), cnt(lambda c: c == "v"), cnt(lambda c: c == "-")
+    exp = lambda name, got, want: say(got == want, name, got if got == want else "recompte %s, brouillon %s" % (got, want))
+    exp("C9-1 réponses", ans, [49, 38, 12, 4, 9])
+    exp("C9-1 suspendues", sus, [25, 34, 50, 73, 43])
+    exp("C9-1 vraies à vide", vid, [2, 4, 13, 0, 0])
+    exp("C9-1 sans ligne", none, [1, 1, 2, 0, 25])
+    say([a + b + c + d for a, b, c, d in zip(ans, sus, vid, none)] == [77] * 5, "A1 total 77 par position")
+    typed = {w: {r["b"] for r in rows if r["w"] == w and r["type"].replace(", sous condition", "") in CL} for w in WHO}
+    st = [len(have[w] - typed[w]) for w in WHO]
+    exp("A bis sans type au sens strict (aucune classe de la contrainte 3)", st, [10, 10, 20, 12, 1])
+    paying = units(rows, "mex", vide=True, deja=True)
+    st2 = [len(have[w] - {x[0] for x in paying[w]}) for w in WHO]
+    print("     sans type (aucune ligne d'une classe sans condition) :", st2)
+    st3 = [len({b for b in have[w] if any(r["type"].startswith("type non") for r in rows if r["w"] == w and r["b"] == b)}) for w in WHO]
+    print("     au moins une ligne « type non écrit » :", st3)
+    exp("C9-1 sans type écrit", st3, [7, 7, 13, 12, 0])
+    u, x = units(rows), units(rows, "x")
+    m, e = units(rows, "m"), units(rows, "e")
+    exp("C9-1 métaphysiques", five(m), [30, 23, 3, 0, 1])
+    exp("C9-1 épistémiques", five(e), [54, 57, 48, 61, 51])
+    exp("C9-1 existentiels", five(x), [6, 7, 6, 7, 8])
+    wrote = {w: have[w] - {r["b"] for r in rows if r["w"] == w and r["type"].startswith("type non")} for w in WHO}
+    c1 = set.intersection(*typed.values())
+    exp("A bis communes au sens strict", len(c1), 32)
+    com32, com = c1, set.intersection(*wrote.values())
+    c2 = set.intersection(*({x_[0] for x_ in paying[w]} for w in WHO))
+    c3 = set.intersection(*({b for b in typed[w] if bif[b][w] != "v"} for w in WHO))
+    print("     communes : classe quelconque %d ; sans condition %d ; et non vides %d" % (len(c1), len(c2), len(c3)))
+    say(len(com) == 44, "44 bifurcations communes", len(com))
+    if dump:
+        print("     ", sorted(com))
+    exp("C9-1 mét., 44 communes", five(units(rows, "m", only=com)), [18, 14, 2, 0, 1])
+    exp("C9-1 épist., 44 communes", five(units(rows, "e", only=com)), [38, 38, 31, 43, 43])
+    once = []
+    for w in WHO:
+        s = set()
+        for r in rows:
+            b = r["type"]
+            if r["w"] == w and b in ("métaphysique", "épistémique") and KIND[CODE[r["rep"]]] != "vide" and "déjà compté" not in r["rem"]:
+                s.add((r["fiche"], b))
+        once.append(len(s))
+    exp("C9-1 ligne de fiche une seule fois (avec la classe)", once, [76, 71, 39, 39, 31])
+    mods = []
+    for w in WHO:
+        t = open(REPO + "population/ph-%s.md" % FICHE[w], encoding="utf-8").read().split("\n")
+        mods.append(sum(bool(re.match(r"\|\s*M\d", l)) for l in t))
+    print("     lignes de fiche commençant par « | M<chiffre> » :", mods, "brouillon [213, 203, 209, 172, 80]")
+    inter = lambda u_: set.intersection(*u_.values())
+    bs = lambda s: [b for b in bif if b in {t[0] for t in s}]
+    want = "Gar, Sds, Rj1, Grt, Lib, PMM, Pem, Lj_n, Lj_t, évidence, mots".split(", ")
+    exp("C9-2 communs, sens étroit", bs(inter(u)), want)
+    say({t[2] for t in inter(u)} == {"e"}, "C9-2 tous épistémiques")
+    wide = units(rows, sorte=False)
+    want = "Exm, Fnd, H1, Exf, Gar, Sds, Rj1, Eb_A, Eb_O, Aut_n, Ac_N, Np, Exa, Exs, Grt, Lib, PMM, Ign, Savc, Irr, Pem, Lj_n, Lj_t, évidence, mots".split(", ")
+    exp("C9-2 communs, sens large", sorted(bs(inter(wide))), sorted(want))
+    say(not inter(m) and not inter(x) and not inter(units(rows, "x", sorte=False)), "C9-2 aucun commun métaphysique ni existentiel")
+    prop = {"T": {"m": "Com_i, Deb, Préc_f, Kdep, Conn, Pt, Has, Lim, H4, Exm, Fnd, Ac_N, Chv_r, Ign, Imm", "e": "", "x": "VM"},
+            "N": {"m": "Pc, Pn_i, Ag, Gar, Sds, Eb_D, Eb_A, VM", "e": "Nec", "x": ""}, "A": {"m": "Abs, ligne 13", "e": "Acyc", "x": ""},
+            "S": {"m": "", "e": "Or_KC", "x": "Ag"}, "M": {"m": "", "e": "Pr_c, H2_s, HT0", "x": "Exf, Eb_D, Eb_A"}}
+    why = {}
+    for c in "mex":
+        uc = units(rows, c, sorte=False)
+        for w in WHO:
+            alone = [b for b in bif if (b, "", c) in uc[w] and not any((b, "", c) in uc[v] for v in WHO if v != w)]
+            exp("C9-3 %s, %s" % (NAME[w], c), sorted(alone), sorted(y for y in prop[w][c].split(", ") if y))
+            for b in alone:
+                why[w, c, b] = [v for v in WHO if v != w and b not in typed[v]]
+    full = [k for k, v in why.items() if not v]
+    print("     C9-3 : %d coûts propres, dont %d où les quatre autres ont une ligne typée : %s" % (len(why), len(full), full))
+    print("     C9-3 : les autres sans ligne ou sans type :", {"%s %s %s" % k: "".join(v) for k, v in why.items() if v})
+    seen = wrote
+    WIDE = {"épist. seul": ([], [("M", "A")], [("M", "A")])}
+    STRICT = {"mét. et épist.": [("M", "S")], "épist. seul": [("M", "A"), ("M", "N"), ("M", "S"), ("M", "T")], "vide et déjà compté": [("M", "S")]}
+    for name, kw in (("mét. et épist.", {}), ("avec existentiel", {"cls": "mex"}), ("épist. seul", {"cls": "e"}), ("exist. seul", {"cls": "x"}), ("vide et déjà compté", {"vide": True, "deja": True}), ("sous condition admis", {"cond": True}), ("tout admis", {"cls": "mex", "vide": True, "deja": True, "cond": True})):
+        for sorte in (True, False):
+            uu = units(rows, sorte=sorte, **kw)
+            a, b, c = dom(uu), dom(uu, seen), dom({w: {t for t in uu[w] if t[0] in com} for w in WHO})
+            if sorte:
+                say(not (a or b or c), "C9-4 aucune domination, %s, avec la sorte" % name, (a, b, c) if a or b or c else "")
+            else:
+                exp("C9-4 variante large, %s (toutes ; renseignées des deux côtés ; 44)" % name, [sorted(z) for z in (a, b, c)], [sorted(z) for z in WIDE.get(name, ([], [], []))])
+                exp("C9-4 variante large, %s, renseignées au sens strict" % name, sorted(dom(uu, typed)), STRICT.get(name, []))
+    d5 = [("T", "S"), ("T", "M"), ("N", "S"), ("N", "M"), ("A", "S"), ("M", "S")]
+    for sorte in (True, False):
+        uu = units(rows, "m", sorte=sorte)
+        exp("C9-5 mét. seul %s" % sorte, sorted(dom(uu)), sorted(d5))
+        exp("C9-5 mét. seul, renseignées des deux côtés %s" % sorte, sorted(dom(uu, seen)), sorted(d5))
+        print("     sur les 44 communes :", dom({w: {t for t in uu[w] if t[0] in com} for w in WHO}))
+    print("     métaphysique du moraliste :", m["M"], "; du naturaliste :", m["A"])
+    k = lambda u_, kinds: [sum(t[1] in kinds for t in u_[w]) for w in WHO]
+    a45, e45, enon = k(u, ("tenir", "nier")), k(e, ("tenir", "nier")), k(e, ("non",))
+    exp("C9-6 attachés à une réponse", a45, [58, 45, 13, 4, 10])
+    exp("C9-6 épist. attachés à une réponse", e45, [32, 26, 10, 4, 9])
+    exp("C9-6 épist. attachés à une non-réponse", enon, [22, 31, 38, 57, 42])
+    print("     mét. attachés à une non-réponse :", k(m, ("non",)))
+    exp("C9-7 travail", five(u), [84, 80, 51, 61, 52])
+    exp("C9-7 existentiel", five(units(rows, "mex")), [90, 87, 57, 68, 60])
+    exp("C9-7 vide et déjà compté", five(units(rows, vide=True, deja=True)), [85, 81, 58, 61, 52])
+    only_v, only_d = five(units(rows, vide=True)), five(units(rows, deja=True))
+    exp("C9-7 vrai à vide seul", only_v, [84, 81, 56, 61, 52])
+    exp("C9-7 déjà compté seul", only_d, [85, 80, 53, 61, 52])
+    for q in range(9):
+        t = five(units(rows, only={b for b in bif if bif[b]["mod"] != "M%d" % q}))
+        say(min(t[:2]) > max(t[2:]), "C9-7 sans M%d, T et N gardent les deux plus longs totaux" % q, t)
+    for q in range(9):
+        t = five(units(rows, only={b for b in bif if bif[b]["mod"] == "M%d" % q}))
+        print("     M%d seul : %s sur %d bifurcations" % (q, t, sum(bif[b]["mod"] == "M%d" % q for b in bif)))
+    print("     vide seul :", only_v, " déjà compté seul :", only_d, " sous condition admis :", five(units(rows, cond=True)))
+    c44 = five(units(rows, only=com))
+    exp("C9-7 44 communes", c44, [56, 52, 33, 43, 44])
+    q44 = [sum(bif[b][w] in "sép" for b in com) for w in WHO]
+    exp("Pes_Q sur les 44", q44, [14, 20, 23, 41, 35])
+    c32 = five(units(rows, only=com32))
+    exp("A bis total sur les 32 au sens strict", c32, [41, 40, 29, 31, 33])
+    print("     coûts par bifurcation à réponse typée :", ["%.2f" % (five(u)[i] / len({t[0] for t in u[w]})) for i, w in enumerate(WHO)])
+    print("     coûts par ligne de module :", ["%.2f" % (five(u)[i] / q) for i, q in enumerate([213, 203, 209, 172, 80])])
+    both = [five(m)[i] and five(e)[i] for i in range(5)]
+    mo = five(m)
+    ORD = {"Pes_n": "51 : A ; 52 : M ; 61 : S ; 80 : N ; 84 : T", "Pes_n 44": "33 : A ; 43 : S ; 44 : M ; 52 : N ; 56 : T", "Pes_M": "0 : S ; 1 : M ; 3 : A ; 23 : N ; 30 : T", "Pes_E": "48 : A ; 51 : M ; 54 : T ; 57 : N ; 61 : S", "Pes_E 44": "31 : A ; 38 : T,N ; 43 : S,M", "Pes_X": "57 : A ; 60 : M ; 68 : S ; 87 : N ; 90 : T", "Pes_X seul": "6 : T,A ; 7 : N,S ; 8 : M", "Pes_A": "4 : S ; 10 : M ; 13 : A ; 45 : N ; 58 : T", "Pes_Q": "25 : T ; 34 : N ; 43 : M ; 50 : A ; 73 : S", "Pes_Q 44": "14 : T ; 20 : N ; 23 : A ; 35 : M ; 41 : S"}
+    for name, v in (("Pes_n", five(u)), ("Pes_n 44", c44), ("Pes_n 32", c32), ("Pes_n une ligne une fois", once), ("Pes_M", mo), ("Pes_M 44", five(units(rows, "m", only=com))), ("Pes_E", five(e)), ("Pes_E 44", five(units(rows, "e", only=com))), ("Pes_X", five(units(rows, "mex"))), ("Pes_X seul", five(x)), ("Pes_A", a45), ("Pes_A 44", k(units(rows, only=com), ("tenir", "nier"))), ("Pes_Q", sus), ("Pes_Q 44", q44), ("Pes_Q sans ligne comptées", [a + b for a, b in zip(sus, none)])):
+        name in ORD and exp("ordre " + name, order(v), ORD[name])
+        gg, na, sp = [v[0], v[1]], v[2], [v[3], v[4]]
+        print("     %-28s %s   | meilleur : G %d, non G %d, suspend %d" % (name, order(v), min(gg), na, min(sp)))
+    n = {}
+    for i in imp:
+        n[i["contre"]] = n.get(i["contre"], 0) + 1
+    exp("charges imputées", [n.get(NAME[w].lower(), 0) for w in WHO] + [len(imp) - sum(n.get(NAME[w].lower(), 0) for w in WHO)], [5, 3, 5, 3, 4, 4])
+    print("%d contrôles, %d écarts%s" % (N[0], len(BAD), " : " + " | ".join(BAD) if BAD else ""))
+    sys.exit(1 if BAD else 0)
+
+
+if __name__ == "__main__":
+    main()
+````
+
+### mutants_count.py
+
+````python
+"""Mutants of the data read by count_m9.py: one fault per copy of modules/m9. Run: python3 -I mutants_count.py. Exit 0 when all are killed."""
+import os, re, shutil, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+M9 = "/Users/etiennebernoux/Perso/projets/question-de-dieu/modules/m9/"
+cou, pre = open(M9 + "couts.md").read().split("\n"), open(M9 + "premisses.md").read().split("\n")
+def sec(name): return next(i for i, l in enumerate(cou) if l == "## " + name)
+SEC = {k: sec(k) for k in ("Théiste", "Nécessitariste", "Naturaliste", "Sceptique", "Moraliste")}
+def row(who, bif, k=0):
+    i = SEC[who]
+    hits = [j for j in range(i, len(cou)) if re.match(r"\| %s°? \|" % re.escape(bif), cou[j])]
+    return hits[k]
+def cell(i, col, val, t=cou):
+    c = re.split(r"(?<!\\)\|", t[i]); c[col] = " %s " % val; return "|".join(c)
+def put(i, new): return lambda: (cou[:i] + ([new] if new is not None else []) + cou[i + 1:], pre)
+def dup(i, new): return lambda: (cou[:i + 1] + [new] + cou[i + 1:], pre)
+def pbif(b, col, val):
+    i = next(j for j, l in enumerate(pre) if l.startswith("| %s |" % b)); return lambda: (cou, pre[:i] + [cell(i, col, val, pre)] + pre[i + 1:])
+def pdel(b):
+    i = next(j for j, l in enumerate(pre) if l.startswith("| %s |" % b)); return lambda: (cou, pre[:i] + pre[i + 1:])
+A = {"T Nec mét. en épist.": put(row("Théiste", "Nec"), cell(row("Théiste", "Nec"), 3, "épistémique")),
+     "T Nec retirée": put(row("Théiste", "Nec"), None),
+     "T Nec admise au lieu de niée": put(row("Théiste", "Nec"), cell(row("Théiste", "Nec"), 2, "admise")),
+     "T Sv type donné": put(row("Théiste", "Sv"), cell(row("Théiste", "Sv"), 3, "épistémique")),
+     "T HT0 condition ôtée": put(row("Théiste", "HT0", 0), cell(row("Théiste", "HT0", 0), 3, "métaphysique")),
+     "T Irr existentiel en épist.": put(row("Théiste", "Irr", 0), cell(row("Théiste", "Irr", 0), 3, "type non écrit")),
+     "N Lj_n mét.": put(row("Nécessitariste", "Lj_n"), cell(row("Nécessitariste", "Lj_n"), 3, "métaphysique")),
+     "N Nec suspendue": put(row("Nécessitariste", "Nec"), cell(row("Nécessitariste", "Nec"), 2, "suspendue")),
+     "A Acyc retirée": put(row("Naturaliste", "Acyc"), None),
+     "A Imm néant en type non écrit": put(row("Naturaliste", "Imm"), cell(row("Naturaliste", "Imm"), 3, "type non écrit")),
+     "A évidence répétée ailleurs": dup(row("Naturaliste", "évidence"), cell(row("Naturaliste", "évidence"), 3, "métaphysique")),
+     "S Or_KC en Or_KX": put(row("Sceptique", "Or_KC"), cell(row("Sceptique", "Or_KC"), 1, "Or_KX")),
+     "S Lj_n suspendue": put(row("Sceptique", "Lj_n"), cell(row("Sceptique", "Lj_n"), 2, "suspendue")),
+     "S mots mét.": put(row("Sceptique", "mots"), cell(row("Sceptique", "mots"), 3, "métaphysique")),
+     "M Exs épist.": put(row("Moraliste", "Exs"), cell(row("Moraliste", "Exs"), 3, "existentiel, non probant")),
+     "M Pr_c retirée": put(row("Moraliste", "Pr_c"), None),
+     "M Rj1 suspendue": put(row("Moraliste", "Rj1"), cell(row("Moraliste", "Rj1"), 2, "suspendue")),
+     "M Abs néant en type non écrit": put(row("Moraliste", "Abs"), cell(row("Moraliste", "Abs"), 3, "type non écrit")),
+     "premisses Gar, T admise": pbif("Gar", 7, "t"), "premisses Exm, M sans ligne": pbif("Exm", 11, "-"), "premisses Savc retirée": pdel("Savc"),
+     "premisses Bn, T admise": pbif("Bn", 7, "t"), "premisses Irr, N niée": pbif("Irr", 8, "n"),
+     "charge du sceptique au moraliste": put(next(i for i, l in enumerate(cou) if l.startswith("| sceptique | moraliste, objection 2")), cell(next(i for i, l in enumerate(cou) if l.startswith("| sceptique | moraliste, objection 2")), 1, "moraliste")),
+     "entête du moraliste faux": put(next(i for i, l in enumerate(cou) if l.startswith("Fiche :") and "ph-moraliste" in l), next(l for l in cou if l.startswith("Fiche :") and "ph-moraliste" in l).replace("52 bif", "53 bif"))}
+i = next(j for j, l in enumerate(cou) if "déjà compté" in l and l.startswith("|"))
+A["remarque « déjà compté » ôtée"] = put(i, cell(i, 6, ""))
+alive = []
+for name, f in A.items():
+    c, p = f()
+    d = tempfile.mkdtemp(dir=HERE)
+    open(d + "/couts.md", "w").write("\n".join(c)); open(d + "/premisses.md", "w").write("\n".join(p))
+    r = subprocess.run([sys.executable, "-I", HERE + "/count_m9.py"], env={**os.environ, "M9DIR": d + "/"}, capture_output=True, text=True)
+    shutil.rmtree(d)
+    first = next((l for l in r.stdout.split("\n") if l.startswith("ECART")), r.stderr.strip().split("\n")[-1])
+    print("%-42s code %d  %s" % (name, r.returncode, first[:140]))
+    r.returncode == 1 or alive.append(name)
+print("%d mutants, %d tués ; restent : %s" % (len(A), len(A) - len(alive), ", ".join(alive) or "aucun"))
+sys.exit(1 if alive else 0)
+````
+
+### cite_m9.py
+
+````python
+"""M9, first round: citations, types, duplicates, registry lines, links. Run: python3 -I cite_m9.py [-v]. Exit 0 when nothing differs from attentes.md, 1 otherwise."""
+import os
+import re
+import sys
+from collections import Counter, defaultdict
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+exec(compile(open(os.path.join(HERE, "count_m9.py")).read().replace('if __name__ == "__main__":', "if False:"), "count_m9.py", "exec"), globals())
+V = "-v" in sys.argv
+clean = lambda s: re.sub(r"\s+", " ", re.sub(r"\[([^\[\]]*)\]\((?:[^()]|\([^()]*\))*\)", r"\1", s.replace("**", "").replace("*", "")).replace("’", "'").replace(" ", " ").replace(" ", " ")).strip()
+F = {w: open(REPO + "population/ph-%s.md" % FICHE[w], encoding="utf-8").read().split("\n") for w in WHO}
+LOST = [("index.md", 25), ("premisses.md", 67), ("premisses.md", 110), ("premisses.md", 117), ("premisses.md", 148), ("resultats.md", 74)]
+STEM = {"m": "métaphys", "e": "épistém", "x": "existenti"}
+
+
+def segs(c):
+    c = c.strip()
+    if not (c.startswith("«") and c.endswith("»")):
+        return None
+    return [x.strip() for x in re.split(r"\[…\]", c[1:-1]) if x.strip(" »")]
+
+
+def citations(rows):
+    bad, notype, other, nocit, col = [], [], [], [], []
+    for r in rows:
+        n = int(re.match(r"l\. (\d+)$", r["fiche"])[1])
+        line = F[r["w"]][n - 1]
+        c = cells(line)
+        r["line"], r["cells"] = n, c
+        s = segs(r["cit"])
+        if s is None:
+            nocit.append(r)
+        else:
+            for x in s:
+                if clean(x) not in clean(line):
+                    bad.append((r["n"], x[:80]))
+                elif len(c) > 3 and clean(x) not in clean(c[3]):
+                    col.append((r["n"], x[:80]))
+        t = r["type"].replace(", sous condition", "")
+        cell = clean(c[3]).lower() if len(c) > 3 else ""
+        if t in CL and STEM[CL[t]] not in cell:
+            notype.append((r["n"], r["w"], r["b"], t))
+        if t not in CL and len(c) > 3:
+            found = [k for k in STEM if STEM[k] in cell]
+            other.append((r["n"], r["w"], r["b"], t, found))
+        if s and t in CL and not any(STEM[CL[t]] in clean(x).lower() for x in s):
+            r["typeless"] = True
+    return bad, notype, other, nocit, col
+
+
+def main_cite():
+    bif, rows, imp, head = load()
+    bad, notype, other, nocit, col = citations(rows)
+    nseg = sum(len(segs(r["cit"]) or []) for r in rows)
+    print("     %d lignes, %d segments cités, %d lignes sans citation" % (len(rows), nseg, len(nocit)))
+    say(not bad, "B1 chaque segment est dans la ligne de fiche dite", bad)
+    say(not col, "B1 et dans sa quatrième colonne", col)
+    say(not notype, "B2 le type est écrit dans la cellule", notype)
+    print("     B2 type non lu dans le segment cité (mais dans la cellule) : %d %s" % (sum("typeless" in r for r in rows), [(r["n"], r["w"], r["b"]) for r in rows if "typeless" in r]))
+    lost = [o for o in other if o[4]]
+    print("     B2 dites sans type ou néant alors que la cellule écrit une classe : %d" % len(lost))
+    for o in lost:
+        print("        ", o)
+    d = [k for k, v in Counter((r["w"], r["b"], r["type"]) for r in rows).items() if v > 1]
+    say(not d, "B3 aucun doublon (membre, bifurcation, type)", d)
+    d = [k[:2] for k, v in Counter((r["w"], r["b"], r["cit"], r["fiche"]) for r in rows if segs(r["cit"])).items() if v > 1]
+    print("     B3 même citation sous deux types : %d %s" % (len(d), d))
+    reg = open(REPO + "socle/registre.md", encoding="utf-8").read().split("\n")
+    miss = []
+    for b, v in bif.items():
+        ns = [int(x) for x in re.findall(r"l\. (\d+)", v["reg"])]
+        ids = re.findall(r"[A-ZÉ][\w′]*(?:_[\w,]+)?|\([a-z]′?\)", v["enonce"])
+        txt = " ".join(clean(reg[n - 1]) for n in ns if n <= len(reg))
+        if not ns or not any(re.search(r"(?<!\w)%s(?![\w′])" % re.escape(i), txt) for i in [b] + ids[:1]):
+            miss.append((b, v["reg"], [reg[n - 1][:70] for n in ns]))
+    say([m[0] for m in miss] == ["Deb", "Lim", "Eb_A", "Eb_O"], "B4 l'identifiant est à la ligne de registre dite, sauf quatre écarts de forme", miss)
+    dm = [(r["w"], r["b"], bif[r["b"]]["mod"], r["cells"][0], r["line"]) for r in rows if bif[r["b"]]["mod"] != r["cells"][0]]
+    print("     B5 module de la ligne autre que celui de la bifurcation : %d lignes ; %s" % (len(dm), Counter((b, m, c) for _, b, m, c, _ in dm).most_common(40)))
+    use = defaultdict(set)
+    for r in rows:
+        use[r["w"], r["line"]].add(r["b"])
+    multi = {k: v for k, v in use.items() if len(v) > 1}
+    print("     B6 cellules de fiche servant plusieurs bifurcations : %s" % {w: (sum(k[0] == w for k in multi), sum(len(v) for k, v in multi.items() if k[0] == w), "sur %d cellules" % sum(k[0] == w for k in use)) for w in WHO})
+    for k, v in sorted(multi.items(), key=lambda t: -len(t[1]))[:14]:
+        print("         %s l. %d : %s" % (k[0], k[1], ", ".join(sorted(v))))
+    say(set(r["type"] for r in rows) == {"métaphysique", "épistémique", "existentiel, non probant", "métaphysique, sous condition", "épistémique, sous condition", "existentiel, sous condition", "type non écrit", "aucun de plus, ou néant"}, "B8 les huit mentions de type", sorted({r["type"] for r in rows}))
+    prem = [(r["w"], r["b"], r["line"]) for r in rows if not name_in(r["b"], bif[r["b"]]["enonce"], r["cells"])]
+    print("     B4 bis identifiant absent de la ligne de fiche dite : %d ; %s" % (len(prem), prem))
+    links()
+    print("%d contrôles, %d écarts%s" % (N[0], len(BAD), " : " + " | ".join(BAD) if BAD else ""))
+    sys.exit(1 if BAD else 0)
+
+
+def name_in(b, en, c):
+    txt = clean(" ".join(c[1:3]))
+    ids = [b] + re.findall(r"[A-ZÉ][\w′]*(?:_[\w,]+)?|\([a-z]′?\)", en)
+    return any(re.search(r"(?<!\w)%s(?![\w′])" % re.escape(i), txt) for i in ids)
+
+
+def links():
+    cache, tot, out, wrong = {}, 0, [], []
+    for f in ("index.md", "definitions.md", "premisses.md", "resultats.md", "hypotheses.md", "bilan.md", "couts.md"):
+        for i, l in enumerate(read(f), 1):
+            refs = [(m.start(), m.end(), m[1], [int(x) for x in re.findall(r"\d+", m[2])]) for m in re.finditer(r"\]\(([^)#]+)\)((?:,? (?:et )?l\. \d+)+)", l)]
+            for a, e, path, ns in refs:
+                p = os.path.normpath(os.path.join(REPO + "modules/m9/", path))
+                if p not in cache:
+                    cache[p] = open(p, encoding="utf-8").read().split("\n") if os.path.exists(p) else None
+                if cache[p] is None or max(ns) > len(cache[p]):
+                    wrong.append((f, i, path, ns))
+            if f == "couts.md" and "ph-moraliste" not in l and "| qui " not in l and "| théiste, puis" not in l and "| les deux" not in l:
+                continue
+            for m in re.finditer(r"«\s*((?:[^«»]|«[^«»]*»)*?)\s*»", l):
+                q = clean(m[1])
+                later = [x for x in refs if x[0] >= m.end()]
+                if not refs or len(q) < 12:
+                    continue
+                tot += 1
+                near = later[0] if later else refs[-1]
+                parts = [x.strip() for x in q.split("[…]") if x.strip()]
+                hit = lambda ref: cache.get(os.path.normpath(os.path.join(REPO + "modules/m9/", ref[2]))) and all(any(n <= len(cache[os.path.normpath(os.path.join(REPO + "modules/m9/", ref[2]))]) and x.rstrip(" .").lower() in clean(cache[os.path.normpath(os.path.join(REPO + "modules/m9/", ref[2]))][n - 1]).lower() for n in ref[3]) for x in parts)
+                if not hit(near):
+                    out.append((f, i, m[1][:90], near[2].split("/")[-1], near[3], "ailleurs sur la ligne" if any(hit(x) for x in refs) else "NON TROUVEE"))
+    say(not wrong, "B7 liens et numéros de ligne existent", wrong)
+    lost = [o for o in out if o[5] != "ailleurs sur la ligne"]
+    print("     B7 %d citations suivies d'un lien ; %d trouvées au lien suivant, %d à un autre lien de la ligne" % (tot, tot - len(out), len(out) - len(lost)))
+    say([o[:2] for o in lost] == LOST, "B7 citations trouvées, sauf la liste attendue", len(lost))
+    for o in lost:
+        print("        ", o)
+
+
+main_cite()
+````
+
+### mutants_cite.py
+
+````python
+"""Mutants of the data read by cite_m9.py: one fault per copy of modules/m9. Run: python3 -I mutants_cite.py. Exit 0 when all are killed."""
+import os, re, shutil, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__))
+M9 = "/Users/etiennebernoux/Perso/projets/question-de-dieu/modules/m9/"
+FILES = ["index.md", "definitions.md", "premisses.md", "couts.md", "resultats.md", "hypotheses.md", "bilan.md"]
+T = {f: open(M9 + f, encoding="utf-8").read().split("\n") for f in FILES}
+C = T["couts.md"]
+rows = [i for i, l in enumerate(C) if re.match(r"\| [^|]+ \| [^|]+ \| (métaphysique|épistémique|existentiel)", l) and "« " in l]
+pick = [rows[k * len(rows) // 9] for k in range(9)]
+def sub(f, i, a, b):
+    assert a in T[f][i], (f, i, a)
+    return lambda: {**T, f: T[f][:i] + [T[f][i].replace(a, b, 1)] + T[f][i + 1:]}
+def word(i):
+    m = max(re.findall(r"[a-zéèà]+", C[i].split("«", 1)[1].rsplit("»", 1)[0]), key=len)
+    return sub("couts.md", i, m, m[::-1])
+def line(i):
+    n = re.search(r"\| l\. (\d+) \|", C[i])[1]
+    return sub("couts.md", i, "| l. %s |" % n, "| l. %d |" % (int(n) + 1))
+A = {}
+for i in pick:
+    A["mot changé, couts l. %d" % (i + 1)] = word(i)
+    A["ligne de fiche décalée, couts l. %d" % (i + 1)] = line(i)
+A["ligne doublée"] = lambda: {**T, "couts.md": C[:pick[3] + 1] + [C[pick[3]]] + C[pick[3] + 1:]}
+i = next(j for j, l in enumerate(C) if l.startswith("| Lj_n |") and "épistémique" in l)
+A["type échangé, Lj_n"] = sub("couts.md", i, "| épistémique |", "| métaphysique |")
+A["type inventé"] = sub("couts.md", i, "| épistémique |", "| moral |")
+P = T["premisses.md"]
+j = next(k for k, l in enumerate(P) if l.startswith("| Savc |"))
+A["registre décalé, Savc"] = sub("premisses.md", j, "l. 287", "l. 282")
+j = next(k for k, l in enumerate(P) if l.startswith("| P6 |"))
+A["lien au-delà du fichier"] = sub("premisses.md", j, "l. 26", "l. 9026")
+j = next(k for k, l in enumerate(P) if l.startswith("| P14 |"))
+A["citation de P15 changée"] = sub("premisses.md", j + 1, "retire un appui", "donne un appui")
+alive = []
+for name, f in A.items():
+    d = tempfile.mkdtemp(dir=HERE)
+    for g, ls in f().items():
+        open(d + "/" + g, "w", encoding="utf-8").write("\n".join(ls))
+    r = subprocess.run([sys.executable, "-I", HERE + "/cite_m9.py"], env={**os.environ, "M9DIR": d + "/"}, capture_output=True, text=True)
+    shutil.rmtree(d)
+    last = (r.stdout.strip().split("\n") or [""])[-1] if r.returncode == 1 and "contrôles" in r.stdout else r.stderr.strip().split("\n")[-1]
+    print("%-44s code %d  %s" % (name, r.returncode, last[:150]))
+    if r.returncode != 1 or "contrôles" not in r.stdout:
+        alive.append(name)
+print("%d mutants, %d tués ; restent : %s" % (len(A), len(A) - len(alive), ", ".join(alive) or "aucun"))
+sys.exit(1 if alive else 0)
+````
+
+### pos_m9.py
+
+````python
+"""M9, first round, formal verifier: models of the positions P1 to P17 and refutations X1 to X13.
+Run: python3 -I pos_m9.py [--mutant NAME | --all-mutants]. Exit 0 when every expected verdict is met, 1 otherwise."""
+import os
+import sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, "check_m8_rc.py"), encoding="utf-8").read()
+KEEP_ARGV = sys.argv
+sys.argv = ["pos_m9"]
+exec(compile(SRC, "check_m8_rc.py", "exec"), globals())
+sys.argv = KEEP_ARGV
+CNT = {}
+exec(compile(open(os.path.join(HERE, "count_m9.py"), encoding="utf-8").read().replace('if __name__ == "__main__":', "if False:"), "count_m9.py", "exec"), CNT)
+SHOW.update({"Ab": "Abstrait(%s)", "Nu": "Nombre(%s)", "Po": "Porte(%s)", "Gt": "Garantit(%s,%s)", "Cz": "ACommence(%s)"})
+BAD, NB = [], [0]
+OLDST = statement
+
+
+def table11(S):
+    if "table11" in S.memo:
+        return S.memo["table11"]
+    A, O, no, at, X, W, r = S.all, S.any, S.no, S.atom, S.X, list(S.sits), 0
+    imp = lambda a, b: O([no(a), b])
+    E = lambda s, x: at("E", s, x)
+    I = lambda x: A(E(s, x) for s in W)
+    N = lambda x: A([I(x)] + [no(at("C", s, z, x)) for s in W for z in X])
+    G = O(N(x) for x in X)
+    caused = lambda s, x: O(at("C", s, z, x) for z in X)
+    val = lambda s, y: A([E(s, y), O([at("B", s, y), at("M", s, y)])])
+
+    def reach(s):
+        cur = {(z, y): at("C", s, z, y) for z in X for y in X}
+        for w in X:
+            cur = {(z, y): O([cur[z, y], A([cur[z, w], cur[w, y]])]) for z in X for y in X}
+        return cur
+    R = {s: reach(s) for s in W}
+    kc = lambda x: A([E(r, x), O(A([at("Ch", r, x, y), at("K", r, x, y)]) for y in X)])
+    fi = lambda x: at("F", r, x)
+    gar = lambda q: A(imp(fi(x), O(A([q(y), at("Gt", r, y, x)]) for y in X)) for x in X)
+    T = {
+        "Sv": lambda: O(A(no(E(s, x)) for x in X) for s in W),
+        "Abs": lambda: O(A([N(x), at("Ab", r, x)]) for x in X),
+        "Pr": lambda: A(imp(E(s, x), caused(s, x)) for s in W for x in X),
+        "Pri": lambda: A(imp(I(x), caused(s, x)) for s in W for x in X),
+        "U0": lambda: A(imp(E(s, x), O(A([E(s, y), at("C", s, y, x)]) for y in X)) for s in W for x in X),
+        "Ag": lambda: O(kc(x) for x in X),
+        "Sav": lambda: O(A([E(r, x), at("K", r, x, y)]) for x in X for y in X),
+        "OrKC": lambda: A(imp(A([kc(x), caused(r, x)]), O(A([kc(z), R[r][z, x]]) for z in X)) for x in X),
+        "Conn": lambda: A(imp(A([E(s, x), E(s, y)]), O([R[s][x, y], R[s][y, x]] + [A([R[s][z, x], R[s][z, y]]) for z in X])) for s in W for x in X for y in X if x < y),
+        "ChV": lambda: A(imp(A([N(x), at("C", s, x, y), no(at("C", t, x, y))]), at("Ch", s, x, y)) for s in W for t in W for x in X for y in X),
+        "Mo": lambda: O(A([E(r, m)] + [imp(E(r, x), at("Pa", r, x, m)) for x in X if x != m]) for m in X),
+        "OT": lambda: A(imp(val(s, y), no(A([E(s, x), at("T", s, y, x)]))) for s in W for x in X for y in X),
+        "Pd": lambda: imp(G, O(A([N(x), at("Po", r, x)]) for x in X)),
+        "Ke": lambda: O(A([E(s, x), at("Nu", s, x)]) for s in W for x in X),
+        "Gar": lambda: gar(lambda y: E(r, y)),
+        "Garn": lambda: A(imp(A([E(r, y), at("Gt", r, y, x)]), N(y)) for x in X for y in X),
+        "Gard": lambda: imp(G, gar(N)),
+        "Gar0": lambda: A(no(A([N(y), at("Gt", r, y, x)])) for x in X for y in X),
+        "Vrc": lambda: imp(O(A([N(x), at("K", s, x, y)]) for s in W for x in X for y in X), A(imp(at("R", r, x), fi(x)) for x in X)),
+        "Comi": lambda: A(imp(A([E(s, x), at("Cz", s, x)]), caused(s, x)) for s in W for x in X),
+        "Debi": lambda: A(imp(E(s, x), at("Cz", s, x)) for s in W for x in X),
+        "Kdepe": lambda: A(imp(A([E(s, x), at("K", s, x, z)]), caused(s, x)) for s in W for x in X for z in X),
+        "OrKCc": lambda: imp(S.st("Ag"), no(S.st("OrKC"))),
+        "LimTp": lambda: A(imp(at("T", s, y, x), O([at(k, s, x, z) for k in ("K", "Ch") for z in X] + [at("V", s, x, z, w) for z in X for w in X])) for s in W for x in X for y in X),
+        "cKM": lambda: A([S.st("KM"), S.st("Exm")]),
+        "cKMe": lambda: A([S.st(q) for q in ("KMe_S", "PMe_S", "VMe_S", "Effe_S", "Exs")]),
+        "cIrr": lambda: A([S.st("Irr"), S.st("Rpr")]),
+        "cIgn": lambda: A([S.st("Ign"), S.st("Mc")]),
+        "cGrt": lambda: A([S.st("Grt"), S.st("Vg")]), "cNat": lambda: A([S.st("Nat"), S.st("Vl")]), "cPMM": lambda: A([S.st("PMM"), S.st("Mm")]),
+        "cImmK": lambda: A([S.st("Imm_K"), S.st("LimK1o")]), "cLou": lambda: A([S.st("Lou"), S.st("Mer")]),
+        "cVM": lambda: A([S.st("VM"), S.st("Exm")]),
+    }
+    S.memo["table11"] = T
+    return T
+
+
+NEW = set(table11(Sym(1, 1)))
+
+
+def statement(S, name):
+    return table11(S)[name]() if name in NEW else OLDST(S, name)
+
+
+# bifurcation -> encoded statements; the first is "the first statement of the group" of premisses.md l. 113
+ENC = {"G": ["G"], "Sv": ["Sv"], "Nec": ["Nec"], "Abs": ["Abs"], "Pr": ["Pr"], "Pr_c": ["Prc"], "Pr_i": ["Pri"], "U0": ["U0"], "Pc": ["Pc"], "(b)": ["b", "bL4"], "Acyc": ["b"], "Pn_i": ["Pni"],
+       "H2_s": ["H2s"], "H3": ["H3_C", "H3_K"], "Ag": ["Ag"], "Or_KC": ["OrKC"], "Kdep": ["Kdep"], "Conn": ["Conn"], "Cnst": ["Cnst"], "ChV": ["ChV"], "Pt": ["Pt"], "Prov": ["Prov"], "Has": ["Has"],
+       "Mo": ["Mo"], "Lim": ["LimC1c"], "H4": ["H4V"], "Exm": ["Exm"], "O_T": ["OT"], "Fnd": ["Fnd"], "SG": ["SG"], "Lim_BM": ["LimBM"], "H1": ["Pd"], "K_e": ["Ke"], "Exr": ["Exr"], "Exf": ["Exf"],
+       "Gar": ["Gar"], "Sds": ["Sds"], "Min′": ["Minq"], "Vrc": ["Vrc"], "Eb_D": ["Eb_D"], "Eb_A": ["Eb_A"], "Eb_O": ["Eb_O"], "Aut_n": ["Autn"], "Ac_N": ["AcN"], "Chv_r": ["ChvR"], "Np": ["Np"],
+       "Exa": ["Exa"], "Exs": ["Exs"], "KM": ["KM", "PM", "Eff"], "VM": ["VM"], "SG_S": ["SG_S"], "KM_e": ["KMe_S", "PMe_S", "Effe_S"], "Grt": ["Grt"], "Lib": ["Lib"], "PMM": ["PMM"], "Ign": ["Ign"],
+       "Savc": ["Savc"], "Irr": ["Irr"], "Pem": ["Pem"], "Om_U": ["Om_U"], "Imm": ["Imm_C"], "Bn": ["Bn"]}
+RULE = {"Rj1": "regle sur « etabli »", "Np_r": "regle sur « etabli »", "Lj_n": "regle sur nos jugements", "Lj_t": "regle sur nos jugements", "évidence": "cadre", "mots": "definitions", "ligne 13": "extension du langage",
+        "choix": "vrai dans toute structure finie", "(c′)": "suspendu par tous", "Com_i": "date", "Deb": "date", "Préc_f": "date", "HT0": "date", "passé": "date", "Perm": "date"}
+SPECIAL = {("N", "H3"): ["nonH3_C", "nonH3_K", "nonH3_F"], ("N", "KM"): ["~cKM"], ("N", "VM"): ["~cVM"], ("N", "KM_e"): ["~cKMe"], ("N", "Irr"): ["~cIrr"], ("T", "Irr"): ["~cIrr"], ("N", "Imm"): ["~Kall"]}
+EXTRA = {"T": ["ChvR", "EbAc", "Eb_V", "Nd", "~ChD", "~Rb_D", "~Rb_A", "~Aut0", "~Avec_D", "~Avec_A", "~Hasc", "~Fdep", "LimF1c", "LimC2", "Exl", "Cm", "~Prn", "~Mc", "~Imm_C", "~cGrt", "~cNat", "~cPMM", "~cImmK", "~cLou", "~PontBV", "~Bvm", "KMe_M", "PMe_M", "Effe_M", "~VMe_M", "~VMe_S"],
+         "N": ["EbAc", "Eb_Fo", "Exac", "Nob", "Pars", "LimA", "LimDit", "~Autd", "~DonN", "~TbN", "~Pard", "~Avec_D", "~Avec_A", "~Avec_Fo", "~Q:Rb_D", "Exj", "LimVe", "LimRe", "~cIgn", "~cGrt", "~cNat"],
+         "A": ["~Rb_A", "~Sans_A"], "S": [], "M": ["NpD", "NptD", "Exac", "AfD", "Rep", "RepA", "Don_O", "Reste_O", "Don_A", "Reste_A", "Npc", "~Rb_O", "~Rb_A"]}
+
+
+def say9(ok, name, detail=""):
+    NB[0] += 1
+    if not ok:
+        BAD.append(name)
+        if MUT:
+            sys.exit("tue par %s : %s" % (name, str(detail)[:120]))
+    MUT or print("%s %s%s" % ("ok   " if ok else "ECART", name, " : %s" % detail if detail else ""), flush=True)
+
+
+def build():
+    bif, rows, imp_, head = CNT["load"]()
+    out = {}
+    for w in "TNASM":
+        keep, sus, vac, rule = [], [], [], []
+        for b, d in bif.items():
+            c = d[w].replace("°", "").strip()
+            if c == "-":
+                continue
+            if b in RULE:
+                rule.append("%s %s (%s)" % (b, c, RULE[b]))
+                continue
+            enc = ENC[b]
+            if c in ("t", "t′"):
+                keep += enc
+                if c == "t′":
+                    vac.append((b, enc, "t′"))
+            elif c in ("n", "n∧"):
+                keep += SPECIAL.get((w, b), ["~" + enc[0]])
+            elif c == "v":
+                vac.append((b, enc[:1], "v"))
+            else:
+                assert c in ("s", "é", "p"), (w, b, c)
+                sus.append(b)
+        out[w] = (list(dict.fromkeys(["E1"] + keep)), sus, vac, rule)
+    if "Exs_niee" in MUT:
+        out["A"][0].append("~Exs")
+    if "Nec_admise" in MUT:
+        out["T"][0].append("Nec")
+    if "Cnst_oublie" in MUT:
+        out["N"][0].append("Cnst"), out["N"][0].append("H2d")
+    if "G_chez_A" in MUT:
+        out["A"][0].append("G")
+    return out
+
+
+def check(name, prem, want=True):
+    m = find(prem)
+    again = all(m.st(q) for q in prem) if m is not None else True
+    say9((m is not None) == want and again, name, (("%d enonces ; " % len(prem)) + m.show()) if m is not None else "%d enonces ; aucun modele en %s" % (len(prem), CLASSES))
+    return m
+
+
+def direct(c):
+    """Second encoding of the statements added here, by sets, written apart from table11."""
+    W = range(c.m)
+    e = lambda k: [{t[2:] if len(t) > 3 else t[2] for t in c.true if t[0] == k and t[1] == s} for s in W]
+    D, C, K, Ch, V, T, B, M, R_, F = (e(k) for k in ("E", "C", "K", "Ch", "V", "T", "B", "M", "R", "F"))
+    Gt, Po, Nu, Ab, Cz = e("Gt")[0], e("Po")[0], e("Nu"), e("Ab")[0], e("Cz")
+    ev = set.intersection(*map(set, D))
+    N = {x for x in ev if not any(x == y for s in W for _, y in C[s])}
+    tr = []
+    for s in W:
+        t = set(C[s])
+        while True:
+            n = t | {(a, d) for a, b in t for b2, d in t if b == b2}
+            if n == t:
+                break
+            t = n
+        tr.append(t)
+    has = lambda s, x: any(y == x for _, y in C[s])
+    kc = {x for x, y in Ch[0] & K[0] if x in D[0]}
+    fiab = F[0]
+    return {
+        "Sv": any(not D[s] for s in W), "Abs": bool(N & Ab), "Pr": all(has(s, x) for s in W for x in D[s]), "Pri": all(has(s, x) for s in W for x in ev),
+        "U0": all(any((y, x) in C[s] for y in D[s]) for s in W for x in D[s]), "Ag": bool(kc), "Sav": any(x in D[0] for x, _ in K[0]),
+        "OrKC": all(any((z, x) in tr[0] for z in kc) for x in kc if has(0, x)),
+        "Conn": all((x, y) in tr[s] or (y, x) in tr[s] or any((z, x) in tr[s] and (z, y) in tr[s] for z in c.X) for s in W for x in D[s] for y in D[s] if x != y),
+        "ChV": all((x, y) in Ch[s] for s in W for x, y in C[s] if x in N and any((x, y) not in C[t] for t in W)),
+        "OT": not any(x in D[s] and y in D[s] and y in B[s] | M[s] for s in W for y, x in T[s]),
+        "Pd": not N or bool(N & Po), "Ke": any(D[s] & Nu[s] for s in W), "Gar": all(any((y, x) in Gt for y in D[0]) for x in fiab),
+        "Garn": all(y in N for y, x in Gt if y in D[0]), "Gard": not N or all(any((y, x) in Gt for y in N) for x in fiab), "Gar0": not any(y in N for y, _ in Gt),
+        "Vrc": not any(x in N for s in W for x, _ in K[s]) or R_[0] <= fiab, "Comi": all(has(s, x) for s in W for x in D[s] & Cz[s]), "Debi": all(D[s] <= Cz[s] for s in W),
+        "Kdepe": all(has(s, x) for s in W for x, _ in K[s] if x in D[s]),
+        "LimTp": all(x in {a for a, _ in K[s] | Ch[s]} | {a for a, _, _ in V[s]} for s in W for _, x in T[s])}
+
+
+def twice():
+    rnd, seen = random.Random(91), {}
+    for _ in range(6000):
+        n, m = rnd.choice([1, 2, 3]), rnd.choice([1, 2, 3])
+        true = set(rand8(rnd, n, m).true)
+        for s in range(m):
+            d = rnd.choice([0.1, 0.4, 0.8])
+            true |= {(k, s, x) for k in ("Po", "Nu", "Ab", "Cz") for x in range(n + 1) if rnd.random() < d}
+            true |= {("Gt", s, x, y) for x in range(n + 1) for y in range(n + 1) if rnd.random() < d}
+        c = Con(n, m, true)
+        for q, v in direct(c).items():
+            seen.setdefault(q, [0, 0])[bool(v)] += 1
+            if bool(c.st(q)) != bool(v):
+                return say9(False, "second encodage", "%s ; %s" % (q, c.show()[:150]))
+    say9(True, "second encodage : %d enonces ajoutes, 6000 structures ; valeurs rares (moins de vingt) : %s" % (len(seen), ", ".join(q for q, v in seen.items() if min(v) < 20) or "aucune"))
+
+
+def members9(P):
+    for w in "TASM":
+        prem = P[w][0]
+        MUT or print("%s, table : %s" % (w, ", ".join(prem)))
+        for tag, more in ([("", [])] if w == "T" else [("", [])] if w == "A" else [(" avec G", ["G"]), (" avec non-G", ["~G"])]):
+            check("%s table%s" % (w, tag), prem + more)
+            check("%s table, theses de M7 et de M8 en plus%s" % (w, tag), prem + EXTRA[w] + more)
+    prem = P["N"][0]
+    MUT or print("N, table : %s" % ", ".join(prem))
+    noSavc = [q for q in prem if q != "Savc"]
+    for br, c in (("A (Cnst)", "Cnst"), ("B (non-Cnst)", "~Cnst")):
+        check("N branche %s avec Savc" % br, prem + [c])
+        check("N branche %s avec Savc, theses de M7 et de M8 en plus" % br, prem + EXTRA["N"] + [c])
+        check("N branche %s avec Sav, sans Savc" % br, noSavc + ["Sav", "~Savc", c])
+    check("N branche A avec Sav, Nec non niee mais tenue", [q for q in noSavc if q != "~Nec"] + ["Sav", "Nec", "Cnst"])
+    check("N branche A avec H2_d", prem + ["Cnst", "H2d"], False)
+
+
+KNOWN = {"T Bn", "N Kdep", "N O_T", "N Vrc", "N Chv_r", "A O_T"}
+OPENED = {"T": [], "N": ["Ag vrai"], "A": ["H2_s vrai", "H1 vrai", "Bn vrai"], "S": [], "M": []}
+
+
+def conseq(P):
+    for w in "TNASM":
+        for b, enc, code in P[w][2]:
+            base = P[w][0] if code == "v" else [q for q in P[w][0] if q not in enc]
+            if code == "v":
+                base = [q for q in P[w][0] if q in ("G", "~G")]
+            if b == "Acyc":
+                continue
+            bad = [q for q in enc if find(base + [neg(q)]) is not None]
+            free = bad and [q for q in bad if find([z for z in P[w][0] if z != q] + [neg(q)]) is not None]
+            say9(bool(bad) == ("%s %s" % (w, b) in KNOWN), "%s %s code %s %s de %s" % (w, b, code, "NE SUIT PAS" if bad else "suit", "sa these sur G" if code == "v" else "ses autres reponses"),
+                 bad and "non : %s ; %s" % (", ".join(bad), "ni de toute sa position" if free else "mais de toute sa position"))
+
+
+def open_(P):
+    for w in "TNASM":
+        prem, sus, _, _ = P[w]
+        bad = []
+        for b in sus:
+            q = ENC[b][0]
+            yes, no_ = find(prem + [q]), find(prem + [neg(q)])
+            if yes is None or no_ is None:
+                bad.append("%s %s" % (b, "faux" if yes is None else "vrai"))
+        say9(bad == OPENED[w], "%s : %d enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits" % (w, len(sus)), bad and "tranches par sa position : " + ", ".join(bad))
+    names = [e[0] for e in ENC.values()]
+    bad = [q for q in names if find([q]) is None or find([neg(q)]) is None]
+    say9(not bad, "P8 : %d enonces encodes, chacun vrai dans un modele et faux dans un autre" % len(names), bad)
+
+
+def fixed(P):
+    n = [q for q in P["N"][0] if q not in ("OT", "~OrKC", "Kdep")] + ["Kdepe", "OD", "OrKCc", "LimTp"]
+    for br, c in (("A", "Cnst"), ("B", "~Cnst")):
+        for tag, more in (("Savc", ["Savc"]), ("Sav sans Savc", ["Sav", "~Savc"])):
+            check("N corrige, branche %s, %s" % (br, tag), [q for q in n if q != "Savc"] + more + [c])
+    check("N corrige, Ag vraie", n + ["Ag"]), check("N corrige, Ag fausse", n + ["~Ag"])
+    check("N, Ag fausse avec Or_KC niee", ["~OrKC", "~Ag"], False)
+    check("Kdep_e suit de non-H3_K, Pr_c, Pc, Pn_i", ["nonH3_K", "Prc", "Pc", "Pni", "~Kdepe"], False)
+    check("O_D suit des trois non-H3 et de Lim_Tp", ["nonH3_C", "nonH3_K", "nonH3_F", "LimTp", "~OD"], False)
+    check("O_D ne donne pas O_T, sous non-G", ["~G", "OD", "~OT"]), check("O_D ne donne pas O_T, sous G", ["G", "OD", "~OT"])
+    check("H4_V dans r ne donne pas Bn", ["G", "H4Vr", "~Bn"])
+
+
+def others():
+    check("P6", ["E1", "G"]), check("P7", ["E1", "~G"])
+    check("P9 sans (b) ni Acyc", ["E1", "Pr", "Pc"]), check("P9 avec Acyc", ["E1", "Pr", "Pc", "b"], False)
+    ten = ["E1", "Prc", "Pc", "b", "bL4", "Pni"]
+    check("P10", ten), check("P10 oblige G", ten + ["~G"], False), check("P10, H3 et H4 fausses", ten + ["~H3_C", "~H3_K", "~H3_F", "~H4V"])
+    mal = ["Exm", "KM", "PM", "VM", "Eff"]
+    check("P11", mal), check("P11 oblige non-G", mal + ["G"], False)
+    check("P12", ["Exm", "SG"]), check("P12 oblige G", ["Exm", "SG", "~G"], False)
+    for p, q in (("P13", ["Grt"]), ("P14", ["Bpg"]), ("P14 avec Exm", ["Bpg", "Exm"]), ("P17 Pem, Dme", ["Pem", "Dme"]), ("P17 Pem, Nmq", ["Pem", "Nmq"]), ("P17 Pem, Dme, Cpe", ["Pem", "Dme", "Cpe"]), ("P17 Pem, Nmq, Cpe", ["Pem", "Nmq", "Cpe"])):
+        for tag, g in ((" avec G", "G"), (" avec non-G", "~G")):
+            check(p + tag, q + [g])
+
+
+X = {"X1 (L3, forme seule)": ["~P1"], "X2": ["E1", "Pr", "Pc", "b"], "X3 (forme seule, atome ACommence)": ["G", "Comi", "Debi"], "X4": ["Exv", "Fnd", "OT"], "X5": ["~G", "Exv", "Fnd", "OF"], "X6": ["G", "Exv", "Dep", "OD"],
+     "X7": ["Exf", "Min", "Minq"], "X8": ["~G", "Exf", "Gar", "Garn"], "X9": ["G", "Exf", "Gard", "Gar0"], "X10": ["G", "Om_U"], "X11": ["G", "Kall", "Imm_K", "LimK1o", "ExCont"],
+     "X12": ["G", "Exm", "KM", "PM", "VM", "Eff"], "X13": ["~G", "Exm", "SG"]}
+
+
+def incoh():
+    for k, prem in X.items():
+        if k.startswith("X1 "):
+            continue
+        check("%s refutee : %s" % (k, ", ".join(prem)), prem, False)
+        for i, q in enumerate(prem):
+            rest = prem[:i] + prem[i + 1:]
+            m = find(rest)
+            say9(m is not None, "%s sans %s : modele" % (k.split()[0], q), m.show()[:150] if m is not None else "encore refutee")
+
+
+MODELS11 = {
+    "Pr_contingents": ('imp(E(s, x), caused(s, x))', 'imp(A([E(s, x), no(I(x))]), caused(s, x))'),
+    "OT_toujours": ('"OT": lambda: A(imp(val(s, y), no(A([E(s, x), at("T", s, y, x)])))', '"OT": lambda: A(imp(val(s, y), no(A([N(x), at("T", s, y, x)])))'),
+    "Garn_tous": ('at("Gt", r, y, x)]), N(y))', 'at("Gt", r, y, x)]), I(y))'),
+    "Gard_quelconque": ('"Gard": lambda: imp(G, gar(N))', '"Gard": lambda: imp(G, gar(lambda y: E(r, y)))'),
+    "Gar0_contingents": ('"Gar0": lambda: A(no(A([N(y),', '"Gar0": lambda: A(no(A([no(I(y)),'),
+    "Gar_absent": ('"Gar": lambda: gar(lambda y: E(r, y))', '"Gar": lambda: True'),
+    "Comi_libre": ('"Comi": lambda: A(imp(A([E(s, x), at("Cz", s, x)]), caused(s, x))', '"Comi": lambda: A(imp(A([no(I(x)), at("Cz", s, x)]), caused(s, x))'),
+    "Debi_un": ('"Debi": lambda: A(', '"Debi": lambda: O('),
+    "Ag_sans_savoir": ('O(A([at("Ch", r, x, y), at("K", r, x, y)]) for y in X)', 'False'),
+    "Sv_partout": ('"Sv": lambda: O(A(no(E(s, x)) for x in X) for s in W)', '"Sv": lambda: O(no(A(no(E(s, x)) for x in X)) for s in W)'),
+    "Ke_vrai": ('"Ke": lambda: O(A([E(s, x), at("Nu", s, x)])', '"Ke": lambda: O(A([E(s, x)])'),
+    "Pd_faux": ('"Pd": lambda: imp(G, O(A([N(x), at("Po", r, x)]) for x in X))', '"Pd": lambda: no(G)'),
+    "Vrc_sans_condition": ('"Vrc": lambda: imp(O(A([N(x), at("K", s, x, y)]) for s in W for x in X for y in X), ', '"Vrc": lambda: imp(True, '),
+    "Orkc_faux": ('"OrKC": lambda: A(imp(A([kc(x), caused(r, x)])', '"OrKC": lambda: A(imp(kc(x)'),
+    "OrKC_vers_le_bas": ('A([kc(z), R[r][z, x]])', 'A([kc(z), R[r][x, z]])'),
+    "Conn_sans_terme_commun": ('+ [A([R[s][z, x], R[s][z, y]]) for z in X]', ''),
+    "Kdepe_sans_existence": ('"Kdepe": lambda: A(imp(A([E(s, x), at("K", s, x, z)])', '"Kdepe": lambda: A(imp(at("K", s, x, z)'),
+    "ChV_partout": ('A([N(x), at("C", s, x, y), no(at("C", t, x, y))])', 'A([N(x), at("C", s, x, y)])'),
+    "U0_sans_existence": ('A([E(s, y), at("C", s, y, x)])', 'at("C", s, y, x)'),
+    "LimTp_sans_viser": (' + [at("V", s, x, z, w) for z in X for w in X]', ''),
+}
+SETS = ["Exs_niee", "Nec_admise", "Cnst_oublie", "G_chez_A"]
+
+
+def main9():
+    args = sys.argv[1:]
+    if "--all-mutants" in args:
+        names = list(MODELS11) + SETS + ["necessaire_inevitable", "cause_directe"]
+        def run(k):
+            return k, subprocess.run([sys.executable, "-I", os.path.join(HERE, "pos_m9.py"), "--mutant", k], capture_output=True, text=True)
+        alive = []
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:
+            for k, p in ex.map(run, names):
+                why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+                print("%-26s code %d  %s" % (k, p.returncode, why[:170]), flush=True)
+                if p.returncode != 1 or not why.startswith("tue par"):
+                    alive.append(k)
+        print("%d mutants, %d tues ; restent : %s" % (len(names), len(names) - len(alive), ", ".join(alive) or "aucun"))
+        return sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        k = args[args.index("--mutant") + 1]
+        MUT.add(k)
+        if k in MODELS11:
+            src = open(os.path.join(HERE, "pos_m9.py"), encoding="utf-8").read()
+            a, b = MODELS11[k]
+            body = src[src.index("def table11"):src.index("NEW = set")]
+            assert body.count(a) == 1, (k, body.count(a))
+            exec(compile(body.replace(a, b), "table11", "exec"), globals())
+    P = build()
+    for w in "TNASM":
+        MUT or print("%s hors du controle : %s" % (w, " ; ".join(P[w][3])))
+    members9(P)
+    fixed(P)
+    twice()
+    others()
+    incoh()
+    conseq(P)
+    open_(P)
+    print("%d controles, %d ecarts%s" % (NB[0], len(BAD), " : " + " | ".join(BAD) if BAD else ""))
+    sys.exit(1 if BAD else 0)
+
+
+if sys.argv[0].endswith("pos_m9.py"):
+    main9()
+````
+
+### code_m9.py
+
+````python
+"""M9: rows of couts.md whose cited fiche line does not name the head statement while another line of the fiche does; seeded sample of cells to read."""
+import random
+import re
+import sys
+exec(open("count_m9.py", encoding="utf-8").read().replace('if __name__ == "__main__":', "if False:"))
+bif, rows, imp, head = load()
+FI = {w: open(REPO + "population/ph-%s.md" % FICHE[w], encoding="utf-8").read().split("\n") for w in WHO}
+HEAD = {"Deb": "Deb_i|Deb_c,i|Deb", "Lim": "Lim_C1c|Lim_C1|sept limites|toutes les limites", "choix": "choix successifs|Choix successifs", "passé": "MC_|PI_|passé", "mots": "mots|D[0-9]", "ligne 13": "ligne 13|Ligne 13", "évidence": "[Éé]vidence", "Chv_r": "Chv_r|Chv", "(c′)": r"\(c′",
+        "H3": "H3_|H3\\b|non-H3", "H4": "H4_|H4\\b", "H2_s": "H2", "K_e": "K_e|Nb", "H1": "Pd\\b|H1", "KM_e": "KM_e|KM_s", "Np_r": "Np_r", "Eb_D": "Eb_D", "Rj1": "Rj1", "Min′": "Min′", "(b)": r"\(b\)"}
+pat = lambda b: re.compile(r"(?<![\w-])(?:%s)(?![\w′])" % HEAD[b] if b in HEAD else r"(?<![\w-])%s(?![\w′])" % re.escape(b))
+prem = {w: [(i, cells(l)) for i, l in enumerate(FI[w], 1) if re.match(r"\| M\d", l)] for w in WHO}
+out, seen = [], set()
+for r in rows:
+    m = re.search(r"l\. (\d+)", r["fiche"])
+    if not m or (r["w"], r["b"]) in seen:
+        continue
+    seen.add((r["w"], r["b"]))
+    n = int(m[1])
+    c = next((c for i, c in prem[r["w"]] if i == n), None)
+    if c is None or pat(r["b"]).search(c[1]):
+        continue
+    other = [i for i, c2 in prem[r["w"]] if pat(r["b"]).search(c2[1])]
+    out.append((r["w"], r["b"], r["rep"], r["n"], n, bool(pat(r["b"]).search(c[2])), other))
+for o in out:
+    print("%s %-8s %-28s couts l. %d, fiche l. %d%s ; colonne Premisse d'autres lignes : %s" % (o[0], o[1], o[2], o[3], o[4], " (nomme au Choix)" if o[5] else "", o[6]))
+print(len(seen), "cellules avec ligne de fiche ;", len(out), "ou la colonne Premisse citee ne nomme pas l'enonce ;", sum(bool(o[6]) for o in out), "ou une autre ligne le fait")
+GOT = (len(seen), len(out), sum(bool(o[6]) for o in out))
+cellset = [(w, b) for w in WHO for b, d in bif.items() if d["mod"] != "M8" and d[w].replace("°", "").strip() != "-"]
+smp = sorted(random.Random(9).sample(cellset, 40))
+print("echantillon, graine 9 : 40 sur %d :" % len(cellset), " ".join("%s:%s" % x for x in smp))
+if "--read" in sys.argv:
+    for w, b in smp:
+        r = [r for r in rows if (r["w"], r["b"]) == (w, b)]
+        print("##", w, b, bif[b][w], "couts", [(x["n"], x["fiche"][-6:]) for x in r])
+        ls = {int(re.search(r"l\. (\d+)", x["fiche"])[1]) for x in r if re.search(r"l\. (\d+)", x["fiche"])}
+        for i in sorted(ls):
+            c = cells(FI[w][i - 1])
+            print("  l.%d" % i, " || ".join(x[:330] for x in c[1:3]))
+bad = GOT != (356, 49, 25)
+print("ecarts :", [GOT] if bad else [])
+sys.exit(bad)
+````
+
+### recode_m9.py
+
+````python
+"""M9: recount with the coding defects found, one at a time then together. Run: python3 -I recode_m9.py"""
+exec(open("count_m9.py", encoding="utf-8").read().replace('if __name__ == "__main__":', "if False:"))
+import copy
+bif, ROWS, imp, head = load()
+
+
+def setr(rows, w, b, rep, keep=None, typ=None):
+    k = [r for r in rows if r["w"] == w and r["b"] == b]
+    assert k, (w, b)
+    for r in k:
+        r["rep"] = rep
+        if keep is not None and r["type"] not in keep:
+            rows.remove(r)
+        elif typ:
+            r["type"] = typ
+
+
+V, E, S, P = "vraie à vide ou par sa thèse sur `G`", "écartée sans nier", "suspendue", "position non prise"
+FIX = {
+    "V1 A Bn : vraie à vide (l. 239)": lambda r: setr(r, "A", "Bn", V),
+    "V2 A O_T : écartée, épistémique (l. 173)": lambda r: setr(r, "A", "O_T", E, typ="épistémique"),
+    "V3 N O_T : écartée, épistémique (l. 159)": lambda r: setr(r, "N", "O_T", E, keep=["épistémique"]),
+    "V4 N Imm : vraie à vide (l. 237)": lambda r: setr(r, "N", "Imm", V),
+    "V5 T et N Irr : suspendue (l. 238, l. 230)": lambda r: (setr(r, "T", "Irr", S), setr(r, "N", "Irr", S)),
+    "V6 N Or_KC : niée sous condition (l. 141)": lambda r: setr(r, "N", "Or_KC", S, typ="métaphysique, sous condition"),
+    "V7 N Ag : épistémique seul (l. 141)": lambda r: setr(r, "N", "Ag", S, keep=["épistémique"]),
+    "V8 M HT0 : position non prise, sans type (l. 142)": lambda r: setr(r, "M", "HT0", P, typ="type non écrit"),
+    "V9 A H1 et H2_s : vraies à vide (script)": lambda r: (setr(r, "A", "H1", V), setr(r, "A", "H2_s", V)),
+}
+
+
+def alone(rows):
+    out = {}
+    for c in "me":
+        uc = units(rows, c, sorte=False)
+        for w in WHO:
+            out[w, c] = {b for b in bif if (b, "", c) in uc[w] and not any((b, "", c) in uc[v] for v in WHO if v != w)}
+    return out
+
+
+def show(name, rows):
+    u, m, e = units(rows), units(rows, "m"), units(rows, "e")
+    A0, A1 = alone(ROWS), alone(rows)
+    d = ["%s %s %s%s" % (w, c, "+" if b in A1[w, c] else "-", b) for (w, c) in A0 for b in sorted(A0[w, c] ^ A1[w, c])]
+    com = sorted({x[0] for x in set.intersection(*u.values())})
+    dm = [dom(units(rows, c)) for c in ("me", "e", "x", "mex")]
+    print("%-52s total %s  met. %s  epist. %s  communs %d  domination reunie %s  met. seule %s  propres : %s" % (name, five(u), five(m), five(e), len(com), dm, "inchangee" if sorted(dom(m)) == sorted(dom(units(ROWS, "m"))) else dom(m), d or "inchanges"))
+    return five(u), five(m), five(e)
+
+
+R0 = show("brouillon", ROWS)
+for k, f in FIX.items():
+    r = copy.deepcopy(ROWS)
+    f(r)
+    show(k, r)
+r = copy.deepcopy(ROWS)
+for f in FIX.values():
+    f(r)
+r8 = copy.deepcopy(ROWS)
+for k, f in FIX.items():
+    if not k.startswith("V9"):
+        f(r8)
+R8 = show("V1 a V8 ensemble", r8)
+print("     Pes_n : %s ; Pes_E : %s" % (order(R8[0]), order(R8[2])))
+a, b, c = show("V1 a V9 ensemble", r)
+for n, v in (("Pes_n", a), ("Pes_M", b), ("Pes_E", c)):
+    print("     %s : %s" % (n, order(v)))
+code = {w: {} for w in WHO}
+for x in r:
+    code[x["w"]][x["b"]] = CODE[x["rep"]]
+print("     Pes_Q : %s ; reponses : %s" % (order([sum(c in "sép" for c in code[w].values()) for w in WHO]), [sum(c in ("t", "t′", "n", "n∧") for c in code[w].values()) for w in WHO]))
+u = units(r)
+print("     Pes_A : %s" % order([sum(t[1] in ("tenir", "nier") for t in u[w]) for w in WHO]))
+bad = [x for x, y in ((R8, ([84, 76, 51, 61, 51], [30, 20, 3, 0, 1], [54, 56, 48, 61, 50])), (R0, ([84, 80, 51, 61, 52], [30, 23, 3, 0, 1], [54, 57, 48, 61, 51])), ((a, b, c), ([84, 76, 50, 61, 51], [30, 20, 3, 0, 1], [54, 56, 47, 61, 50]))) if x != y]
+print("ecarts :", bad)
+sys.exit(bool(bad))
+````
+
+### sym_m9.py
+
+````python
+"""M9: symmetry counts, registry line of each bifurcation, weighing rules and their refusals. Run: python3 -I sym_m9.py"""
+exec(open("count_m9.py", encoding="utf-8").read().replace('if __name__ == "__main__":', "if False:"))
+bif, rows, imp, head = load()
+REG = [""] + open(REPO + "socle/registre.md", encoding="utf-8").read().split("\n")
+miss, camp = [], {"G": [], "nonG": [], "deux": [], "sans": []}
+for b, d in bif.items():
+    ls = [int(x) for x in re.findall(r"l\. (\d+)", d["reg"])]
+    txt = " ".join(REG[i] for i in ls)
+    firsts = [cells(REG[i])[0] for i in ls if REG[i].startswith("|")]
+    ids = [x for x in re.split(r"[ ,;/()«»]+", d["enonce"].replace("`", "")) if re.match(r"[A-ZÉ(¬][\w′_°c]*", x)] + [b]
+    exact = any(re.search(r"(?<![\w(])%s(?![\w′])" % re.escape(b.strip("()")), f.replace("`", "")) and not re.search("¬" + re.escape(b), f) for f in firsts)
+    if not exact:
+        miss.append((b, ls, [f[:50] for f in firsts], [i for i in range(1, len(REG)) if REG[i].startswith("|") and re.match(r"%s\b" % re.escape(b), cells(REG[i])[0].replace("`", ""))][:3]))
+    t = txt.replace("`", "").replace("¬ G", "¬G")
+    g = bool(re.search(r"(sert|mène[nt]* à|affirme|donne[nt]*|entraîne[nt]*|vers) G\b|les deux camps", t))
+    n = bool(re.search(r"(sert|mène[nt]* à|affirme|donne[nt]*|entraîne[nt]*|vers) (□)?¬G|les deux camps|[Ss]ert .{0,60}¬G", t))
+    camp["deux" if g and n else "G" if g else "nonG" if n else "sans"].append(b)
+print("identifiant absent de la premiere cellule des lignes de registre citees :")
+for x in miss:
+    print("   ", x)
+print("camp lu par motif dans la ligne du registre (indicatif) :", {k: len(v) for k, v in camp.items()})
+for k, v in camp.items():
+    print("   ", k, v)
+print("champs de reponse par membre, admettre / nier / autre :", {w: (sum(bif[b][w] in ("t", "t′") for b in bif), sum(bif[b][w] in ("n", "n∧") for b in bif), sum(bif[b][w] in "sépv" for b in bif), sum(bif[b][w] == "-" for b in bif)) for w in WHO})
+ret = [i for i in imp if "retirée" in i["etat"]]
+for w in WHO:
+    c = [i for i in imp if i["contre"] == NAME[w].lower()]
+    print("charges imputees a %s : %d, retirees %d, passees ou deplacees %d, demandes de charge %d, reponse ecrite %d" % (NAME[w], len(c), sum("retirée" in i["etat"] for i in c), sum("passée" in i["etat"] or "changé" in i["etat"] or "rapprochée" in i["etat"] for i in c), sum(i["etat"].startswith("demande") for i in c), sum("répond" in i["etat"] for i in c)))
+print("par camp : contre une position qui tient G %d, contre celle qui tient non-G %d, contre celles qui suspendent %d" % tuple(sum(i["contre"] in s for i in imp) for s in (("théiste", "nécessitariste"), ("naturaliste",), ("sceptique", "moraliste"))))
+u = units(rows)
+for w in WHO:
+    t = open(REPO + "population/ph-%s.md" % FICHE[w], encoding="utf-8").read().split("\n")
+    al = {i for i, l in enumerate(t, 1) if re.match(r"\|\s*M\d", l)}
+    ci = {int(x) for r in rows if r["w"] == w for x in re.findall(r"l\. (\d+)", r["fiche"])}
+    cr = {int(x) for r in rows if r["w"] == w for x in re.findall(r"(?:fiche[^|]*?|^)l\. (\d+)", r["rem"])}
+    un = al - ci
+    bym = {}
+    for i in un:
+        k = re.match(r"\|\s*(M\d)", t[i - 1])[1]
+        bym[k] = bym.get(k, 0) + 1
+    print("%s : lignes de module %d, citees en Fiche %d, laissees %d (%.0f %%), dont avec un mot de type %d, avec « metaphysique » %d ; citees aussi en remarque %d ; laissees par module %s" % (NAME[w], len(al), len(al & ci), len(un), 100 * len(un) / len(al), sum(bool(re.search("métaphysique|épistémique|existentiel", t[i - 1])) for i in un), sum("métaphysique" in t[i - 1] for i in un), len((al & cr) - ci), dict(sorted(bym.items()))))
+A = [sum(t[1] in ("tenir", "nier") for t in u[w]) for w in WHO]
+Q = [sum(bif[b][w] in "sép" for b in bif) for w in WHO]
+Q2 = [q + sum(bif[b][w] == "-" for b in bif) for q, w in zip(Q, WHO)]
+rk = lambda v: sorted(range(5), key=lambda i: v[i])
+print("Pes_A", order(A), "| Pes_Q", order(Q), "| Pes_Q, sans ligne comptees", order(Q2))
+print("Pes_Q inverse exact de Pes_A :", rk(Q) == rk(A)[::-1], "; sans ligne comptees :", rk(Q2) == rk(A)[::-1])
+m = units(rows, "m")
+print("Pes_d refuse ou admis, met. seule :", dom(m), "; classes reunies :", dom(u))
+
+CAMP = {"G": "Nec, Abs, Pr_c, Pc, (b), Acyc, Pn_i, choix, Prov, Gar, SG, K_e, SG_S",
+        "nonG": "Sv, Pr, Pr_i, U0, Deb, Perm, Conn, Pt, Has, Lim_BM, H3, Min′, Vrc, Chv_r, KM, VM, KM_e, PMM, Irr, Om_U, Imm, Bn, Cnst, H1",
+        "deux": "Com_i, Préc_f, HT0, passé, Kdep, Mo, Lim, Exm, O_T, Fnd, Exf, Sds, Eb_D, Eb_A, Eb_O, Aut_n, Ac_N, Np, Exa, Exs, Grt, Lib, Ign, Savc",
+        "aucun dit": "H2_s, (c′), ligne 13, Ag, Or_KC, ChV, H4, Exr, Rj1, Np_r, Pem, Lj_n, Lj_t, évidence, mots"}
+CAMP = {k: v.split(", ") for k, v in CAMP.items()}
+print("camp du premier enonce, lu a la main au registre :", {k: len(v) for k, v in CAMP.items()})
+allb = sorted(x for v in CAMP.values() for x in v) == sorted(b for b in bif if b != "G")
+for k, v in CAMP.items():
+    print("   %-9s reponses (admettre ou tenir / nier) : %s" % (k, {w: "%d/%d" % (sum(bif[b][w] in ("t", "t′") for b in v), sum(bif[b][w] in ("n", "n∧") for b in v)) for w in WHO}))
+got = [allb, [len(v) for v in CAMP.values()], len(imp), len(ret), A, Q, Q2, len(dom(m)), sum(len(x[1]) for x in miss), [b[0] for b in miss if b[0] == "Sv"], sum(sum(bif[b][w] in ("t", "t′") for b in CAMP[k]) * p for k, p in (("G", 1), ("nonG", 100)) for w in WHO)]
+WANT = [True, [13, 24, 24, 15], 24, 2, [58, 45, 13, 4, 10], [25, 34, 50, 73, 43], [26, 35, 52, 73, 68], 6, 19, ["Sv"], None]
+print("valeurs :", got)
+bad = [(g, w_) for g, w_ in zip(got, WANT) if w_ is not None and g != w_]
+print("ecarts :", bad)
+sys.exit(bool(bad))
+````
+
+### mutants_rest.py
+
+````python
+"""Mutants of code_m9, recode_m9 and sym_m9: one fault in a copy of couts.md or premisses.md, read through M9DIR."""
+import os, shutil, subprocess, sys
+SRC = "/Users/etiennebernoux/Perso/projets/question-de-dieu/modules/m9/"
+C, P = "couts.md", "premisses.md"
+M = [
+ ("code_m9.py", C, 175, "l. 140", "l. 141"), ("code_m9.py", C, 294, "l. 172", "l. 173"), ("code_m9.py", C, 173, "l. 139", "l. 141"), ("code_m9.py", C, 60, "l. 148", "l. 149"), ("code_m9.py", C, 83, "l. 188", "l. 61"),
+ ("recode_m9.py", C, 60, "| métaphysique |", "| épistémique |"), ("recode_m9.py", C, 130, "| métaphysique |", "| type non écrit |"), ("recode_m9.py", C, 279, "| épistémique |", "| métaphysique |"), ("recode_m9.py", C, 77, "| admise |", "| vraie à vide ou par sa thèse sur `G` |"), ("recode_m9.py", C, 124, "| épistémique |", "| métaphysique |"),
+ ("sym_m9.py", P, 36, "l. 58", "l. 63"), ("sym_m9.py", P, 37, "l. 59", "l. 60"), ("sym_m9.py", P, 40, "| s |", "| t |"), ("sym_m9.py", C, 60, "| niée |", "| suspendue |"), ("sym_m9.py", C, 508, "**retirée", "**gardée"), ("sym_m9.py", P, 66, "| Has |", "| Hax |"),
+]
+k = 0
+for n, (s, f, l, a, b) in enumerate(M):
+    d = os.path.abspath("mr/%d" % n) + "/"
+    os.makedirs(d, exist_ok=True)
+    for x in (C, P):
+        shutil.copy(SRC + x, d + x)
+    t = open(d + f, encoding="utf-8").read().split("\n")
+    if a not in t[l - 1]:
+        print("MUTANT MAL ECRIT", s, f, l, a, "|", t[l - 1][:160]); continue
+    t[l - 1] = t[l - 1].replace(a, b, 1)
+    open(d + f, "w", encoding="utf-8").write("\n".join(t))
+    r = subprocess.run([sys.executable, "-I", s], env={**os.environ, "M9DIR": d}, capture_output=True, text=True)
+    e = ([x for x in (r.stdout + r.stderr).split("\n") if x] or [""])[-1]
+    k += r.returncode != 0
+    print("%-13s %s l. %d : « %s » en « %s » : code %d %s | %s" % (s, f, l, a, b, r.returncode, "tue" if r.returncode else "SURVIT", e[:110]))
+print("%d mutants, %d tues" % (len(M), k))
+sys.exit(k != len(M))
+````
+
+### susp_m9.py
+
+````python
+import os
+import re
+D = os.environ.get("M9DIR", "/Users/etiennebernoux/Perso/projets/question-de-dieu/modules/m9/") + "couts.md"
+membre, out = None, {}
+for i, l in enumerate(open(D, encoding="utf-8"), 1):
+    if l.startswith("#"):
+        for m in ("théiste", "nécessitariste", "naturaliste", "sceptique", "moraliste"):
+            if m in l.lower():
+                membre = m
+                break
+    c = [x.strip() for x in l.strip().strip("|").split(" | ")]
+    if len(c) >= 5 and c[2] == "métaphysique" and re.match("suspendue|écartée|position non prise", c[1]):
+        out.setdefault(membre, []).append((i, c[0], c[1]))
+for m, v in out.items():
+    print(m, len(v), v)
+n = {m: len(v) for m, v in out.items()}
+ok = n == {"théiste": 4, "nécessitariste": 4}
+print("attendu 4 et 4, zéro ailleurs :", ok)
+raise SystemExit(0 if ok else 1)
+````
+
+### Sortie de count_m9.py
+
+````text
+ok    A1 77 bifurcations : 77
+ok    A2 tout identifiant de couts.md est dans premisses.md
+ok    A2 réponses identiques dans les deux tables
+ok    A2 entête Théiste : 76 avec ligne
+ok    A2 entête Nécessitariste : 76 avec ligne
+ok    A2 entête Naturaliste : 75 avec ligne
+ok    A2 entête Sceptique : 77 avec ligne
+ok    A2 entête Moraliste : 52 avec ligne
+ok    C9-1 réponses : [49, 38, 12, 4, 9]
+ok    C9-1 suspendues : [25, 34, 50, 73, 43]
+ok    C9-1 vraies à vide : [2, 4, 13, 0, 0]
+ok    C9-1 sans ligne : [1, 1, 2, 0, 25]
+ok    A1 total 77 par position
+ok    A bis sans type au sens strict (aucune classe de la contrainte 3) : [10, 10, 20, 12, 1]
+     sans type (aucune ligne d'une classe sans condition) : [12, 11, 20, 16, 1]
+     au moins une ligne « type non écrit » : [7, 7, 13, 12, 0]
+ok    C9-1 sans type écrit : [7, 7, 13, 12, 0]
+ok    C9-1 métaphysiques : [30, 23, 3, 0, 1]
+ok    C9-1 épistémiques : [54, 57, 48, 61, 51]
+ok    C9-1 existentiels : [6, 7, 6, 7, 8]
+ok    A bis communes au sens strict : 32
+     communes : classe quelconque 32 ; sans condition 31 ; et non vides 29
+ok    44 bifurcations communes : 44
+ok    C9-1 mét., 44 communes : [18, 14, 2, 0, 1]
+ok    C9-1 épist., 44 communes : [38, 38, 31, 43, 43]
+ok    C9-1 ligne de fiche une seule fois (avec la classe) : [76, 71, 39, 39, 31]
+     lignes de fiche commençant par « | M<chiffre> » : [213, 203, 209, 172, 80] brouillon [213, 203, 209, 172, 80]
+ok    C9-2 communs, sens étroit : ['Gar', 'Sds', 'Rj1', 'Grt', 'Lib', 'PMM', 'Pem', 'Lj_n', 'Lj_t', 'évidence', 'mots']
+ok    C9-2 tous épistémiques
+ok    C9-2 communs, sens large : ['Ac_N', 'Aut_n', 'Eb_A', 'Eb_O', 'Exa', 'Exf', 'Exm', 'Exs', 'Fnd', 'Gar', 'Grt', 'H1', 'Ign', 'Irr', 'Lib', 'Lj_n', 'Lj_t', 'Np', 'PMM', 'Pem', 'Rj1', 'Savc', 'Sds', 'mots', 'évidence']
+ok    C9-2 aucun commun métaphysique ni existentiel
+ok    C9-3 Théiste, m : ['Ac_N', 'Chv_r', 'Com_i', 'Conn', 'Deb', 'Exm', 'Fnd', 'H4', 'Has', 'Ign', 'Imm', 'Kdep', 'Lim', 'Préc_f', 'Pt']
+ok    C9-3 Nécessitariste, m : ['Ag', 'Eb_A', 'Eb_D', 'Gar', 'Pc', 'Pn_i', 'Sds', 'VM']
+ok    C9-3 Naturaliste, m : ['Abs', 'ligne 13']
+ok    C9-3 Sceptique, m
+ok    C9-3 Moraliste, m
+ok    C9-3 Théiste, e
+ok    C9-3 Nécessitariste, e : ['Nec']
+ok    C9-3 Naturaliste, e : ['Acyc']
+ok    C9-3 Sceptique, e : ['Or_KC']
+ok    C9-3 Moraliste, e : ['H2_s', 'HT0', 'Pr_c']
+ok    C9-3 Théiste, x : ['VM']
+ok    C9-3 Nécessitariste, x
+ok    C9-3 Naturaliste, x
+ok    C9-3 Sceptique, x : ['Ag']
+ok    C9-3 Moraliste, x : ['Eb_A', 'Eb_D', 'Exf']
+     C9-3 : 36 coûts propres, dont 12 où les quatre autres ont une ligne typée : [('T', 'm', 'Préc_f'), ('T', 'm', 'Exm'), ('T', 'm', 'Fnd'), ('T', 'm', 'Ac_N'), ('T', 'm', 'Ign'), ('N', 'm', 'Gar'), ('N', 'm', 'Sds'), ('N', 'm', 'Eb_A'), ('N', 'm', 'VM'), ('T', 'x', 'VM'), ('M', 'x', 'Exf'), ('M', 'x', 'Eb_A')]
+     C9-3 : les autres sans ligne ou sans type : {'T m Com_i': 'M', 'T m Deb': 'M', 'T m Kdep': 'M', 'T m Conn': 'M', 'T m Pt': 'M', 'T m Has': 'M', 'T m Lim': 'M', 'T m H4': 'A', 'T m Chv_r': 'N', 'T m Imm': 'A', 'N m Pc': 'AS', 'N m Pn_i': 'AS', 'N m Ag': 'M', 'N m Eb_D': 'T', 'A m Abs': 'M', 'A m ligne 13': 'M', 'N e Nec': 'ASM', 'A e Acyc': 'TNSM', 'S e Or_KC': 'AM', 'M e Pr_c': 'AS', 'M e H2_s': 'TNAS', 'M e HT0': 'A', 'S x Ag': 'M', 'M x Eb_D': 'T'}
+ok    C9-4 aucune domination, mét. et épist., avec la sorte
+ok    C9-4 variante large, mét. et épist. (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, mét. et épist., renseignées au sens strict : [('M', 'S')]
+ok    C9-4 aucune domination, avec existentiel, avec la sorte
+ok    C9-4 variante large, avec existentiel (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, avec existentiel, renseignées au sens strict
+ok    C9-4 aucune domination, épist. seul, avec la sorte
+ok    C9-4 variante large, épist. seul (toutes ; renseignées des deux côtés ; 44) : [[], [('M', 'A')], [('M', 'A')]]
+ok    C9-4 variante large, épist. seul, renseignées au sens strict : [('M', 'A'), ('M', 'N'), ('M', 'S'), ('M', 'T')]
+ok    C9-4 aucune domination, exist. seul, avec la sorte
+ok    C9-4 variante large, exist. seul (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, exist. seul, renseignées au sens strict
+ok    C9-4 aucune domination, vide et déjà compté, avec la sorte
+ok    C9-4 variante large, vide et déjà compté (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, vide et déjà compté, renseignées au sens strict : [('M', 'S')]
+ok    C9-4 aucune domination, sous condition admis, avec la sorte
+ok    C9-4 variante large, sous condition admis (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, sous condition admis, renseignées au sens strict
+ok    C9-4 aucune domination, tout admis, avec la sorte
+ok    C9-4 variante large, tout admis (toutes ; renseignées des deux côtés ; 44) : [[], [], []]
+ok    C9-4 variante large, tout admis, renseignées au sens strict
+ok    C9-5 mét. seul True : [('A', 'S'), ('M', 'S'), ('N', 'M'), ('N', 'S'), ('T', 'M'), ('T', 'S')]
+ok    C9-5 mét. seul, renseignées des deux côtés True : [('A', 'S'), ('M', 'S'), ('N', 'M'), ('N', 'S'), ('T', 'M'), ('T', 'S')]
+     sur les 44 communes : [('T', 'S'), ('T', 'M'), ('N', 'S'), ('N', 'M'), ('A', 'S'), ('M', 'S')]
+ok    C9-5 mét. seul False : [('A', 'S'), ('M', 'S'), ('N', 'M'), ('N', 'S'), ('T', 'M'), ('T', 'S')]
+ok    C9-5 mét. seul, renseignées des deux côtés False : [('A', 'S'), ('M', 'S'), ('N', 'M'), ('N', 'S'), ('T', 'M'), ('T', 'S')]
+     sur les 44 communes : [('T', 'S'), ('T', 'M'), ('N', 'S'), ('N', 'M'), ('A', 'S'), ('M', 'S')]
+     métaphysique du moraliste : {('Exs', 'tenir', 'm')} ; du naturaliste : {('Abs', 'nier', 'm'), ('G', 'nier', 'm'), ('ligne 13', 'tenir', 'm')}
+ok    C9-6 attachés à une réponse : [58, 45, 13, 4, 10]
+ok    C9-6 épist. attachés à une réponse : [32, 26, 10, 4, 9]
+ok    C9-6 épist. attachés à une non-réponse : [22, 31, 38, 57, 42]
+     mét. attachés à une non-réponse : [4, 4, 0, 0, 0]
+ok    C9-7 travail : [84, 80, 51, 61, 52]
+ok    C9-7 existentiel : [90, 87, 57, 68, 60]
+ok    C9-7 vide et déjà compté : [85, 81, 58, 61, 52]
+ok    C9-7 vrai à vide seul : [84, 81, 56, 61, 52]
+ok    C9-7 déjà compté seul : [85, 80, 53, 61, 52]
+ok    C9-7 sans M0, T et N gardent les deux plus longs totaux : [77, 72, 49, 59, 49]
+ok    C9-7 sans M1, T et N gardent les deux plus longs totaux : [84, 80, 51, 61, 52]
+ok    C9-7 sans M2, T et N gardent les deux plus longs totaux : [83, 79, 50, 61, 50]
+ok    C9-7 sans M3, T et N gardent les deux plus longs totaux : [75, 73, 43, 57, 50]
+ok    C9-7 sans M4, T et N gardent les deux plus longs totaux : [69, 65, 43, 49, 50]
+ok    C9-7 sans M5, T et N gardent les deux plus longs totaux : [76, 75, 48, 55, 46]
+ok    C9-7 sans M6, T et N gardent les deux plus longs totaux : [75, 69, 44, 52, 43]
+ok    C9-7 sans M7, T et N gardent les deux plus longs totaux : [74, 70, 43, 52, 44]
+ok    C9-7 sans M8, T et N gardent les deux plus longs totaux : [60, 58, 38, 43, 33]
+     M0 seul : [7, 8, 2, 2, 3] sur 7 bifurcations
+     M1 seul : [0, 0, 0, 0, 0] sur 1 bifurcations
+     M2 seul : [1, 1, 1, 0, 2] sur 6 bifurcations
+     M3 seul : [9, 7, 8, 4, 2] sur 8 bifurcations
+     M4 seul : [15, 15, 8, 12, 2] sur 12 bifurcations
+     M5 seul : [8, 5, 3, 6, 6] sur 6 bifurcations
+     M6 seul : [9, 11, 7, 9, 9] sur 9 bifurcations
+     M7 seul : [10, 10, 8, 9, 8] sur 9 bifurcations
+     M8 seul : [24, 22, 13, 18, 19] sur 18 bifurcations
+     vide seul : [84, 81, 56, 61, 52]  déjà compté seul : [85, 80, 53, 61, 52]  sous condition admis : [89, 83, 53, 65, 53]
+ok    C9-7 44 communes : [56, 52, 33, 43, 44]
+ok    Pes_Q sur les 44 : [14, 20, 23, 41, 35]
+ok    A bis total sur les 32 au sens strict : [41, 40, 29, 31, 33]
+     coûts par bifurcation à réponse typée : ['1.31', '1.27', '1.02', '1.00', '1.02']
+     coûts par ligne de module : ['0.39', '0.39', '0.24', '0.35', '0.65']
+ok    ordre Pes_n : 51 : A ; 52 : M ; 61 : S ; 80 : N ; 84 : T
+     Pes_n                        51 : A ; 52 : M ; 61 : S ; 80 : N ; 84 : T   | meilleur : G 80, non G 51, suspend 52
+ok    ordre Pes_n 44 : 33 : A ; 43 : S ; 44 : M ; 52 : N ; 56 : T
+     Pes_n 44                     33 : A ; 43 : S ; 44 : M ; 52 : N ; 56 : T   | meilleur : G 52, non G 33, suspend 43
+     Pes_n 32                     29 : A ; 31 : S ; 33 : M ; 40 : N ; 41 : T   | meilleur : G 40, non G 29, suspend 31
+     Pes_n une ligne une fois     31 : M ; 39 : A,S ; 71 : N ; 76 : T   | meilleur : G 71, non G 39, suspend 31
+ok    ordre Pes_M : 0 : S ; 1 : M ; 3 : A ; 23 : N ; 30 : T
+     Pes_M                        0 : S ; 1 : M ; 3 : A ; 23 : N ; 30 : T   | meilleur : G 23, non G 3, suspend 0
+     Pes_M 44                     0 : S ; 1 : M ; 2 : A ; 14 : N ; 18 : T   | meilleur : G 14, non G 2, suspend 0
+ok    ordre Pes_E : 48 : A ; 51 : M ; 54 : T ; 57 : N ; 61 : S
+     Pes_E                        48 : A ; 51 : M ; 54 : T ; 57 : N ; 61 : S   | meilleur : G 54, non G 48, suspend 51
+ok    ordre Pes_E 44 : 31 : A ; 38 : T,N ; 43 : S,M
+     Pes_E 44                     31 : A ; 38 : T,N ; 43 : S,M   | meilleur : G 38, non G 31, suspend 43
+ok    ordre Pes_X : 57 : A ; 60 : M ; 68 : S ; 87 : N ; 90 : T
+     Pes_X                        57 : A ; 60 : M ; 68 : S ; 87 : N ; 90 : T   | meilleur : G 87, non G 57, suspend 60
+ok    ordre Pes_X seul : 6 : T,A ; 7 : N,S ; 8 : M
+     Pes_X seul                   6 : T,A ; 7 : N,S ; 8 : M   | meilleur : G 6, non G 6, suspend 7
+ok    ordre Pes_A : 4 : S ; 10 : M ; 13 : A ; 45 : N ; 58 : T
+     Pes_A                        4 : S ; 10 : M ; 13 : A ; 45 : N ; 58 : T   | meilleur : G 45, non G 13, suspend 4
+     Pes_A 44                     3 : S ; 10 : A,M ; 30 : N ; 41 : T   | meilleur : G 30, non G 10, suspend 3
+ok    ordre Pes_Q : 25 : T ; 34 : N ; 43 : M ; 50 : A ; 73 : S
+     Pes_Q                        25 : T ; 34 : N ; 43 : M ; 50 : A ; 73 : S   | meilleur : G 25, non G 50, suspend 43
+ok    ordre Pes_Q 44 : 14 : T ; 20 : N ; 23 : A ; 35 : M ; 41 : S
+     Pes_Q 44                     14 : T ; 20 : N ; 23 : A ; 35 : M ; 41 : S   | meilleur : G 14, non G 23, suspend 35
+     Pes_Q sans ligne comptées    26 : T ; 35 : N ; 52 : A ; 68 : M ; 73 : S   | meilleur : G 26, non G 52, suspend 68
+ok    charges imputées : [5, 3, 5, 3, 4, 4]
+98 contrôles, 0 écarts
+````
+
+### Sortie de mutants_count.py
+
+````text
+T Nec mét. en épist.                       code 1  ECART C9-1 métaphysiques : recompte [29, 23, 3, 0, 1], brouillon [30, 23, 3, 0, 1]
+T Nec retirée                              code 1  ECART A2 réponses identiques dans les deux tables : [('T', 'Nec', ['-'], 'n')]
+T Nec admise au lieu de niée               code 1  ECART A2 réponses identiques dans les deux tables : [('T', 'Nec', ['t'], 'n')]
+T Sv type donné                            code 1  ECART A bis sans type au sens strict (aucune classe de la contrainte 3) : recompte [9, 10, 20, 12, 1], brouillon [10, 10, 20, 12, 1]
+T HT0 condition ôtée                       code 1  ECART C9-1 métaphysiques : recompte [31, 23, 3, 0, 1], brouillon [30, 23, 3, 0, 1]
+T Irr existentiel en épist.                code 1  ECART C9-1 sans type écrit : recompte [8, 7, 13, 12, 0], brouillon [7, 7, 13, 12, 0]
+N Lj_n mét.                                code 1  ECART C9-1 métaphysiques : recompte [30, 24, 3, 0, 1], brouillon [30, 23, 3, 0, 1]
+N Nec suspendue                            code 1  ECART A2 réponses identiques dans les deux tables : [('N', 'Nec', ['n', 's'], 'n')]
+A Acyc retirée                             code 1  ECART A2 réponses identiques dans les deux tables : [('A', 'Acyc', ['-'], 'é')]
+A Imm néant en type non écrit              code 1  ECART C9-1 sans type écrit : recompte [7, 7, 14, 12, 0], brouillon [7, 7, 13, 12, 0]
+A évidence répétée ailleurs                code 1  ECART C9-1 métaphysiques : recompte [30, 23, 4, 0, 1], brouillon [30, 23, 3, 0, 1]
+S Or_KC en Or_KX                           code 1  ECART A2 tout identifiant de couts.md est dans premisses.md : ['Or_KX']
+S Lj_n suspendue                           code 1  ECART A2 réponses identiques dans les deux tables : [('S', 'Lj_n', ['s'], 't')]
+S mots mét.                                code 1  ECART C9-1 métaphysiques : recompte [30, 23, 3, 1, 1], brouillon [30, 23, 3, 0, 1]
+M Exs épist.                               code 1  ECART C9-1 métaphysiques : recompte [30, 23, 3, 0, 0], brouillon [30, 23, 3, 0, 1]
+M Pr_c retirée                             code 1  ECART A2 réponses identiques dans les deux tables : [('M', 'Pr_c', ['-'], 'é')]
+M Rj1 suspendue                            code 1  ECART A2 réponses identiques dans les deux tables : [('M', 'Rj1', ['s'], 'n')]
+M Abs néant en type non écrit              code 1  ECART C9-1 sans type écrit : recompte [7, 7, 13, 12, 1], brouillon [7, 7, 13, 12, 0]
+premisses Gar, T admise                    code 1  ECART A2 réponses identiques dans les deux tables : [('T', 'Gar', ['s'], 't')]
+premisses Exm, M sans ligne                code 1  ECART A2 réponses identiques dans les deux tables : [('M', 'Exm', ['é'], '-')]
+premisses Savc retirée                     code 1  ECART A1 77 bifurcations : 76
+premisses Bn, T admise                     code 1  ECART A2 réponses identiques dans les deux tables : [('T', 'Bn', ['t′'], 't')]
+premisses Irr, N niée                      code 1  ECART A2 réponses identiques dans les deux tables : [('N', 'Irr', ['n∧'], 'n')]
+charge du sceptique au moraliste           code 1  ECART charges imputées : recompte [5, 3, 5, 2, 5, 4], brouillon [5, 3, 5, 3, 4, 4]
+entête du moraliste faux                   code 1  ECART A2 entête Moraliste : 52 avec ligne : (53, [])
+remarque « déjà compté » ôtée              code 1  ECART C9-1 métaphysiques : recompte [31, 23, 3, 0, 1], brouillon [30, 23, 3, 0, 1]
+26 mutants, 26 tués ; restent : aucun
+````
+
+### Sortie de cite_m9.py
+
+````text
+     440 lignes, 435 segments cités, 5 lignes sans citation
+ok    B1 chaque segment est dans la ligne de fiche dite
+ok    B1 et dans sa quatrième colonne
+ok    B2 le type est écrit dans la cellule
+     B2 type non lu dans le segment cité (mais dans la cellule) : 4 [(83, 'T', 'K_e'), (155, 'N', 'Pc'), (156, 'N', '(b)'), (158, 'N', 'Pn_i')]
+     B2 dites sans type ou néant alors que la cellule écrit une classe : 8
+         (80, 'T', 'SG', 'aucun de plus, ou néant', ['m', 'e'])
+         (84, 'T', 'Exr', 'aucun de plus, ou néant', ['e'])
+         (94, 'T', 'Eb_D', 'type non écrit', ['e'])
+         (112, 'T', 'SG_S', 'aucun de plus, ou néant', ['m', 'e'])
+         (193, 'N', 'SG', 'aucun de plus, ou néant', ['m', 'e'])
+         (214, 'N', 'Chv_r', 'aucun de plus, ou néant', ['m', 'e'])
+         (332, 'A', 'Om_U', 'type non écrit', ['m', 'e'])
+         (333, 'A', 'Imm', 'aucun de plus, ou néant', ['m', 'e'])
+ok    B3 aucun doublon (membre, bifurcation, type)
+     B3 même citation sous deux types : 9 [('T', 'Cnst'), ('T', 'Exm'), ('T', 'Min′'), ('T', 'Ac_N'), ('N', 'Exm'), ('N', 'Savc'), ('S', 'Ag'), ('M', 'Exs'), ('M', 'Pem')]
+ok    B4 l'identifiant est à la ligne de registre dite, sauf quatre écarts de forme : [('Deb', 'l. 77', ['| Deb_i | Dans toute situation, toute chose qui existe a commencé au s']), ('Lim', 'l. 102', ['| Lim_C1c | Si `Choisit(x, y)` dans s, x est dans s cause directe de l']), ('Eb_A', 'l. 232', ['| Eb_L | Dans r, une chose a un but au sens `L` (pour O : une chose es']), ('Eb_O', 'l. 232', ['| Eb_L | Dans r, une chose a un but au sens `L` (pour O : une chose es'])]
+     B5 module de la ligne autre que celui de la bifurcation : 52 lignes ; [(('G', 'M0', 'M7'), 6), (('SG', 'M5', 'M8'), 4), (('Abs', 'M0', 'M6'), 2), (('Pr', 'M1', 'M0'), 2), (('mots', 'M4 à M8', 'M6'), 2), (('Nec', 'M0', 'M8'), 2), (('K_e', 'M6', 'M0'), 2), (('mots', 'M4 à M8', 'M7'), 2), (('Pc', 'M0', 'M2'), 2), (('(b)', 'M0', 'M2'), 2), (('Pn_i', 'M0', 'M2'), 2), (('Exm', 'M5', 'M8'), 2), (('Pr_c', 'M2', 'M4'), 1), (('Pc', 'M0', 'M4'), 1), (('(b)', 'M0', 'M4'), 1), (('Pn_i', 'M0', 'M4'), 1), (('Has', 'M4', 'M7'), 1), (('Pr_c', 'M2', 'M3'), 1), (('Pc', 'M0', 'M3'), 1), (('(b)', 'M0', 'M3'), 1), (('Pn_i', 'M0', 'M3'), 1), (('H3', 'M4', 'M7'), 1), (('G', 'M0', 'M8'), 1), (('(c′)', 'M2', 'M0'), 1), (('Perm', 'M3', 'M4'), 1), (('mots', 'M4 à M8', 'M8'), 1), (('Pr_c', 'M2', 'M0 à M4'), 1), (('Pc', 'M0', 'M0 à M4'), 1), (('Pn_i', 'M0', 'M0 à M4'), 1), (('H2_s', 'M2', 'M0 à M4'), 1), (('Préc_f', 'M3', 'M0 à M4'), 1), (('HT0', 'M3', 'M0 à M4'), 1), (('H3', 'M4', 'M0 à M4'), 1), (('Cnst', 'M4', 'M8'), 1)]
+     B6 cellules de fiche servant plusieurs bifurcations : {'T': (7, 19, 'sur 66 cellules'), 'N': (7, 17, 'sur 67 cellules'), 'A': (17, 38, 'sur 56 cellules'), 'S': (15, 40, 'sur 52 cellules'), 'M': (12, 33, 'sur 32 cellules')}
+         M l. 142 : H2_s, H3, HT0, Pc, Pn_i, Pr_c, Préc_f
+         S l. 150 : Gar, H1, K_e, Min′, Sds, Vrc
+         S l. 138 : Exm, Fnd, H4, Lim_BM, O_T
+         T l. 147 : (b), Pc, Pn_i, Pr_c
+         N l. 128 : (b), Pc, Pn_i, Pr_c
+         A l. 239 : Bn, Imm, Om_U, PMM
+         S l. 130 : ChV, Cnst, Perm, Pt
+         M l. 215 : Bn, Cnst, Imm, Om_U
+         T l. 231 : KM_e, SG, SG_S
+         T l. 205 : Eb_A, Eb_D, Eb_O
+         T l. 213 : Exa, Np, Np_r
+         N l. 198 : Exa, Np, Np_r
+         A l. 191 : Gar, H1, Sds
+         A l. 234 : Grt, Lj_n, Lj_t
+ok    B8 les huit mentions de type : ['aucun de plus, ou néant', 'existentiel, non probant', 'existentiel, sous condition', 'métaphysique', 'métaphysique, sous condition', 'type non écrit', 'épistémique', 'épistémique, sous condition']
+     B4 bis identifiant absent de la ligne de fiche dite : 18 ; [('T', 'H3', 141), ('N', 'passé', 113), ('N', 'H3', 191), ('N', 'H3', 135), ('N', 'H3', 135), ('A', 'Com_i', 125), ('A', 'H3', 155), ('A', 'H4', 172), ('A', 'H1', 191), ('S', 'passé', 109), ('S', 'H3', 126), ('S', 'H3', 126), ('S', 'H4', 138), ('S', 'Exm', 138), ('S', 'Exm', 138), ('S', 'Lim_BM', 138), ('M', 'H3', 142), ('M', 'H4', 149)]
+ok    B7 liens et numéros de ligne existent
+     B7 68 citations suivies d'un lien ; 61 trouvées au lien suivant, 1 à un autre lien de la ligne
+ok    B7 citations trouvées, sauf la liste attendue : 6
+         ('index.md', 25, 'Ce que chaque cas donne à vivre', 'bilan.md', [64], 'NON TROUVEE')
+         ('premisses.md', 67, "coût d'expression", 'hypotheses.md', [236], 'NON TROUVEE')
+         ('premisses.md', 110, 'plus attendu si', 'bilan.md', [125], 'NON TROUVEE')
+         ('premisses.md', 117, 'Ce que chaque cas donne à vivre', 'bilan.md', [64], 'NON TROUVEE')
+         ('premisses.md', 148, 'Charge entière (contrainte 7)', 'bilan.md', [26], 'NON TROUVEE')
+         ('resultats.md', 74, 'métaphysique seul', 'hypotheses.md', [18], 'NON TROUVEE')
+8 contrôles, 0 écarts
+````
+
+### Sortie de mutants_cite.py
+
+````text
+mot changé, couts l. 31                      code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 31          code 1  8 contrôles, 2 écarts : B1 chaque segment est dans la ligne de fiche dite | B2 le type est écrit dans la cellule
+mot changé, couts l. 81                      code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 81          code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+mot changé, couts l. 127                     code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 127         code 1  8 contrôles, 2 écarts : B1 chaque segment est dans la ligne de fiche dite | B2 le type est écrit dans la cellule
+mot changé, couts l. 184                     code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 184         code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+mot changé, couts l. 230                     code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 230         code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+mot changé, couts l. 293                     code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 293         code 1  8 contrôles, 2 écarts : B1 chaque segment est dans la ligne de fiche dite | B2 le type est écrit dans la cellule
+mot changé, couts l. 362                     code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+ligne de fiche décalée, couts l. 362         code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+mot changé, couts l. 405                     code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+ligne de fiche décalée, couts l. 405         code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+mot changé, couts l. 456                     code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+ligne de fiche décalée, couts l. 456         code 1  8 contrôles, 1 écarts : B1 chaque segment est dans la ligne de fiche dite
+ligne doublée                                code 1  8 contrôles, 1 écarts : B3 aucun doublon (membre, bifurcation, type)
+type échangé, Lj_n                           code 1  8 contrôles, 1 écarts : B2 le type est écrit dans la cellule
+type inventé                                 code 1  8 contrôles, 1 écarts : B8 les huit mentions de type
+registre décalé, Savc                        code 1  8 contrôles, 1 écarts : B4 l'identifiant est à la ligne de registre dite, sauf quatre écarts de forme
+lien au-delà du fichier                      code 1  8 contrôles, 2 écarts : B7 liens et numéros de ligne existent | B7 citations trouvées, sauf la liste attendue
+citation de P15 changée                      code 1  8 contrôles, 1 écarts : B7 citations trouvées, sauf la liste attendue
+24 mutants, 24 tués ; restent : aucun
+````
+
+### Sortie de pos_m9.py
+
+````text
+T hors du controle : (c′) s (suspendu par tous) ; choix t (vrai dans toute structure finie) ; Com_i s (date) ; Deb é (date) ; Préc_f é (date) ; HT0 s (date) ; passé s (date) ; ligne 13 s (extension du langage) ; Perm s (date) ; Rj1 n (regle sur « etabli ») ; Np_r t (regle sur « etabli ») ; Lj_n t (regle sur nos jugements) ; Lj_t é (regle sur nos jugements) ; évidence s (cadre) ; mots t (definitions)
+N hors du controle : (c′) s (suspendu par tous) ; choix t (vrai dans toute structure finie) ; Com_i é (date) ; Deb é (date) ; Préc_f é (date) ; HT0 é (date) ; passé s (date) ; ligne 13 s (extension du langage) ; Perm s (date) ; Rj1 n (regle sur « etabli ») ; Np_r t (regle sur « etabli ») ; Lj_n t (regle sur nos jugements) ; Lj_t é (regle sur nos jugements) ; évidence s (cadre) ; mots t (definitions)
+A hors du controle : (c′) s (suspendu par tous) ; choix s (vrai dans toute structure finie) ; Com_i s (date) ; Deb é (date) ; Préc_f é (date) ; HT0 é (date) ; passé s (date) ; ligne 13 t (extension du langage) ; Perm é (date) ; Rj1 n (regle sur « etabli ») ; Np_r t (regle sur « etabli ») ; Lj_n t (regle sur nos jugements) ; Lj_t é (regle sur nos jugements) ; évidence s (cadre) ; mots t (definitions)
+S hors du controle : (c′) s (suspendu par tous) ; choix s (vrai dans toute structure finie) ; Com_i s (date) ; Deb s (date) ; Préc_f s (date) ; HT0 s (date) ; passé s (date) ; ligne 13 s (extension du langage) ; Perm s (date) ; Rj1 n (regle sur « etabli ») ; Np_r t (regle sur « etabli ») ; Lj_n t (regle sur nos jugements) ; Lj_t s (regle sur nos jugements) ; évidence s (cadre) ; mots t (definitions)
+M hors du controle : Préc_f é (date) ; HT0 é (date) ; Rj1 n (regle sur « etabli ») ; Lj_n t (regle sur nos jugements) ; Lj_t é (regle sur nos jugements) ; évidence s (cadre) ; mots t (definitions)
+T, table : E1, G, ~Sv, ~Nec, ~Pr, Prc, ~Pri, Pc, b, bL4, Pni, H2s, H3_C, H3_K, Ag, OrKC, ~Kdep, Conn, ~Cnst, ~Has, LimC1c, H4V, Exm, OT, ~Fnd, LimBM, Pd, ~Ke, Exr, Exf, ~Minq, Eb_D, Eb_A, ~AcN, ChvR, Exa, Exs, KM, PM, Eff, ~VM, KMe_S, PMe_S, Effe_S, Ign, Savc, ~cIrr, ~Om_U, ~Imm_C, Bn
+ok    T table : 50 enonces ; {a,b} / {a} ; s1: Adopte(a,u) Affirme(b) Bon(a) a->b Choisit(a,b) Fiable(b) Connait(a,b) Connait(b,u) KaS(a,b) Mauvais(b) PaS(a,b) Peut(a,b) Porte(a) Raisonne(b) Souffre(b) Vise(a,b,u) ; s2: Bon(a)
+ok    T table, theses de M7 et de M8 en plus : 81 enonces ; {a,b} / {a} ; s1: Adopte(a,u) Adopte(b,u) Affirme(b) Bon(a) a->b Choisit(a,b) Fiable(b) Connait(a,b) Connait(b,u) KaM(a,b) KaS(a,b) Lese(b) Mauvais(b) PaM(a,b) PaS(a,b) Peut(a,b) Porte(a) Raisonne(b) Souffre(b) Vise(a,b,u) ; s2: Bon(a)
+A, table : E1, ~G, ~Abs, ~Ke, Eb_A, ~AcN, Exs, ~SG_S
+ok    A table : 8 enonces ; {b} / {} ; s1: Adopte(b,u) Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    A table, theses de M7 et de M8 en plus : 10 enonces ; {b} / {} ; s1: Adopte(b,u) Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+S, table : E1
+ok    S table avec G : 2 enonces ; {b} / {b} ; s1: Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    S table, theses de M7 et de M8 en plus avec G : 2 enonces ; {b} / {b} ; s1: Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    S table avec non-G : 2 enonces ; {b} / {} ; s1: Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    S table, theses de M7 et de M8 en plus avec non-G : 2 enonces ; {b} / {} ; s1: Affirme(b) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+M, table : E1, Exr, Eb_A, Eb_O, Np, Exa, Exs
+ok    M table avec G : 8 enonces ; {b} / {b} ; s1: Adopte(b,u) Affirme(b) Doit(b,u) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    M table, theses de M7 et de M8 en plus avec G : 21 enonces ; {b} / {b} ; s1: Adopte(b,u) Affirme(b) Interroge(b) Doit(b,u) Examine(b) Fiable(b) Mauvais(b) DoitPreuve(b) Raisonne(b) Souffre(b)
+ok    M table avec non-G : 8 enonces ; {b} / {} ; s1: Adopte(b,u) Affirme(b) Doit(b,u) Fiable(b) Mauvais(b) Raisonne(b) Souffre(b)
+ok    M table, theses de M7 et de M8 en plus avec non-G : 21 enonces ; {b} / {} ; s1: Adopte(b,u) Affirme(b) Interroge(b) Doit(b,u) Examine(b) Fiable(b) Mauvais(b) DoitPreuve(b) Raisonne(b) Souffre(b)
+N, table : E1, G, ~Sv, ~Nec, ~Pr, Prc, ~Pri, ~U0, Pc, b, bL4, Pni, H2s, nonH3_C, nonH3_K, nonH3_F, ~OrKC, Kdep, ~Has, OT, ~Ke, Exr, Exf, ~Minq, Eb_D, Eb_A, ~Autn, ~AcN, Exs, ~cKM, ~cVM, ~cKMe, Savc, ~cIrr, ~Om_U, ~Kall
+ok    N branche A (Cnst) avec Savc : 37 enonces ; {a,b,c} / {b,c} ; s1: Adopte(c,u) b->c c->a Choisit(c,u) Fiable(c) Connait(a,u) Connait(c,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: b->c
+ok    N branche A (Cnst) avec Savc, theses de M7 et de M8 en plus : 58 enonces ; {a,b,c} / {b,c} ; s1: Adopte(a,u) Affirme(c) b->c c->a Choisit(c,u) Concourt(c,u) Examine(c) Fiable(c) Jouit(c) Connait(a,u) Connait(c,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: b->c
+ok    N branche A (Cnst) avec Sav, sans Savc : 38 enonces ; {b,c} / {a,b,c} ; s1: Adopte(c,u) b->c Choisit(c,u) Fiable(c) Connait(c,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: b->c c->a
+ok    N branche B (non-Cnst) avec Savc : 37 enonces ; {a,b} / {a} ; s1: Adopte(b,u) Affirme(b) a->b Choisit(b,u) Fiable(b) Connait(b,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u)
+ok    N branche B (non-Cnst) avec Savc, theses de M7 et de M8 en plus : 58 enonces ; {a,b} / {a} ; s1: Adopte(b,u) Affirme(b) a->b Choisit(b,u) Concourt(b,u) Examine(b) Fiable(b) Jouit(b) Connait(b,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u)
+ok    N branche B (non-Cnst) avec Sav, sans Savc : 38 enonces ; {a,b,c} / {a,b} ; s1: Adopte(c,u) b->a b->c Choisit(a,u) Fiable(c) Connait(a,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: b->a
+ok    N branche A avec Sav, Nec non niee mais tenue : 37 enonces ; {a,b} / {a,b} ; s1: Adopte(b,u) Affirme(b) b->a Choisit(a,u) Fiable(b) Connait(a,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u) ; s2: b->a
+ok    N branche A avec H2_d : 38 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    N corrige, branche A, Savc : 38 enonces ; {a,b,c} / {a,b} ; s1: Adopte(c,u) a->c b->a Fiable(c) Connait(c,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: b->a
+ok    N corrige, branche A, Sav sans Savc : 39 enonces ; {a,b,c} / {a,b} ; s1: Adopte(c,u) a->b b->c Fiable(c) Connait(b,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: a->b
+ok    N corrige, branche B, Savc : 38 enonces ; {a,b} / {a} ; s1: Adopte(b,u) Affirme(b) a->b Fiable(b) Connait(b,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u)
+ok    N corrige, branche B, Sav sans Savc : 39 enonces ; {a,b,c} / {a,b} ; s1: Adopte(c,u) a->b a->c Fiable(c) Connait(b,u) Raisonne(c) Souffre(c) Vise(u,c,u) ; s2: a->b
+ok    N corrige, Ag vraie : 38 enonces ; {a,b} / {b} ; s1: Adopte(b,u) Affirme(b) b->a Choisit(a,u) Fiable(b) Connait(a,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u)
+ok    N corrige, Ag fausse : 38 enonces ; {a,b} / {b} ; s1: Adopte(b,u) Affirme(b) b->a Fiable(b) Connait(a,u) Mauvais(b) Raisonne(b) Souffre(b) Vise(u,b,u)
+ok    N, Ag fausse avec Or_KC niee : 2 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    Kdep_e suit de non-H3_K, Pr_c, Pc, Pn_i : 5 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    O_D suit des trois non-H3 et de Lim_Tp : 5 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    O_D ne donne pas O_T, sous non-G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) Mauvais(b) Souffre(b) ; s2: u->b Connait(a,u) Mauvais(b) Tient(b,b) Vise(b,u,u)
+ok    O_D ne donne pas O_T, sous G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) Mauvais(b) Souffre(b) ; s2: Connait(a,u) Mauvais(b) Tient(b,a)
+ok    H4_V dans r ne donne pas Bn : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) Bon(b) Mauvais(b) Souffre(b) Tient(b,b) ; s2: Connait(a,u)
+ok    second encodage : 22 enonces ajoutes, 6000 structures ; valeurs rares (moins de vingt) : aucune
+ok    P6 : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Mauvais(b) Souffre(b) Tient(b,b) ; s2: Connait(a,u)
+ok    P7 : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Mauvais(b) Souffre(b) ; s2: u->b Connait(a,u)
+ok    P9 sans (b) ni Acyc : 3 enonces ; {a,b} / {} ; s1: Affirme(b) a->b b->a Mauvais(b) Souffre(b)
+ok    P9 avec Acyc : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    P10 : 6 enonces ; {b} / {a,b} ; s1: Affirme(b) Mauvais(b) Souffre(b) Tient(b,b) ; s2: b->a
+ok    P10 oblige G : 7 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    P10, H3 et H4 fausses : 10 enonces ; {a} / {a} ; s1: Affirme(b) Mauvais(b) Souffre(b)
+ok    P11 : 5 enonces ; {a} / {a} ; s1: Affirme(b) Mauvais(a) Mauvais(b) Souffre(b) ; s2: b->a
+ok    P11 oblige non-G : 6 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    P12 : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: b->a
+ok    P12 oblige G : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    P13 avec G : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: b->a
+ok    P13 avec non-G : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b b->a
+ok    P14 avec G : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: b->a
+ok    P14 avec non-G : 2 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b b->a
+ok    P14 avec Exm avec G : 3 enonces ; {a,b} / {b} ; s1: Affirme(b) Bon(a) Empo(a,b) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,a) Veut(a,b) Veut(b,a) Veut(b,b)
+ok    P14 avec Exm avec non-G : 3 enonces ; {a,b} / {b} ; s1: Affirme(b) Bon(a) Empo(a,b) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,a) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b
+ok    P17 Pem, Dme avec G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: b->a
+ok    P17 Pem, Dme avec non-G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b b->a
+ok    P17 Pem, Nmq avec G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: b->a
+ok    P17 Pem, Nmq avec non-G : 3 enonces ; {b} / {a,b} ; s1: Affirme(b) Connait(a,a) Connait(a,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b b->a
+ok    P17 Pem, Dme, Cpe avec G : 4 enonces ; {b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) ; s2: b->a
+ok    P17 Pem, Dme, Cpe avec non-G : 4 enonces ; {b} / {a,b} ; s1: Affirme(b) a->b DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) ; s2: b->a
+ok    P17 Pem, Nmq, Cpe avec G : 4 enonces ; {a,b} / {b} ; s1: Affirme(b) DoitEmpecher(a,b) Connait(a,b) Connait(b,b) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Souffre(b) Veut(a,a) Veut(a,b) Veut(b,a) Veut(b,b)
+ok    P17 Pem, Nmq, Cpe avec non-G : 4 enonces ; {b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(b,a) ; s2: a->b b->a
+ok    X2 refutee : E1, Pr, Pc, b : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X2 sans E1 : modele : {} / {} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) Mauvais(a) Mauvais(b) Peut(a,a) Peut(a,b) Peut(b,a) Peu
+ok    X2 sans Pr : modele : {b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Mauvais(a) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,b) Veut(
+ok    X2 sans Pc : modele : {b} / {a} ; s1: Affirme(b) a->b DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) Mauvais(a) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,
+ok    X2 sans b : modele : {a,b} / {} ; s1: Affirme(b) a->b b->a DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) So
+ok    X3 (forme seule, atome ACommence) refutee : G, Comi, Debi : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X3 sans G : modele : {a,b} / {a,b} ; s1: Affirme(b) a->b b->a ACommence(a) ACommence(b) DoitEmpecher(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) Peut(a,a) Peu
+ok    X3 sans Comi : modele : {a,b} / {a,b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,a) Veut(a,b) Veut
+ok    X3 sans Debi : modele : {a,b} / {a,b} ; s1: Affirme(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Veut(a,a) Veut(a,b) Veut(b,a) Veut(b,b) ; s2: a->b
+ok    X4 refutee : Exv, Fnd, OT : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X4 sans Exv : modele : {a,b} / {a,b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Vise(b,u,u) Veut(a,a) Ve
+ok    X4 sans Fnd : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Vise(b,u,u) Veut(
+ok    X4 sans OT : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Vise(b
+ok    X5 refutee : ~G, Exv, Fnd, OF : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X5 sans ~G : modele : {a,b} / {a} ; s1: Affirme(b) Bon(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(b,a) Vise(b,u
+ok    X5 sans Exv : modele : {b} / {a} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,a) Tient(b,b) Vise(a
+ok    X5 sans Fnd : modele : {b} / {a} ; s1: Affirme(b) Bon(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,a) Vise(a,u,u
+ok    X5 sans OF : modele : {b} / {a} ; s1: Affirme(b) Bon(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,a) Tient(b,b)
+ok    X6 refutee : G, Exv, Dep, OD : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X6 sans G : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Tient(b,
+ok    X6 sans Exv : modele : {a,b} / {a} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(b,b) Vise(b,u,u) Veu
+ok    X6 sans Dep : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Tient(b,
+ok    X6 sans OD : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,a) Tient(b,
+ok    X7 refutee : Exf, Min, Minq : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X7 sans Exf : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Tient(b,
+ok    X7 sans Min : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Raisonne(b) Souffre(
+ok    X7 sans Minq : modele : {a,b} / {a} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Raisonne(b) Souffre(
+ok    X8 refutee : ~G, Exf, Gar, Garn : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X8 sans ~G : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(a,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X8 sans Exf : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Tient(
+ok    X8 sans Gar : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Raisonne(b) Souffr
+ok    X8 sans Garn : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X9 refutee : G, Exf, Gard, Gar0 : 4 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X9 sans G : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X9 sans Exf : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(b) Tient(a,b) Tient(
+ok    X9 sans Gard : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(a,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X9 sans Gar0 : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X10 refutee : G, Om_U : 2 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X10 sans G : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X10 sans Om_U : modele : {a,b} / {a,b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(a,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Rais
+ok    X11 refutee : G, Kall, Imm_K, LimK1o, ExCont : 5 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X11 sans G : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait
+ok    X11 sans Kall : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,b) Peut(a,
+ok    X11 sans Imm_K : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait
+ok    X11 sans LimK1o : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait
+ok    X11 sans ExCont : modele : {b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,b) Connait(b,b) Peut(a,a) Peut(a,b) Peut(b,a)
+ok    X12 refutee : G, Exm, KM, PM, VM, Eff : 6 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X12 sans G : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    X12 sans Exm : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait
+ok    X12 sans KM : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,b) Mauvais(a) Peu
+ok    X12 sans PM : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    X12 sans VM : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    X12 sans Eff : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    X13 refutee : ~G, Exm, SG : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+ok    X13 sans ~G : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    X13 sans Exm : modele : {a,b} / {b} ; s1: Affirme(b) Bon(a) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait
+ok    X13 sans SG : modele : {a,b} / {b} ; s1: Affirme(b) ACommence(a) ACommence(b) DoitEmpecher(b,b) Fiable(b) Garantit(b,b) Connait(a,a) Connait(a,b) Connait(b,a) Connait(b,b) M
+ok    T SG code v suit de sa these sur G
+ok    T Eb_D code t′ suit de ses autres reponses
+ok    T SG_S code v suit de sa these sur G
+ok    T Savc code t′ suit de ses autres reponses
+ok    T Bn code t′ NE SUIT PAS de ses autres reponses : non : Bn ; ni de toute sa position
+ok    N H2_s code t′ suit de ses autres reponses
+ok    N Kdep code t′ NE SUIT PAS de ses autres reponses : non : Kdep ; ni de toute sa position
+ok    N O_T code t′ NE SUIT PAS de ses autres reponses : non : OT ; ni de toute sa position
+ok    N SG code v suit de sa these sur G
+ok    N Vrc code v NE SUIT PAS de sa these sur G : non : Vrc ; mais de toute sa position
+ok    N Chv_r code v NE SUIT PAS de sa these sur G : non : ChvR ; mais de toute sa position
+ok    N SG_S code v suit de sa these sur G
+ok    A H3 code v suit de sa these sur G
+ok    A Cnst code v suit de sa these sur G
+ok    A ChV code v suit de sa these sur G
+ok    A H4 code v suit de sa these sur G
+ok    A O_T code v NE SUIT PAS de sa these sur G : non : OT ; ni de toute sa position
+ok    A Min′ code v suit de sa these sur G
+ok    A Vrc code v suit de sa these sur G
+ok    A Chv_r code v suit de sa these sur G
+ok    A KM code v suit de sa these sur G
+ok    A VM code v suit de sa these sur G
+ok    A KM_e code v suit de sa these sur G
+ok    A Om_U code v suit de sa these sur G
+ok    A Imm code v suit de sa these sur G
+ok    T : 15 enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits
+ok    N : 24 enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits : tranches par sa position : Ag vrai
+ok    A : 40 enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits : tranches par sa position : H2_s vrai, H1 vrai, Bn vrai
+ok    S : 62 enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits
+ok    M : 39 enonces suspendus, ecartes ou non pris, chacun vrai dans un modele de sa position et faux dans un autre, sauf ceux dits
+ok    P8 : 62 enonces encodes, chacun vrai dans un modele et faux dans un autre
+146 controles, 0 ecarts
+````
+
+### Sortie des mutants de pos_m9.py, dernier passage
+
+````text
+Pr_contingents             code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+OT_toujours                code 1  tue par O_D ne donne pas O_T, sous non-G : 3 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Garn_tous                  code 1  tue par second encodage : Garn ; {a} / {a,b} / {a,b} ; s1: Abstrait(a) Abstrait(u) Bon(a) Bon(b) Choisit(b,u) Concourt(b,b) Croit(a) Croit(b) Croi
+Gard_quelconque            code 1  tue par second encodage : Gard ; {a,b} / {a,b} ; s1: Abstrait(a) Abstrait(b) Abstrait(u) Adopte(a,b) Adopte(a,u) Adopte(b,a) Adopte(b,u) Adopte(u,
+Gar0_contingents           code 1  tue par second encodage : Gar0 ; {b} / {b} ; s1: Adopte(a,u) Adopte(u,a) Adopte(u,b) Bon(a) Bon(u) Choisit(u,a) Concourt(a,b) Concourt(b,a) Concou
+Gar_absent                 code 1  tue par second encodage : Gar ; {b,c} ; s1: Adopte(b,u) Affirme(b) Bon(c) Concourt(b,c) Concourt(c,a) Concourt(u,u) Croit(a) Croit(c) Croit(u) ACo
+Comi_libre                 code 1  tue par second encodage : Comi ; {a} / {a} / {a} ; s1: Adopte(a,a) Adopte(a,u) Adopte(u,u) Bon(a) Bon(u) Choisit(u,u) Croit(u) Interroge(a) Interr
+Debi_un                    code 1  tue par second encodage : Debi ; {a} / {a} / {a} ; s1: Adopte(a,a) Adopte(a,u) Adopte(u,u) Bon(a) Bon(u) Choisit(u,u) Croit(u) Interroge(a) Interr
+Ag_sans_savoir             code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Sv_partout                 code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Ke_vrai                    code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Pd_faux                    code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Vrc_sans_condition         code 1  tue par second encodage : Vrc ; {a,b} / {b} ; s1: Abstrait(b) Adopte(u,b) Bon(a) ACommence(u) Doit(a,a) Doit(a,b) Doit(a,u) Doit(b,b) Doit(b,u) Do
+Orkc_faux                  code 1  tue par T table : 50 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+OrKC_vers_le_bas           code 1  tue par second encodage : OrKC ; {a,b,c} / {a,b,c} / {a,b,c} ; s1: Abstrait(b) Abstrait(c) Abstrait(u) Adopte(a,b) Adopte(a,c) Adopte(a,u) Adopte(
+Conn_sans_terme_commun     code 1  tue par second encodage : Conn ; {a} / {a,b} / {a,b} ; s1: Abstrait(a) Abstrait(u) Bon(a) Bon(b) Choisit(b,u) Concourt(b,b) Croit(a) Croit(b) Croi
+Kdepe_sans_existence       code 1  tue par Kdep_e suit de non-H3_K, Pr_c, Pc, Pn_i : 5 enonces ; {a,b} / {b} ; s1: Affirme(b) b->a Fiable(b) Mauvais(b) Raisonne(b) Souffre(b) ; s2: Connait(u,u)
+ChV_partout                code 1  tue par second encodage : ChV ; {a,b,c} ; s1: Abstrait(a) Abstrait(b) Abstrait(c) Adopte(a,a) Adopte(a,u) Adopte(b,a) Adopte(b,u) Adopte(c,a) Adop
+U0_sans_existence          code 1  tue par second encodage : U0 ; {} / {b} ; s1: Abstrait(b) Bon(b) Choisit(b,u) Choisit(u,u) Concourt(a,a) Concourt(b,b) Concourt(u,a) Concourt(u,u)
+LimTp_sans_viser           code 1  tue par second encodage : LimTp ; {a} / {a,b} / {a} ; s1: Adopte(a,a) Adopte(b,u) Adopte(u,b) ACommence(a) Interroge(b) Interroge(u) DoitEmpecher(
+Exs_niee                   code 1  tue par A table : 9 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Nec_admise                 code 1  tue par T table : 51 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+Cnst_oublie                code 1  tue par N branche A (Cnst) avec Savc : 39 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+G_chez_A                   code 1  tue par A table : 9 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+necessaire_inevitable      code 1  tue par N branche A (Cnst) avec Savc : 37 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+cause_directe              code 1  tue par N branche A (Cnst) avec Savc : 37 enonces ; aucun modele en [(2, 2), (3, 2), (2, 3), (3, 3)]
+26 mutants, 26 tues ; restent : aucun
+````
+
+### Sortie de code_m9.py
+
+````text
+T G        admise                       couts l. 31, fiche l. 214 (nomme au Choix) ; colonne Premisse d'autres lignes : [61, 131, 132, 140, 156, 159, 197, 198, 211, 216, 217, 245, 246]
+T H3       admise                       couts l. 57, fiche l. 141 ; colonne Premisse d'autres lignes : []
+T H4       admise                       couts l. 73, fiche l. 166 ; colonne Premisse d'autres lignes : [165]
+T Imm      niée                         couts l. 130, fiche l. 241 ; colonne Premisse d'autres lignes : []
+N G        admise                       couts l. 145, fiche l. 203 (nomme au Choix) ; colonne Premisse d'autres lignes : [65, 88, 129, 130, 152, 213, 244]
+N Nec      niée                         couts l. 148, fiche l. 234 (nomme au Choix) ; colonne Premisse d'autres lignes : [72, 143]
+N Pr_c     admise                       couts l. 152, fiche l. 128 (nomme au Choix) ; colonne Premisse d'autres lignes : [66, 86, 93]
+N Pc       admise                       couts l. 155, fiche l. 128 (nomme au Choix) ; colonne Premisse d'autres lignes : [62, 91, 122, 127]
+N Pn_i     admise                       couts l. 158, fiche l. 128 (nomme au Choix) ; colonne Premisse d'autres lignes : [61, 92]
+N passé    suspendue                    couts l. 166, fiche l. 113 ; colonne Premisse d'autres lignes : [115, 125]
+N H3       niée                         couts l. 170, fiche l. 191 ; colonne Premisse d'autres lignes : [68]
+N Ag       suspendue                    couts l. 173, fiche l. 139 ; colonne Premisse d'autres lignes : [141]
+N Or_KC    niée                         couts l. 175, fiche l. 140 ; colonne Premisse d'autres lignes : [141]
+N H4       suspendue                    couts l. 186, fiche l. 154 ; colonne Premisse d'autres lignes : [155]
+N O_T      tenue par conséquence        couts l. 189, fiche l. 156 ; colonne Premisse d'autres lignes : [159]
+N Vrc      vraie à vide ou par sa thèse sur `G` couts l. 205, fiche l. 176 (nomme au Choix) ; colonne Premisse d'autres lignes : [173]
+N Imm      niée                         couts l. 240, fiche l. 237 ; colonne Premisse d'autres lignes : []
+A G        niée                         couts l. 253, fiche l. 216 (nomme au Choix) ; colonne Premisse d'autres lignes : [70, 75, 101, 115, 144, 145, 146, 149, 165, 166, 167, 168, 170, 184, 191, 192, 204, 242]
+A Com_i    suspendue                    couts l. 268, fiche l. 125 ; colonne Premisse d'autres lignes : []
+A H3       vraie à vide ou par sa thèse sur `G` couts l. 277, fiche l. 155 ; colonne Premisse d'autres lignes : []
+A H4       vraie à vide ou par sa thèse sur `G` couts l. 290, fiche l. 172 ; colonne Premisse d'autres lignes : []
+A O_T      vraie à vide ou par sa thèse sur `G` couts l. 294, fiche l. 172 ; colonne Premisse d'autres lignes : [173]
+A H1       écartée sans nier            couts l. 297, fiche l. 191 ; colonne Premisse d'autres lignes : [190]
+A VM       vraie à vide ou par sa thèse sur `G` couts l. 318, fiche l. 233 ; colonne Premisse d'autres lignes : [232]
+A Imm      vraie à vide ou par sa thèse sur `G` couts l. 333, fiche l. 239 ; colonne Premisse d'autres lignes : []
+A mots     admise                       couts l. 338, fiche l. 197 ; colonne Premisse d'autres lignes : [97, 119, 245]
+S G        suspendue                    couts l. 346, fiche l. 199 (nomme au Choix) ; colonne Premisse d'autres lignes : [120, 124, 135, 205]
+S passé    suspendue                    couts l. 365, fiche l. 109 ; colonne Premisse d'autres lignes : [106]
+S H3       suspendue                    couts l. 368, fiche l. 126 ; colonne Premisse d'autres lignes : []
+S H4       suspendue                    couts l. 384, fiche l. 138 ; colonne Premisse d'autres lignes : []
+S Exm      suspendue                    couts l. 385, fiche l. 138 ; colonne Premisse d'autres lignes : [189]
+S O_T      suspendue                    couts l. 387, fiche l. 138 ; colonne Premisse d'autres lignes : []
+S Fnd      suspendue                    couts l. 388, fiche l. 138 ; colonne Premisse d'autres lignes : []
+S Lim_BM   suspendue                    couts l. 390, fiche l. 138 ; colonne Premisse d'autres lignes : []
+S H1       suspendue                    couts l. 391, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+S K_e      suspendue                    couts l. 392, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : [76]
+S Gar      suspendue                    couts l. 395, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+S Sds      suspendue                    couts l. 396, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+S Min′     suspendue                    couts l. 398, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+S Vrc      suspendue                    couts l. 399, fiche l. 150 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+S Imm      suspendue                    couts l. 424, fiche l. 200 ; colonne Premisse d'autres lignes : []
+M G        suspendue                    couts l. 437, fiche l. 185 (nomme au Choix) ; colonne Premisse d'autres lignes : [158, 192, 218]
+M H2_s     écartée sans nier            couts l. 442, fiche l. 142 ; colonne Premisse d'autres lignes : []
+M HT0      écartée sans nier            couts l. 444, fiche l. 142 ; colonne Premisse d'autres lignes : []
+M H3       écartée sans nier            couts l. 445, fiche l. 142 ; colonne Premisse d'autres lignes : []
+M H4       écartée sans nier            couts l. 447, fiche l. 149 ; colonne Premisse d'autres lignes : []
+M Chv_r    écartée sans nier            couts l. 471, fiche l. 192 (nomme au Choix) ; colonne Premisse d'autres lignes : []
+M Imm      écartée sans nier            couts l. 493, fiche l. 215 ; colonne Premisse d'autres lignes : []
+M mots     admise                       couts l. 498, fiche l. 184 ; colonne Premisse d'autres lignes : [175]
+356 cellules avec ligne de fiche ; 49 ou la colonne Premisse citee ne nomme pas l'enonce ; 25 ou une autre ligne le fait
+echantillon, graine 9 : 40 sur 266 : A:(c′) A:Conn A:Exa A:Exf A:O_T A:ligne 13 M:Eb_D M:Exa M:Exm M:H2_s M:H4 M:HT0 M:Lim_BM M:mots N:Eb_O N:Fnd N:H1 N:H2_s N:K_e N:Nec N:mots S:(c′) S:Abs S:Eb_A S:G S:H2_s S:HT0 S:Kdep S:Pr_i S:Pt S:U0 T:Abs T:Exr T:Gar T:H4 T:K_e T:Pn_i T:Préc_f T:Pt T:choix
+ecarts : []
+````
+
+### Sortie de recode_m9.py
+
+````text
+brouillon                                            total [84, 80, 51, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 48, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V1 A Bn : vraie à vide (l. 239)                      total [84, 80, 50, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 47, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V2 A O_T : écartée, épistémique (l. 173)             total [84, 80, 52, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 49, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V3 N O_T : écartée, épistémique (l. 159)             total [84, 79, 51, 61, 52]  met. [30, 22, 3, 0, 1]  epist. [54, 57, 48, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['T m +O_T']
+V4 N Imm : vraie à vide (l. 237)                     total [84, 79, 51, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 56, 48, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V5 T et N Irr : suspendue (l. 238, l. 230)           total [84, 80, 51, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 48, 61, 51]  communs 12  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V6 N Or_KC : niée sous condition (l. 141)            total [84, 79, 51, 61, 52]  met. [30, 22, 3, 0, 1]  epist. [54, 57, 48, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['T m +Or_KC']
+V7 N Ag : épistémique seul (l. 141)                  total [84, 79, 51, 61, 52]  met. [30, 22, 3, 0, 1]  epist. [54, 57, 48, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['N m -Ag']
+V8 M HT0 : position non prise, sans type (l. 142)    total [84, 80, 51, 61, 51]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 48, 61, 50]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['M e -HT0']
+V9 A H1 et H2_s : vraies à vide (script)             total [84, 80, 50, 61, 52]  met. [30, 23, 3, 0, 1]  epist. [54, 57, 47, 61, 51]  communs 11  domination reunie [[], [], [], []]  met. seule inchangee  propres : inchanges
+V1 a V8 ensemble                                     total [84, 76, 51, 61, 51]  met. [30, 20, 3, 0, 1]  epist. [54, 56, 48, 61, 50]  communs 12  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['T m +O_T', 'T m +Or_KC', 'N m -Ag', 'M e -HT0']
+     Pes_n : 51 : A,M ; 61 : S ; 76 : N ; 84 : T ; Pes_E : 48 : A ; 50 : M ; 54 : T ; 56 : N ; 61 : S
+V1 a V9 ensemble                                     total [84, 76, 50, 61, 51]  met. [30, 20, 3, 0, 1]  epist. [54, 56, 47, 61, 50]  communs 12  domination reunie [[], [], [], []]  met. seule inchangee  propres : ['T m +O_T', 'T m +Or_KC', 'N m -Ag', 'M e -HT0']
+     Pes_n : 50 : A ; 51 : M ; 61 : S ; 76 : N ; 84 : T
+     Pes_M : 0 : S ; 1 : M ; 3 : A ; 20 : N ; 30 : T
+     Pes_E : 47 : A ; 50 : M ; 54 : T ; 56 : N ; 61 : S
+     Pes_Q : 26 : T ; 37 : N ; 43 : M ; 48 : A ; 73 : S ; reponses : [48, 34, 12, 4, 9]
+     Pes_A : 4 : S ; 10 : M ; 13 : A ; 40 : N ; 57 : T
+ecarts : []
+````
+
+### Sortie de sym_m9.py
+
+````text
+identifiant absent de la premiere cellule des lignes de registre citees :
+    ('Sv', [58], ['(c′_tot) et ¬Sv'], [63])
+    ('(b)', [52], ['(b)'], [])
+    ('H2_s', [633], ['H2'], [70])
+    ('(c′)', [56], ['(c′), lue (c′_fin)'], [])
+    ('choix', [72], ['Choix successifs'], [])
+    ('Deb', [77], ['Deb_i'], [])
+    ('passé', [80], ['PI_n, PI_s, PI_d'], [])
+    ('ligne 13', [73], ['Ligne 13'], [])
+    ('H3', [132], ['H3_L, non-H3_L'], [634])
+    ('Or_KC', [125], ['Tr_Q, Tr∃_Q, Or_Q'], [])
+    ('Lim', [102], ['Lim_C1c'], [])
+    ('H4', [162], ['H4_L, non-H4_L'], [635])
+    ('H1', [175], ['Pd'], [631, 632])
+    ('Eb_D', [232], ['Eb_L'], [])
+    ('Eb_A', [232], ['Eb_L'], [])
+    ('Eb_O', [232], ['Eb_L'], [])
+    ('Pem', [348], ['M8, mentions communes aux hypothèses'], [])
+    ('Imm', [307, 306], ['Imm_C', 'Kall, Imm_K'], [])
+camp lu par motif dans la ligne du registre (indicatif) : {'G': 14, 'nonG': 11, 'deux': 28, 'sans': 24}
+    G ['Sv', 'Nec', 'Abs', 'Pr_c', 'Pc', '(b)', 'Acyc', 'Pn_i', 'ChV', 'Prov', 'H4', 'Gar', 'KM', 'KM_e']
+    nonG ['Pr', 'Pr_i', 'U0', '(c′)', 'Deb', 'Conn', 'Pt', 'Has', 'Lim_BM', 'Chv_r', 'SG_S']
+    deux ['Com_i', 'HT0', 'passé', 'Perm', 'H3', 'Kdep', 'Cnst', 'Mo', 'Lim', 'Exm', 'O_T', 'Fnd', 'SG', 'H1', 'K_e', 'Exf', 'Sds', 'Min′', 'Vrc', 'Eb_D', 'Eb_A', 'Eb_O', 'Aut_n', 'Ac_N', 'Np', 'Exa', 'Pem', 'mots']
+    sans ['G', 'H2_s', 'choix', 'Préc_f', 'ligne 13', 'Ag', 'Or_KC', 'Exr', 'Rj1', 'Np_r', 'Exs', 'VM', 'Grt', 'Lib', 'PMM', 'Ign', 'Savc', 'Irr', 'Om_U', 'Imm', 'Bn', 'Lj_n', 'Lj_t', 'évidence']
+champs de reponse par membre, admettre / nier / autre : {'T': (33, 16, 27, 1), 'N': (19, 19, 38, 1), 'A': (6, 6, 63, 2), 'S': (3, 1, 73, 0), 'M': (8, 1, 43, 25)}
+charges imputees a Théiste : 5, retirees 1, passees ou deplacees 1, demandes de charge 3, reponse ecrite 0
+charges imputees a Nécessitariste : 3, retirees 0, passees ou deplacees 1, demandes de charge 2, reponse ecrite 0
+charges imputees a Naturaliste : 5, retirees 1, passees ou deplacees 1, demandes de charge 3, reponse ecrite 0
+charges imputees a Sceptique : 3, retirees 0, passees ou deplacees 1, demandes de charge 2, reponse ecrite 0
+charges imputees a Moraliste : 4, retirees 0, passees ou deplacees 0, demandes de charge 0, reponse ecrite 4
+par camp : contre une position qui tient G 8, contre celle qui tient non-G 5, contre celles qui suspendent 7
+Théiste : lignes de module 213, citees en Fiche 66, laissees 147 (69 %), dont avec un mot de type 66, avec « metaphysique » 19 ; citees aussi en remarque 0 ; laissees par module {'M0': 34, 'M1': 12, 'M2': 8, 'M3': 25, 'M4': 16, 'M5': 9, 'M6': 15, 'M7': 15, 'M8': 13}
+Nécessitariste : lignes de module 203, citees en Fiche 67, laissees 136 (67 %), dont avec un mot de type 67, avec « metaphysique » 15 ; citees aussi en remarque 0 ; laissees par module {'M0': 30, 'M1': 11, 'M2': 10, 'M3': 20, 'M4': 12, 'M5': 7, 'M6': 8, 'M7': 21, 'M8': 17}
+Naturaliste : lignes de module 209, citees en Fiche 56, laissees 153 (73 %), dont avec un mot de type 78, avec « metaphysique » 19 ; citees aussi en remarque 0 ; laissees par module {'M0': 36, 'M1': 19, 'M2': 9, 'M3': 21, 'M4': 14, 'M5': 10, 'M6': 14, 'M7': 16, 'M8': 14}
+Sceptique : lignes de module 172, citees en Fiche 52, laissees 120 (70 %), dont avec un mot de type 61, avec « metaphysique » 2 ; citees aussi en remarque 0 ; laissees par module {'M0': 29, 'M1': 11, 'M2': 6, 'M3': 13, 'M4': 9, 'M5': 8, 'M6': 10, 'M7': 12, 'M8': 22}
+Moraliste : lignes de module 80, citees en Fiche 32, laissees 48 (60 %), dont avec un mot de type 37, avec « metaphysique » 3 ; citees aussi en remarque 0 ; laissees par module {'M5': 7, 'M6': 21, 'M7': 10, 'M8': 10}
+Pes_A 4 : S ; 10 : M ; 13 : A ; 45 : N ; 58 : T | Pes_Q 25 : T ; 34 : N ; 43 : M ; 50 : A ; 73 : S | Pes_Q, sans ligne comptees 26 : T ; 35 : N ; 52 : A ; 68 : M ; 73 : S
+Pes_Q inverse exact de Pes_A : False ; sans ligne comptees : True
+Pes_d refuse ou admis, met. seule : [('T', 'S'), ('T', 'M'), ('N', 'S'), ('N', 'M'), ('A', 'S'), ('M', 'S')] ; classes reunies : []
+camp du premier enonce, lu a la main au registre : {'G': 13, 'nonG': 24, 'deux': 24, 'aucun dit': 15}
+   G         reponses (admettre ou tenir / nier) : {'T': '6/2', 'N': '6/2', 'A': '0/3', 'S': '0/0', 'M': '0/0'}
+   nonG      reponses (admettre ou tenir / nier) : {'T': '8/10', 'N': '0/13', 'A': '0/0', 'S': '0/0', 'M': '0/0'}
+   deux      reponses (admettre ou tenir / nier) : {'T': '10/3', 'N': '7/2', 'A': '2/1', 'S': '0/0', 'M': '5/0'}
+   aucun dit reponses (admettre ou tenir / nier) : {'T': '8/1', 'N': '5/2', 'A': '4/1', 'S': '3/1', 'M': '3/1'}
+valeurs : [True, [13, 24, 24, 15], 24, 2, [58, 45, 13, 4, 10], [25, 34, 50, 73, 43], [26, 35, 52, 73, 68], 6, 19, ['Sv'], 812]
+ecarts : []
+````
+
+### Sortie de mutants_rest.py
+
+````text
+code_m9.py    couts.md l. 175 : « l. 140 » en « l. 141 » : code 1 tue | ecarts : [(356, 48, 24)]
+code_m9.py    couts.md l. 294 : « l. 172 » en « l. 173 » : code 1 tue | ecarts : [(356, 48, 24)]
+code_m9.py    couts.md l. 173 : « l. 139 » en « l. 141 » : code 1 tue | ecarts : [(356, 48, 24)]
+code_m9.py    couts.md l. 60 : « l. 148 » en « l. 149 » : code 1 tue | ecarts : [(356, 50, 26)]
+code_m9.py    couts.md l. 83 : « l. 188 » en « l. 61 » : code 1 tue | ecarts : [(356, 50, 26)]
+recode_m9.py  couts.md l. 60 : « | métaphysique | » en « | épistémique | » : code 1 tue | ecarts : [([84, 76, 51, 61, 51], [29, 20, 3, 0, 1], [55, 56, 48, 61, 50]), ([84, 80, 51, 61, 52], [29, 23, 3, 
+recode_m9.py  couts.md l. 130 : « | métaphysique | » en « | type non écrit | » : code 1 tue | ecarts : [([83, 76, 51, 61, 51], [29, 20, 3, 0, 1], [54, 56, 48, 61, 50]), ([83, 80, 51, 61, 52], [29, 23, 3, 
+recode_m9.py  couts.md l. 279 : « | épistémique | » en « | métaphysique | » : code 1 tue | ecarts : [([84, 76, 51, 61, 51], [30, 20, 4, 0, 1], [54, 56, 47, 61, 50]), ([84, 80, 51, 61, 52], [30, 23, 4, 
+recode_m9.py  couts.md l. 77 : « | admise | » en « | vraie à vide ou par sa thèse sur `G` | » : code 1 tue | ecarts : [([83, 76, 51, 61, 51], [29, 20, 3, 0, 1], [54, 56, 48, 61, 50]), ([83, 80, 51, 61, 52], [29, 23, 3, 
+recode_m9.py  couts.md l. 124 : « | épistémique | » en « | métaphysique | » : code 1 tue | ecarts : [([84, 76, 51, 61, 51], [31, 20, 3, 0, 1], [53, 56, 48, 61, 50]), ([84, 80, 51, 61, 52], [31, 23, 3, 
+sym_m9.py     premisses.md l. 36 : « l. 58 » en « l. 63 » : code 1 tue | ecarts : [(18, 19), ([], ['Sv'])]
+sym_m9.py     premisses.md l. 37 : « l. 59 » en « l. 60 » : code 1 tue | ecarts : [(20, 19)]
+sym_m9.py     premisses.md l. 40 : « | s | » en « | t | » : code 1 tue | ecarts : [([25, 34, 49, 73, 43], [25, 34, 50, 73, 43]), ([26, 35, 51, 73, 68], [26, 35, 52, 73, 68])]
+sym_m9.py     couts.md l. 60 : « | niée | » en « | suspendue | » : code 1 tue | ecarts : [([57, 45, 13, 4, 10], [58, 45, 13, 4, 10])]
+sym_m9.py     couts.md l. 508 : « **retirée » en « **gardée » : code 1 tue | ecarts : [(1, 2)]
+sym_m9.py     premisses.md l. 66 : « | Has | » en « | Hax | » : code 1 tue | KeyError: 'Has'
+16 mutants, 16 tues
+````
+
+### Sortie de susp_m9.py
+
+````text
+théiste 4 [(46, 'Com_i', 'suspendue'), (48, 'Deb', 'écartée sans nier'), (50, 'Préc_f', 'écartée sans nier'), (66, 'Pt', 'écartée sans nier')]
+nécessitariste 4 [(173, 'Ag', 'suspendue'), (178, 'Cnst', 'écartée sans nier'), (198, 'Gar°', 'suspendue'), (201, 'Sds°', 'écartée sans nier')]
+attendu 4 et 4, zéro ailleurs : True
+````
