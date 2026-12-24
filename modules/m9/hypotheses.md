@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # M9, hypothèses : les règles de pesée possibles
 
-Statut commun : **hypothèse inscrite, non admise**. Aucune n'est employée autrement qu'en « si H, alors ». **M9 n'en retient aucune.** Les noms sont de la main du formalisateur ; ils ne sont pas au registre.
+Statut commun : **hypothèse inscrite, non admise**. Aucune n'est employée autrement qu'en « si H, alors ». **M9 n'en retient aucune.** Les noms sont de la main du formalisateur ; ils sont au [registre](../../socle/registre.md), à titre provisoire.
 
 Chaque règle est appliquée aux mêmes tables, sous la convention de [resultats.md](resultats.md), et donne ce qu'elle donne à toutes les positions. L'ordre indiqué est un ordre de comptes, jamais un ordre de vérité. « Camp » dit à qui la règle profite **sur ces tables** ; elle pourrait en servir un autre sur d'autres.
 

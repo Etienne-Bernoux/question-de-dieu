@@ -26,7 +26,7 @@ Texte et camp de chacune : [décisions provisoires](../../methode/decisions-prov
 
 ## Les bifurcations
 
-**77 bifurcations** (compte par script, code 0). Critère de sélection, de ma main : un énoncé est retenu s'il est dans un renvoi à M9 d'un bilan ou d'un index, ou s'il est prémisse d'une route qu'un membre assume, ou si deux fiches au moins y répondent différemment ; les énoncés qu'une fiche traite sur une même ligne sont groupés. Il laisse des lignes de fiche de côté : 140 sur 213 pour le théiste, 127 sur 203 pour le nécessitariste, 153 sur 209 pour le naturaliste, 119 sur 172 pour le sceptique, 47 sur 80 pour le moraliste. Le contrôle du second tour confirme 213, 203, 209, 172 et 80 lignes de table mais donne 147, 136, 153, 120, 48 et ne retrouve pas 140, 127, 153, 119, 47 ([VC](tour2/verificateur-controles.md) l. 50) : écart signalé, non résolu (R-21). Ce sont surtout des mots acceptés, des résultats, des révisions et des énoncés de second rang ; leurs coûts ne sont donc **pas** dans les tables (point M9-10).
+**77 bifurcations** (compte par script, code 0). Critère de sélection, de ma main : un énoncé est retenu s'il est dans un renvoi à M9 d'un bilan ou d'un index, ou s'il est prémisse d'une route qu'un membre assume, ou si deux fiches au moins y répondent différemment ; les énoncés qu'une fiche traite sur une même ligne sont groupés. Il laisse des lignes de fiche de côté : 140 sur 213 pour le théiste, 127 sur 203 pour le nécessitariste, 153 sur 209 pour le naturaliste, 119 sur 172 pour le sceptique, 47 sur 80 pour le moraliste. Le contrôle du second tour confirme 213, 203, 209, 172 et 80 lignes de table mais donne 147, 136, 153, 120, 48 et ne retrouve pas 140, 127, 153, 119, 47 ([VC](tour2/verificateur-controles.md) l. 50) : écart signalé, non résolu, cause inconnue (R-21) ; ces nombres datent d'avant la mise à jour des fiches. Ce sont surtout des mots acceptés, des résultats, des révisions et des énoncés de second rang ; leurs coûts ne sont donc **pas** dans les tables (point M9-10).
 
 Réponses : **t** admise ; **t′** tenue par conséquence ; **n** niée ; **n∧** conjonction niée ; **s** suspendue ; **é** écartée sans nier ; **p** position non prise ; **v** vraie à vide, ou par la seule thèse sur `G` ; **-** aucune ligne trouvée. Colonne « Coût du refus, là où le module l'écrit » : lignes trouvées par script, avec les mots de type présents sur la ligne ; un mot présent peut porter sur l'acceptation et non sur le refus, il faut lire la ligne.
 
@@ -44,7 +44,7 @@ Réponses : **t** admise ; **t′** tenue par conséquence ; **n** niée ; **n�
 | (b) | (b) | M0 | l. 52 | [m0/hypotheses](../m0/hypotheses.md) l. 22 (mét.) | hypothèse, non admise | t | t | s | s | - |
 | Acyc | Acyc | M2 | l. 51 | [m2/bilan](../m2/bilan.md) l. 95 (mét.) | question à l'utilisateur, `decisions-provisoires.md` | t | t′ | é | s | - |
 | Pn_i | Pn_i | M0 | l. 49 | [m0/hypotheses](../m0/hypotheses.md) l. 18 (épist.) | provisoire : reste une hypothèse | t | t | é | s | é |
-| H2_s | H2 (H2_s, H2_d) | M2 | l. 633 | [m2/hypotheses](../m2/hypotheses.md) l. 105 (mét.) ; [m2/hypotheses](../m2/hypotheses.md) l. 107 (mét.) | provisoire : aucune lecture fixée | t | t′ | v | s | é |
+| H2_s | H2 (H2_s, H2_d) | M2 | l. 686 | [m2/hypotheses](../m2/hypotheses.md) l. 105 (mét.) ; [m2/hypotheses](../m2/hypotheses.md) l. 107 (mét.) | provisoire : aucune lecture fixée | t | t′ | v | s | é |
 | (c′) | (c′), (c′_fin) | M2 | l. 56 | [m2/hypotheses](../m2/hypotheses.md) l. 77 (mét.) | lecture de travail, portée à trancher par l'utilisateur | s | s | s | s | - |
 | choix | Choix successifs | M3 | l. 72 | [m3/hypotheses](../m3/hypotheses.md) l. 194 (épist.) | provisoire (M3-12) | t | t | s | s | - |
 | Com_i | Com_i | M3 | l. 75 | [m3/hypotheses](../m3/hypotheses.md) l. 81 (mét.) | hypothèse, non admise | s | é | s | s | - |
@@ -107,8 +107,8 @@ Réponses : **t** admise ; **t′** tenue par conséquence ; **n** niée ; **n�
 | Bn | Bn, Lo, Mér | M8 | l. 308 | [m8/hypotheses](../m8/hypotheses.md) l. 92 (mét., épist., exist.) | hypothèse, non admise | t′ | s | v (Mér : p) | s | é |
 | Lj_n | Lj_n | M8 | l. 344 | [m8/hypotheses](../m8/hypotheses.md) l. 66 (aucun mot de type) | hypothèse, non admise | t | t | t | t | t |
 | Lj_t | Lj_t | M8 | l. 345 | [m8/hypotheses](../m8/hypotheses.md) l. 157 (aucun mot de type) | aucun tenant | é | é | é | s | é |
-| évidence | Forme d'évidence : le nombre des maux change-t-il quelque chose ? | M8 | l. 467 | [m8/bilan](../m8/bilan.md) l. 125 (aucun mot de type) | non tranchée (M8-6), nommée et non jugée ; « plus attendu si » en attente ; lecture de travail : souffrance et joie ensemble (R-14) | s | s | s | s | s |
-| mots | Les mots nouveaux dans une base ou une observation (M4-2, M5-8, M6-2, M7-1, M8-1) | M4 à M8 | l. 425, l. 465 | aucune ligne de coût trouvée ; décisions provisoires | non tranchée partout, (a) en lecture de travail | t | t | t | t | t |
+| évidence | Forme d'évidence : le nombre des maux change-t-il quelque chose ? | M8 | l. 490 | [m8/bilan](../m8/bilan.md) l. 125 (aucun mot de type) | non tranchée (M8-6), nommée et non jugée ; « plus attendu si » en attente ; lecture de travail : souffrance et joie ensemble (R-14) | s | s | s | s | s |
+| mots | Les mots nouveaux dans une base ou une observation (M4-2, M5-8, M6-2, M7-1, M8-1) | M4 à M8 | l. 448, l. 488 | aucune ligne de coût trouvée ; décisions provisoires | non tranchée partout, (a) en lecture de travail | t | t | t | t | t |
 
 Colonnes : T théiste, N nécessitariste, A naturaliste, S sceptique, M moraliste. La réponse est celle du premier énoncé du groupe ; le détail, avec sa ligne de fiche, est dans [couts.md](couts.md).
 

@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # M9, définitions
 
-Proposées, aucune n'est admise : l'utilisateur seul admet (contrainte 8 du [protocole](../../methode/protocole.md)). Statut commun : **PROVISOIRE, non ratifiée**. Chacune dit ce qu'elle exclut, ce que coûte son refus, et ce qu'en donne le test de symétrie (contrainte 9). Numérotation à la suite de D68. Elles ne sont pas inscrites au registre : ce brouillon ne le modifie pas.
+Proposées, aucune n'est admise : l'utilisateur seul admet (contrainte 8 du [protocole](../../methode/protocole.md)). Statut commun : **PROVISOIRE, non ratifiée**. Chacune dit ce qu'elle exclut, ce que coûte son refus, et ce qu'en donne le test de symétrie (contrainte 9). Numérotation à la suite de D68. Elles sont inscrites au [registre](../../socle/registre.md) à titre provisoire, non admises.
 
 ## Ce que l'utilisateur a dit
 

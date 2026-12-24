@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # M9, bilan, points à trancher et reports
 
-État : **brouillon, premier jet du formalisateur (2026-12-24)**. Depuis : débattu et arbitré à titre provisoire ([débat](debat.md), [décisions provisoires](../../methode/decisions-provisoires.md), section M9), corrections reportées le 2026-12-24, sans contrôle du report par un autre. Rien n'est inscrit au registre. Aucune conclusion sur `G` ni sur `¬G`.
+État : **brouillon, premier jet du formalisateur (2026-12-24)**. Depuis : débattu et arbitré à titre provisoire ([débat](debat.md), [décisions provisoires](../../methode/decisions-provisoires.md), section M9), corrections reportées le 2026-12-24, [recontrôlées](tour2/verificateur-recontrole.md) ; les relevés R-1 à R-22 de ce recontrôle sont reportés depuis, sans contrôle de ce second report, sauf pour les totaux ([relecture](tour2/verificateur-registre.md)). Inscrit au [registre](../../socle/registre.md) et au [lexique](../../lexique.md) à titre provisoire ; rien n'est admis. Aucune conclusion sur `G` ni sur `¬G`.
 
 ## Ce que M9 établit
 
@@ -47,7 +47,7 @@ La règle de pesée et les ponts (M9-6) ; un type de coût de plus (M9-4) ; comp
 
 ## Points non contrôlés
 
-1. **La cohérence des cinq positions après M8.** Contrôlées jusqu'à M7 seulement, dans la borne ; les modèles de M8 sont faits à la main par les membres. À contrôler par script : l'ensemble de chaque ligne P1 à P5, et les deux branches de P2.
+1. **La cohérence des cinq positions après M8.** Au brouillon, contrôlées jusqu'à M7 seulement, les modèles de M8 étant faits à la main par les membres ; depuis, le [vérificateur](tour1/verificateur.md) donne un modèle dans la borne pour chacune des cinq, M8 compris ; P2, P9, P2-A et P2-B, récrites après corrections, ne sont pas relancées : NON CONTRÔLÉ. À contrôler par script : l'ensemble de chaque ligne P1 à P5, et les deux branches de P2.
 2. **La cohérence de P9, P10, P13 à P17**, et de P8 hors de `G`. P9 a un modèle fini `{a, b} / ∅`, tant qu'Acyc n'est pas prise ; celui de T19 (b) est infini.
 3. **Le relevé des réponses.** La colonne de réponse de chaque bifurcation (admise, niée, suspendue, écartée) a été codée à la main d'après les fiches, puis les citations ont été contrôlées par script comme extraits exacts. Que la citation porte bien sur la bifurcation, et que le code de réponse soit le bon : à relire, d'abord pour les lignes de fiche qui servent plusieurs bifurcations.
 4. **Le relevé des types.** Un coût écrit à une autre ligne de la même fiche a pu être manqué.
@@ -116,11 +116,11 @@ Report fait par le formalisateur, sans arbitrage.
 | C-36 | reportée | bilan.md, M9-8 |
 | C-37 | reportée | bilan.md, table des points |
 | C-38 | reportée | resultats.md, « L'ensemble des corrections n'est pas neutre » |
-| C-39 | **non reportée** | elle modifie population/, hors du périmètre de ce report ; les contradictions à lever (N l. 71 et 234 ; M l. 172 et 199 ; M l. 208) restent |
+| C-39 | reportée dans population/, non dans couts.md | les fiches sont mises à jour après ce report ; les colonnes de couts.md ne leur sont pas accordées ; à relire, les contradictions à lever (N l. 71 et 234 ; M l. 172 et 199 ; M l. 208) : levée NON CONTRÔLÉE |
 
 **Écarts entre mes comptes et les nombres publiés.** Depuis R-3, les lignes 10 et 11 (92, 84, 66, 77, 77 et 85, 79, 66, 77, 77) concordent avec la section M9 ; les lignes 7 et 8 sont les siennes, non celles de D.6 (75 et 70 chez le nécessitariste). Surplus et rapports de C9-7 : ceux du débat portent sur le brouillon, les miens sur la table corrigée, les deux sont écrits. Sur les 45 communes, le nécessitariste reste à 50 (ligne 7) : j'attendais 51, mais Or_KC n'est pas une commune, le moraliste n'ayant pas de ligne.
 
-**Non contrôlé.** Le report lui-même, par un autre que moi ; les lignes 10 et 11 (mon script, sans second contrôleur) ; les comptes sans conjonctions niées (celles du naturaliste et du moraliste non relevées) ; les lignes nouvelles (citations choisies par numéro de ligne, sans code ni type) ; le contrôle mot à mot des citations ajoutées ; les modèles des positions P18 à P28, repris de VC ; les camps des règles après révisions ; C9-8, choix de lignes. Les points non contrôlés ci-dessus, écrits pour le brouillon, restent. D'après le débat (D-16), le vérificateur donne depuis un modèle dans la borne pour chacune des cinq, M8 compris : les colonnes « Cohérence » de premisses.md ne l'ont pas repris, aucune correction ne le demandant.
+**Non contrôlé.** Le report lui-même, par un autre que moi ; les cellules des lignes 10 et 11 (totaux [retrouvés](tour2/verificateur-registre.md) par un second script) ; les comptes sans conjonctions niées (celles du naturaliste et du moraliste non relevées) ; les lignes nouvelles (citations choisies par numéro de ligne, sans code ni type) ; le contrôle mot à mot des citations ajoutées ; les modèles des positions P18 à P28, repris de VC ; les camps des règles après révisions ; C9-8, choix de lignes. Les points non contrôlés ci-dessus, écrits pour le brouillon, restent. D'après le débat (D-16), le vérificateur donne depuis un modèle dans la borne pour chacune des cinq, M8 compris : les colonnes « Cohérence » de premisses.md ne l'ont pas repris, aucune correction ne le demandant.
 
 ## Relevés du recontrôle reportés (2026-12-24)
 
