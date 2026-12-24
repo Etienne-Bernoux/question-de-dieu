@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Définitions proposées
 
-Proposées par le formalisateur, non encore attaquées. Aucune n'est admise : l'utilisateur seul le peut. Chacune vient avec ce qu'elle exclut, son refus et l'épreuve de symétrie (contrainte 9 du [protocole](../../methode/protocole.md)) : jointe au socle et à `∃x (x = x)`, aucune ne donne `G` ni `¬G` (L19 des [résultats](resultats.md)). Numérotation à la suite de D43. Les définitions de M0 à M5 sont reprises sans changement.
+Proposées par le formalisateur, attaquées en deux tours, corrigées d'après les verdicts définitifs du [débat](debat.md). Aucune n'est admise : l'utilisateur seul le peut. Chacune vient avec ce qu'elle exclut, son refus et l'épreuve de symétrie (contrainte 9 du [protocole](../../methode/protocole.md)) : jointe au socle et à `∃x (x = x)`, aucune ne donne `G` ni `¬G` (L19 des [résultats](resultats.md)). Numérotation à la suite de D43. Les définitions de M0 à M5 sont reprises sans changement.
 
 **Mots nouveaux.** `Porte`, `Juge` et `Garantit` sont des termes premiers, comme « produire » : un modèle en stipule l'extension. `Abstrait`, `Énoncé`, `Loi` et `Valeur` sont des prédicats sans axiome, comme `Nombre`. Ce qu'on serait tenté d'ajouter à leur sens (« ce qui garantit existe », « un abstrait n'a pas de cause ») peut être faux : c'est inscrit à part, comme en M4-10 (b), provisoire.
 
@@ -23,8 +23,9 @@ Proposées par le formalisateur, non encore attaquées. Aucune n'est admise : l'
 
 En clair : « la logique vaut » parle de ce qui est vrai ; « la logique existe » dirait qu'il y a, parmi les choses, une chose de plus.
 
-- Par N, la logique vaut dans toute situation possible, la situation vide comprise. Que rien n'existe n'y fait pas exception : « rien n'existe » y est alors vrai.
+- Par N, la logique vaut dans toute situation possible, la situation vide comprise, s'il y en a une. Que rien n'existe n'y fait pas exception : « rien n'existe » y est alors vrai.
 - Exclut : passer de « ceci est vrai ici » à « il existe ici une chose, l'énoncé, qui est vraie ». Ce passage est une hypothèse, En.
+- Exclut aussi : passer de « la logique vaut » à « on est tenu de raisonner selon elle ». Valoir, exister et obliger sont trois notions. L'obligation est renvoyée à M7 ; Np ([débat de M5](../m5/debat.md)) est une thèse à part, que N ne donne pas.
 - N'exclut pas : que des énoncés, des lois ou des nombres soient des choses (D46).
 - La remarque de l'utilisateur, « si vide, alors rien n'existe, même pas la logique ni les mathématiques, c'est juste néant » ([journal](../../methode/journal.md), l. 56), a deux lectures. (i) Dans le vide, aucune chose n'existe, donc aucune qui serait la logique : vrai par D8. (ii) Dans le vide, la logique ne vaut pas : c'est l'hypothèse Vid, que N ne laisse vraie que si aucune situation n'est vide (T72). Il a dit aussi : « Il faut différencier l'existence des substances et des éléments de la logique » (l. 64), ce que D44 suit. Le choix de la lecture lui revient (M6-1).
 
@@ -79,43 +80,47 @@ Les mathématiques : N ne parle que des vérités logiques. Qu'une vérité math
 
 Le mot nu « fiable » n'entre dans aucune inférence. Cinq lectures, dont aucune n'est élue (M6-5) :
 
-| Nom | Énoncé | Ce qu'elle ne dit pas |
-|---|---|---|
-| **Fi_R**, les règles | ce que les règles du socle tirent de prémisses vraies est vrai : c'est la correction ([cadre](../../socle/cadre/1-notation.md), §1), démontrée | que quelqu'un les suive |
-| **Fi_J**, de fait | `x` existe dans `s`, y juge des énoncés en nombre fini, au moins un, et plus de la moitié de ses jugements y sont justes | pourquoi, ni s'il en serait ainsi ailleurs |
-| **Fi_P**, de portée | `x` raisonne dans `s`, et il est Fi_J dans toute situation possible où il raisonne | pourquoi |
-| **Fi_D**, par dessein | `x` est Fi_J dans `s`, et une chose qui existe dans `s` le vise (D31) en le produisant | que la fin visée soit qu'il juge bien : D31 ne connaît pour fin que l'existence d'une chose |
-| **Fi_E**, établie | « `x` est fiable » est établi, sans que rien de ce qui l'établit ne le suppose (D50) | que `x` soit fiable sans qu'on l'ait établi |
+| Nom | Énoncé | Se dit de | Ce qu'elle ne dit pas |
+|---|---|---|---|
+| **Fi_R**, les règles | ce que les règles du socle tirent de prémisses vraies est vrai : c'est la correction ([cadre](../../socle/cadre/1-notation.md), §1), démontrée | une règle | que quelqu'un les suive |
+| **Fi_J**, de fait | `x` existe dans `s` et y juge au moins un énoncé ; si ses jugements y sont en nombre fini, plus de la moitié sont justes ; sinon, tous le sont sauf un nombre fini | une chose, dans une situation | pourquoi, ni s'il en serait ainsi ailleurs ; ni sur quoi il juge bien ; ni qu'on soit fondé à s'y fier |
+| **Fi_P**, de portée | `x` raisonne dans `s`, et il est Fi_J dans toute situation possible où il raisonne | une chose, à travers les situations | pourquoi |
+| **Fi_D**, par dessein | `x` est Fi_J dans `s`, et une chose qui existe dans `s` le vise (D31) en le produisant | une chose, dans une situation | que la fin visée soit qu'il juge bien : D31 ne connaît pour fin que l'existence d'une chose |
+| **Fi_E**, établie | « `x` est fiable » est établi, sans cercle de prémisse (D50) | un énoncé établi | que `x` soit fiable sans qu'on l'ait établi |
 
-Dans la suite, **`Fiable(x)`** abrège Fi_J, et **`Erre(x)`** : `x` raisonne et n'est pas Fi_J. Le seuil, « plus de la moitié », ne sert à aucune preuve (M6-6).
+Dans la suite, **`Fiable(x)`** abrège Fi_J, et **`Erre(x)`** : `x` raisonne et n'est pas Fi_J. Une infinité de jugements justes et une infinité de faux comptent ainsi comme errer : c'est une convention, aucune fréquence n'y est définie.
+
+Le seuil n'entre dans aucune preuve, pourvu qu'il soit le même dans toutes les prémisses d'une route (M6-6). Avec des seuils différents, deux routes tombent, **à contrôler par le vérificateur**. Vers `¬G` : modèle 1, `Connaît(a, a)`, `a` juge dix énoncés, dont six justes ; Exe au seuil 0,9, Vrc au seuil 0,5 et H3_K y sont vraies, `¬G` y est fausse, et T80 (d) tombe. Vers `G` : modèle 2, les mêmes jugements ; Exf au seuil 0,5 et Min au seuil 0,9 y sont vraies, `G` y est fausse, et T79 (c) tombe.
 
 **Si tu refuses la séparation**, un argument peut partir de « nos jugements sont le plus souvent justes » et conclure « rien ne nous assure qu'ils le soient », ou l'inverse : c'est l'équivoque que la contrainte 5 exclut. **Symétrie** : chacune est compatible avec `G` et avec `¬G` (T76, T77).
 
 ## D49. Garantir une fiabilité
 
-**Terme premier** `Garantit(y, x)`, lu dans `s` : « la fiabilité de `x` tient, en tout ou en partie, à `y` ». `y` peut être `x`. Il n'implique ni cause, ni dessein, ni preuve. C'est la forme de `Tient` (D39), dit de la fiabilité et non de la valeur.
+**Terme premier** `Garantit(y, x)`, lu dans `s` : « la fiabilité de `x` tient, en tout ou en partie, à `y` ». `y` peut être `x`. Il n'implique ni cause, ni dessein, ni preuve. Il a les places de `Tient` (D39), et ne parle d'aucune attitude. Il est pris comme terme premier parce que des routes l'emploient ; aucun critère écrit ici ne le sépare de « cause ». Causer l'existence d'une chose n'est pas, par le mot, contribuer à sa fiabilité : c'est Cg, une hypothèse.
+
+**`Assure(y, x)`** : « `y` fait que la fiabilité de `x` ne puisse pas manquer ». Nommé pour être distingué de D49 ; il n'entre dans aucune inférence.
 
 Pour un `x` fiable dans `s`, quatre cas, dont un seul vaut :
 
-1. **garant nécessaire personnel** : un être nécessaire qui est Pers_K (D32) le garantit ;
-2. **garant nécessaire impersonnel** : un être nécessaire le garantit, et aucun de ceux qui le garantissent n'est Pers_K ;
+1. **garant nécessaire personnel** : un être nécessaire qui est Pers_K, Pers_C ou Pers_F (D32) le garantit ;
+2. **garant nécessaire impersonnel** : un être nécessaire le garantit, et aucun être nécessaire qui le garantit n'est Pers_K, Pers_C ou Pers_F ;
 3. **garant non nécessaire** : quelque chose qui existe le garantit, et rien de nécessaire ; par exemple une origine sans dessein, ou lui-même ;
 4. **aucune garantie** : rien de ce qui existe ne le garantit.
 
-- Exclut : tirer « établi » (Fi_E) de « garanti ». Une garantie peut exister sans que personne le sache.
-- `Pers_K` tient ici la place de toute lecture de « personnel » : aucune n'est élue (M4-1 (a′), provisoire) ; les preuves valent pour chacune (M6-10).
+- Exclut : tirer « établi » (Fi_E) de « garanti ». Une garantie peut exister sans que personne le sache. Garantir n'est pas établir : rien ne dit qu'une garantie qui existe puisse être établie.
+- « Personnel » couvre ici les trois lectures de D32 : aucune n'est élue (M4-1 (a′), provisoire). Dans les routes, Pers_K tient la place de toute lecture ; les preuves valent pour chacune (M6-10).
 
 **Si tu la refuses**, « garantir » veut dire « causer », « produire à dessein » ou « prouver ». Aucune contradiction ; les routes de T79 et T80 se relisent alors avec ce mot, et leurs prémisses changent de poids. **Symétrie** : les quatre cas sont compatibles avec `G`, les deux derniers avec `¬G` (T77).
 
 ## D50. Établi par un raisonnement, et cercle
 
-**Définition.** Un énoncé est **établi par un raisonnement** s'il est la conclusion d'une démonstration dont les prémisses sont établies (D15, D16). Il y a **cercle de prémisse** si la conclusion figure parmi les prémisses ou les hypothèses ; **cercle de règle** si la démonstration emploie une règle dont elle conclut qu'elle est fiable.
+**Définition.** Un énoncé est **établi par un raisonnement** s'il est la conclusion d'une démonstration dont les prémisses sont établies (D15, D16). Il y a **cercle de prémisse** si la conclusion figure parmi les prémisses ou les hypothèses ; **cercle de règle** si la démonstration emploie une règle dont elle conclut qu'elle est fiable ; **cercle d'emploi** si celui qui démontre y exerce la capacité dont il conclut qu'elle est fiable. Une chaîne de démonstrations se lit comme une seule ; ses prémisses sont celles de tous ses maillons, sauf celles qu'un maillon antérieur démontre (cette dernière phrase est à contrôler par le vérificateur).
 
 - Exclut : appeler cercle tout emploi de la raison. Une démonstration de `P` emploie des règles, elle n'a pas pour prémisse « ces règles sont fiables ».
 - N'est pas Circ ([m1](../m1/resultats.md), T14), qui parle de ce qui rend une existence intelligible, non de ce qui établit un énoncé.
 
-**Si tu la refuses**, les deux cercles se confondent, et toute preuve d'une règle devient une pétition. Coût épistémique. **Symétrie** : T82 trouve les deux cercles des deux côtés.
+**Si tu la refuses**, les trois cercles se confondent, et toute preuve d'une règle devient une pétition. Coût épistémique. **Symétrie** : T82 trouve le cercle de prémisse des deux côtés ; les deux autres ne dépendent d'aucun camp.
 
 ## Ce que ces définitions ne traitent pas
 
-La probabilité qu'une raison soit fiable, selon son origine : le cadre n'a pas de mesure sur les situations. L'argument qui en dépend est dit « non démontré » (T81 (d)). La déduction comme acte dans le temps. Les ensembles comme objets du langage objet : `K` peut les désigner, rien n'est posé sur eux.
+La probabilité qu'une raison soit fiable, selon son origine : le cadre n'a pas de mesure sur les situations. L'argument qui en dépend est dit « non démontré », et la comparaison entre `G` et `¬G`, « non formulée » (T81 (d)). La déduction comme acte dans le temps. Les ensembles comme objets du langage objet : `K` peut les désigner, rien n'est posé sur eux.
