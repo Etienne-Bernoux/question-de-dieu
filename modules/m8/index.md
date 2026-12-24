@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : « objections : souffrance, silence, cohérence des attributs ».
 
-**État : débattu ; corrections C-1 à C-41 reportées, recontrôle à venir.** Arbitrage provisoire ([décisions](../../methode/decisions-provisoires.md)), à ratifier. Aucune conclusion sur `G` ni sur `¬G`.
+**État : débattu ; corrections C-1 à C-41 et R-1 à R-25 reportées ; le report de R-1 à R-25 n'est pas recontrôlé.** Arbitrage provisoire ([décisions](../../methode/decisions-provisoires.md)), à ratifier. Aucune conclusion sur `G` ni sur `¬G`.
 
 ## Point de départ
 
@@ -47,10 +47,10 @@ Ce que les modules précédents transmettent. Tout M2 à M7 est **provisoire**, 
 - [hypotheses.md](hypotheses.md) : constats, ponts, réponses.
 - [premisses.md](premisses.md) : statuts, signature à encoder.
 - [resultats.md](resultats.md) : L22, T97 à T107.
-- [bilan.md](bilan.md) : camps, points M8-1 à M8-8, D-1, D-4, D-23, questions, renvois.
+- [bilan.md](bilan.md) : camps, points M8-1 à M8-8, D-1, D-4, D-23, D-24, question 4, questions, renvois.
 - [debat.md](debat.md), [tour1](tour1/), [tour2](tour2/) : le débat et les contrôles.
 
-Le débat est clos ; le recontrôle du vérificateur et la ratification restent à faire.
+Le débat est clos et le recontrôle du vérificateur fait ; le report de R-1 à R-25 n'est pas recontrôlé ; la ratification reste à faire.
 
 ## Renvoyé à plus tard
 

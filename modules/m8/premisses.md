@@ -68,26 +68,28 @@ Abréviations : `E(x)` : `x` est dans le domaine. `N(x)` : `x` existe dans toute
 
 ## Encodages des hypothèses ajoutées par le débat
 
-Écrits par le formalisateur à partir des textes de [hypotheses.md](hypotheses.md) ; le vérificateur a encodé les siens, qui n'ont pas été comparés à ceux-ci : NON CONTRÔLÉ. Les énoncés en attente d'un terme ne sont pas encodés ; les symboles sur l'état ne sont pas admis.
+Écrits par le formalisateur à partir des textes de [hypotheses.md](hypotheses.md) ; comparaison faite à la lecture par le vérificateur : encodages identiques aux siens, sauf Bcm, corrigé ci-dessous (R-1). Les énoncés en attente d'un terme ne sont pas encodés ; les symboles sur l'état ne sont pas admis.
 
 | Énoncé | Encodage, dans `r` sauf mention |
 |---|---|
 | `Sait_e`, `Peut_e`, `Veut_e` (termes proposés) | 2 places, aucune contrainte ; KM_e, PM_e, VM_e, Eff_e : comme KM, PM, VM, Eff, sur `Souffre` |
 | SG_S, SG_T, SG_E | `¬G → ¬∃y Souffre(y)` ; de même `Lésé`, `Erre` |
-| Req_m, Req_K | les formes de D64 ([definitions.md](definitions.md)) ; Grt_K, Bpg_K, Vg_K comme Grt, Bpg, Vg avec Req_K |
+| Req_m, Req_K | les formes de D64 ([definitions.md](definitions.md)) ; Grt_K, Bpg_K, Vg_K comme Grt, Bpg, Vg avec Req_K ; Grt, Bpg et Vg (Vg_m) de même avec Req_m |
 | Bvm, Bvm_p | `∀x∀y (Bon x ∧ Mauvais y ∧ Connaît(x,y) → Veut(x,y))` ; Bvm_p ajoute `Peut(x,y)` à l'antécédent |
-| Bcm ; Vm_sans | `∃x∃y (Bon x ∧ Mauvais y ∧ SaitMal(x,y))`, `SaitMal` non admis ; `¬G → ¬∃x∃y (Bon x ∧ Mauvais y ∧ Veut(x,y))` |
+| Bcm ; Vm_sans | `∃x∃y (Bon x ∧ Mauvais y ∧ Connaît(x,y))` ; `¬G → ¬∃x∃y (Bon x ∧ Mauvais y ∧ Veut(x,y))` ; sous M8-8 (b), Bcm et Bvm se lisent toutes deux avec `SaitMal` |
 | Pont_BV | `∀x (Bon x ∧ ∃u Choisit(x,u) → ∀y (Mauvais y → Veut(x,y)))` |
 | KM_P, PM_P, VM_P, VM_B | comme KM, PM, VM, l'antécédent `N g ∧ Q g` ; PM_P pour `y` contingent ; VM_B ajoute `Bon g` |
 | Cm ; SG_P | `∃y (Mauvais y ∧ cont y)` ; `¬∃g (N g ∧ Q g) → ¬∃y Mauvais y` |
-| Lim_Ve, Lim_Ré | dans toute situation : `∃y Veut(x,y)` (ou `∃w Répare(x,w)`), avec `x` existant, entraîne que `x` y connaît, choisit ou vise |
+| Lim_Ve, Lim_Ré | dans toute situation : `∃y Veut(x,y)` (ou `∃w Répare(x,w)`), avec `x` existant, entraîne que `x` y connaît, choisit ou vise ; `y` est pris parmi ce qui existe là (convention ci-dessus), et la route tient aussi s'il n'est pas requis qu'il existe |
 | Nat_s ; Lib_s ; Vl_s | un mal que nul contingent ne choisit, et qui n'est issu par une suite finie de causes d'aucune chose qu'un contingent choisit ; sa négation ; VM pour ces maux |
 | PMM_c ; Mm_c | PMM, `y` et `z` contingents ; Mm, `z` contingent |
-| Exch, Nch ; Mxr, Nmx | `∃w∃u (cont w ∧ Choisit(w,u))`, `¬G → ¬Exch` ; non-PMM, `¬G → PMM` |
+| Exch, Nch ; Mxr, Nmx | `∃w∃u (cont w ∧ Choisit(w,u))`, `¬G → ¬Exch` ; non-PMM (lue dans une situation quelconque, non dans `r`), `¬G → PMM` |
 | Exlo, Nlo ; Exj, Njo | `∃x Lou(x)`, `¬G → ¬∃x Lou(x)` ; `∃x Jouit(x)`, `¬G → ¬∃x Jouit(x)` |
 | Irr_sans, Grt_sans | `¬G → Irr` ; `¬G → Grt` |
 | Imm_F ; Kall_P | `∀g (N g → (◇Vise(g,y,z) → □Vise(g,y,z)))` ; `∀g (N g ∧ ◇∃u Connaît(g,u) → □∀y Connaît(g,y))` |
 | Lim_F2 | `Vise(x,y,z)` dans `s` entraîne une `t` où `x` existe et n'est cause, directe ou par intermédiaires, de `y` |
+| Sœur de motif, connaître | pour tout `g` nécessaire, si `Cause(g, y)` dans `s` et non dans une `t`, alors `Connaît(g, y)` dans `s` |
+| Sœur de motif, viser | pour tout `g` nécessaire, si `Cause(g, y)` dans `s` et non dans une `t`, alors `∃z Vise(g, y, z)` dans `s` |
 | Lj_n, Lj_t | non encodées : elles parlent de l'examen, non des choses |
 
 ## Lectures suivies

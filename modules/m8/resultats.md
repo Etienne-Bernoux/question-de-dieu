@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # M8, résultats
 
-Corrections C-1 à C-41 du [débat](debat.md) reportées sous l'arbitrage provisoire ; recontrôle du vérificateur à venir. « RC » : dérivation par le cadre. Les modèles ont été évalués par un script du formalisateur, hors dépôt (voir « Contrôle »).
+Corrections C-1 à C-41 du [débat](debat.md) reportées sous l'arbitrage provisoire ; corrections C-1 à C-41 et R-1 à R-25 reportées ; le report de R-1 à R-25 n'est pas recontrôlé. « RC » : dérivation par le cadre. Les modèles ont été évalués par un script du formalisateur, hors dépôt (voir « Contrôle »).
 
 **Lecture de travail** : M4-2 (a), M5-8 (a), M6-2 (a), M7-1 (a), et M8-1 (a), proposée et non arbitrée. Elle porte sur tout statut qui emploie une base ou une observation, et sur les modèles où un être nécessaire porte un mot de M4 à M8.
 
@@ -34,11 +34,11 @@ Statut : DÉMONTRÉ. Niveau : modèle. N'emporte rien sur les hypothèses.
 En clair : un Dieu qui connaît tout, peut empêcher, choisit et vise le bien, avec un mal, une souffrance, un tort et un inconnu : aucune contradiction, tant que rien ne dit qu'il **veut** les empêcher, ni qu'il se fait connaître, ni qu'il répare.
 
 Preuve. (a) `Mauvais(c)` dans 𝔑 ; 𝔑 nu ; `Mauvais(a)` au modèle 2 ; modèle 2 nu.
-(b) **𝔑★** : `{g, d, c} / {g} / {g, c}` (`r`, `s2`, `s3`). `r` : `g → d → c`, `Choisit(g, d)`, `Vise(g, d, g)`, `Connaît(g, g)`, `(g, d)`, `(g, c)`, `(c, c)`, `Peut(g, c)`, `(g, d)`, `Bon(g)`, `Bon(d)`, `Mauvais(c)`, `Souffre(c)`, `Lésé(c)`. `s2` : `Connaît(g, g)`, `Bon(g)`. `s3` : `g → c`, `Connaît(g, g)`, `(g, c)`, `Peut(g, c)`, `Bon(g)`, `Mauvais(c)`. Sont faux dans 𝔑★, parmi les ponts et les attributs : VM, Vg, Vl, Mc, Rpr, Rpa, Prn, PMM, Om_U, Pier, Cnst, Imm_C, Imm_K et Lo ; et, parmi les constats, Lib et Bpg ; et Pont_BV, Bvm et VM_B, si elles sont inscrites.
+(b) **𝔑★** : `{g, d, c} / {g} / {g, c}` (`r`, `s2`, `s3`). `r` : `g → d → c`, `Choisit(g, d)`, `Vise(g, d, g)`, `Connaît(g, g)`, `(g, d)`, `(g, c)`, `(c, c)`, `Peut(g, c)`, `(g, d)`, `Bon(g)`, `Bon(d)`, `Mauvais(c)`, `Souffre(c)`, `Lésé(c)`. `s2` : `Connaît(g, g)`, `Bon(g)`. `s3` : `g → c`, `Connaît(g, g)`, `(g, c)`, `Peut(g, c)`, `Bon(g)`, `Mauvais(c)`. Sont faux dans 𝔑★, parmi les ponts et les attributs : VM, Vg, Vl, Mc, Rpr, Rpa, Prn, PMM, Om_U, Pier, Cnst, Imm_C, Imm_K et Lo ; et, parmi les constats, Lib et Bpg ; et Pont_BV, Bvm et VM_B. Sont fausses aussi, parmi les ponts et attributs inscrits : Bvm_p, VM_P, Vl_s, Vg_K, Vg_m, Imm_F, et la sœur de motif « viser » ; parmi les constats, Exch, Exj, Exlo, PMM_c ; parmi les énoncés en attente, Pem, Mc_c, Dme, et les ponts KM_e, PM_e, VM_e sous S et T.
 
 Réserve : l'absence de contradiction vaut pour ce qui est écrit (les mots de M8 n'ont pas d'axiome, L22) ; la même réserve vaut pour les modèles de `¬G`.
 
-Illustration (variante non repassée par script sur l'ensemble des énoncés : NON CONTRÔLÉ) : `{g, d, i, e} / {g} / {g, d, i, e}` ; dans `r`, `g → d`, `g → i`, `g → e`, `Choisit(g, d)`, `Vise(g, d, d)`, `Souffre(d)`, `Lésé(d)`, `Connaît(i, i)`, `Mauvais(e)` ; en `s3`, `g → d`, `g → i`, `g → e`, `Mauvais(e)` ; en `r` et `s3`, `g` connaît tout, `Peut(g, d)`, `(g, i)`, `(g, e)`, et `g`, `d`, `i` sont bons ; en `s2`, `Connaît(g, g)`, `Bon(g)`. Victime, ignorant et mal y sont trois choses ; rien n'y lie `e` à la souffrance de `d` ; ce n'est pas le témoin. Si l'on parle de souffrance, il y faut « sait » et « peut » sur l'état (termes non admis) : KM_e et PM_e y sont alors vraies, VM_e reste fausse.
+Illustration : `{g, d, i, e} / {g} / {g, d, i, e}` ; dans `r`, `g → d`, `g → i`, `g → e`, `Choisit(g, d)`, `Vise(g, d, d)`, `Souffre(d)`, `Lésé(d)`, `Connaît(i, i)`, `Mauvais(e)` ; en `s3`, `g → d`, `g → i`, `g → e`, `Mauvais(e)` ; en `r` et `s3`, `g` connaît tout, `Peut(g, d)`, `(g, i)`, `(g, e)`, et `g`, `d`, `i` sont bons ; en `s2`, `Connaît(g, g)`, `Bon(g)`. Victime, ignorant et mal y sont trois choses ; rien n'y lie `e` à la souffrance de `d` ; ce n'est pas le témoin. Si l'on parle de souffrance, il y faut « sait » et « peut » sur l'état (termes non admis) : KM_e et PM_e y sont alors vraies, VM_e reste fausse.
 
 Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail pour (b).
 Conséquence. Il n'y a d'objection qu'avec un pont. **Coûte à** qui tient `¬G` et présente un constat comme objection : écrire le pont, avec son refus. **À qui tient `G`** et présente un constat comme appui : de même. **À qui suspend** : rien.
@@ -102,7 +102,7 @@ Preuve. RC. Soit `g` nécessaire. H3_C : `g` choisit un `y` dans une situation `
 | | `{a, b, e} / ∅`, `Empo(a, b)`, `(b, e)`, `(e, a)` | H3_C : `{g, c, d} / {g}`, `g → c`, `g → d`, `Empo` en cycle sur `g, c, d` ; Lim_C1c : le même et `Choisit(g, u)` ; PMM : 𝔑, `Choisit(g, c)` ; Mm : le premier témoin et `Choisit(g, c)` |
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES, clause M4-2 (a). Niveau : RC.
-Conséquence. La réponse « pas de meilleur » ne désarme l'argument du meilleur monde qu'en niant Mm ; gardée avec Mm, H3_C et Lim_C1c, elle donne `¬G`. **Coûte à** qui tient `G`, un choix et PMM : nier Mm. **À qui tient `¬G`** : tenir H3_C et PMM n'est pas requis pour sa thèse ; les affirmer pour l'argument, c'est en répondre. **À qui suspend** : ne pas accepter les quatre ensemble.
+Conséquence. La réponse « pas de meilleur » ne désarme l'argument du meilleur monde qu'en niant Mm ; gardée avec Mm, H3_C et Lim_C1c, elle donne `¬G`. **Coûte à** qui tient `G`, un choix et PMM : nier Mm. **À qui tient `¬G`** : tenir PMM et Lim_C1c n'est pas requis pour sa thèse ; H3_C et Mm y sont vraies à vide ; les affirmer pour l'argument, c'est en répondre. **À qui suspend** : ne pas accepter les quatre ensemble.
 **Sœur** : Mxr et Nmx donnent `G`. Variante PMM_c, Mm_c, Lim_C2, Pn_i : sœur formelle seulement.
 
 ## T102. Le tort sans réparation, des deux côtés
@@ -149,7 +149,7 @@ Preuve. RC. (a) `y = x` : `◇Cause(x, x)` contredit D2, `x` n'ayant aucune caus
 
 Statut : DÉMONTRÉ (a) ; (b), (d) SOUS HYPOTHÈSES ; (c) modèle. Niveau : RC, modèle.
 Conséquence. La puissance sans restriction, mise dans la définition de Dieu, rendrait `¬G` vrai par définition : écartée (contrainte 9). « La pierre » ne contredit Om_E que si l'on affirme que la pierre est possible ; la pierre n'est alors pas contradictoire seule. Personne ne revendique Om_U. **Coûte à** qui tient `G` et veut Om_A : n'avoir qu'un être nécessaire. **À qui tient `¬G`** ou suspend : rien.
-**Sœur** vers `G` : Pier, contenue dans `G` comme Om_U l'est dans `¬G`, sans constat.
+**Sœur** vers `G` : Pier, sans constat. Pier entraîne `G`, sans l'équivaloir ; Om_U équivaut à `¬G`.
 
 ## T105. Immuabilité, science, choix
 
@@ -163,9 +163,9 @@ Preuve. RC. (a) `c` existe dans `s` ; Kall : `Connaît(g, c)` dans `s` ; Imm_K :
 | (b) | modèle 2 | H3_C : modèle 1 ; Lim_C2 : `{g, c} / {g, c}`, `g → c` et `Choisit(g, c)` partout ; Lim_C1c : modèle 1, `Choisit(a, a)` ; Imm_C : 𝔑, `Choisit(g, c)` |
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES, clause M4-2 (a). Niveau : RC.
-Conséquence. Sous Lim_K1o, chez un être nécessaire, une science de tout et une science qui ne varie pas ne vont pas ensemble avec un contingent. (b) : H3_C, Imm_C, Lim_C1c, Lim_C2 donnent « aucun être nécessaire ne choisit » (C-3), puis `¬G` avec H3_C. Autre route (à la main) : **Cm, KM, Imm_K et Lim_K1o donnent `¬G`** (le mal contingent connu dans `r` l'est partout, donc existe partout). Routes C-2 à C-4 : « Routes ajoutées ».
+Conséquence. Sous Lim_K1o, chez un être nécessaire, une science de tout et une science qui ne varie pas ne vont pas ensemble avec un contingent. (b) : H3_C, Imm_C, Lim_C1c, Lim_C2 donnent « aucun être nécessaire ne choisit » (C-3), puis `¬G` avec H3_C. Autre route : **Cm, KM, Imm_K et Lim_K1o donnent `¬G`** (le mal contingent connu dans `r` l'est partout, donc existe partout). Routes C-2 à C-4 : « Routes ajoutées ».
 
-Chez l'impersonnel : T51 (b) charge le nécessitariste impersonnel : un inévitable au moins varie, sans comment. T51 (c) ne l'atteint que s'il ajoute Cnst et H2_d. S'il tient Cnst, aucun être nécessaire n'est cause directe d'un contingent, et Om_A comme Om_C sont perdues dès qu'un contingent existe (à la main). Sa sortie : faire varier la causalité sans choix, sans pourquoi dans ce qui est vrai partout (T30) ; celle du théiste : un choix qui varie, soit un accident (Simp_a perdue). **Coûte à** qui tient `G` comme à qui tient un inévitable impersonnel : la variation, ou le contingent. **À qui tient `¬G`** sans rien d'inévitable de cette sorte, ou suspend : rien.
+Chez l'impersonnel : T51 (b) charge le nécessitariste impersonnel : un inévitable au moins varie, sans comment. T51 (c) ne l'atteint que s'il ajoute Cnst et H2_d. S'il tient Cnst, aucun être nécessaire n'est cause directe d'un contingent, et Om_A comme Om_C sont perdues dès qu'un contingent existe. Sa sortie : faire varier la causalité sans choix, sans pourquoi dans ce qui est vrai partout (T30) ; celle du théiste : un choix qui varie, soit un accident (Simp_a perdue). **Coûte à** qui tient `G` comme à qui tient un inévitable impersonnel : la variation, ou le contingent. **À qui tient `¬G`** sans rien d'inévitable de cette sorte, ou suspend : rien.
 **Sœurs** vers `G` : de (a), formelle seulement ; de (b), Exch et Nch.
 
 ## T106. Bonté nécessaire et mérite
@@ -178,12 +178,13 @@ Preuve. RC. `g` nécessaire : Lo, `Lou(g)` ; Mér : une situation où `g` existe
 | modèle 2 | Bn : `{g} / {g}`, `Lou(g)`, `Bon(g)` dans `r` seul ; Lo : modèle 1, `Bon(a)` ; Mér : modèle 1, `Bon(a)`, `Lou(a)` |
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES. Niveau : RC. Sœur : Exlo et Nlo donnent `G`. `Bon` y est au sens de D38 ; « agir bien » est un autre sens.
+Conséquence. **Coûte à** qui tient `G` : nier Bn, Lo ou Mér. **À qui tient `¬G`** : Bn et Lo y sont vraies à vide.
 
 ## T107. Ce que le bien vise et choisit d'un mal
 
 Énoncé. Lim_BM portant sur ce qui existe : (a) Si `x` est Bon_C et Lim_BM, rien de ce que `x` choisit et qui existe là n'est mauvais. (b) Si `x` est Bon_F et Lim_BM, aucune chose qui existe là et y est mauvaise n'est la fin `z` d'une visée de `x`. (c) `G`, Bon_F, Tb_N, Cm ont un modèle commun. (d) « Gratuit » et « sans but donné » sont indépendants.
 
-Preuve. RC pour (a), (b) : D41 dit bon tout ce que `x` choisit ou vise ; Lim_BM exclut qu'il soit mauvais. (c) 𝔑, `Vise(g, c, g)`, `Bon(g)`, `Mauvais(c)` ; pour Th-12, `{g, d, c} / {g}`, `Vise(g, c, d)`, `Vise(g, d, d)`. (d) Le même modèle : `c` a un but et est gratuit ; le témoin Grt de T99 : `c` n'a pas de but donné et n'est pas gratuit. Les deux autres cas : 𝔑, `Mauvais(c)` (gratuit, sans but) ; le témoin Grt, `Vise(g, c, d)` (ni l'un ni l'autre).
+Preuve. RC pour (a), (b) : D41 dit bon tout ce que `x` choisit ou vise ; Lim_BM exclut qu'il soit mauvais. (c) 𝔑, `Vise(g, c, g)`, `Bon(g)`, `Mauvais(c)` ; pour Th-12, `{g, d, c} / {g}`, `g → d`, `g → c`, `Vise(g, c, d)`, `Vise(g, d, d)`, `Bon(g)`, `Bon(d)`, `Mauvais(c)`. (d) 𝔑, `Vise(g, c, g)`, `Bon(g)`, `Mauvais(c)` : `c` a un but et est gratuit ; le témoin Grt de T99 : `c` n'a pas de but donné et n'est pas gratuit. Les deux autres cas : 𝔑, `Mauvais(c)` (gratuit, sans but) ; le témoin Grt, `Vise(g, c, d)` (ni l'un ni l'autre).
 
 Statut : (a), (b) DÉMONTRÉS SOUS HYPOTHÈSES ; (c), (d) modèle. Niveau : RC, modèle.
 Conséquence. Une chose mauvaise peut être visée, comme ce qui existe en vue d'une fin bonne ; elle n'est pas, chez un être Bon_F, la fin. Un « but donné qui serait un mal » (T93 (e)) est exclu par Bon_F et Lim_BM, non par le but. **Coûte à** qui tient `G`, Tb_N et Bon_F devant une chose nuisible : une fin bonne qu'il ne nomme pas. **À qui tient `¬G`** ou suspend : rien.
@@ -216,32 +217,32 @@ Pendants : Exm et SG_P pour C-1 et Ne-2 ; pour C-2 et C-4, les sœurs de motif (
 
 ## Chaque route et sa sœur
 
-« **Trouvée** » : la sœur part d'un énoncé proposé pour lui-même. « **Formelle seulement** » : sa seconde prémisse n'est que « si `¬G`, le contraire du constat ». « **Exclue par la forme** » : aucune route vers `G` ne peut employer la prémisse. « **Non trouvée** » : dans la borne dite. La table ne dit pas laquelle est croyable, et aucune de ses cases ne s'additionne. La colonne « toutes vraies » répond, pour la route puis pour la sœur, à la question : les prémisses, hors constat (le premier énoncé de la ligne), sont-elles toutes rendues vraies par la conclusion ? Cette colonne est lue à la forme des énoncés par le formalisateur : NON CONTRÔLÉ.
+« **Trouvée** » : la sœur part d'un énoncé proposé pour lui-même. « **Formelle seulement** » : sa seconde prémisse n'est que « si `¬G`, le contraire du constat ». « **Exclue par la forme** » : aucune route vers `G` ne peut employer la prémisse. « **Non trouvée** » : dans la borne dite. La table ne dit pas laquelle est croyable, et aucune de ses cases ne s'additionne. La colonne « toutes vraies » répond, pour la route puis pour la sœur, à la question : les prémisses, hors constat (le premier énoncé de la ligne), sont-elles toutes rendues vraies par la conclusion ? Cette colonne est lue à la forme des énoncés par le formalisateur.
 
 | Route vers `¬G` | Même constat ? | Sœur vers `G` | Sœur | Toutes vraies si la conclusion l'est : route ; sœur |
 |---|---|---|---|---|
 | T98 : Exm, KM, PM, VM, Eff | oui | Exm, SG (T65 (d)) | trouvée | oui ; oui |
 | Sur l'état : Exs, KM_e, PM_e, VM_e, Eff_e | oui | Exs, SG_S | trouvée | oui ; oui |
 | S1 et Pont_BV, avec « bon dans `r` » | non | Bcm, Bvm, « rien de bon ne veut l'absence d'un mal » si `¬G` | trouvée ; elle emploie Bvm, comme S1 | non ; non |
-| T99 : Grt, KM, PM, Vg, Eff | non (contraire) | Bpg, Grt_sans (et, du même Grt, SG) | trouvée | oui ; non |
+| T99 : Grt, KM, PM, Vg, Eff | non (contraire) | Bpg, Grt_sans (et, du même Grt, SG) | trouvée | oui ; oui |
 | T100 : Nat, KM, PM, Vl, Eff | non | Exch, Nch (et, du même Nat, SG) | trouvée | oui ; oui |
 | La même avec Nat_s, Vl_s | oui | Nat_s, « si `¬G`, Lib_s » | formelle seulement | oui ; oui |
-| T101 : H3_C, Lim_C1c, PMM, Mm | non (contraire) | Mxr, Nmx | trouvée | non ; non |
-| La même avec PMM_c, Mm_c, Lim_C2, Pn_i | non (contraire) | ¬PMM_c, « si `¬G`, PMM_c » | formelle seulement | non ; non |
+| T101 : H3_C, Lim_C1c, PMM, Mm | non (contraire) | Mxr, Nmx | trouvée | non ; oui |
+| La même avec PMM_c, Mm_c, Lim_C2, Pn_i | non (contraire) | ¬PMM_c, « si `¬G`, PMM_c » | formelle seulement | non ; oui |
 | T99 avec Grt_K, Vg_K | oui | Grt_K, « si `¬G`, Bpg_K » | formelle seulement | oui ; oui |
-| T102 (a) : Irr, Rpr | non (contraire) ; oui pour la troisième sœur | Rpa, Irr_sans ; Exl, SG_T ; Irr, « si `¬G`, Rpa » | trouvée ; trouvée (constat plus faible) ; formelle seulement | oui ; non pour la première, oui pour les deux autres |
+| T102 (a) : Irr, Rpr | non (contraire) ; oui pour la troisième sœur | Rpa, Irr_sans ; Exl, SG_T ; Irr, « si `¬G`, Rpa » | trouvée ; trouvée (constat plus faible) ; formelle seulement | oui ; oui pour les trois |
 | T103 (a) : Ign, Mc | non : Savc est plus faible qu'Ign | Savc, Nk (T103 (b)) | trouvée ; Ign et Nk aussi, puisqu'Ign entraîne Savc | oui ; oui |
 | Ign_c, Mc_c | non | Excr, Ncr | trouvée ; Ncr n'a pas de motif, son auteur le dit | oui ; oui |
 | S2 : Exm, KM, PM, Pem, Nmq | non | Cpe, Pem, Sans_E | trouvée | non ; non |
 | S3 : Dme, KM, PM, Vg, Eff, Cmp | oui (Dme) | Dme, Sans_E | trouvée | non ; oui |
-| T104 (a) : Om_U | sans constat | Pier | contenue dans `G`, comme Om_U l'est dans `¬G` | oui ; NON CONTRÔLÉ |
+| T104 (a) : Om_U | sans constat | Pier | Pier entraîne `G`, sans l'équivaloir ; Om_U équivaut à `¬G` | oui ; non |
 | T105 (a) : Kall, Imm_K, Lim_K1o, un contingent | oui | un contingent, « si `¬G`, tout ce qui existe est inévitable » | formelle seulement ; L7 n'en est pas une | non ; oui |
 | T105 (b) : H3_C, Imm_C, Lim_C1c, Lim_C2 | non | Exch, Nch | trouvée | non ; oui |
 | T106 : Bn, Lo, Mér | non | Exlo, Nlo | trouvée | non ; oui |
 
 Autres paires vers `G`, sans route jumelle vers `¬G` au même constat : Exj et Njo ; T102 (b), Exl, Rpa, Rpn. Sans constat du tout : Irr_sans avec SG_T, et Grt_sans avec SG, donnent `G` ; « si `G`, Irr » avec Rpr donnent `¬G`. Aucun camp contraire n'a été trouvé pour Lim_Ve ni Lim_Ré, avec trois énoncés antérieurs au plus.
 
-**Le lemme** (vérificateur). Un énoncé vrai dès que `¬G` n'est jamais une prémisse nécessaire d'une route vers `G` : si les autres prémisses ne donnaient pas `G`, un modèle de `¬G` les rendrait vraies, et l'énoncé aussi. Exclus : Imm_F, Kall_P, Vl_s, Vg_K, Mm_c. **Son miroir** (à la main, même preuve) : un énoncé vrai dès que `G` n'est jamais une prémisse nécessaire d'une route vers `¬G`. Exclus : SG_S, Nk, Nch, Nmx, Nlo, Njo, Irr_sans, Grt_sans, Sans_E, Ncr.
+**Le lemme** (vérificateur). Un énoncé vrai dès que `¬G` n'est jamais une prémisse nécessaire d'une route vers `G` : si les autres prémisses ne donnaient pas `G`, un modèle de `¬G` les rendrait vraies, et l'énoncé aussi. Exclus, notamment : Imm_F, Kall_P, Vl_s, Vg_K, Mm_c. **Son miroir** (à la main, même preuve) : un énoncé vrai dès que `G` n'est jamais une prémisse nécessaire d'une route vers `¬G`. Exclus, notamment : SG_S, Nk, Nch, Nmx, Nlo, Njo, Irr_sans, Grt_sans, Sans_E, Ncr.
 
 ## La forme d'évidence
 

@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # M8, définitions
 
-Proposées, aucune n'est admise : l'utilisateur seul admet (contrainte 8). Les corrections du [débat](debat.md) sont reportées, sous l'arbitrage provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M8) ; le recontrôle du vérificateur est à venir. Chacune dit ce qu'elle exclut, ce que coûte son refus, et ce qu'en donne le test de symétrie (contrainte 9). Numérotation à la suite de D58.
+Proposées, aucune n'est admise : l'utilisateur seul admet (contrainte 8). Les corrections du [débat](debat.md) sont reportées, sous l'arbitrage provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M8) ; corrections C-1 à C-41 et R-1 à R-25 reportées ; le report de R-1 à R-25 n'est pas recontrôlé. Chacune dit ce qu'elle exclut, ce que coûte son refus, et ce qu'en donne le test de symétrie (contrainte 9). Numérotation à la suite de D58.
 
 Modèles du test : **modèle 1**, `{a}` (`G` vrai) ; **modèle 2**, `{a} / ∅` (`¬G`). Tous les termes premiers de ce fichier peuvent être vides dans chacun : aucun, seul avec le socle et E1, ne donne `G` ni `¬G` (L22).
 
@@ -108,7 +108,7 @@ Sous Priv (D43), `Mauvais(x)` se lit « `x` existe et n'est pas bon » : c'est u
 
 Les trois ensemble servent les deux camps. Req et Req_K ne se comparent pas ; seule Req_m se compare aux deux (elle les entraîne). Sous S, T et E, les trois restent, et seule Req_m parle de l'état. **Si `Req` est lu causalement**, T99 (c) demande Pn_i et Pc, ou que `z` soit nécessaire ; le témoin Grt change ; T99 (a) reste valide. Le camp de la lecture causale n'a pas été cherché : NON CONTRÔLÉ.
 
-**L'emporter.** **Terme premier** `Empo(z, y)`, lu dans `s` : « `z` l'emporte sur `y` ». Irréflexif par le sens ; ni transitivité ni asymétrie stipulées (M8-5).
+**L'emporter.** **Terme premier** `Empo(z, y)`, lu dans `s` : « `z` l'emporte sur `y` ». Irréflexif par le sens ; ni transitivité ni asymétrie stipulées (M8-5). Dans Grt, `Empo` se lit dans `r` ; dans PMM et Mm, `z` existe dans la situation où l'on lit `Empo`, et `y` peut n'exister que dans une autre.
 
 **Gratuit.** Pour une lecture `Ma` : `Grat(y) := E(y) ∧ Ma(y) ∧ ¬∃z (Bon(z) ∧ Req(y, z) ∧ Empo(z, y))`. Un mal que ne requiert aucun bien qui l'emporte sur lui.
 
@@ -129,7 +129,7 @@ En clair : un contingent qui connaît quelque chose ne connaît, à aucun moment
 
 Le mot « faute » suppose que quelque chose est dû à quelqu'un ; aucun énoncé du module ne le dit, et aucune preuve ne s'en sert. Qui nie tout devoir tient `¬Faute` à vide.
 
-- **M8-7, non tranché** : le module s'écrit avec `Faute` comme terme premier. **Si `Faute` est définie par `Doit`**, alors qui nie tout devoir n'attribue aucune faute, et Ign lui coûte moins (camp alors : `¬G`, avec Mc, pour qui nie tout devoir ; à la main, NON CONTRÔLÉ).
+- **M8-7, non tranché** : le module s'écrit avec `Faute` comme terme premier. **Si `Faute` est définie par `Doit`**, alors qui nie tout devoir n'attribue aucune faute, et Ign lui coûte moins (camp alors : `¬G`, avec Mc et un contingent qui connaît quelque chose sans connaître un être nécessaire, pour qui nie tout devoir ; recontrôle, R-9 ; que nier tout devoir donne « nulle faute » est la définition de cette branche, non un contrôle).
 
 - Exclut : la chose qui ne connaît rien (elle n'est pas « dans l'ignorance » au sens de l'objection).
 - N'exclut pas : qu'aucun être nécessaire n'existe ; la clause `∀x` est alors vide.
@@ -162,7 +162,7 @@ Quatre portées, aucune élue, aucune dans D2. `N(x)` :
 
 **Lim_F2**, limite associée : si `Vise(x, y, z)` dans `s`, `x` existe dans une situation où il n'est pas cause, directe ou par intermédiaires, de `y`. Refus et camps d'Imm_F et de Lim_F2 : [hypotheses.md](hypotheses.md).
 
-**Simplicité**, deux lectures, aucune élue : **Simp_p**, rien n'est partie de `x` (D35) ; **Simp_a**, `x` n'a aucun accident (D12). Simp_a, appliquée à la causalité, au choix et à la connaissance, donne les trois lignes ci-dessus ; Simp_p n'entre dans aucune route de M8.
+**Simplicité**, deux lectures, aucune élue : **Simp_p**, rien n'est partie de `x` (D35) ; **Simp_a**, `x` n'a aucun accident (D12). Simp_a, appliquée à la causalité, au choix et à la connaissance, donne Cnst, Imm_C et Imm_K ; Simp_p n'entre dans aucune route de M8.
 
 - Ne couvre pas : la variation dans le temps.
 - **Si tu les refuses** : « immuable » reste sans énoncé.
