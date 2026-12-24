@@ -31045,3 +31045,1382 @@ Pare     sert ~G avec Parcn, Par0
 Pare vers ~G : fin, 5756 modeles
 python3 -I check_m7_rc.py --table-b  103.09s user 0.54s system 99% cpu 1:44.06 total
 ````
+
+## M7, relecture du registre (2026-12-24)
+
+Contrôles du vérificateur sur l'inscription de M7 au registre et au lexique, commit `4d96817`. Verdicts et corrections : [relecture](../modules/m7/tour2/verificateur-registre.md). Python 3.14.5, bibliothèque standard seule. Borne : trois choses nommables, une hors de tout domaine, trois situations au plus. `check_m7_reg.py` charge `check_m7_rc.py`, tel qu'à la section « M7, recontrôle après corrections », qui charge lui-même `check_m7_t2.py`, section « M7, contrôles du tour 2 » : les trois fichiers dans un même dossier.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m7_reg.py`, premier lancement | 1 | 399 contrôles, 1 échec : l'attente B4, Reste_DP avec Has |
+| la même, B4 déclarée démentie, deux lignes Eb_V ajoutées | 0 | 401 contrôles |
+| la même, texte final | 0 | 409 contrôles, aucun autre démenti |
+| `python3 -I check_m7_reg.py --row-mutants`, texte final | 0 | 916 lignes faussées, camp inversé ou prémisse retirée, 916 vues |
+| `python3 -I check_m7_reg.py --all-mutants`, premier passage | 1 | 30 mutants d'encodage, 26 tués |
+| la même, texte final | 0 | 30 mutants, 30 tués |
+| `python3 -I check_m7_reg.py --search`, texte final | 1 | 97 hypotheses ; 26 ecarts avec la colonne ; 3 attentes dementies |
+| `python3 -I check_m7_reg.py -v` | 0 | les 409 contrôles, un par ligne |
+| `python3 refus.py` | 0 | neuf refus de prémisses de routes, un modèle chacun |
+| `python3 refus2.py`, premier lancement | 1 | nom d'atome mal écrit par moi, corrigé |
+| la même, corrigée | 0 | quatre refus, aux modèles nommés dans la relecture |
+
+Codes lus directement, sans tube. sha256 : `attentes.md` `4296606bc400e633f94ed8cd48094c5d311fb55565fe5cf8637682661d422533` ; `check_m7_reg.py` `ea436ec99e5dbef961bdc2bc67c1bd4960cea2e871cb505e45cbe153115c939b` ; `check_m7_rc.py` `056ceff84d9087e64500fdaf14820cedba51baa57300d3d867de7c3cef5a4978` ; `check_m7_t2.py` `9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0`.
+
+**Ce qui a changé en route.** Les quatre survivants du premier passage (`Prov_dans_r_seul`, `arret_absent`, `fonction_pour_soi`, `H3Fp_dans_r`) ont demandé quatre contrôles « TEXTE » de plus : le 30 sur 30 vaut pour le script ainsi complété, non pour le premier. Les deux premières recherches ont été arrêtées par moi avant leur fin, sans code. La première n'exigeait pas E1 dans le modèle commun et donnait à tort « Ch_D vers `¬G` avec Has », où le domaine de `r` est vide. La deuxième ne trouvait pas les routes où E1 est elle-même requise. La troisième est allée au bout, code 1, quatre attentes démenties ; elle donnait « Nd vers `¬G` avec Tb_N, Fde et Fdm », et le miroir vers `G`, qui ne valent que dans la borne : deux modèles à quatre choses, écrits à la main, les réfutent. Ils sont ajoutés au script (`WIDE`), avec deux lignes pour Lim_A, que cette recherche avait trouvée. Seule la quatrième, sur le texte final, est versée.
+
+**Lire la recherche.** Écarts avec la colonne : `Inc`, `LimA`, `LimAf`, `LimDit`, `NodC`, `P:Eb_A`, `P:Eb_D`, `P:Eb_Fo`, `P:Eb_O`, `P:Eb_V`, `P:Rb_A`, `P:Rb_D`, `P:Rb_Fo`, `P:Rb_O`, `P:Rb_V`, `Parsp`, `Q:Eb_A`, `Q:Eb_D`, `Q:Eb_Fo`, `Q:Eb_O`, `Q:Eb_V`, `Q:Rb_A`, `Q:Rb_D`, `Q:Rb_Fo`, `Q:Rb_O`, `Q:Rb_V`. Attentes démenties : 3, Lim_A, puis Lim_Dit et Lim_Af, dont la route vers `¬G` compte quatre énoncés. Une route trouvée ne vaut que dans la borne.
+
+Noms : ceux de `check_m7_rc.py`. `Eb_`, `Rb_`, `Sans_`, `Avec_`, `Don_`, `Reste_` suivis de D, A, Fo, V ou O ; `Q:Rb_L` pour Sans_LP, `Q:Eb_L` pour Reste_LP, `P:Rb_L` pour Avec_LP, `P:Eb_L` pour Don_LP ; `F:X`, « si non-G, X » ; `G:X`, « si G, X » ; `NodC`, `Parsp`, `Inc`, `NChA`, `NChR`, les prémisses de R-7, R-5, R-6, R-10, R-17 ; `Fde0`, D57 avec n = 0. « exclu » : l'hypothèse ne peut servir ce camp, parce que son refus ou la thèse contraire la rend vraie d'office.
+
+`detail.txt`, dans la relecture, désigne la sortie détaillée ci-dessous.
+
+### Attentes, écrites avant de lancer
+
+````text
+# Attentes, relecture du registre M7 (écrites avant tout lancement, 2026-12-24)
+
+Objet : colonne des camps au registre, commit 4d96817. « Sert » au sens (r) : valide, modèle commun, chaque prémisse requise, E1 tenue vraie.
+
+## A. Lignes du registre lues à la lettre
+
+Toutes confirmées, sauf :
+- A1. Ac_D vers non-G avec Avec_D : NON VALIDE (Eb_A manque) ; contre-modèle attendu : modèle 1.
+- A2. Ac_D vers non-G avec Aut_d et Aut_0 : NON VALIDE, même cause.
+- A3. Ch_D : « la première donne aussi GP_F » : Ch_D et Lim_F1c ne donnent pas GP_F ; Ch_D, Aut_n, E1 la donnent ; Ch_D, Lim_F1e, Exf, Dn la donnent aussi.
+- A4. Np_fd avec Exa (sans demande) ne donne pas Eb_O ; Np_f avec Exa ou Exa_d, Np_fd avec Exa_d, oui.
+- A5. Fde avec Avec_D, Aut_d et Aut_0 lus ensemble : valide, non minimal.
+
+Corrigées (Eb_A ajoutée), les deux lignes d'Ac_D servent non-G.
+
+## B. Camps que le registre tait ou nie
+
+- B1. Avec_LP sert non-G avec Eb_L et H3_F, pour les cinq lectures ; Don_LP avec Rb_L et H3_F, pour les cinq.
+- B2. Sans hypothèse de M7 : Avec_VP avec Exb, H3_F ; Don_VP avec non-Exb, H3_F ; Avec_DP avec un contingent, Prov, H3_F.
+- B3. Sans_LP sert aussi non-G avec Don_L et non-H3_F ; Reste_LP avec Avec_L et non-H3_F, pour les cinq lectures.
+- B4. Sans hypothèse de M7 : Sans_VP sert non-G avec non-H3_F et « tout nécessaire est bon dans r » ; Sans_VP sert G avec Exb, Reste_VP avec non-Exb, Sans_DP avec un contingent et Prov, Reste_DP avec Has.
+- B5. La prémisse de R-7 sert aussi non-G avec Tb_N ; celle de R-5 avec Par_d ; celle de R-6 (Inc) avec Eb_Ac et Tb_N ; « tout nécessaire choisit dans r » avec non-H3_C, sans M7.
+- B6. Avec_LP et Don_LP ne peuvent servir G (vraies dès que non-G).
+
+## C. Recherche, au plus trois énoncés en plus (L4 comptée pour un)
+
+- C1. Avec les énoncés de M7, chaque hypothèse a les camps de la colonne, sauf B1, B3, B5.
+- C2. Nd : G seul. Par_n : G seul. Lim_A, Bf : aucun.
+- C3. Avec des énoncés antérieurs seuls : aucun camp pour Ac_N, Chv_r, Lim_A, Lim_Dit, Lim_Af, Ac_D, Inc_N, Par_e, Par_n, Par_d, Ov_*, Np_*, Exa_*, Ob_*, Bf, Cc, pont, Eb_A, Eb_Fo, Eb_O et leurs formes.
+
+## D. Textes
+
+- D1. D57 lue avec n = 0 : « une chose a une fin dernière » devient vraie aux modèles 1 et 2, où Fde est fausse.
+- D2. T87 (c) : valide, trois prémisses requises ; le script la contrôle, « à la main seulement » est faux.
+- D3. Sœurs de R-18 : l'une conclut non-Par_n et pas G ni non-G ; l'autre conclut non-G. Aucune ne conclut G.
+- D4. Lim_C1c superflue en R-17 pour GP_F, requise pour non-Aut_0.
+
+## E. Positions, routes écrites (T89 à T96, sœurs, lignes de la colonne)
+
+- E1. Théiste : la sœur de R-10 est entière ; aucune autre parmi les sœurs.
+- E2. Nécessitariste : Lim_Af vers G et Lim_Dit vers G sont entières.
+- E3. Naturaliste, moraliste, sceptique : aucune parmi les sœurs.
+- E4. Toutes passent par la thèse du membre sur G : ôtée, aucune n'est entière.
+````
+
+### Script : `check_m7_reg.py`
+
+````python
+"""Review of the M7 entries of the register: camps column, texts, positions.
+
+  python3 -I check_m7_reg.py                rows, texts, positions
+  python3 -I check_m7_reg.py --search       camps by search, up to three other statements
+  python3 -I check_m7_reg.py --row-mutants  each row flipped, then each premise dropped
+  python3 -I check_m7_reg.py --all-mutants  faults planted in the encodings
+"""
+import hashlib, itertools, multiprocessing, os, random, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RC = open(os.path.join(HERE, "check_m7_rc.py"), encoding="utf-8").read()
+TAIL = 'if __name__ == "__main__":\n    main()'
+assert RC.rstrip().endswith(TAIL)
+exec(compile(RC.rstrip()[:-len(TAIL)], "check_m7_rc.py", "exec"), globals())
+
+rc_statement = statement
+
+
+def statement(S, name):
+    if name == "NTake":
+        need = lambda x: S.all([S.atom("E", s, x) for s in S.sits] + [S.no(S.atom("C", s, z, x)) for s in S.sits for z in S.X])
+        return S.any(S.all([need(x), S.any(S.atom("Ad", 0, x, z) for z in S.X)]) for x in S.X)
+    if name not in ("Fde0", "~Fde0"):
+        return rc_statement(S, name)
+    X, at = S.X, S.atom
+    given = lambda y, z: S.any(at("V", 0, x, y, z) for x in X)
+    stop = lambda z: S.no(S.any(given(z, w) for w in X if w != z))
+    zero = S.any(S.all([at("E", 0, y), stop(y)]) for y in X)
+    v = S.any([zero, S.st("Fde2")])
+    return S.no(v) if name[0] == "~" else v
+
+
+H2ALL = ["H2s", "H2d", "H2u"]
+AFFIRM = [["LimF1c", "Nht", "Hcause", "H2", "L4"]]
+CONT = [["Cnst", "H2d"], ["Cnsti", "H2"], ["Nht", "Hcause", "H2"]]
+LESS = [["Nht", "Hcause", "H2", "L4"]]
+ROWS = []
+
+
+def row(p, goal, *ctxs, expect=True, src="registre"):
+    for ctx in ctxs:
+        for h in H2ALL if "H2" in ctx else [None]:
+            c = []
+            for q in ctx:
+                c += L4 if q == "L4" else [h] if q == "H2" else [q]
+            ROWS.append((src, p, c, goal, expect))
+
+
+for l_ in LECT:
+    e, r_ = "Eb_" + l_, "Rb_" + l_
+    row(e, "G", ["Sans_" + l_]), row(e, "~G", ["Avec_" + l_]), row(r_, "G", ["Reste_" + l_]), row(r_, "~G", ["Don_" + l_])
+    row("Sans_" + l_, "G", [e]), row("Avec_" + l_, "~G", [e]), row("Don_" + l_, "~G", [r_]), row("Reste_" + l_, "G", [r_])
+    row("Q:" + r_, "G", [e]), row("Q:" + e, "G", [r_])
+    row("P:" + r_, "~G", [e, "H3_F"], src="omis"), row("P:" + e, "~G", [r_, "H3_F"], src="omis")
+    row("Q:" + r_, "~G", ["Don_" + l_, "nonH3_F"], src="omis"), row("Q:" + e, "~G", ["Avec_" + l_, "nonH3_F"], src="omis")
+    row("P:" + r_, "~G", [e], expect=False), row("P:" + e, "~G", [r_], expect=False)
+row("Eb_D", "G", ["Autn"]), row("Eb_D", "~G", ["Autd", "Aut0"], *AFFIRM)
+row("Eb_O", "G", ["Ove3", "OvF3"]), row("Eb_O", "~G", ["Ovd3", "Ov03"])
+row("Rb_D", "~G", ["H3Fp", "LimF1c"], ["Exf", "Dvn"]), row("Rb_D", "G", ["E1", "Prov", "L4"])
+row("Rb_V", "G", ["Exv", "SG"]), row("Rb_V", "~G", ["Exv", "AG"], ["Bsc"])
+row("Sans_D", "G", ["ExCont", "Prov"]), row("Sans_V", "G", ["Exb"]), row("Avec_D", "~G", ["ExCont", "Prov"]), row("Avec_V", "~G", ["Exb"], ["H4Vr"])
+row("Don_D", "~G", ["Has"]), row("Don_V", "~G", ["~Exb"]), row("Reste_D", "G", ["Has"]), row("Reste_V", "G", ["~Exb"])
+row("ChD", "~G", ["LimF1c"], ["Autd", "Aut0"]), row("ChD", "G", ["LimF1e", "Exf", "Dn"], ["Autn", "E1"]), row("Nd", "G", ["Prov", "L4"])
+row("Autn", "G", ["Eb_D"], ["Reste_D"], ["Eb_A", "AcD"], ["ChD", "E1"], ["ExCont", "Prov"]), row("Autn", "~G", ["Aut0", "Don_D"], ["nonH3_F", "Exfc", "Dv"])
+row("~Autn", "~G", *AFFIRM), row("Autd", "~G", ["Eb_D", "Aut0"], ["ChD", "Aut0"], ["ExCont", "Prov", "nonH3_F"])
+row("Aut0", "~G", ["DonN"], ["Eb_D", "Autd"], ["ChD", "Autd"], ["H3Fp", "LimF1c"], ["Exf", "Dvn"]), row("DonN", "~G", ["Aut0"], ["nonH3_F"])
+row("TbN", "~G", ["Nob"], ["EbAc", "IncN"], ["ExCont", "nonH3_F"]), row("Nob", "~G", ["TbN"], *CONT), row("Nob", "G", ["Autn", "TbF"]), row("~Nob", "G", ["ExCont"])
+row("H3Fp", "~G", ["nonH3_F"], ["Aut0", "LimF1c"]), row("Chv", "~G", ["H3_C", "nonH3_F"]), row("ChvR", "~G", ["NChA", "LimC1c", "Aut0"])
+row("EbAc", "~G", ["IncN", "TbN"], *CONT), row("EbAc", "G", ["Sans_A"], ["AcD", "Autn"], ["Inc", "TbF"])
+R9, S9 = ["VAd@r", "LimF1c@r", "H3Fr"], ["F:NcV", "VAd@r", "LimF1c@r"]
+row("AcD", "G", ["Eb_A", "Autn"], S9), row("AcD", "~G", ["Avec_D"], ["Autd", "Aut0"], expect=False), row("AcD", "~G", ["Eb_A", "Autd", "Aut0"], R9), row("~AcD", "G", ["Prov", "L4"])
+row("AcD", "~G", ["Eb_A", "Avec_D"], src="omis")
+row("AcN", "G", ["Eb_A"]), row("AcN", "~G", ["Don_A", "Aut0"]), row("IncN", "~G", ["EbAc", "TbN"])
+row("Fde2", "G", ["Fdn2"], ["Sans_D"], ["Autn"]), row("Fde2", "~G", ["Avec_D"], ["Autd", "Aut0"], ["Fdcn2", "Fd02"], *AFFIRM), row("Fde2", "~G", ["Avec_D", "Autd", "Aut0"], expect=False)
+row("Fdn2", "G", ["Fde2"]), row("Fdn2", "~G", ["Nob", "Fdt2", "Fd02"]), row("~Fdn2", "~G", *AFFIRM)
+row("Fdm2", "~G", ["Fdt2"], *CONT), row("Fdm2", "G", ["FdF2"]), row("~Fdm2", "G", ["E1", "Has", "L4"]), row("Fdt2", "~G", ["Fdm2"], ["ExCont", "Has"])
+row("Ove3", "G", ["OvF3", "Eb_O"]), row("Ove3", "~G", ["OvF3", "Don_O", "Ov03"]), row("OvF3", "G", ["Ove3", "Eb_O"]), row("OvF3", "~G", ["Ove3", "Don_O", "Ov03"]), row("~OvF3", "~G", *LESS)
+row("Ovd3", "~G", ["Eb_O", "Ov03"]), row("Ov03", "~G", ["Eb_O", "Ovd3"]), row("~Ove3", "G", ["F:Ove3"]), row("~Ove3", "~G", ["Ovd3"])
+for a_, b_ in (("Np", "Exa"), ("Np", "AfD"), ("NpD", "AfD"), ("Exa", "Np"), ("AfD", "NpD"), ("ObD", "Eb_D"), ("ObA", "Eb_A")):
+    row(a_, "G", [b_, "Ove3", "OvF3"]), row(a_, "~G", [b_, "Ovd3", "Ov03"])
+row("NpD", "G", ["Exa", "Ove3", "OvF3"], expect=False), row("NpD", "~G", ["Exa", "Ovd3", "Ov03"], expect=False)
+row("~Bf", "G", ["Fnd", "OF"]), row("~Bf", "~G", *AFFIRM), row("~ObD", "~G", *AFFIRM)
+row("Pare", "G", ["Parn"]), row("Pare", "~G", ["Parcn", "Par0"]), row("Parn", "G", ["Pare"]), row("~Parn", "~G", *LESS)
+row("Pars", "~G", ["Pard"], *CONT), row("Pars", "G", ["Sans_A"]), row("Pard", "~G", ["Pars"])
+row("Cc", "G", ["Sans_Fo", "EffR", "Pc"]), row("Cc", "~G", ["Avec_Fo", "EffR", "Pc"]), row("~Cc", "G", ["Pc", "Uval", "OFc"]), row("~Cc", "~G", *LESS)
+row("VAd@r", "~G", ["AcD", "LimF1c@r", "H3Fr"]), row("VAd@r", "G", ["F:NcV", "AcD", "LimF1c@r"])
+row("LimDit", "~G", ["G:NDi"] + NOPERS), row("LimDit", "G", ["F:DiE", "F:~Mi"]), row("LimAf", "~G", ["G:NAf"] + NOPERS), row("LimAf", "G", ["F:Exa", "F:~Mi"])
+row("Q:Rb_V", "G", ["Exb"], src="omis"), row("Q:Eb_V", "G", ["~Exb"], src="omis"), row("Q:Rb_D", "G", ["ExCont", "Prov"], src="omis"), row("Q:Eb_D", "G", ["Has"], src="omis")
+row("Eb_V", "G", ["Fnd", "OF"], src="recherche"), row("Eb_V", "~G", ["Dep", "OD"], src="recherche")
+row("Q:Rb_V", "~G", ["nonH3_F", "H4Vr"], src="omis")
+row("LimA", "G", ["Eb_A", "F:~Mi"], src="recherche"), row("LimA", "~G", ["G:NTake"] + NOPERS, src="recherche")
+row("P:Rb_V", "~G", ["Exb", "H3_F"], src="omis"), row("P:Eb_V", "~G", ["~Exb", "H3_F"], src="omis"), row("P:Rb_D", "~G", ["ExCont", "Prov", "H3_F"], src="omis")
+row("NodC", "~G", ["TbN"], src="omis"), row("Parsp", "~G", ["Pard"], src="omis"), row("Inc", "~G", ["EbAc", "TbN"], src="omis"), row("NChA", "~G", ["nonH3_C"], src="omis"), row("G:AcN", "~G", ["Eb_A", "Aut0"], src="omis")
+row("Fd02", "~G", ["Fde2", "Fdcn2"]), row("Par0", "~G", ["Pare", "Parcn"]), row("Parsp", "G", ["ParF"]), row("Inc", "G", ["EbAc", "TbF"]), row("NodC", "G", ["TbF"]), row("NChA", "~G", ["ChvR", "LimC1c", "Aut0"])
+row("Fdcn2", "~G", ["Fde2", "Fd02"]), row("G:Fdn2", "~G", ["Fde2", "Fd02"]), row("Parcn", "~G", ["Pare", "Par0"]), row("FdF2", "G", ["Fdm2"]), row("ParF", "G", ["Parsp"]), row("TbF", "G", ["NodC"], ["EbAc", "Inc"]), row("F:Ove3", "G", ["~Ove3"])
+row("G:NAfD", "~G", ["NpD", "N0h"]), row("F:AfD", "G", ["NpD", "Sans_O"]), row("F:NcV", "G", ["VAd@r", "AcD", "LimF1c@r"]), row("F:ChE", "G", ["F:ChVa", "LimC1c", "Sans_D"]), row("F:ChVa", "G", ["F:ChE", "LimC1c", "Sans_D"])
+ALONE_G = ["~" + q for q in ["Autd", "Aut0", "DonN", "TbN", "H3Fp", "Chv", "IncN", "Fdt2", "Ovd3", "Ov03", "Pard"] + [h + l for h in ("Avec_", "Don_", "P:Rb_", "P:Eb_") for l in LECT]]
+ALONE_NG = ["~" + h + l for h in ("Sans_", "Reste_") for l in LECT]
+
+
+WIDE = ["g,c,d,e/g ; V g c d ; V g d c ; V g e g", "a,c,d,e/a ; V a c d ; V a d c ; V a e a ; 2: u>a"]
+
+
+def wide(prem, goal):
+    """True when a model with four things, written by hand, refutes the route."""
+    return any(all(c.st(q) for q in prem + [neg(goal)]) for c in map(parse, WIDE))
+
+
+def fact(p, ctx, goal):
+    prem = [p] + ctx
+    if find(prem + [neg(goal)]) is not None:
+        return "non valide"
+    date = ["b"] if "Hcause" in ctx else []
+    if find(prem + [goal, "E1"] + date) is None:
+        return "sans modele commun"
+    idle = [q for q in prem if none([x for x in prem if x != q] + (["E1"] if q != "E1" else []) + (date if q != "bL4" else []) + [neg(goal)])]
+    return "superflu : " + ", ".join(idle) if idle else "sert"
+
+
+REFUTED = {("Q:Eb_D", ("Has",), "G"): "sans modele commun"}
+
+
+def rows():
+    for src, p, ctx, goal, expect in ROWS:
+        got = fact(p, ctx, goal)
+        if (p, tuple(ctx), goal) in REFUTED:
+            say(got == REFUTED[p, tuple(ctx), goal], "LIGNE %s vers %s avec %s, attendue servir : ATTENTE DEMENTIE" % (p, goal, ", ".join(ctx)), got)
+            MUT or print("attente dementie : %s, %s vers %s : %s" % (p, ", ".join(ctx), goal, got))
+            continue
+        say((got == "sert") == expect, "LIGNE %s %s vers %s avec %s%s" % (src, p, goal, ", ".join(ctx), "" if expect else " (attendu : non)"), got)
+    for qs, goal in ((ALONE_G, "G"), (ALONE_NG, "~G")):
+        for q in qs:
+            say(none([q, neg(goal)]) and find([q]) is not None, "REFUS %s donne seul %s" % (q, goal))
+
+
+def texts():
+    m = find(["AcD", "Avec_D", "E1", "G"])
+    say(m is not None, "TEXTE Ac_D, Avec_D sans Eb_A", m.show() if m else "")
+    model("TEXTE Ac_D au modele 1", M1, ["AcD", "Avec_D", "Autd", "Aut0", "G"], ["Eb_A"])
+    for ctx, want in ((["LimF1c"], False), (["Autd", "Aut0"], False), (["Autn", "E1"], True), (["LimF1e", "Exf", "Dn"], True)):
+        seq("TEXTE Ch_D et GP_F", ["ChD"] + ctx, "GP_F", want)
+    for a, b, want in (("Np", "Exa", True), ("Np", "AfD", True), ("NpD", "AfD", True), ("NpD", "Exa", False)):
+        seq("TEXTE Np", [a, b], "Eb_O", want)
+    for t in (M1, M2):
+        model("TEXTE D57 avec n = 0", t, ["Fde0"], ["Fde2"])
+    seq("TEXTE D57 avec n = 0 suit de D57", ["Fde2"], "Fde0")
+    model("TEXTE quatre choses, Nd et Tb_N ne servent pas ~G", WIDE[0], ["Nd", "TbN", "Fde2", "Fdm2", "E1", "G"])
+    model("TEXTE quatre choses, Nd et son miroir ne servent pas G", WIDE[1], ["Nd", "TbF", "Fde2", "Fdm2", "E1", "~G"])
+    both("TEXTE T87 (c)", ["LimF1c", "LimF1e", "b"], "Monde", extra=("MondeBut",))
+    a, b = ["Pare", "LimDit"] + NOPERS, ["G:NDi", "LimDit"] + NOPERS
+    both("TEXTE soeur 1 de R-18", a, "~Parn"), both("TEXTE soeur 2 de R-18", b, "~G")
+    for q in ("G", "~G"):
+        seq("TEXTE soeur 1 de R-18", a, q, False)
+    say(none(b + ["G"]), "TEXTE soeur 2 de R-18 n'est jamais vers G")
+    model("TEXTE Fde demande un arret", "a,c,d/ ; a>c ; a>d ; V a c d ; V a d c", ["Eb_D"], ["Fde2"])
+    model("TEXTE Eb_Fo demande une autre chose", "a ; Co a a", [], ["Eb_Fo"])
+    model("TEXTE H3_F exercee partout", "a/a ; V a u u", ["H3_F"], ["H3Fp"])
+    model("TEXTE Prov vaut partout", "a/a,c ; 2: a>c", [], ["Prov"])
+    r17 = ["NChR", "ChvR", "LimC1c"]
+    both("TEXTE R-17 vers GP_F", r17, "GP_F", ("LimC1c",)), both("TEXTE R-17 vers ~Aut0", r17, "~Aut0")
+    for a, b in (("Inc", "IncN"), ("NodC", "Nob"), ("Parsp", "Pars")):
+        seq("TEXTE plus fort que", [a], b), seq("TEXTE plus fort que", [b], a, False)
+    for l in LECT:
+        for q in ("P:Rb_" + l, "P:Eb_" + l):
+            say(none(["~G", "~" + q]), "TEXTE %s vraie si non-G, donc ne sert pas G" % q)
+
+
+EXTRA = [("Lim_Dit vers G", ["F:DiE", "LimDit", "F:~Mi"], "G"), ("Lim_Dit vers ~G", ["G:NDi", "LimDit"] + NOPERS, "~G")]
+WANT = {"theiste": ["SR-10"], "necessitariste": ["LimAf vers G", "Lim_Dit vers G"], "naturaliste": [], "moraliste": [], "sceptique": []}
+
+
+def positions_reg():
+    known = {(frozenset(p), g) for _, p, g, _, _ in ROUTES}
+    late = [(n, p, g) for n, p, g, _, _ in SISTERS] + EXTRA
+    gives = lambda base, q: none(base + [neg(q)])
+    for name, base, _, _ in PLACE:
+        memo = {}
+        has = lambda q: memo.setdefault(q, gives(base, q))
+        got = [n for n, p, g in late if all(has(q) for q in p)]
+        say(got == WANT[name], "POSITION %s, soeurs entieres, attendues %s" % (name, WANT[name]), "trouvees %s" % got)
+        core = [q for q in base if q not in ("G", "~G") and find([q, "G"]) and find([q, "~G"])]
+        bare = [n for n, p, g in late if all(gives(core, q) for q in p)]
+        say(not bare, "POSITION %s, sans sa these sur G : aucune" % name, "trouvees %s" % bare)
+        seen = set()
+        for src, p, ctx, goal, expect in ROWS:
+            k = frozenset([p] + ctx)
+            if expect and (k, goal) not in known and k not in seen and all(has(q) for q in k):
+                seen.add(k)
+        MUT or print("%s, autres lignes entieres : %s" % (name, " ; ".join(sorted(", ".join(sorted(k)) for k in seen)) or "aucune"), flush=True)
+
+
+HYPS = [h + l for h in ("Eb_", "Rb_", "Sans_", "Avec_", "Don_", "Reste_", "Q:Rb_", "Q:Eb_", "P:Rb_", "P:Eb_") for l in LECT] + \
+    ["ChD", "Nd", "Autn", "Autd", "Aut0", "DonN", "TbN", "Nob", "H3Fp", "Chv", "ChvR", "EbAc", "AcD", "AcN", "IncN", "Fde2", "Fdn2", "Fdm2", "Fdt2", "Ove3", "OvF3", "Ovd3", "Ov03", "~Ove3", "Np", "NpD", "Exa", "AfD", "Bf", "ObD", "ObA",
+     "Pare", "Parn", "Pars", "Pard", "Cc", "VAd@r", "LimA", "LimDit", "LimAf", "NodC", "Parsp", "Inc", "NChA", "Fd02", "Par0", "N0h"]
+BOTH, GO, NGO = {"G", "~G"}, {"G"}, {"~G"}
+COLUMN = {q: BOTH for q in HYPS}
+COLUMN.update({h + l: c for l in LECT for h, c in (("Sans_", GO), ("Reste_", GO), ("Avec_", NGO), ("Don_", NGO), ("Q:Rb_", GO), ("Q:Eb_", GO), ("P:Rb_", set()), ("P:Eb_", set()))})
+COLUMN.update({q: NGO for q in ("Autd", "Aut0", "DonN", "TbN", "H3Fp", "Chv", "ChvR", "IncN", "Fdt2", "Ovd3", "Ov03", "Pard", "NChA", "Fd02", "Par0", "N0h")})
+COLUMN.update({"Nd": GO, "Parn": GO, "NodC": GO, "Parsp": GO, "Inc": GO, "Bf": set(), "LimA": set()})
+EXPECTED = dict(COLUMN)
+EXPECTED.update({h + l: c for l in LECT for h, c in (("Q:Rb_", BOTH), ("Q:Eb_", BOTH), ("P:Rb_", NGO), ("P:Eb_", NGO))})
+EXPECTED.update({"NodC": BOTH, "Parsp": BOTH, "Inc": BOTH})
+OLDER = ["E1", "ExCont", "Prov", "Has", "Hasc", "H3_F", "nonH3_F", "H3_C", "nonH3_C", "H3_K", "nonH3_K", "LimF1c", "LimF1e", "LimC1c", "LimC2", "Nht", "Hcause", "H2s", "H2d", "H2u", "Cnst", "Cnsti", "Exb", "~Exb", "Exv", "SG", "AG", "Bsc",
+         "H4V", "H4Vr", "nonH4V", "Exf", "Exfc", "Exfs", "Dn", "Dv", "Dvn", "Sds", "NF", "Sh", "Fnd", "OF", "Dep", "OD", "Uval", "OFc", "ODc", "Fndc", "Depc", "Pc", "Pni", "Prc", "Fdep", "Bdep", "Min", "Minq", "L4"]
+NEWER = [q for q in INSCRITS if q not in ("Pc", "LimF1c", "LimC1c", "nonH3_F", "nonH3_K", "nonH3_C")] + ["G:AcN", "F:NcV", "F:ChE", "F:ChVa", "G:NDi", "F:DiE", "F:~Mi", "G:NAf", "F:Exa"] + [h + l for h in ("Q:Rb_", "Q:Eb_", "P:Rb_", "P:Eb_") for l in LECT] + \
+    ["H3_F", "nonH3_F", "H3_C", "nonH3_C", "nonH3_K", "LimF1c", "LimF1e", "LimC1c", "Has", "Prov", "ExCont", "Exb", "Pc"]
+flat = lambda us: [x for u in us for x in (L4 if u == "L4" else [u])]
+
+
+def search(job):
+    p, goal, which = job
+    if none([neg(goal), "~" + p]):
+        return p, goal, which, "exclu", None, 0
+    units = [q for q in (OLDER if which == "anterieurs" else NEWER) if q not in (p, neg(p))]
+    names = sorted({q.lstrip("~") for q in flat(units)} | {p.lstrip("~"), "G"})
+    pool, mask, seen, rnd = [], dict.fromkeys(names, 0), set(), random.Random(41)
+
+    def add(c):
+        key = frozenset(c.true)
+        if key not in seen and c.st("E1"):
+            seen.add(key)
+            for q in names:
+                if c.st(q):
+                    mask[q] |= 1 << len(pool)
+            pool.append(c)
+    for _ in range(2500):
+        add(rand(rnd, rnd.choice([1, 2, 2, 3]), rnd.choice([1, 2, 2])))
+
+    def get(q):
+        if q == "L4":
+            return get("Pni") & get("Pc") & get("bL4")
+        return ((1 << len(pool)) - 1) & ~mask[q[1:]] if q[0] == "~" else mask[q]
+
+    def closed(us, with_p):
+        """True when no model of the statements (and p) misses the goal."""
+        qs = list(us) + [neg(goal)] + ([p] if with_p else [])
+        m = (1 << len(pool)) - 1
+        for q in qs:
+            m &= get(q)
+            if not m:
+                break
+        if m:
+            return False
+        c = find(flat(qs) + ["E1"])
+        if c:
+            add(c)
+        return c is None
+    dead = []
+    for k in (1, 2, 3):
+        for us in itertools.combinations(units, k):
+            s = set(us)
+            if any(d <= s for d in dead) or not closed(us, True):
+                continue
+            dead.append(s)
+            for ctx in (list(us), ["E1"] + list(us)):
+                if not wide([p] + flat(ctx), goal) and fact(p, flat(ctx), goal) == "sert":
+                    return p, goal, which, "sert", ctx, len(pool)
+    return p, goal, which, "aucun", None, len(pool)
+
+
+def run_search(jobs):
+    res, t = {}, time.time()
+    with multiprocessing.get_context("fork").Pool(10) as ex:
+        for p, goal, which, got, us, n in ex.imap_unordered(search, jobs, chunksize=1):
+            res[p, goal, which] = got
+            print("%-10s %-7s vers %-2s : %s%s" % (which, p, goal, got, " avec " + ", ".join(us) if us else ""), flush=True)
+    print("recherche : %d cas, %.0f s" % (len(res), time.time() - t))
+    return res
+
+
+def judge(res, column, tag):
+    odd = []
+    for p in HYPS:
+        got = {g for g in BOTH if "sert" in (res.get((p, g, "M7")), res.get((p, g, "anterieurs")))}
+        if got != column[p]:
+            odd.append(p)
+            print("%s %s : attendu %s, trouve %s" % (tag, p, sorted(column[p]) or "aucun", sorted(got) or "aucun"))
+    return odd
+
+
+ENC = ["cause_directe", "necessaire_inevitable", "D_lue_A", "A_lue_D", "V_lue_O", "O_lue_V", "F_inverse", "P_lu_G", "Don_sans_condition_juste", "Prov_dans_r_seul", "AcD_inverse", "AcN_tout_donneur", "IncN_tout_donneur", "Autd_sans_condition", "Aut0_en_partie",
+       "DonN_donneur_libre", "Nob_sans_contingent", "arret_absent", "VAd_inverse", "ObD_le_donneur", "Pard_sans_condition", "ChD_une", "demande_omise", "LimAf_vise_seul", "NcV_cause_permise", "ChVa_necessaire", "Pars_personne", "Ovd3_par_personne", "fonction_pour_soi", "H3Fp_dans_r"]
+
+
+def main_reg():
+    args = sys.argv[1:]
+    if "--search" in args:
+        res = run_search([(p, g, w) for w in ("anterieurs", "M7") for p in HYPS for g in ("G", "~G")])
+        col, exp = judge(res, COLUMN, "ECART AVEC LA COLONNE"), judge(res, EXPECTED, "ATTENTE DEMENTIE")
+        print("%d hypotheses ; %d ecarts avec la colonne ; %d attentes dementies" % (len(HYPS), len(col), len(exp)))
+        sys.exit(1 if exp else 0)
+    if "--row-mutants" in args:
+        n, alive = 0, []
+        for src, p, ctx, goal, expect in ROWS:
+            if not expect or (p, tuple(ctx), goal) in REFUTED:
+                continue
+            for what, c, g in [("camp inverse", ctx, neg(goal))] + [("sans " + q, [x for x in ctx if x != q], goal) for q in ctx]:
+                n += 1
+                if fact(p, c, g) == "sert":
+                    alive.append("%s %s, %s (%s)" % (p, goal, ", ".join(ctx), what))
+        print("%d lignes faussees, %d vues ; restent : %s" % (n, n - len(alive), " ; ".join(alive) or "aucune"))
+        sys.exit(1 if alive else 0)
+    if "--all-mutants" in args:
+        alive = []
+        run = lambda k: (k, subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--mutant", k], capture_output=True, text=True))
+        with concurrent.futures.ThreadPoolExecutor(6) as ex:
+            for k, p in ex.map(run, ENC):
+                why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+                print("%-26s code %d  %s" % (k, p.returncode, why), flush=True)
+                if p.returncode != 1 or not why.startswith("tue par"):
+                    alive.append(k)
+        print("%d mutants d'encodage, %d tues ; restent : %s" % (len(ENC), len(ENC) - len(alive), ", ".join(alive) or "aucun"))
+        sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        MUT.add(args[args.index("--mutant") + 1])
+        assert MUT <= set(ENC)
+    DEMENTIES.clear()
+    MUT or print("base : check_m7_rc.py sha256 %s ; %d lignes" % (hashlib.sha256(RC.encode()).hexdigest(), len(ROWS)))
+    rows(), texts(), positions_reg()
+    if MUT:
+        return print("survit")
+    print(" ".join("%s %d" % kv for kv in sorted(LOG.items())))
+    print("%d controles, %d dementis" % (sum(LOG.values()), len(BAD)))
+    sys.exit(1 if BAD else 0)
+
+
+if __name__ == "__main__":
+    main_reg()
+````
+
+### Scripts : `refus.py`, `refus2.py`
+
+````python
+# refus.py
+import check_m7_reg as r
+C = [("Inc", "G"), ("Inc", "~G"), ("NodC", "G"), ("NodC", "~G"), ("NChA", "G"), ("NChR", "G"), ("NChR", "~G"), ("Parsp", "G"), ("Parsp", "~G")]
+for q, g in C:
+    m = r.find(["~" + q, "E1", g])
+    print("%s nie avec %s : %s" % (q, g, m.show() if m else "aucun modele"))
+
+# refus2.py
+import check_m7_reg as r
+r.model("Inc nie par N", "g,c/g ; g>c ; V g c c ; Ad c c", ["~Inc", "G"], [])
+r.model("R-7 nie par modele 1", "a/a", ["~NodC", "G"], [])
+r.model("R-10 et R-17 nies par modele 1", "a/a", ["~NChA", "~NChR", "G"], [])
+r.model("Cc nie par N", "g,c/g ; g>c", ["~Cc", "G"], [])
+print("fin")
+````
+
+### Sortie sans option
+
+````text
+base : check_m7_rc.py sha256 056ceff84d9087e64500fdaf14820cedba51baa57300d3d867de7c3cef5a4978 ; 291 lignes
+attente dementie : Q:Eb_D, Has vers G : sans modele commun
+theiste, autres lignes entieres : EbAc, Sans_A ; Eb_A, Q:Rb_A ; Eb_D, Q:Rb_D ; Eb_V, Q:Rb_V ; Exb, Q:Rb_V ; Exb, Sans_V ; F:ChE, F:ChVa, LimC1c, Sans_D
+necessitariste, autres lignes entieres : EbAc, Sans_A ; Eb_A, F:~Mi, LimA ; F:DiE, F:~Mi, LimDit ; F:Exa, F:~Mi, LimAf ; Pars, Sans_A
+naturaliste, autres lignes entieres : Avec_A, Q:Eb_A, nonH3_F ; Avec_V, H4Vr ; Chv, H3_C, nonH3_F ; DonN, nonH3_F ; Eb_A, H3_F, P:Rb_A ; H3Fp, nonH3_F ; NChA, nonH3_C
+moraliste, autres lignes entieres : aucune
+sceptique, autres lignes entieres : aucune
+LIGNE 291 POSITION 10 REFUS 41 TEXTE 67
+409 controles, 0 dementis
+````
+
+### Sortie détaillée, option `-v`
+
+````text
+base : check_m7_rc.py sha256 056ceff84d9087e64500fdaf14820cedba51baa57300d3d867de7c3cef5a4978 ; 291 lignes
+ok       LIGNE registre Eb_D vers G avec Sans_D | sert
+ok       LIGNE registre Eb_D vers ~G avec Avec_D | sert
+ok       LIGNE registre Rb_D vers G avec Reste_D | sert
+ok       LIGNE registre Rb_D vers ~G avec Don_D | sert
+ok       LIGNE registre Sans_D vers G avec Eb_D | sert
+ok       LIGNE registre Avec_D vers ~G avec Eb_D | sert
+ok       LIGNE registre Don_D vers ~G avec Rb_D | sert
+ok       LIGNE registre Reste_D vers G avec Rb_D | sert
+ok       LIGNE registre Q:Rb_D vers G avec Eb_D | sert
+ok       LIGNE registre Q:Eb_D vers G avec Rb_D | sert
+ok       LIGNE omis P:Rb_D vers ~G avec Eb_D, H3_F | sert
+ok       LIGNE omis P:Eb_D vers ~G avec Rb_D, H3_F | sert
+ok       LIGNE omis Q:Rb_D vers ~G avec Don_D, nonH3_F | sert
+ok       LIGNE omis Q:Eb_D vers ~G avec Avec_D, nonH3_F | sert
+ok       LIGNE registre P:Rb_D vers ~G avec Eb_D (attendu : non) | non valide
+ok       LIGNE registre P:Eb_D vers ~G avec Rb_D (attendu : non) | non valide
+ok       LIGNE registre Eb_A vers G avec Sans_A | sert
+ok       LIGNE registre Eb_A vers ~G avec Avec_A | sert
+ok       LIGNE registre Rb_A vers G avec Reste_A | sert
+ok       LIGNE registre Rb_A vers ~G avec Don_A | sert
+ok       LIGNE registre Sans_A vers G avec Eb_A | sert
+ok       LIGNE registre Avec_A vers ~G avec Eb_A | sert
+ok       LIGNE registre Don_A vers ~G avec Rb_A | sert
+ok       LIGNE registre Reste_A vers G avec Rb_A | sert
+ok       LIGNE registre Q:Rb_A vers G avec Eb_A | sert
+ok       LIGNE registre Q:Eb_A vers G avec Rb_A | sert
+ok       LIGNE omis P:Rb_A vers ~G avec Eb_A, H3_F | sert
+ok       LIGNE omis P:Eb_A vers ~G avec Rb_A, H3_F | sert
+ok       LIGNE omis Q:Rb_A vers ~G avec Don_A, nonH3_F | sert
+ok       LIGNE omis Q:Eb_A vers ~G avec Avec_A, nonH3_F | sert
+ok       LIGNE registre P:Rb_A vers ~G avec Eb_A (attendu : non) | non valide
+ok       LIGNE registre P:Eb_A vers ~G avec Rb_A (attendu : non) | non valide
+ok       LIGNE registre Eb_Fo vers G avec Sans_Fo | sert
+ok       LIGNE registre Eb_Fo vers ~G avec Avec_Fo | sert
+ok       LIGNE registre Rb_Fo vers G avec Reste_Fo | sert
+ok       LIGNE registre Rb_Fo vers ~G avec Don_Fo | sert
+ok       LIGNE registre Sans_Fo vers G avec Eb_Fo | sert
+ok       LIGNE registre Avec_Fo vers ~G avec Eb_Fo | sert
+ok       LIGNE registre Don_Fo vers ~G avec Rb_Fo | sert
+ok       LIGNE registre Reste_Fo vers G avec Rb_Fo | sert
+ok       LIGNE registre Q:Rb_Fo vers G avec Eb_Fo | sert
+ok       LIGNE registre Q:Eb_Fo vers G avec Rb_Fo | sert
+ok       LIGNE omis P:Rb_Fo vers ~G avec Eb_Fo, H3_F | sert
+ok       LIGNE omis P:Eb_Fo vers ~G avec Rb_Fo, H3_F | sert
+ok       LIGNE omis Q:Rb_Fo vers ~G avec Don_Fo, nonH3_F | sert
+ok       LIGNE omis Q:Eb_Fo vers ~G avec Avec_Fo, nonH3_F | sert
+ok       LIGNE registre P:Rb_Fo vers ~G avec Eb_Fo (attendu : non) | non valide
+ok       LIGNE registre P:Eb_Fo vers ~G avec Rb_Fo (attendu : non) | non valide
+ok       LIGNE registre Eb_V vers G avec Sans_V | sert
+ok       LIGNE registre Eb_V vers ~G avec Avec_V | sert
+ok       LIGNE registre Rb_V vers G avec Reste_V | sert
+ok       LIGNE registre Rb_V vers ~G avec Don_V | sert
+ok       LIGNE registre Sans_V vers G avec Eb_V | sert
+ok       LIGNE registre Avec_V vers ~G avec Eb_V | sert
+ok       LIGNE registre Don_V vers ~G avec Rb_V | sert
+ok       LIGNE registre Reste_V vers G avec Rb_V | sert
+ok       LIGNE registre Q:Rb_V vers G avec Eb_V | sert
+ok       LIGNE registre Q:Eb_V vers G avec Rb_V | sert
+ok       LIGNE omis P:Rb_V vers ~G avec Eb_V, H3_F | sert
+ok       LIGNE omis P:Eb_V vers ~G avec Rb_V, H3_F | sert
+ok       LIGNE omis Q:Rb_V vers ~G avec Don_V, nonH3_F | sert
+ok       LIGNE omis Q:Eb_V vers ~G avec Avec_V, nonH3_F | sert
+ok       LIGNE registre P:Rb_V vers ~G avec Eb_V (attendu : non) | non valide
+ok       LIGNE registre P:Eb_V vers ~G avec Rb_V (attendu : non) | non valide
+ok       LIGNE registre Eb_O vers G avec Sans_O | sert
+ok       LIGNE registre Eb_O vers ~G avec Avec_O | sert
+ok       LIGNE registre Rb_O vers G avec Reste_O | sert
+ok       LIGNE registre Rb_O vers ~G avec Don_O | sert
+ok       LIGNE registre Sans_O vers G avec Eb_O | sert
+ok       LIGNE registre Avec_O vers ~G avec Eb_O | sert
+ok       LIGNE registre Don_O vers ~G avec Rb_O | sert
+ok       LIGNE registre Reste_O vers G avec Rb_O | sert
+ok       LIGNE registre Q:Rb_O vers G avec Eb_O | sert
+ok       LIGNE registre Q:Eb_O vers G avec Rb_O | sert
+ok       LIGNE omis P:Rb_O vers ~G avec Eb_O, H3_F | sert
+ok       LIGNE omis P:Eb_O vers ~G avec Rb_O, H3_F | sert
+ok       LIGNE omis Q:Rb_O vers ~G avec Don_O, nonH3_F | sert
+ok       LIGNE omis Q:Eb_O vers ~G avec Avec_O, nonH3_F | sert
+ok       LIGNE registre P:Rb_O vers ~G avec Eb_O (attendu : non) | non valide
+ok       LIGNE registre P:Eb_O vers ~G avec Rb_O (attendu : non) | non valide
+ok       LIGNE registre Eb_D vers G avec Autn | sert
+ok       LIGNE registre Eb_D vers ~G avec Autd, Aut0 | sert
+ok       LIGNE registre Eb_D vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre Eb_D vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre Eb_D vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Eb_O vers G avec Ove3, OvF3 | sert
+ok       LIGNE registre Eb_O vers ~G avec Ovd3, Ov03 | sert
+ok       LIGNE registre Rb_D vers ~G avec H3Fp, LimF1c | sert
+ok       LIGNE registre Rb_D vers ~G avec Exf, Dvn | sert
+ok       LIGNE registre Rb_D vers G avec E1, Prov, Pni, Pc, bL4 | sert
+ok       LIGNE registre Rb_V vers G avec Exv, SG | sert
+ok       LIGNE registre Rb_V vers ~G avec Exv, AG | sert
+ok       LIGNE registre Rb_V vers ~G avec Bsc | sert
+ok       LIGNE registre Sans_D vers G avec ExCont, Prov | sert
+ok       LIGNE registre Sans_V vers G avec Exb | sert
+ok       LIGNE registre Avec_D vers ~G avec ExCont, Prov | sert
+ok       LIGNE registre Avec_V vers ~G avec Exb | sert
+ok       LIGNE registre Avec_V vers ~G avec H4Vr | sert
+ok       LIGNE registre Don_D vers ~G avec Has | sert
+ok       LIGNE registre Don_V vers ~G avec ~Exb | sert
+ok       LIGNE registre Reste_D vers G avec Has | sert
+ok       LIGNE registre Reste_V vers G avec ~Exb | sert
+ok       LIGNE registre ChD vers ~G avec LimF1c | sert
+ok       LIGNE registre ChD vers ~G avec Autd, Aut0 | sert
+ok       LIGNE registre ChD vers G avec LimF1e, Exf, Dn | sert
+ok       LIGNE registre ChD vers G avec Autn, E1 | sert
+ok       LIGNE registre Nd vers G avec Prov, Pni, Pc, bL4 | sert
+ok       LIGNE registre Autn vers G avec Eb_D | sert
+ok       LIGNE registre Autn vers G avec Reste_D | sert
+ok       LIGNE registre Autn vers G avec Eb_A, AcD | sert
+ok       LIGNE registre Autn vers G avec ChD, E1 | sert
+ok       LIGNE registre Autn vers G avec ExCont, Prov | sert
+ok       LIGNE registre Autn vers ~G avec Aut0, Don_D | sert
+ok       LIGNE registre Autn vers ~G avec nonH3_F, Exfc, Dv | sert
+ok       LIGNE registre ~Autn vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Autn vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Autn vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Autd vers ~G avec Eb_D, Aut0 | sert
+ok       LIGNE registre Autd vers ~G avec ChD, Aut0 | sert
+ok       LIGNE registre Autd vers ~G avec ExCont, Prov, nonH3_F | sert
+ok       LIGNE registre Aut0 vers ~G avec DonN | sert
+ok       LIGNE registre Aut0 vers ~G avec Eb_D, Autd | sert
+ok       LIGNE registre Aut0 vers ~G avec ChD, Autd | sert
+ok       LIGNE registre Aut0 vers ~G avec H3Fp, LimF1c | sert
+ok       LIGNE registre Aut0 vers ~G avec Exf, Dvn | sert
+ok       LIGNE registre DonN vers ~G avec Aut0 | sert
+ok       LIGNE registre DonN vers ~G avec nonH3_F | sert
+ok       LIGNE registre TbN vers ~G avec Nob | sert
+ok       LIGNE registre TbN vers ~G avec EbAc, IncN | sert
+ok       LIGNE registre TbN vers ~G avec ExCont, nonH3_F | sert
+ok       LIGNE registre Nob vers ~G avec TbN | sert
+ok       LIGNE registre Nob vers ~G avec Cnst, H2d | sert
+ok       LIGNE registre Nob vers ~G avec Cnsti, H2s | sert
+ok       LIGNE registre Nob vers ~G avec Cnsti, H2d | sert
+ok       LIGNE registre Nob vers ~G avec Cnsti, H2u | sert
+ok       LIGNE registre Nob vers ~G avec Nht, Hcause, H2s | sert
+ok       LIGNE registre Nob vers ~G avec Nht, Hcause, H2d | sert
+ok       LIGNE registre Nob vers ~G avec Nht, Hcause, H2u | sert
+ok       LIGNE registre Nob vers G avec Autn, TbF | sert
+ok       LIGNE registre ~Nob vers G avec ExCont | sert
+ok       LIGNE registre H3Fp vers ~G avec nonH3_F | sert
+ok       LIGNE registre H3Fp vers ~G avec Aut0, LimF1c | sert
+ok       LIGNE registre Chv vers ~G avec H3_C, nonH3_F | sert
+ok       LIGNE registre ChvR vers ~G avec NChA, LimC1c, Aut0 | sert
+ok       LIGNE registre EbAc vers ~G avec IncN, TbN | sert
+ok       LIGNE registre EbAc vers ~G avec Cnst, H2d | sert
+ok       LIGNE registre EbAc vers ~G avec Cnsti, H2s | sert
+ok       LIGNE registre EbAc vers ~G avec Cnsti, H2d | sert
+ok       LIGNE registre EbAc vers ~G avec Cnsti, H2u | sert
+ok       LIGNE registre EbAc vers ~G avec Nht, Hcause, H2s | sert
+ok       LIGNE registre EbAc vers ~G avec Nht, Hcause, H2d | sert
+ok       LIGNE registre EbAc vers ~G avec Nht, Hcause, H2u | sert
+ok       LIGNE registre EbAc vers G avec Sans_A | sert
+ok       LIGNE registre EbAc vers G avec AcD, Autn | sert
+ok       LIGNE registre EbAc vers G avec Inc, TbF | sert
+ok       LIGNE registre AcD vers G avec Eb_A, Autn | sert
+ok       LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r | sert
+ok       LIGNE registre AcD vers ~G avec Avec_D (attendu : non) | non valide
+ok       LIGNE registre AcD vers ~G avec Autd, Aut0 (attendu : non) | non valide
+ok       LIGNE registre AcD vers ~G avec Eb_A, Autd, Aut0 | sert
+ok       LIGNE registre AcD vers ~G avec VAd@r, LimF1c@r, H3Fr | sert
+ok       LIGNE registre ~AcD vers G avec Prov, Pni, Pc, bL4 | sert
+ok       LIGNE omis AcD vers ~G avec Eb_A, Avec_D | sert
+ok       LIGNE registre AcN vers G avec Eb_A | sert
+ok       LIGNE registre AcN vers ~G avec Don_A, Aut0 | sert
+ok       LIGNE registre IncN vers ~G avec EbAc, TbN | sert
+ok       LIGNE registre Fde2 vers G avec Fdn2 | sert
+ok       LIGNE registre Fde2 vers G avec Sans_D | sert
+ok       LIGNE registre Fde2 vers G avec Autn | sert
+ok       LIGNE registre Fde2 vers ~G avec Avec_D | sert
+ok       LIGNE registre Fde2 vers ~G avec Autd, Aut0 | sert
+ok       LIGNE registre Fde2 vers ~G avec Fdcn2, Fd02 | sert
+ok       LIGNE registre Fde2 vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre Fde2 vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre Fde2 vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Fde2 vers ~G avec Avec_D, Autd, Aut0 (attendu : non) | superflu : Avec_D, Autd, Aut0
+ok       LIGNE registre Fdn2 vers G avec Fde2 | sert
+ok       LIGNE registre Fdn2 vers ~G avec Nob, Fdt2, Fd02 | sert
+ok       LIGNE registre ~Fdn2 vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Fdn2 vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Fdn2 vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Fdm2 vers ~G avec Fdt2 | sert
+ok       LIGNE registre Fdm2 vers ~G avec Cnst, H2d | sert
+ok       LIGNE registre Fdm2 vers ~G avec Cnsti, H2s | sert
+ok       LIGNE registre Fdm2 vers ~G avec Cnsti, H2d | sert
+ok       LIGNE registre Fdm2 vers ~G avec Cnsti, H2u | sert
+ok       LIGNE registre Fdm2 vers ~G avec Nht, Hcause, H2s | sert
+ok       LIGNE registre Fdm2 vers ~G avec Nht, Hcause, H2d | sert
+ok       LIGNE registre Fdm2 vers ~G avec Nht, Hcause, H2u | sert
+ok       LIGNE registre Fdm2 vers G avec FdF2 | sert
+ok       LIGNE registre ~Fdm2 vers G avec E1, Has, Pni, Pc, bL4 | sert
+ok       LIGNE registre Fdt2 vers ~G avec Fdm2 | sert
+ok       LIGNE registre Fdt2 vers ~G avec ExCont, Has | sert
+ok       LIGNE registre Ove3 vers G avec OvF3, Eb_O | sert
+ok       LIGNE registre Ove3 vers ~G avec OvF3, Don_O, Ov03 | sert
+ok       LIGNE registre OvF3 vers G avec Ove3, Eb_O | sert
+ok       LIGNE registre OvF3 vers ~G avec Ove3, Don_O, Ov03 | sert
+ok       LIGNE registre ~OvF3 vers ~G avec Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~OvF3 vers ~G avec Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~OvF3 vers ~G avec Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Ovd3 vers ~G avec Eb_O, Ov03 | sert
+ok       LIGNE registre Ov03 vers ~G avec Eb_O, Ovd3 | sert
+ok       LIGNE registre ~Ove3 vers G avec F:Ove3 | sert
+ok       LIGNE registre ~Ove3 vers ~G avec Ovd3 | sert
+ok       LIGNE registre Np vers G avec Exa, Ove3, OvF3 | sert
+ok       LIGNE registre Np vers ~G avec Exa, Ovd3, Ov03 | sert
+ok       LIGNE registre Np vers G avec AfD, Ove3, OvF3 | sert
+ok       LIGNE registre Np vers ~G avec AfD, Ovd3, Ov03 | sert
+ok       LIGNE registre NpD vers G avec AfD, Ove3, OvF3 | sert
+ok       LIGNE registre NpD vers ~G avec AfD, Ovd3, Ov03 | sert
+ok       LIGNE registre Exa vers G avec Np, Ove3, OvF3 | sert
+ok       LIGNE registre Exa vers ~G avec Np, Ovd3, Ov03 | sert
+ok       LIGNE registre AfD vers G avec NpD, Ove3, OvF3 | sert
+ok       LIGNE registre AfD vers ~G avec NpD, Ovd3, Ov03 | sert
+ok       LIGNE registre ObD vers G avec Eb_D, Ove3, OvF3 | sert
+ok       LIGNE registre ObD vers ~G avec Eb_D, Ovd3, Ov03 | sert
+ok       LIGNE registre ObA vers G avec Eb_A, Ove3, OvF3 | sert
+ok       LIGNE registre ObA vers ~G avec Eb_A, Ovd3, Ov03 | sert
+ok       LIGNE registre NpD vers G avec Exa, Ove3, OvF3 (attendu : non) | non valide
+ok       LIGNE registre NpD vers ~G avec Exa, Ovd3, Ov03 (attendu : non) | non valide
+ok       LIGNE registre ~Bf vers G avec Fnd, OF | sert
+ok       LIGNE registre ~Bf vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Bf vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Bf vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~ObD vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~ObD vers ~G avec LimF1c, Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~ObD vers ~G avec LimF1c, Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Pare vers G avec Parn | sert
+ok       LIGNE registre Pare vers ~G avec Parcn, Par0 | sert
+ok       LIGNE registre Parn vers G avec Pare | sert
+ok       LIGNE registre ~Parn vers ~G avec Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Parn vers ~G avec Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Parn vers ~G avec Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre Pars vers ~G avec Pard | sert
+ok       LIGNE registre Pars vers ~G avec Cnst, H2d | sert
+ok       LIGNE registre Pars vers ~G avec Cnsti, H2s | sert
+ok       LIGNE registre Pars vers ~G avec Cnsti, H2d | sert
+ok       LIGNE registre Pars vers ~G avec Cnsti, H2u | sert
+ok       LIGNE registre Pars vers ~G avec Nht, Hcause, H2s | sert
+ok       LIGNE registre Pars vers ~G avec Nht, Hcause, H2d | sert
+ok       LIGNE registre Pars vers ~G avec Nht, Hcause, H2u | sert
+ok       LIGNE registre Pars vers G avec Sans_A | sert
+ok       LIGNE registre Pard vers ~G avec Pars | sert
+ok       LIGNE registre Cc vers G avec Sans_Fo, EffR, Pc | sert
+ok       LIGNE registre Cc vers ~G avec Avec_Fo, EffR, Pc | sert
+ok       LIGNE registre ~Cc vers G avec Pc, Uval, OFc | sert
+ok       LIGNE registre ~Cc vers ~G avec Nht, Hcause, H2s, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Cc vers ~G avec Nht, Hcause, H2d, Pni, Pc, bL4 | sert
+ok       LIGNE registre ~Cc vers ~G avec Nht, Hcause, H2u, Pni, Pc, bL4 | sert
+ok       LIGNE registre VAd@r vers ~G avec AcD, LimF1c@r, H3Fr | sert
+ok       LIGNE registre VAd@r vers G avec F:NcV, AcD, LimF1c@r | sert
+ok       LIGNE registre LimDit vers ~G avec G:NDi, nonH3_K, nonH3_C, nonH3_F | sert
+ok       LIGNE registre LimDit vers G avec F:DiE, F:~Mi | sert
+ok       LIGNE registre LimAf vers ~G avec G:NAf, nonH3_K, nonH3_C, nonH3_F | sert
+ok       LIGNE registre LimAf vers G avec F:Exa, F:~Mi | sert
+ok       LIGNE omis Q:Rb_V vers G avec Exb | sert
+ok       LIGNE omis Q:Eb_V vers G avec ~Exb | sert
+ok       LIGNE omis Q:Rb_D vers G avec ExCont, Prov | sert
+ok       LIGNE Q:Eb_D vers G avec Has, attendue servir : ATTENTE DEMENTIE | sans modele commun
+attente dementie : Q:Eb_D, Has vers G : sans modele commun
+ok       LIGNE recherche Eb_V vers G avec Fnd, OF | sert
+ok       LIGNE recherche Eb_V vers ~G avec Dep, OD | sert
+ok       LIGNE omis Q:Rb_V vers ~G avec nonH3_F, H4Vr | sert
+ok       LIGNE recherche LimA vers G avec Eb_A, F:~Mi | sert
+ok       LIGNE recherche LimA vers ~G avec G:NTake, nonH3_K, nonH3_C, nonH3_F | sert
+ok       LIGNE omis P:Rb_V vers ~G avec Exb, H3_F | sert
+ok       LIGNE omis P:Eb_V vers ~G avec ~Exb, H3_F | sert
+ok       LIGNE omis P:Rb_D vers ~G avec ExCont, Prov, H3_F | sert
+ok       LIGNE omis NodC vers ~G avec TbN | sert
+ok       LIGNE omis Parsp vers ~G avec Pard | sert
+ok       LIGNE omis Inc vers ~G avec EbAc, TbN | sert
+ok       LIGNE omis NChA vers ~G avec nonH3_C | sert
+ok       LIGNE omis G:AcN vers ~G avec Eb_A, Aut0 | sert
+ok       LIGNE registre Fd02 vers ~G avec Fde2, Fdcn2 | sert
+ok       LIGNE registre Par0 vers ~G avec Pare, Parcn | sert
+ok       LIGNE registre Parsp vers G avec ParF | sert
+ok       LIGNE registre Inc vers G avec EbAc, TbF | sert
+ok       LIGNE registre NodC vers G avec TbF | sert
+ok       LIGNE registre NChA vers ~G avec ChvR, LimC1c, Aut0 | sert
+ok       LIGNE registre Fdcn2 vers ~G avec Fde2, Fd02 | sert
+ok       LIGNE registre G:Fdn2 vers ~G avec Fde2, Fd02 | sert
+ok       LIGNE registre Parcn vers ~G avec Pare, Par0 | sert
+ok       LIGNE registre FdF2 vers G avec Fdm2 | sert
+ok       LIGNE registre ParF vers G avec Parsp | sert
+ok       LIGNE registre TbF vers G avec NodC | sert
+ok       LIGNE registre TbF vers G avec EbAc, Inc | sert
+ok       LIGNE registre F:Ove3 vers G avec ~Ove3 | sert
+ok       LIGNE registre G:NAfD vers ~G avec NpD, N0h | sert
+ok       LIGNE registre F:AfD vers G avec NpD, Sans_O | sert
+ok       LIGNE registre F:NcV vers G avec VAd@r, AcD, LimF1c@r | sert
+ok       LIGNE registre F:ChE vers G avec F:ChVa, LimC1c, Sans_D | sert
+ok       LIGNE registre F:ChVa vers G avec F:ChE, LimC1c, Sans_D | sert
+ok       REFUS ~Autd donne seul G
+ok       REFUS ~Aut0 donne seul G
+ok       REFUS ~DonN donne seul G
+ok       REFUS ~TbN donne seul G
+ok       REFUS ~H3Fp donne seul G
+ok       REFUS ~Chv donne seul G
+ok       REFUS ~IncN donne seul G
+ok       REFUS ~Fdt2 donne seul G
+ok       REFUS ~Ovd3 donne seul G
+ok       REFUS ~Ov03 donne seul G
+ok       REFUS ~Pard donne seul G
+ok       REFUS ~Avec_D donne seul G
+ok       REFUS ~Avec_A donne seul G
+ok       REFUS ~Avec_Fo donne seul G
+ok       REFUS ~Avec_V donne seul G
+ok       REFUS ~Avec_O donne seul G
+ok       REFUS ~Don_D donne seul G
+ok       REFUS ~Don_A donne seul G
+ok       REFUS ~Don_Fo donne seul G
+ok       REFUS ~Don_V donne seul G
+ok       REFUS ~Don_O donne seul G
+ok       REFUS ~P:Rb_D donne seul G
+ok       REFUS ~P:Rb_A donne seul G
+ok       REFUS ~P:Rb_Fo donne seul G
+ok       REFUS ~P:Rb_V donne seul G
+ok       REFUS ~P:Rb_O donne seul G
+ok       REFUS ~P:Eb_D donne seul G
+ok       REFUS ~P:Eb_A donne seul G
+ok       REFUS ~P:Eb_Fo donne seul G
+ok       REFUS ~P:Eb_V donne seul G
+ok       REFUS ~P:Eb_O donne seul G
+ok       REFUS ~Sans_D donne seul ~G
+ok       REFUS ~Sans_A donne seul ~G
+ok       REFUS ~Sans_Fo donne seul ~G
+ok       REFUS ~Sans_V donne seul ~G
+ok       REFUS ~Sans_O donne seul ~G
+ok       REFUS ~Reste_D donne seul ~G
+ok       REFUS ~Reste_A donne seul ~G
+ok       REFUS ~Reste_Fo donne seul ~G
+ok       REFUS ~Reste_V donne seul ~G
+ok       REFUS ~Reste_O donne seul ~G
+ok       TEXTE Ac_D, Avec_D sans Eb_A | {a,b} / {a,b} ; s1: a->b Concourt(a,b) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Tient(a,a) Tient(b,b) Vise(a,u,u) Vise(b,u,u) Vise(u,u,u) ; s2: HorsTemps(a) HorsTemps(b) Vise(a,u,u)
+ok       TEXTE Ac_D au modele 1  : a
+ok       TEXTE Ch_D et GP_F  : ChD, LimF1c => GP_F (attendu : non) | {} / {a,b} ; s1: Choisit(a,b) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Tient(a,a) Tient(b,b) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u)
+ok       TEXTE Ch_D et GP_F  : ChD, Autd, Aut0 => GP_F (attendu : non) | {} / {a,b} ; s1: Choisit(a,b) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Tient(a,a) Tient(b,b) Vise(a,u,u) Vise(b,a,a) Vise(u,a,a) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Vise(a,u,u) Vise(b,u,u)
+ok       TEXTE Ch_D et GP_F  : ChD, Autn, E1 => GP_F | aucun contre-modele
+ok       TEXTE Ch_D et GP_F  : ChD, LimF1e, Exf, Dn => GP_F | aucun contre-modele
+ok       TEXTE Np  : Np, Exa => Eb_O | aucun contre-modele
+ok       TEXTE Np  : Np, AfD => Eb_O | aucun contre-modele
+ok       TEXTE Np  : NpD, AfD => Eb_O | aucun contre-modele
+ok       TEXTE Np  : NpD, Exa => Eb_O (attendu : non) | {b} / {b} ; s1: Affirme(b) Choisit(a,b) Interroge(a) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Raisonne(b) Tient(a,a) Tient(b,b) Vise(b,b,b) Vise(u,a,a) ; s2: Bon(a) a->b Vise(a,u,u)
+ok       TEXTE D57 avec n = 0  : a
+ok       TEXTE D57 avec n = 0  : a/
+ok       TEXTE D57 avec n = 0 suit de D57  : Fde2 => Fde0 | aucun contre-modele
+ok       TEXTE quatre choses, Nd et Tb_N ne servent pas ~G  : g,c,d,e/g ; V g c d ; V g d c ; V g e g
+ok       TEXTE quatre choses, Nd et son miroir ne servent pas G  : a,c,d,e/a ; V a c d ; V a d c ; V a e a ; 2: u>a
+ok       TEXTE T87 (c)  : LimF1c, LimF1e, b => Monde | aucun contre-modele
+ok       TEXTE T87 (c) modele commun Monde
+ok       TEXTE T87 (c) sans LimF1c : LimF1e, b, MondeBut => Monde (attendu : non) | {a} / {b} ; s1: b->a Choisit(a,b) Concourt(b,a) Interroge(a) Interroge(b) Dit(a,u,u) Connait(a,u) Connait(b,u) Tient(a,a) Tient(b,b) Vise(a,a,u) ; s2: Bon(a) HorsTemps(a) HorsTemps(b) Connait(b,u) Vise(b,u,u)
+ok       TEXTE T87 (c) sans LimF1e : LimF1c, b, MondeBut => Monde (attendu : non) | {a} / {b} ; s1: b->a u->a Choisit(a,b) Concourt(b,a) Concourt(u,a) Interroge(a) Interroge(b) Dit(a,u,u) Connait(a,u) Connait(b,u) Partie(u,a) Tient(a,a) Tient(b,b) Vise(b,a,a) Vise(b,a,b) Vise(b,a,u) Vise(u,a,a) ; s2: Bon(a) HorsTemps(a) HorsTemps(b) Connait(b,u)
+ok       TEXTE T87 (c) sans b : LimF1c, LimF1e, MondeBut => Monde (attendu : non) | {a,b} / {} ; s1: a->b b->a u->a Choisit(a,b) Concourt(a,b) Concourt(b,a) Concourt(u,a) Interroge(a) Interroge(b) Dit(a,u,u) Connait(a,u) Connait(b,u) Partie(b,a) Tient(a,a) Tient(b,b) Vise(a,a,u) ; s2: Bon(a) HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 1 de R-18  : Pare, LimDit, nonH3_K, nonH3_C, nonH3_F => ~Parn | aucun contre-modele
+ok       TEXTE soeur 1 de R-18 modele commun ~Parn
+ok       TEXTE soeur 1 de R-18 sans Pare : LimDit, nonH3_K, nonH3_C, nonH3_F, E1 => ~Parn (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 1 de R-18 sans LimDit : Pare, nonH3_K, nonH3_C, nonH3_F, E1 => ~Parn (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 1 de R-18 sans nonH3_K : Pare, LimDit, nonH3_C, nonH3_F, E1 => ~Parn (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Connait(b,u) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 1 de R-18 sans nonH3_C : Pare, LimDit, nonH3_K, nonH3_F, E1 => ~Parn (attendu : non) | {a,b} / {a,b} ; s1: Choisit(b,u) Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 1 de R-18 sans nonH3_F : Pare, LimDit, nonH3_K, nonH3_C, E1 => ~Parn (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(b,u,u) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b) Vise(b,u,u)
+ok       TEXTE soeur 2 de R-18  : G:NDi, LimDit, nonH3_K, nonH3_C, nonH3_F => ~G | aucun contre-modele
+ok       TEXTE soeur 2 de R-18 modele commun ~G
+ok       TEXTE soeur 2 de R-18 sans G:NDi : LimDit, nonH3_K, nonH3_C, nonH3_F, E1 => ~G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 2 de R-18 sans LimDit : G:NDi, nonH3_K, nonH3_C, nonH3_F, E1 => ~G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 2 de R-18 sans nonH3_K : G:NDi, LimDit, nonH3_C, nonH3_F, E1 => ~G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Connait(b,u) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 2 de R-18 sans nonH3_C : G:NDi, LimDit, nonH3_K, nonH3_F, E1 => ~G (attendu : non) | {a,b} / {a,b} ; s1: Choisit(b,u) Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 2 de R-18 sans nonH3_F : G:NDi, LimDit, nonH3_K, nonH3_C, E1 => ~G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Tient(a,a) Vise(b,u,u) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b) Vise(b,u,u)
+ok       TEXTE soeur 1 de R-18  : Pare, LimDit, nonH3_K, nonH3_C, nonH3_F => G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Connait(b,u) Tient(a,a) Tient(b,b) Vise(u,a,a) ; s2: a->b b->a
+ok       TEXTE soeur 1 de R-18  : Pare, LimDit, nonH3_K, nonH3_C, nonH3_F => ~G (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) Dit(a,b,u) HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(a,a) Vise(u,a,a) ; s2: b->a HorsTemps(a) HorsTemps(b)
+ok       TEXTE soeur 2 de R-18 n'est jamais vers G
+ok       TEXTE Fde demande un arret  : a,c,d/ ; a>c ; a>d ; V a c d ; V a d c
+ok       TEXTE Eb_Fo demande une autre chose  : a ; Co a a
+ok       TEXTE H3_F exercee partout  : a/a ; V a u u
+ok       TEXTE Prov vaut partout  : a/a,c ; 2: a>c
+ok       TEXTE R-17 vers GP_F  : NChR, ChvR, LimC1c => GP_F | aucun contre-modele
+ok       TEXTE R-17 vers GP_F modele commun GP_F
+ok       TEXTE R-17 vers GP_F sans NChR : ChvR, LimC1c, E1 => GP_F (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) HorsTemps(a) HorsTemps(b) Connait(b,u) Partie(a,b) Tient(a,a) Vise(u,a,a) ; s2: HorsTemps(a) HorsTemps(b)
+ok       TEXTE R-17 vers GP_F sans ChvR : NChR, LimC1c, E1 => GP_F (attendu : non) | {a,b} / {a,b} ; s1: a->b Choisit(a,b) Concourt(a,b) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Partie(a,b) Tient(a,a) Tient(b,b) Vise(b,u,u) Vise(u,a,a) ; s2: HorsTemps(a) HorsTemps(b) Vise(b,u,u)
+ok       TEXTE R-17 vers GP_F sans LimC1c : NChR, ChvR, E1 => GP_F | aucun contre-modele
+ok       TEXTE R-17 vers ~Aut0  : NChR, ChvR, LimC1c => ~Aut0 | aucun contre-modele
+ok       TEXTE R-17 vers ~Aut0 modele commun ~Aut0
+ok       TEXTE R-17 vers ~Aut0 sans NChR : ChvR, LimC1c, E1 => ~Aut0 (attendu : non) | {a,b} / {a,b} ; s1: Interroge(a) Interroge(b) HorsTemps(a) HorsTemps(b) Connait(b,u) Partie(a,b) Tient(a,a) Tient(b,b) Vise(u,a,a) ; s2: a->b HorsTemps(a) HorsTemps(b)
+ok       TEXTE R-17 vers ~Aut0 sans ChvR : NChR, LimC1c, E1 => ~Aut0 (attendu : non) | {a,b} / {a,b} ; s1: a->b Choisit(a,b) Concourt(a,b) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(b,u) Partie(a,b) Tient(a,a) Tient(b,b) Vise(u,a,a) ; s2: HorsTemps(a) HorsTemps(b)
+ok       TEXTE R-17 vers ~Aut0 sans LimC1c : NChR, ChvR, E1 => ~Aut0 (attendu : non) | {a,b} / {a,b} ; s1: Choisit(a,u) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Connait(b,u) Partie(a,b) Tient(a,a) Tient(b,b) Vise(a,u,u) Vise(u,a,a) ; s2: a->b HorsTemps(a) HorsTemps(b) Vise(a,u,u)
+ok       TEXTE plus fort que  : Inc => IncN | aucun contre-modele
+ok       TEXTE plus fort que  : IncN => Inc (attendu : non) | {a,b} / {a,b} ; s1: Adopte(a,u) Adopte(b,u) Choisit(b,u) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Partie(a,b) Tient(a,a) Vise(a,u,u) Vise(b,u,u) Vise(u,a,a) ; s2: Choisit(a,u) HorsTemps(a) HorsTemps(b) Vise(a,u,u) Vise(b,u,u)
+ok       TEXTE plus fort que  : NodC => Nob | aucun contre-modele
+ok       TEXTE plus fort que  : Nob => NodC (attendu : non) | {a,b} / {b} ; s1: Adopte(a,u) Adopte(b,u) Choisit(b,u) Interroge(a) Interroge(b) Dit(a,u,u) HorsTemps(a) HorsTemps(b) Partie(a,b) Tient(a,a) Vise(a,u,u) Vise(b,u,u) Vise(u,a,a) ; s2: Bon(a) HorsTemps(a) HorsTemps(b) Vise(b,u,u)
+ok       TEXTE plus fort que  : Parsp => Pars | aucun contre-modele
+ok       TEXTE plus fort que  : Pars => Parsp (attendu : non) | {a,b} / {b} ; s1: Adopte(a,u) Adopte(b,u) Interroge(a) Interroge(b) Dit(a,u,u) Dit(b,a,u) HorsTemps(a) HorsTemps(b) Partie(a,b) Tient(a,a) Tient(b,b) Vise(a,u,u) Vise(b,u,u) Vise(u,u,u) ; s2: Bon(a) a->b
+ok       TEXTE P:Rb_D vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Eb_D vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Rb_A vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Eb_A vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Rb_Fo vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Eb_Fo vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Rb_V vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Eb_V vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Rb_O vraie si non-G, donc ne sert pas G
+ok       TEXTE P:Eb_O vraie si non-G, donc ne sert pas G
+ok       POSITION theiste, soeurs entieres, attendues ['SR-10'] | trouvees ['SR-10']
+ok       POSITION theiste, sans sa these sur G : aucune | trouvees []
+theiste, autres lignes entieres : EbAc, Sans_A ; Eb_A, Q:Rb_A ; Eb_D, Q:Rb_D ; Eb_V, Q:Rb_V ; Exb, Q:Rb_V ; Exb, Sans_V ; F:ChE, F:ChVa, LimC1c, Sans_D
+ok       POSITION necessitariste, soeurs entieres, attendues ['LimAf vers G', 'Lim_Dit vers G'] | trouvees ['LimAf vers G', 'Lim_Dit vers G']
+ok       POSITION necessitariste, sans sa these sur G : aucune | trouvees []
+necessitariste, autres lignes entieres : EbAc, Sans_A ; Eb_A, F:~Mi, LimA ; F:DiE, F:~Mi, LimDit ; F:Exa, F:~Mi, LimAf ; Pars, Sans_A
+ok       POSITION naturaliste, soeurs entieres, attendues [] | trouvees []
+ok       POSITION naturaliste, sans sa these sur G : aucune | trouvees []
+naturaliste, autres lignes entieres : Avec_A, Q:Eb_A, nonH3_F ; Avec_V, H4Vr ; Chv, H3_C, nonH3_F ; DonN, nonH3_F ; Eb_A, H3_F, P:Rb_A ; H3Fp, nonH3_F ; NChA, nonH3_C
+ok       POSITION moraliste, soeurs entieres, attendues [] | trouvees []
+ok       POSITION moraliste, sans sa these sur G : aucune | trouvees []
+moraliste, autres lignes entieres : aucune
+ok       POSITION sceptique, soeurs entieres, attendues [] | trouvees []
+ok       POSITION sceptique, sans sa these sur G : aucune | trouvees []
+sceptique, autres lignes entieres : aucune
+LIGNE 291 POSITION 10 REFUS 41 TEXTE 67
+409 controles, 0 dementis
+````
+
+### Refus de prémisses de routes
+
+````text
+Inc nie avec G : {b} / {b} ; s1: Adopte(b,u) Vise(u,b,u)
+Inc nie avec ~G : {b} / {} ; s1: Adopte(b,u) Vise(u,b,u)
+NodC nie avec G : {b} / {b}
+NodC nie avec ~G : {b} / {} ; s1: Vise(u,b,u)
+NChA nie avec G : {b} / {b}
+NChR nie avec G : {b} / {b}
+NChR nie avec ~G : {b} / {}
+Parsp nie avec G : {b} / {b}
+Parsp nie avec ~G : {b} / {}
+fin
+````
+
+### Recherche
+
+````text
+anterieurs Eb_V    vers G  : sert avec Fnd, OF
+anterieurs Eb_V    vers ~G : sert avec Dep, OD
+anterieurs Eb_Fo   vers G  : aucun
+anterieurs Eb_O    vers G  : aucun
+anterieurs Eb_D    vers G  : aucun
+anterieurs Eb_A    vers G  : aucun
+anterieurs Eb_A    vers ~G : aucun
+anterieurs Eb_Fo   vers ~G : aucun
+anterieurs Eb_O    vers ~G : aucun
+anterieurs Eb_D    vers ~G : aucun
+anterieurs Rb_D    vers G  : sert avec E1, Prov, L4
+anterieurs Rb_D    vers ~G : sert avec Exf, Dvn
+anterieurs Sans_D  vers ~G : exclu
+anterieurs Rb_A    vers G  : aucun
+anterieurs Sans_A  vers ~G : exclu
+anterieurs Rb_Fo   vers G  : aucun
+anterieurs Sans_Fo vers ~G : exclu
+anterieurs Rb_V    vers G  : sert avec Exv, SG
+anterieurs Sans_V  vers ~G : exclu
+anterieurs Rb_V    vers ~G : sert avec Bsc
+anterieurs Sans_O  vers ~G : exclu
+anterieurs Avec_D  vers G  : exclu
+anterieurs Rb_O    vers G  : aucun
+anterieurs Avec_A  vers G  : exclu
+anterieurs Rb_A    vers ~G : aucun
+anterieurs Avec_Fo vers G  : exclu
+anterieurs Rb_Fo   vers ~G : aucun
+anterieurs Avec_V  vers G  : exclu
+anterieurs Sans_D  vers G  : sert avec ExCont, Prov
+anterieurs Avec_O  vers G  : exclu
+anterieurs Rb_O    vers ~G : aucun
+anterieurs Don_D   vers G  : exclu
+anterieurs Sans_A  vers G  : aucun
+anterieurs Don_A   vers G  : exclu
+anterieurs Sans_Fo vers G  : aucun
+anterieurs Don_Fo  vers G  : exclu
+anterieurs Sans_V  vers G  : sert avec Exb
+anterieurs Don_V   vers G  : exclu
+anterieurs Avec_D  vers ~G : sert avec ExCont, Prov
+anterieurs Don_O   vers G  : exclu
+anterieurs Sans_O  vers G  : aucun
+anterieurs Avec_V  vers ~G : sert avec Exb
+anterieurs Reste_D vers ~G : exclu
+anterieurs Don_D   vers ~G : sert avec Has
+anterieurs Reste_A vers ~G : exclu
+anterieurs Don_V   vers ~G : sert avec ~Exb
+anterieurs Reste_Fo vers ~G : exclu
+anterieurs Avec_A  vers ~G : aucun
+anterieurs Reste_V vers ~G : exclu
+anterieurs Avec_Fo vers ~G : aucun
+anterieurs Reste_O vers ~G : exclu
+anterieurs Avec_O  vers ~G : aucun
+anterieurs Reste_D vers G  : sert avec Has
+anterieurs Don_A   vers ~G : aucun
+anterieurs Don_Fo  vers ~G : aucun
+anterieurs Reste_A vers G  : aucun
+anterieurs Don_O   vers ~G : aucun
+anterieurs Reste_V vers G  : sert avec ~Exb
+anterieurs Reste_Fo vers G  : aucun
+anterieurs Q:Rb_D  vers G  : sert avec ExCont, Prov
+anterieurs Reste_O vers G  : aucun
+anterieurs Q:Rb_A  vers G  : aucun
+anterieurs Q:Rb_D  vers ~G : sert avec nonH3_F, Exfc, Dv
+anterieurs Q:Rb_Fo vers G  : aucun
+anterieurs Q:Rb_V  vers G  : sert avec Exb
+anterieurs Q:Rb_V  vers ~G : sert avec Has, Bsc
+anterieurs Q:Rb_A  vers ~G : aucun
+anterieurs Q:Rb_O  vers G  : aucun
+anterieurs Q:Rb_Fo vers ~G : aucun
+anterieurs Q:Eb_D  vers G  : aucun
+anterieurs Q:Eb_A  vers G  : aucun
+anterieurs P:Rb_D  vers G  : exclu
+anterieurs Q:Rb_O  vers ~G : aucun
+anterieurs P:Rb_A  vers G  : exclu
+anterieurs Q:Eb_Fo vers G  : aucun
+anterieurs P:Rb_Fo vers G  : exclu
+anterieurs Q:Eb_D  vers ~G : aucun
+anterieurs P:Rb_V  vers G  : exclu
+anterieurs Q:Eb_V  vers G  : sert avec ~Exb
+anterieurs P:Rb_O  vers G  : exclu
+anterieurs Q:Eb_A  vers ~G : aucun
+anterieurs P:Eb_D  vers G  : exclu
+anterieurs Q:Eb_O  vers G  : aucun
+anterieurs P:Eb_A  vers G  : exclu
+anterieurs Q:Eb_V  vers ~G : sert avec Has, Dep, OD
+anterieurs P:Eb_Fo vers G  : exclu
+anterieurs Q:Eb_Fo vers ~G : aucun
+anterieurs P:Eb_V  vers G  : exclu
+anterieurs P:Rb_D  vers ~G : sert avec Exf, Dvn
+anterieurs P:Eb_O  vers G  : exclu
+anterieurs Q:Eb_O  vers ~G : aucun
+anterieurs P:Rb_V  vers ~G : sert avec H3_F, Exb
+anterieurs P:Rb_A  vers ~G : aucun
+anterieurs P:Eb_V  vers ~G : sert avec H3_F, ~Exb
+anterieurs P:Rb_Fo vers ~G : aucun
+anterieurs P:Rb_O  vers ~G : aucun
+anterieurs ChD     vers ~G : sert avec LimF1c
+anterieurs Autd    vers G  : exclu
+anterieurs P:Eb_D  vers ~G : aucun
+anterieurs Aut0    vers G  : exclu
+anterieurs ChD     vers G  : sert avec LimF1e, Exf, Dn
+anterieurs DonN    vers G  : exclu
+anterieurs P:Eb_A  vers ~G : aucun
+anterieurs TbN     vers G  : exclu
+anterieurs P:Eb_Fo vers ~G : aucun
+anterieurs Nd      vers G  : sert avec Prov, L4
+anterieurs P:Eb_O  vers ~G : aucun
+anterieurs H3Fp    vers G  : exclu
+anterieurs Autn    vers G  : sert avec ExCont, Prov
+anterieurs Chv     vers G  : exclu
+anterieurs DonN    vers ~G : sert avec Has
+anterieurs ChvR    vers G  : exclu
+anterieurs Autn    vers ~G : sert avec Hasc, Exfc, Dv
+anterieurs TbN     vers ~G : sert avec ExCont, Has
+anterieurs Aut0    vers ~G : sert avec Exf, Dvn
+anterieurs Nd      vers ~G : aucun
+anterieurs Autd    vers ~G : sert avec ExCont, Prov, Hasc
+anterieurs Nob     vers G  : aucun
+anterieurs H3Fp    vers ~G : sert avec Has
+anterieurs IncN    vers G  : exclu
+anterieurs Nob     vers ~G : sert avec H2s, Cnsti
+anterieurs Chv     vers ~G : sert avec Has, H3_C
+anterieurs EbAc    vers ~G : sert avec H2s, Cnsti
+anterieurs EbAc    vers G  : aucun
+anterieurs AcD     vers G  : aucun
+anterieurs AcN     vers G  : aucun
+anterieurs ChvR    vers ~G : aucun
+anterieurs Fdt2    vers G  : exclu
+anterieurs Fde2    vers G  : aucun
+anterieurs AcD     vers ~G : aucun
+anterieurs AcN     vers ~G : aucun
+anterieurs IncN    vers ~G : aucun
+anterieurs Fdn2    vers G  : aucun
+anterieurs Ovd3    vers G  : exclu
+anterieurs Fdm2    vers ~G : sert avec H2s, Cnsti
+anterieurs Ov03    vers G  : exclu
+anterieurs Fdm2    vers G  : aucun
+anterieurs Fde2    vers ~G : aucun
+anterieurs Fdt2    vers ~G : sert avec ExCont, Has
+anterieurs Ove3    vers G  : aucun
+anterieurs Fdn2    vers ~G : aucun
+anterieurs OvF3    vers G  : aucun
+anterieurs Ove3    vers ~G : aucun
+anterieurs ~Ove3   vers G  : aucun
+anterieurs Np      vers G  : aucun
+anterieurs OvF3    vers ~G : aucun
+anterieurs Ovd3    vers ~G : aucun
+anterieurs NpD     vers G  : aucun
+anterieurs Ov03    vers ~G : aucun
+anterieurs ~Ove3   vers ~G : aucun
+anterieurs Np      vers ~G : aucun
+anterieurs Exa     vers G  : aucun
+anterieurs NpD     vers ~G : aucun
+anterieurs AfD     vers G  : aucun
+anterieurs Bf      vers G  : aucun
+anterieurs ObD     vers G  : aucun
+anterieurs Exa     vers ~G : aucun
+anterieurs AfD     vers ~G : aucun
+anterieurs ObA     vers G  : aucun
+anterieurs Pard    vers G  : exclu
+anterieurs Bf      vers ~G : aucun
+anterieurs Pare    vers G  : aucun
+anterieurs ObD     vers ~G : aucun
+anterieurs Parn    vers G  : aucun
+anterieurs ObA     vers ~G : aucun
+anterieurs Pars    vers ~G : sert avec H2s, Cnsti
+anterieurs Pars    vers G  : aucun
+anterieurs Pare    vers ~G : aucun
+anterieurs Cc      vers G  : aucun
+anterieurs Parn    vers ~G : aucun
+anterieurs VAd@r   vers G  : aucun
+anterieurs LimA    vers G  : aucun
+anterieurs Cc      vers ~G : aucun
+anterieurs Pard    vers ~G : aucun
+anterieurs LimDit  vers G  : aucun
+anterieurs LimAf   vers G  : aucun
+anterieurs LimA    vers ~G : aucun
+anterieurs NChA    vers G  : exclu
+anterieurs VAd@r   vers ~G : aucun
+anterieurs Fd02    vers G  : exclu
+anterieurs NodC    vers G  : aucun
+anterieurs Par0    vers G  : exclu
+anterieurs LimDit  vers ~G : aucun
+anterieurs N0h     vers G  : exclu
+anterieurs NodC    vers ~G : sert avec H2s, Cnsti
+anterieurs Parsp   vers ~G : sert avec H2s, Cnsti
+anterieurs Parsp   vers G  : aucun
+anterieurs Inc     vers G  : aucun
+anterieurs LimAf   vers ~G : aucun
+anterieurs NChA    vers ~G : sert avec nonH3_C
+anterieurs Inc     vers ~G : aucun
+M7         Eb_D    vers G  : sert avec Sans_D
+anterieurs N0h     vers ~G : aucun
+anterieurs Par0    vers ~G : aucun
+M7         Eb_D    vers ~G : sert avec Avec_D
+anterieurs Fd02    vers ~G : aucun
+M7         Eb_A    vers G  : sert avec Sans_A
+M7         Eb_A    vers ~G : sert avec Avec_A
+M7         Eb_Fo   vers G  : sert avec Sans_Fo
+M7         Eb_Fo   vers ~G : sert avec Avec_Fo
+M7         Eb_V    vers G  : sert avec Sans_V
+M7         Eb_V    vers ~G : sert avec Avec_V
+M7         Eb_O    vers ~G : sert avec Avec_O
+M7         Eb_O    vers G  : sert avec Sans_O
+M7         Rb_D    vers ~G : sert avec Don_D
+M7         Rb_D    vers G  : sert avec Reste_D
+M7         Sans_D  vers ~G : exclu
+M7         Rb_A    vers G  : sert avec Reste_A
+M7         Sans_A  vers ~G : exclu
+M7         Rb_Fo   vers G  : sert avec Reste_Fo
+M7         Sans_Fo vers ~G : exclu
+M7         Rb_A    vers ~G : sert avec Don_A
+M7         Sans_V  vers ~G : exclu
+M7         Rb_Fo   vers ~G : sert avec Don_Fo
+M7         Sans_O  vers ~G : exclu
+M7         Avec_D  vers G  : exclu
+M7         Rb_V    vers G  : sert avec Reste_V
+M7         Avec_A  vers G  : exclu
+M7         Rb_V    vers ~G : sert avec Don_V
+M7         Avec_Fo vers G  : exclu
+M7         Rb_O    vers G  : sert avec Reste_O
+M7         Avec_V  vers G  : exclu
+M7         Rb_O    vers ~G : sert avec Don_O
+M7         Avec_O  vers G  : exclu
+M7         Sans_D  vers G  : sert avec Eb_D
+M7         Don_D   vers G  : exclu
+M7         Sans_A  vers G  : sert avec Eb_A
+M7         Don_A   vers G  : exclu
+M7         Sans_Fo vers G  : sert avec Eb_Fo
+M7         Don_Fo  vers G  : exclu
+M7         Sans_O  vers G  : sert avec Eb_O
+M7         Don_V   vers G  : exclu
+M7         Sans_V  vers G  : sert avec Eb_V
+M7         Don_O   vers G  : exclu
+M7         Avec_D  vers ~G : sert avec Eb_D
+M7         Avec_A  vers ~G : sert avec Eb_A
+M7         Reste_D vers ~G : exclu
+M7         Avec_Fo vers ~G : sert avec Eb_Fo
+M7         Reste_A vers ~G : exclu
+M7         Avec_V  vers ~G : sert avec Eb_V
+M7         Reste_Fo vers ~G : exclu
+M7         Avec_O  vers ~G : sert avec Eb_O
+M7         Reste_V vers ~G : exclu
+M7         Don_Fo  vers ~G : sert avec Rb_Fo
+M7         Reste_O vers ~G : exclu
+M7         Don_D   vers ~G : sert avec Rb_D
+M7         Don_A   vers ~G : sert avec Rb_A
+M7         Don_O   vers ~G : sert avec Rb_O
+M7         Don_V   vers ~G : sert avec Rb_V
+M7         Reste_D vers G  : sert avec Rb_D
+M7         Reste_A vers G  : sert avec Rb_A
+M7         Reste_Fo vers G  : sert avec Rb_Fo
+M7         Reste_V vers G  : sert avec Rb_V
+M7         Reste_O vers G  : sert avec Rb_O
+M7         Q:Rb_D  vers G  : sert avec Eb_D
+M7         Q:Rb_A  vers G  : sert avec Eb_A
+M7         Q:Rb_D  vers ~G : sert avec Don_D, P:Rb_D
+M7         Q:Rb_Fo vers G  : sert avec Eb_Fo
+M7         Q:Rb_A  vers ~G : sert avec Don_A, P:Rb_A
+M7         Q:Rb_Fo vers ~G : sert avec Don_Fo, P:Rb_Fo
+M7         Q:Rb_V  vers G  : sert avec Eb_V
+M7         Q:Rb_O  vers G  : sert avec Eb_O
+M7         Q:Eb_D  vers G  : sert avec Rb_D
+M7         Q:Rb_V  vers ~G : sert avec Don_V, P:Rb_V
+M7         Q:Eb_D  vers ~G : sert avec Avec_D, P:Eb_D
+M7         P:Rb_D  vers G  : exclu
+M7         Q:Rb_O  vers ~G : sert avec Don_O, P:Rb_O
+M7         P:Rb_A  vers G  : exclu
+M7         Q:Eb_A  vers G  : sert avec Rb_A
+M7         P:Rb_Fo vers G  : exclu
+M7         Q:Eb_A  vers ~G : sert avec Avec_A, P:Eb_A
+M7         P:Rb_V  vers G  : exclu
+M7         Q:Eb_Fo vers G  : sert avec Rb_Fo
+M7         P:Rb_O  vers G  : exclu
+M7         Q:Eb_Fo vers ~G : sert avec Avec_Fo, P:Eb_Fo
+M7         P:Eb_D  vers G  : exclu
+M7         Q:Eb_V  vers G  : sert avec Rb_V
+M7         P:Eb_A  vers G  : exclu
+M7         Q:Eb_O  vers G  : sert avec Rb_O
+M7         P:Eb_Fo vers G  : exclu
+M7         P:Rb_D  vers ~G : sert avec DonN
+M7         P:Eb_V  vers G  : exclu
+M7         Q:Eb_V  vers ~G : sert avec Avec_V, P:Eb_V
+M7         P:Eb_O  vers G  : exclu
+M7         P:Rb_Fo vers ~G : sert avec Eb_Fo, DonN
+M7         P:Rb_A  vers ~G : sert avec Eb_A, DonN
+M7         Q:Eb_O  vers ~G : sert avec Avec_O, P:Eb_O
+M7         P:Rb_V  vers ~G : sert avec Eb_V, DonN
+M7         P:Rb_O  vers ~G : sert avec Eb_O, DonN
+M7         P:Eb_D  vers ~G : sert avec Rb_D, H3Fp
+M7         P:Eb_A  vers ~G : sert avec Rb_A, DonN
+M7         Autd    vers G  : exclu
+M7         P:Eb_Fo vers ~G : sert avec Rb_Fo, DonN
+M7         Aut0    vers G  : exclu
+M7         ChD     vers G  : sert avec E1, Sans_D
+M7         DonN    vers G  : exclu
+M7         P:Eb_V  vers ~G : sert avec Rb_V, DonN
+M7         TbN     vers G  : exclu
+M7         ChD     vers ~G : sert avec Avec_D
+M7         P:Eb_O  vers ~G : sert avec Rb_O, DonN
+M7         Autn    vers G  : sert avec Eb_D
+M7         H3Fp    vers G  : exclu
+M7         Autd    vers ~G : sert avec Eb_D, Aut0
+M7         Chv     vers G  : exclu
+M7         Autn    vers ~G : sert avec Don_D, Aut0
+M7         ChvR    vers G  : exclu
+M7         Aut0    vers ~G : sert avec DonN
+M7         TbN     vers ~G : sert avec Nob
+M7         DonN    vers ~G : sert avec Rb_D
+M7         Nob     vers ~G : sert avec TbN
+M7         Nob     vers G  : sert avec Rb_D, FdF2
+M7         H3Fp    vers ~G : sert avec nonH3_F
+M7         EbAc    vers G  : sert avec Sans_A
+M7         IncN    vers G  : exclu
+M7         EbAc    vers ~G : sert avec Avec_A
+M7         AcD     vers G  : sert avec Eb_A, Sans_D
+M7         Chv     vers ~G : sert avec NChA, nonH3_F
+M7         AcD     vers ~G : sert avec Eb_A, Avec_D
+M7         AcN     vers G  : sert avec Eb_A
+M7         ChvR    vers ~G : sert avec NChA, nonH3_F
+M7         AcN     vers ~G : sert avec Rb_D, Don_A
+M7         Fdt2    vers G  : exclu
+M7         Fde2    vers G  : sert avec Sans_D
+M7         IncN    vers ~G : sert avec Eb_A, G:AcN
+M7         Fde2    vers ~G : sert avec Avec_D
+M7         Nd      vers G  : aucun
+M7         Fdn2    vers G  : sert avec Fde2
+M7         Ovd3    vers G  : exclu
+M7         Fdm2    vers ~G : sert avec Fdt2
+M7         Ov03    vers G  : exclu
+M7         Fdm2    vers G  : sert avec FdF2
+M7         Fdt2    vers ~G : sert avec Fdm2
+M7         Ove3    vers G  : sert avec Eb_O, OvF3
+M7         Ovd3    vers ~G : sert avec ~Ove3
+M7         OvF3    vers G  : sert avec Eb_O, Ove3
+M7         ~Ove3   vers G  : sert avec Sans_O
+M7         Ov03    vers ~G : sert avec Eb_O, Ovd3
+M7         ~Ove3   vers ~G : sert avec Avec_O
+M7         Np      vers ~G : sert avec Rb_O, G:NAfD
+M7         Np      vers G  : sert avec Rb_O, F:AfD
+M7         NpD     vers G  : sert avec Rb_O, F:AfD
+M7         NpD     vers ~G : sert avec Rb_O, G:NAfD
+M7         Exa     vers ~G : sert avec Avec_O, Np
+M7         Nd      vers ~G : aucun
+M7         Exa     vers G  : sert avec Sans_O, Np
+M7         AfD     vers ~G : sert avec Avec_O, NpD
+M7         ObD     vers G  : sert avec Eb_D, Sans_O
+M7         ObD     vers ~G : sert avec Eb_D, Avec_O
+M7         AfD     vers G  : sert avec Sans_O, NpD
+M7         ObA     vers G  : sert avec Eb_A, Sans_O
+M7         Ove3    vers ~G : sert avec Don_O, OvF3, Ov03
+M7         Fdn2    vers ~G : sert avec Nob, Fdt2, Fd02
+M7         Pare    vers G  : sert avec Parn
+M7         Pard    vers G  : exclu
+M7         ObA     vers ~G : sert avec Eb_A, Avec_O
+M7         Parn    vers G  : sert avec Pare
+M7         OvF3    vers ~G : sert avec Don_O, Ove3, Ov03
+M7         Pare    vers ~G : sert avec Parcn, Par0
+M7         Pars    vers G  : sert avec Sans_A
+M7         Pars    vers ~G : sert avec Avec_A
+M7         Pard    vers ~G : sert avec Pars
+M7         VAd@r   vers ~G : sert avec Rb_A, DonN
+M7         VAd@r   vers G  : sert avec Rb_A, F:NcV
+M7         LimA    vers G  : sert avec Eb_A, F:~Mi
+M7         Bf      vers G  : aucun
+M7         Cc      vers G  : sert avec Rb_Fo, F:NcV, LimF1c
+M7         Cc      vers ~G : sert avec Rb_Fo, DonN, LimF1c
+M7         LimDit  vers G  : sert avec Pare, F:~Mi
+M7         NodC    vers G  : sert avec FdF2
+M7         NodC    vers ~G : sert avec TbN
+M7         LimAf   vers G  : sert avec AfD, F:~Mi
+M7         NChA    vers G  : exclu
+M7         Parsp   vers G  : sert avec Sans_A
+M7         Fd02    vers G  : exclu
+M7         Parsp   vers ~G : sert avec Avec_A
+M7         Par0    vers G  : exclu
+M7         Inc     vers ~G : sert avec Eb_A, G:AcN
+M7         N0h     vers G  : exclu
+M7         Inc     vers G  : sert avec Reste_A, ChD
+M7         NChA    vers ~G : sert avec nonH3_C
+M7         Par0    vers ~G : sert avec G:NDi
+M7         Bf      vers ~G : aucun
+M7         Fd02    vers ~G : sert avec Fde2, Fdcn2
+M7         N0h     vers ~G : sert avec ChD, ObD
+M7         Parn    vers ~G : aucun
+M7         LimA    vers ~G : aucun
+M7         LimDit  vers ~G : aucun
+M7         LimAf   vers ~G : aucun
+recherche : 388 cas, 855 s
+ECART AVEC LA COLONNE Q:Rb_D : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Rb_A : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Rb_Fo : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Rb_V : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Rb_O : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Eb_D : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Eb_A : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Eb_Fo : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Eb_V : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Q:Eb_O : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE P:Rb_D : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Rb_A : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Rb_Fo : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Rb_V : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Rb_O : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Eb_D : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Eb_A : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Eb_Fo : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Eb_V : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE P:Eb_O : attendu aucun, trouve ['~G']
+ECART AVEC LA COLONNE LimA : attendu aucun, trouve ['G']
+ECART AVEC LA COLONNE LimDit : attendu ['G', '~G'], trouve ['G']
+ECART AVEC LA COLONNE LimAf : attendu ['G', '~G'], trouve ['G']
+ECART AVEC LA COLONNE NodC : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Parsp : attendu ['G'], trouve ['G', '~G']
+ECART AVEC LA COLONNE Inc : attendu ['G'], trouve ['G', '~G']
+ATTENTE DEMENTIE LimA : attendu aucun, trouve ['G']
+ATTENTE DEMENTIE LimDit : attendu ['G', '~G'], trouve ['G']
+ATTENTE DEMENTIE LimAf : attendu ['G', '~G'], trouve ['G']
+97 hypotheses ; 26 ecarts avec la colonne ; 3 attentes dementies
+code 1
+````
+
+### Mutants d'encodage, premier passage
+
+````text
+cause_directe              code 1  tue par : TEXTE T87 (c) sans b : LimF1c, LimF1e, MondeBut => Monde (attendu : non)
+necessaire_inevitable      code 1  tue par : LIGNE registre Eb_D vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4
+D_lue_A                    code 1  tue par : LIGNE registre Eb_D vers G avec Autn
+A_lue_D                    code 1  tue par : LIGNE registre Autn vers G avec Eb_A, AcD
+V_lue_O                    code 1  tue par : LIGNE registre Rb_V vers G avec Exv, SG
+O_lue_V                    code 1  tue par : LIGNE registre Eb_O vers G avec Ove3, OvF3
+F_inverse                  code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+P_lu_G                     code 1  tue par : LIGNE omis P:Rb_D vers ~G avec Eb_D, H3_F
+Don_sans_condition_juste   code 1  tue par : LIGNE registre Rb_D vers ~G avec Don_D
+Prov_dans_r_seul           code 0  survit
+AcD_inverse                code 1  tue par : LIGNE registre Autn vers G avec Eb_A, AcD
+AcN_tout_donneur           code 1  tue par : LIGNE registre AcN vers G avec Eb_A
+IncN_tout_donneur          code 1  tue par : REFUS ~IncN donne seul G
+Autd_sans_condition        code 1  tue par : LIGNE registre Eb_D vers ~G avec Autd, Aut0
+Aut0_en_partie             code 1  tue par : LIGNE registre Eb_D vers ~G avec Autd, Aut0
+DonN_donneur_libre         code 1  tue par : LIGNE registre Aut0 vers ~G avec DonN
+Nob_sans_contingent        code 1  tue par : LIGNE registre TbN vers ~G avec Nob
+arret_absent               code 0  survit
+VAd_inverse                code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+ObD_le_donneur             code 1  tue par : LIGNE registre ObD vers G avec Eb_D, Ove3, OvF3
+Pard_sans_condition        code 1  tue par : LIGNE registre Pars vers ~G avec Pard
+ChD_une                    code 1  tue par : LIGNE registre ChD vers ~G avec LimF1c
+demande_omise              code 1  tue par : LIGNE registre NpD vers G avec Exa, Ove3, OvF3 (attendu : non)
+LimAf_vise_seul            code 1  tue par : LIGNE registre LimDit vers G avec F:DiE, F:~Mi
+NcV_cause_permise          code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+ChVa_necessaire            code 1  tue par : LIGNE registre F:ChE vers G avec F:ChVa, LimC1c, Sans_D
+Pars_personne              code 1  tue par : TEXTE plus fort que  : Pars => Parsp (attendu : non)
+Ovd3_par_personne          code 1  tue par : LIGNE registre Eb_O vers ~G avec Ovd3, Ov03
+fonction_pour_soi          code 0  survit
+H3Fp_dans_r                code 0  survit
+30 mutants d'encodage, 26 tues ; restent : Prov_dans_r_seul, arret_absent, fonction_pour_soi, H3Fp_dans_r
+code 1
+````
+
+### Mutants, texte final
+
+````text
+cause_directe              code 1  tue par : TEXTE T87 (c) sans b : LimF1c, LimF1e, MondeBut => Monde (attendu : non)
+necessaire_inevitable      code 1  tue par : LIGNE registre Eb_D vers ~G avec LimF1c, Nht, Hcause, H2s, Pni, Pc, bL4
+D_lue_A                    code 1  tue par : LIGNE registre Eb_D vers G avec Autn
+A_lue_D                    code 1  tue par : LIGNE registre Autn vers G avec Eb_A, AcD
+V_lue_O                    code 1  tue par : LIGNE registre Rb_V vers G avec Exv, SG
+O_lue_V                    code 1  tue par : LIGNE registre Eb_O vers G avec Ove3, OvF3
+F_inverse                  code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+P_lu_G                     code 1  tue par : LIGNE omis P:Rb_D vers ~G avec Eb_D, H3_F
+Don_sans_condition_juste   code 1  tue par : LIGNE registre Rb_D vers ~G avec Don_D
+Prov_dans_r_seul           code 1  tue par : TEXTE Prov vaut partout  : a/a,c ; 2: a>c
+AcD_inverse                code 1  tue par : LIGNE registre Autn vers G avec Eb_A, AcD
+AcN_tout_donneur           code 1  tue par : LIGNE registre AcN vers G avec Eb_A
+IncN_tout_donneur          code 1  tue par : REFUS ~IncN donne seul G
+Autd_sans_condition        code 1  tue par : LIGNE registre Eb_D vers ~G avec Autd, Aut0
+Aut0_en_partie             code 1  tue par : LIGNE registre Eb_D vers ~G avec Autd, Aut0
+DonN_donneur_libre         code 1  tue par : LIGNE registre Aut0 vers ~G avec DonN
+Nob_sans_contingent        code 1  tue par : LIGNE registre TbN vers ~G avec Nob
+arret_absent               code 1  tue par : TEXTE quatre choses, Nd et Tb_N ne servent pas ~G  : g,c,d,e/g ; V g c d ; V g d c ; V g e g
+VAd_inverse                code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+ObD_le_donneur             code 1  tue par : LIGNE registre ObD vers G avec Eb_D, Ove3, OvF3
+Pard_sans_condition        code 1  tue par : LIGNE registre Pars vers ~G avec Pard
+ChD_une                    code 1  tue par : LIGNE registre ChD vers ~G avec LimF1c
+demande_omise              code 1  tue par : LIGNE registre NpD vers G avec Exa, Ove3, OvF3 (attendu : non)
+LimAf_vise_seul            code 1  tue par : LIGNE registre LimDit vers G avec F:DiE, F:~Mi
+NcV_cause_permise          code 1  tue par : LIGNE registre AcD vers G avec F:NcV, VAd@r, LimF1c@r
+ChVa_necessaire            code 1  tue par : LIGNE registre F:ChE vers G avec F:ChVa, LimC1c, Sans_D
+Pars_personne              code 1  tue par : TEXTE plus fort que  : Pars => Parsp (attendu : non)
+Ovd3_par_personne          code 1  tue par : LIGNE registre Eb_O vers ~G avec Ovd3, Ov03
+fonction_pour_soi          code 1  tue par : TEXTE Eb_Fo demande une autre chose  : a ; Co a a
+H3Fp_dans_r                code 1  tue par : TEXTE H3_F exercee partout  : a/a ; V a u u
+30 mutants d'encodage, 30 tues ; restent : aucun
+916 lignes faussees, 916 vues ; restent : aucune
+````
