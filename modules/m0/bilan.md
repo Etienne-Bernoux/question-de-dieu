@@ -6,14 +6,14 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, modalite, existence, demonstration]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # M0, validité, positions et transmis
 
 ## Validité et conditions d'usage
 
-La validité de chaque pas a été contrôlée par le vérificateur au passage de M0, puis recontrôlée après correction (2026-11-03) ; les pas modifiés ou ajoutés au contrôle de solidité attendent sa vérification ([m0-debat](debat.md), « Recontrôle »). La solidité de T3 dépend de la prémisse de possibilité, qui n'est pas démontrée.
+La validité de chaque pas a été contrôlée par le vérificateur au passage de M0, puis recontrôlée après correction (2026-11-03) ; les pas modifiés ou ajoutés au contrôle de solidité ont été revus les 2026-11-05 et 06 ([solidité](solidite.md), « Recontrôle »). La solidité de T3 dépend de la prémisse de possibilité, qui n'est pas démontrée.
 
 Deux pièges invalident T3 si on les ignore :
 
