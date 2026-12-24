@@ -163,5 +163,5 @@ Trois états : **traité**, **traité en partie**, **rappelé** (nommé, non ava
 - Les démonstrations et textes cités de M2 à M7 n'ont pas été relus au-delà des lignes citées.
 - Les sections « À résoudre au passage suivant » des cinq fiches : les renvois trouvés par la recherche de « M8 » sont au tableau, sans garantie d'exhaustivité.
 - Modèles au-delà de trois choses et trois situations ; choix successifs.
-- L'encodage de T104 (d) et une partie de T107 (d).
-- Le registre et le lexique ne sont pas mis à jour.
+- L'encodage de T104 (d) et une partie de T107 (d) : non contrôlés par le script du formalisateur ; contrôlés et valides chez le [vérificateur](tour1/verificateur.md).
+- Le registre et le lexique sont mis à jour (commit 85c0cdc), relus par le [vérificateur](tour2/verificateur-registre.md) ; ses corrections G-1 à G-18 sont reportées ; ce report n'est pas recontrôlé.

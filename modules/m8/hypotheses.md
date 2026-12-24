@@ -97,7 +97,7 @@ Aucune n'est admise. « Signée » veut dire qu'un membre la tient, sans que cel
 
 ### Ponts sur l'état, **si les termes proposés sont admis**
 
-Les termes `Sait_e`, `Peut_e`, `Veut_e` ([definitions.md](definitions.md)) ne sont pas admis : ces lignes sont des branches. Sous S, le texte ci-dessous ; sous M, T, E, le même schéma.
+Les termes `Sait_e`, `Peut_e`, `Veut_e` ([definitions.md](definitions.md)) ne sont pas admis : les lignes KM_e, PM_e, VM_e, Eff_e sont des branches ; SG_S, SG_T et SG_E n'emploient aucun de ces termes. Sous S, le texte ci-dessous ; sous M, T, E, le même schéma.
 
 | Nom | Texte | Si tu la nies | Coût | Camp, avec quoi | Signée |
 |---|---|---|---|---|---|
@@ -206,7 +206,7 @@ Recherche : au plus trois énoncés antérieurs. « Aucun trouvé » veut dire :
 | SG_S | `G` | Exs |
 | Bvm, Pont_BV | `¬G` | S1, route de Pont_BV ; Bvm aussi `G` par sa sœur |
 | VM_B | contre un être nécessaire qui est quelqu'un et bon dans `r` | Ne-2 |
-| PM_P, VM_P | contre un être nécessaire qui est quelqu'un | C-1, Ne-2 |
+| PM_P, VM_P | contre un être nécessaire qui est quelqu'un | C-1 ; PM_P aussi Ne-2 |
 | KM_P | contre un être nécessaire qui est quelqu'un ; aussi `¬G` | K_dep, H3_C, Exm |
 | SG_P | un être nécessaire qui est quelqu'un | Exm, Grt, Nat ou Cm |
 | Lim_Ve, Lim_Ré | un être nécessaire personnel | `G`, Exm, VM ; Exl, Rpa, Rpn |
