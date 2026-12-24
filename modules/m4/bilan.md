@@ -131,4 +131,4 @@ Provisoire : [index](index.md), « Renvoyé à plus tard ».
 
 ## Reports
 
-Faits le 2026-12-24, à titre provisoire et non ratifiés : [registre](../../socle/registre.md) (D28 à D37, L14 à L16, T46 à T59, hypothèses et limites de M4) et [lexique](../../lexique.md). Restent : sommaire, journal, vérifications ; n13, n14 et T45 (f) de M3 au registre. Les fiches des membres se corrigent à part, d'après leurs certifications.
+Faits le 2026-12-24, à titre provisoire et non ratifiés : [registre](../../socle/registre.md) (D28 à D37, L14 à L16, T46 à T59, hypothèses et limites de M4) et [lexique](../../lexique.md). Restent : sommaire et journal, qui attendent la ratification. n13, n14 et T45 (f) de M3 sont au registre depuis le troisième recontrôle. Les fiches des membres se corrigent à part, d'après leurs certifications.
