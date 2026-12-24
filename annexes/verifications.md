@@ -6,7 +6,7 @@ projet: []
 domaine: [philosophie, logique]
 tags: [question-de-dieu, matrices, verification]
 status: draft
-updated: 2026-12-23
+updated: 2026-12-24
 ---
 
 # Vérifications mécaniques
@@ -17405,4 +17405,751 @@ exit=1 fails [self-parts: T57 (f) | other kind asked]
 exit=1 fails [self-parts: T50 (b), no composite is necessary under TP | without TP]
 exit=1 fails [self-parts: models written with one | two expected]
 mutants: 237 ; not killed: 0 ; checks without a mutant: []
+```
+
+## M4, moitiés des limites (2026-12-24)
+
+Contrôles du vérificateur sur les moitiés de Lim_K1, Lim_C1 et Lim_F1 (commit 9a03ad5) et sur l'inscription de M4 au registre (714fe50). Verdicts : [vérificateur, contrôle des moitiés](../modules/m4/tour2/verificateur-recontrole-3.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. Les scripts chargent `check_m4_rc.py` et `check_m4_rc_dated.py`, extraits tels quels de la section « M4, recontrôle après corrections » et placés dans le même dossier ; `DEPOT` est le chemin du dépôt.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m4_halves.py` | 0 | 77 contrôles, 0 échec |
+| `python3 -I check_m4_halves.py --all-mutants` | 0 | 314 mutants, tous tués |
+| `python3 -I check_m4_halves_dated.py` | 0 | 14 contrôles, 0 échec |
+| `python3 -I check_m4_halves_dated.py --all-mutants` | 0 | 68 mutants, tous tués |
+| `python3 -I check_m4_halves_camps.py` | 0 | 104 routes minimales ; exploration, non preuve |
+| `python3 -I check_m4_halves_text.py DEPOT` | 0 | 10 contrôles, 0 échec ; chaque correction manque au commit d'avant |
+
+Codes de sortie lus directement, sans pipe. Un mutant ôte une prémisse, ou met la moitié « existe » à la place de « est cause » ; il est tué s'il fait paraître un contre-modèle.
+
+Échecs des premiers lancements : cinq mutants survivants sur 253.
+
+- « Lim_K1o à la place de Lim_K1e », vers `G` : ce n'est pas une faute, la route tient aussi. Elle est devenue les contrôles « new route: Lim_K1o ».
+- T55 (h) et T56 sans Pn_i : la classe nommée n'existait pas, faute du script. T55 (h) sans (c′_tot), et la route de Lim_K1o sans (b) : classe à deux choses trop petite. Les quatre sont tués à trois choses.
+
+Ajoutés ensuite : les contrôles « E1 held », où E1 reste vraie dans chaque retrait, parce qu'elle est du fond au sens (r) ; et « L7: E1 makes not Kdep and Lim_K1o superfluous ».
+
+Lecture. `J` : les couples « `x` connaît `y` » ; `K` : ceux qui connaissent ; `A` : choisir ce qu'on connaît ; `dep_C` : Cdep ; `u` : un objet hors de tout domaine. `count` : les modèles où l'antécédent est vrai ; pour « does not give » et « escapes », `failures 0` veut dire qu'un contre-modèle, imprimé, a été trouvé. T56 a peu de modèles (54) : il y faut trois choses.
+
+### `check_m4_halves.py` : routes non datées, retraits, camps, témoins écrits (vérificateur)
+
+```python
+"""M4, halves of the split limits: undated routes, proof by removal, camps, written witnesses.
+
+Halves: Lim_K1e, Lim_C1e, Lim_F1e, who knows, chooses, aims exists there; Lim_K1o, what is
+known exists there; Lim_C1c, who chooses y is a direct cause of y there; Lim_F1c, who aims in
+producing y is a cause of y there, directly or not. Needs check_m4_rc.py in the same folder;
+its classes, statements and runner are reused. Extensions are free, absent things included:
+each half is a premise. J, pairs (x, y): x knows y.
+minimal_routes, used by check_m4_halves_camps.py: every minimal set, of a given size at most,
+that holds the half and gives G, or not G, in class E, kept if it also holds in class B.
+
+Usage: check_m4_halves.py [--check NAME | --mutant CHECK NAME | --all-mutants]
+"""
+import importlib.util
+import itertools
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve()
+spec = importlib.util.spec_from_file_location("rc", HERE.with_name("check_m4_rc.py"))
+rc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(rc)
+rc.CHECKS, rc.MUTANTS, rc.SHARED, rc.__file__ = {}, {}, {}, str(HERE)
+H, WORDS, plain, implies, whole_options = rc.H, rc.WORDS, rc.plain, rc.implies, rc.options
+
+
+def options(m, w, s, limits):
+    if w not in "JKCAF":
+        if w == "P":
+            free = itertools.product(range(m.n), repeat=2)
+            return rc.subsets(p for p in free if "Lim_P1" not in limits or set(p) <= m.doms[s])
+        return whole_options(m, w, s, limits)
+    d = m.doms[s]
+    if w == "K":
+        return rc.subsets(d if "Lim_K1e" in limits else range(m.n))
+    pairs = list(itertools.product(range(m.n), repeat=2))
+    who = {"J": "Lim_K1e", "C": "Lim_C1e", "A": "Lim_C1e", "F": "Lim_F1e"}[w]
+    if who in limits:
+        pairs = [p for p in pairs if p[0] in d]
+    if w == "J" and "Lim_K1o" in limits:
+        pairs = [p for p in pairs if p[1] in d]
+    if w in "CA" and "Lim_C1c" in limits:
+        pairs = [p for p in pairs if p in m.causes[s]]
+    if w in "CA" and "Lim_C2" in limits:
+        pairs = [p for p in pairs if any(p[0] in m.doms[t] and p not in m.causes[t] for t in m.k)]
+    if w == "F" and "Lim_F1c" in limits:
+        pairs = [p for p in pairs if p in m.reach[s]]
+    return rc.subsets(pairs)
+
+
+rc.options = options
+
+
+def on_pairs(words, f):
+    return lambda m: all(f(m, s, p) for w in words if w in m.words for s in m.k for p in m.words[w][s])
+
+
+plain("Lim_K1e", lambda m: on_pairs("J", lambda m, s, p: p[0] in m.doms[s])(m)
+      and all(e <= m.doms[s] for s, e in enumerate(m.words.get("K", ()))))
+plain("Lim_K1o", on_pairs("J", lambda m, s, p: p[1] in m.doms[s]))
+plain("Lim_C1e", on_pairs("CA", lambda m, s, p: p[0] in m.doms[s]))
+plain("Lim_C1c", on_pairs("CA", lambda m, s, p: p in m.causes[s]))
+plain("Lim_F1e", on_pairs("F", lambda m, s, p: p[0] in m.doms[s]))
+plain("Lim_F1c", on_pairs("F", lambda m, s, p: p in m.reach[s]))
+plain("Lim_P1", on_pairs("P", lambda m, s, p: set(p) <= m.doms[s]))
+HALVES = ["Lim_K1e", "Lim_K1o", "Lim_C1e", "Lim_C1c", "Lim_F1e", "Lim_F1c"]
+rc.LATE |= {*HALVES, "Lim_P1"}
+
+knows = lambda m, s: {p[0] for p in m.words["J"][s]}
+plain("some J in r", lambda m: bool(knows(m, 0) & m.doms[0]), "J")
+plain("dep_J", lambda m: all(knows(m, s) <= m.eff[s] for s in m.k), "J")
+plain("not dep_J", lambda m: not H["dep_J"](m), "J")
+plain("GP_J", lambda m: any(knows(m, s) & m.nec for s in m.k), "J")
+plain("GI_J", lambda m: m.G and not H["GP_J"](m), "J")
+plain("H3_J", lambda m: all(any(g in knows(m, s) for s in m.k) for g in m.nec), "J")
+plain("non-H3_J", lambda m: not H["GP_J"](m), "J")
+plain("Or_J", lambda m: all(any((z, x) in m.reach[s] for z in knows(m, s)) for s in m.k
+                            for x in knows(m, s) & m.doms[s] & m.eff[s]), "J")
+plain("each existing chooser is a variable cause",
+      lambda m: all(rc.varies(m, p[0]) for s in m.k for p in m.words["C"][s] if p[0] in m.doms[s]), "C")
+for w_ in "CF":
+    plain(f"{w_} everywhere c", lambda m: True, w_)
+for rel in ("TP", "PdT"):
+    plain(f"not {rel} in r", lambda m, rel=rel: not H[f"{rel} in r"](m), "P")
+
+OTHER = {"Lim_C1c": "Lim_C1e", "Lim_F1c": "Lim_F1e", "Lim_K1e": "Lim_K1o"}
+
+
+def step(name, classes, premises, conclusion, small="E", skip=(), at={}, swap=True):
+    rc.CHECKS[name] = lambda: implies(classes, premises, conclusion)
+    less = {f"without {p}": [q for q in premises if q != p] for p in premises if p not in skip}
+    if swap:
+        less |= {f"{OTHER[p]} for {p}": [OTHER[p] if q == p else q for q in premises] for p in premises if p in OTHER}
+    rc.MUTANTS[name] = {k: (lambda k=k, v=v: implies(at.get(k[8:], small), v, conclusion, True)) for k, v in less.items()}
+
+
+def unchanged(name, classes, premises, conclusion):
+    """Not a consequence: the check passes when a counter-model exists."""
+    def run(goal=conclusion):
+        count, bad, example = implies(classes, premises, goal, True)
+        return count, 0 if bad else 1, example or "no counter-model"
+    rc.CHECKS[name] = run
+    rc.MUTANTS[name] = {"a premise asked instead": lambda: run(premises[0])}
+
+
+EV = ["Pr_c", "Pc", "Pn_i"]
+CC = ["Lim_C1c", "Lim_C2"]
+
+step("L16 (c), T59: who has Q exists", "A B", ["non-H3_Q", "Q exists"] + EV, "dep_Q", "A B")
+for w, e, c in (("J", "Lim_K1e", None), ("C", "Lim_C1e", "Lim_C1c"), ("F", "Lim_F1e", "Lim_F1c")):
+    step(f"L16 (c), T54, T59: non-H3_{w} gives dep_{w} with {e}", "E B", [f"non-H3_{w}", e] + EV, f"dep_{w}", "E B")
+    step(f"T53 (f): not dep_{w} with {e}", "E B", [f"not dep_{w}", e] + EV, f"GP_{w}", "E B")
+    step(f"camp G: not dep_{w} with {e}", "E B", [f"not dep_{w}", e] + EV, "G", "E B", swap=w != "J")
+    if c:
+        for goal in (f"GP_{w}", "G"):
+            step(f"T53 (f), camp: not dep_{w} with {c} gives {goal}", "E B" + (" A" if w == "C" else " T"),
+                 [f"not dep_{w}", c] + EV, goal, "E B", swap=False)
+        step(f"T54: non-H3_{w} gives dep_{w} with {c}", "E B", [f"non-H3_{w}", c] + EV, f"dep_{w}", "E B", swap=False)
+
+step("T47, first sentence", "E A B", CC, "each existing chooser is a variable cause")
+unchanged("T47: a chooser that does not exist escapes", "E", CC, "each chooser is a variable cause")
+step("T47 for every chooser, Lim_C1e added", "E A B", CC + ["Lim_C1e"], "each chooser is a variable cause", swap=False)
+
+step("T53 (c): Prov gives Pr_c", "E B T", ["Prov", "Lim_F1c"], "Pr_c")
+step("T53 (c): Prov in r gives Pr_c in r", "E T", ["Prov in r", "Lim_F1c"], "Pr_c in r")
+step("T53 (c)", "E T", ["contingent", "Prov", "Or_F in r", "Pc", "(b)", "Pn_i", "Lim_F1c"], "GP_F in r", "E T")
+step("T53 (e)", "E T", ["Prov", "E1", "Pc", "(b)", "Pn_i", "Lim_F1c"], "G")
+
+for w in "CA":
+    step(f"T54 (c), {w}", "E A B", ["G", "Cnst"] + CC, f"GI_{w}")
+    step(f"T54 (g), {w}", "E A B", ["G", "Nec", "Pn_i"] + CC, f"GI_{w}", skip=("G",))
+    step(f"T55 (g), {w}", "E A B", [f"H3_{w}", "Nec", "Pn_i"] + CC, "not G")
+    step(f"T55 (i), {w}", "E A B", [f"H3_{w}", "Cnst"] + CC, "not G")
+    step(f"T56, R11: some {w} in r", "E A B", [f"some {w} in r", "Pn_i"] + CC, "contingent")
+step("T55 (h)", "E A B", ["H3_C everywhere", "Pn_i", "(c'_tot)"] + CC, "not G",
+     at={"Pn_i": "T", "(c'_tot)": "T"})
+step("T56", "E A B", ["G", "H3_C everywhere", "Pn_i"] + CC, "a contingent everywhere", at={"Pn_i": "T"})
+
+step("Pc and Lim_C1c give Lim_C1e", "E B", ["Pc", "Lim_C1c", "C everywhere c"], "Lim_C1e", skip=("C everywhere c",), swap=False)
+step("Pc and Lim_F1c give Lim_F1e", "E B", ["Pc", "Lim_F1c", "F everywhere c"], "Lim_F1e", skip=("F everywhere c",), swap=False)
+for a, b, w in (("Lim_C1e", "Lim_C1c", "C"), ("Lim_F1e", "Lim_F1c", "F")):
+    unchanged(f"{a} does not give {b}, even with Pc", "E", [a, "Pc", f"{w} everywhere c"], b)
+    unchanged(f"{b} does not give {a}", "E", [b, f"{w} everywhere c"], a)
+for a, b in (("Lim_K1e", "Lim_K1o"), ("Lim_K1o", "Lim_K1e")):
+    unchanged(f"{a} does not give {b}, even with Pc", "E", [a, "Pc", "not dep_J"], b)
+
+step("new route: Lim_K1o, not Kdep", "E B", ["not dep_J", "Lim_K1o", "Pr_c", "Pc", "(b)", "Pn_i"], "G", "E B", at={"(b)": "A"})
+plain("something exists somewhere", lambda m: any(m.doms))
+step("new route: its last step, three things", "E A B", ["something exists somewhere", "Pr_c", "Pc", "(b)", "Pn_i"], "G", "E A B")
+for w in "CA":
+    step(f"R11, T51: some {w} in r, Cnst, H2_d", "E A B", [f"some {w} in r", "Pn_i", "Cnst", "H2_d"] + CC, "not G", "E A", swap=False)
+    step(f"R11, T51: some {w} in r, Cnst_i, H2_s", "E A B", [f"some {w} in r", "Cnst_i", "H2_s"] + CC, "not G", "E A", skip=("H2_s",), swap=False)
+for rel in ("TP", "PdT"):
+    step(f"new route: Lim_P1, not {rel}", "E B", [f"not {rel} in r", "Lim_P1", "Pr_c", "Pc", "(b)", "Pn_i"], "G", "E B")
+
+
+for w, e, c in (("J", "Lim_K1e", None), ("C", "Lim_C1e", "Lim_C1c"), ("F", "Lim_F1e", "Lim_F1c")):
+    for half in filter(None, (e, c)):
+        step(f"camp G, E1 held: not dep_{w} with {half}", "E B", ["E1", f"not dep_{w}", half] + EV, "G", "E B", skip=("E1",), swap=False)
+step("camp G, E1 held: Prov with Lim_F1c", "E T", ["E1", "Prov", "Lim_F1c", "Pc", "(b)", "Pn_i"], "G", "E T", skip=("E1",), swap=False)
+step("L7: E1 makes not Kdep and Lim_K1o superfluous", "E A B", ["E1", "Pr_c", "Pc", "(b)", "Pn_i"], "G", "E A B")
+
+
+def exact(kind, limits, wrong=False):
+    """T52 (c): GI_L in every extension that respects the limits, if and only if G and the condition."""
+    count, bad, example = 0, 0, ""
+    for c in ("E", "B") if kind == "KV" else ("E", "B", "A"):
+        for m in rc.models(c):
+            idle = not H["a nec. is a cause"](m)
+            wanted = m.G and {"C": H["Cnst"](m), "A": H["Cnst"](m), "F": idle, "KV": idle, "J": False}[kind]
+            words, goal = ("KCF", "GI_KV") if kind == "KV" else (kind, f"GI_{kind}")
+            always = all(H[goal](e) for e in rc.extensions(m, words, limits))
+            blank = m.having({w: tuple(frozenset() for _ in m.k) for w in words})
+            count += 1
+            if always != wanted or H["GP" + goal[2:]](blank):
+                bad, example = bad + 1, example or m.show()
+                if wrong:
+                    return count, bad, example
+    return count, bad, example
+
+
+NAMED = {"Lim_C1c", "Lim_C2", "Lim_F1c"}
+USED = {"C": CC, "A": CC, "F": ["Lim_F1c"], "KV": ["Lim_C1c", "Lim_F1c"], "J": []}
+for kind, used in USED.items():
+    for label, more in (("as named", set()), ("existence halves joined", {"Lim_C1e", "Lim_F1e"}), ("all joined", {"Lim_C1e", "Lim_F1e", "Lim_K1e", "Lim_K1o"})):
+        name = f"T52 (c), {kind}, {label}"
+        if kind == "J" and label == "as named" or kind != "J" or label == "all joined":
+            rc.CHECKS[name] = lambda kind=kind, more=more: exact(kind, NAMED | more)
+            rc.MUTANTS[name] = {f"without {l}": (lambda kind=kind, more=more, l=l: exact(kind, (NAMED | more) - {l}, True)) for l in used}
+            if kind == "J":
+                rc.MUTANTS[name] = {"who knows is never necessary": lambda more=more: implies("E", ["G", *more], "GI_J", True)}
+
+
+def written(name, rows):
+    """Each witness, as written in the notes: the statements listed hold, those with ~ fail."""
+    def run(spoil=None):
+        bad = []
+        for i, (text, wanted) in enumerate(rows):
+            m = rc.read(text)
+            m.words["J"] = JW(text, m)
+            wanted = wanted.split(", ")
+            if spoil == i:
+                wanted[-1] = wanted[-1][1:] if wanted[-1][0] == "~" else "~" + wanted[-1]
+            bad += [(text, w) for w in wanted if not rc.value(m, w)]
+        return len(rows), len(bad), str(bad[:4]) if bad else ""
+    rc.CHECKS[name] = run
+    rc.MUTANTS[name] = {f"line {i}": (lambda i=i: run(i)) for i in range(len(rows))}
+
+
+def JW(text, m):
+    """The pairs of J, read with the numbering of rc.read."""
+    probe = rc.read(text.replace(" J:", " Q:").replace(";J:", "; Q:"))
+    if " J:" not in text:
+        return tuple(frozenset() for _ in m.k)
+    code = rc.read(text.replace(" J:", " A:"))
+    return code.words["A"]
+
+
+KE = "Pr_c, Pc, Pn_i"
+EMPTY = " ; {}: u>u"
+written("witnesses of the halves, T53 (f)", [
+    (" ; J: u>u", f"not dep_J, {KE}, ~Lim_K1e, ~GP_J, ~G"),
+    ("a / ; J: / u>u", "~Lim_K1e, ~Lim_K1o, ~GP_J"),
+    (" ; C: u>u", f"not dep_C, {KE}, ~Lim_C1e, ~Lim_C1c, ~GP_C, ~G"),
+    (" ; F: u>u", f"not dep_F, {KE}, ~Lim_F1e, ~Lim_F1c, ~GP_F, ~G"),
+    ("g c / g ; cause: g>c ; C: g>c", f"not dep_C, {KE}, Lim_C1e, Lim_C1c, GP_C, G"),
+    ("g c / g ; cause: g>c ; F: g>c", f"not dep_F, {KE}, Lim_F1e, Lim_F1c, GP_F, G"),
+    ("a ; J: a>a", f"not dep_J, {KE}, Lim_K1e, Lim_K1o, GP_J, G")])
+written("witnesses of the halves, T47, T52 to T56", [
+    ("a ; C: a>a", "G, Cnst, Lim_C1e, Lim_C2, ~Lim_C1c, ~GI_C, ~each existing chooser is a variable cause"
+     .replace("Lim_C2, ", "")),
+    ("g w / g w ; cause: g>w / g>w ; C: g>w / g>w", "G, Cnst, Nec, Pn_i, H3_C everywhere, (c'_tot), Lim_C1e, Lim_C1c, ~Lim_C2, ~GI_C, "
+     "~a contingent everywhere, ~each existing chooser is a variable cause"),
+    ("a ; C: a>a / a>a", "G, Cnst, Nec, Pn_i, H3_C everywhere, (c'_tot), Lim_C1e, ~Lim_C1c, ~a contingent everywhere"),
+    ("a / ; F: a>a", "Prov, E1, contingent, Or_F in r, Pc, (b), Pn_i, Lim_F1e, ~Lim_F1c, ~Pr_c, ~G"),
+    ("g c / g d ; cause: g>c / g>d ; C: g>c / g>d", "G, H3_C everywhere, Pn_i, Lim_C1c, Lim_C1e, Lim_C2, a contingent everywhere"),
+    ("g w u / g w u ; cause: g>w / g>u ; C: g>w / g>u", "G, H3_C everywhere, (c'_tot), Lim_C1c, Lim_C1e, Lim_C2, ~Pn_i, ~a contingent everywhere"),
+    ("g c / g ; cause: g>c ; C: g>c ; J: g>g g>c ; F: g>c ; K: g", "GP_C, GP_J, GP_F, GP_KV, Lim_C1e, Lim_C1c, Lim_C2, Lim_F1e, Lim_F1c, Lim_K1e, Lim_K1o")])
+written("witness of R11, T51, H2_s removed", [
+    ("g x y / g x / g ; cause: x>y ; C: x>y", "some C in r, Cnst_i, Lim_C1c, Lim_C2, G, ~H2_s"),
+    ("x y / x / ; cause: x>y ; C: x>y", "some C in r, Cnst_i, H2_s, Cnst, H2_d, Pn_i, Lim_C1c, Lim_C2, ~G")])
+written("witnesses of independence", [
+    ("a ; C: a>a", "Pc, Lim_C1e, ~Lim_C1c"), ("c / c ; cause: u>c ; C: u>c", "Lim_C1c, ~Lim_C1e, ~Pc"),
+    ("a ; F: a>a", "Pc, Lim_F1e, ~Lim_F1c"), ("c / c ; cause: u>c ; F: u>c", "Lim_F1c, ~Lim_F1e, ~Pc"),
+    ("a ; J: a>u", "Pc, Lim_K1e, ~Lim_K1o"), ("a ; J: u>a", "Pc, Lim_K1o, ~Lim_K1e")])
+L7 = "Pr_c, Pc, (b), Pn_i"
+written("witnesses of the new route, Lim_K1o", [
+    ("a ; J: a>a", f"not dep_J, Lim_K1o, {L7}, G"), (" ; J: u>u", f"not dep_J, {L7}, ~Lim_K1o, ~G"),
+    ("a / ; J: a>a", "not dep_J, Lim_K1o, Pc, (b), Pn_i, ~Pr_c, ~G"), ("/ ", f"Lim_K1o, {L7}, ~not dep_J, ~G"),
+    ("z / z ; cause: / y>z ; J: z>z", "not dep_J, Lim_K1o, Pr_c, (b), Pn_i, ~Pc, ~G".replace("Pn_i, ", "")),
+    ("z u / z u ; cause: z>u / u>z ; J: z>z", "not dep_J, Lim_K1o, Pr_c, Pc, (b), ~Pn_i, ~G"),
+    ("a b / a b ; cause: a>b b>a / a>b b>a ; J: u>a", "not dep_J, Lim_K1o, Pr_c, Pc, Pn_i, ~(b), ~G")])
+
+BASE = ["E1", "contingent", "Pr_c", "Pc", "(b)", "Pn_i", "Nec", "Cnst", "Cnst_i", "H2_d", "H2_s", "H2_us", "Conn", "Uc", "(c'_tot)", "Uniq"]
+POOLS = {"Lim_K1e": ("J", ["Lim_K1o", "some J in r", "dep_J", "not dep_J", "Or_J", "H3_J"]),
+         "Lim_K1o": ("J", ["Lim_K1e", "some J in r", "dep_J", "not dep_J", "Or_J", "H3_J"]),
+         "Lim_C1e": ("C", ["Lim_C1c", "Lim_C2", "some C in r", "dep_C", "not dep_C", "Or_C", "H3_C", "H3_C everywhere", "ChV", "ChT"]),
+         "Lim_C1c": ("C", ["Lim_C1e", "Lim_C2", "some C in r", "dep_C", "not dep_C", "Or_C", "H3_C", "H3_C everywhere", "ChV", "ChT"]),
+         "Lim_F1e": ("F", ["Lim_F1c", "some F in r", "dep_F", "not dep_F", "Or_F", "H3_F", "Prov", "Has", "Has_c"]),
+         "Lim_F1c": ("F", ["Lim_F1e", "some F in r", "dep_F", "not dep_F", "Or_F", "H3_F", "Prov", "Has", "Has_c"])}
+POOLS = {h: (w, BASE + more) for h, (w, more) in POOLS.items()}
+UNIVERSE = {}
+
+
+def universe(word, names):
+    key = (word, tuple(names))
+    if key not in UNIVERSE:
+        rows = [e for m in rc.models("E") for e in rc.extensions(m, word, set())]
+        UNIVERSE[key] = len(rows), {p: sum(1 << i for i, e in enumerate(rows) if H[p](e)) for p in names}
+    return UNIVERSE[key]
+
+
+def minimal_routes(half, word, pool, goal, size):
+    """Minimal sets with the half, from the pool, that give the goal in class E, then in B."""
+    names = [half] + [p for p in pool if p != half]
+    total, mask = universe(word, names + ["G", "not G"])
+    full = (1 << total) - 1
+    against = mask["not G" if goal == "G" else "G"]
+    found, seen = [], set()
+
+    def left(chosen):
+        out = against
+        for p in chosen:
+            out &= mask[p]
+        return out
+
+    def grow(chosen):
+        key = frozenset(chosen)
+        if key in seen:
+            return
+        seen.add(key)
+        rest = left(chosen)
+        if not rest:
+            if all(left([q for q in chosen if q != p]) for p in chosen):
+                found.append(key)
+            return
+        if len(chosen) == size:
+            return
+        row = rest & -rest
+        for p in names:
+            if not mask[p] & row & full:
+                grow(chosen + [p])
+
+    grow([half])
+    alive = lambda s: rc.implies("E", sorted(s), goal)[0]
+    solid = [s for s in found if alive(s) and implies("B", sorted(s), goal, True)[1] == 0]
+    return sorted(sorted(s) for s in solid)
+
+
+if __name__ == "__main__":
+    sys.exit(rc.main(sys.argv[1:]))
+```
+
+### `check_m4_halves_dated.py` : T54 (h) et T55 (f), modèles datés (vérificateur)
+
+```python
+"""M4, halves of the split limits: the two dated steps, T54 (h) and T55 (f).
+
+Needs check_m4_rc_dated.py in the same folder: its engine, two things and two dated
+situations, is reused without its checks. Extensions are free: each half is a premise.
+
+Usage: check_m4_halves_dated.py [--mutant CHECK NAME | --all-mutants]
+"""
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).resolve()
+SOURCE = HERE.with_name("check_m4_rc_dated.py").read_text()
+END = "sys.exit(main(sys.argv[1:]))"
+assert SOURCE.rstrip().endswith(END)
+rc = {"__name__": "engine", "__file__": str(HERE)}
+exec(compile(SOURCE.rstrip()[:-len(END)], "check_m4_rc_dated.py", "exec"), rc)
+rc["CHECKS"].clear()
+rc["MUTANTS"].clear()
+CHECKS, MUTANTS, H, HARD = rc["CHECKS"], rc["MUTANTS"], rc["H"], rc["HARD"]
+whole, table, model, run = rc["whole"], rc["table"], rc["model"], rc["run_implication"]
+
+
+def options(m, word, i, limits):
+    s = m.s[i]
+    if word == "K":
+        return rc["subsets"](s.dom if "Lim_K1e" in limits else rc["THINGS"])
+    pairs = rc["PAIRS"]
+    if f"Lim_{word}1e" in limits:
+        pairs = [p for p in pairs if p[0] in s.dom]
+    if f"Lim_{word}1c" in limits:
+        pairs = [p for p in pairs if p in (s.causes if word == "C" else s.reach)]
+    return rc["subsets"](pairs)
+
+
+rc["options"] = options
+for w in "CF":
+    whole(f"Lim_{w}1e", lambda m, w=w: all(p[0] in m.s[i].dom for i in (0, 1) for p in m.words[w][i]), w)
+whole("Lim_C1c", lambda m: all(p in m.s[i].causes for i in (0, 1) for p in m.words["C"][i]), "C")
+whole("Lim_F1c", lambda m: all(p in m.s[i].reach for i in (0, 1) for p in m.words["F"][i]), "F")
+whole("Lim_K1e", lambda m: all(m.words["K"][i] <= m.s[i].dom for i in (0, 1)), "K")
+rc["LIMS"].clear()
+
+NEED = {"C": ["Lim_C1c"], "F": ["Lim_F1c"], "KV": ["Lim_C1c", "Lim_F1c"]}
+OFF = {"C": {"C": "aa"}, "F": {"F": "aa"}}
+for L, lim in NEED.items():
+    know = {"K": "a"} if L == "KV" else {}
+    broken = [(l, model("a", ("a",), ("a",), **OFF[l[4]], **know)) for l in lim]
+    for step, start, goal, common, rows in (
+            ("T54 (h)", "G", f"GI_{L}", rc["ONE"], [("G", rc["TWO"])]),
+            ("T55 (f)", f"H3_{L}", "not G", rc["TWO"], [(f"H3_{L}", rc["ONE"])])):
+        given = [start] + HARD + lim
+        name = f"{step}, {L}"
+        CHECKS[name] = lambda given=given, goal=goal: run(given, goal)
+        swapped = {f"{l[:-1]}e for {l}": [l[:-1] + "e" if q == l else q for q in given] for l in lim}
+        less = {f"without {p}": [q for q in given if q != p] for p in given}
+        MUTANTS[name] = {k: (lambda v=v, goal=goal: run(v, goal, True)) for k, v in (less | swapped).items()}
+        table(f"w {name}", given, goal, common,
+              rows + [("Nht", rc["HERE"]), ("Prec_f everywhere", rc["dated"](**rc["FULL"]))] + broken)
+for goal, start in (("GI_K", "G"), ("not G", "H3_K")):
+    def missed(start=start, goal=goal, more=()):
+        count, bad, example = run([start] + HARD + ["Lim_K1e", *more], goal, True)
+        return count, 0 if bad else 1, example or "no counter-model"
+    CHECKS[f"K stays out of reach: {start}, {goal}"] = missed
+    MUTANTS[f"K stays out of reach: {start}, {goal}"] = {"no knower added": lambda missed=missed: missed(more=("non-H3_K", "Pt, K"))}
+
+if __name__ == "__main__":
+    sys.exit(rc["main"](sys.argv[1:]))
+```
+
+### `check_m4_halves_camps.py` : exploration des routes minimales (vérificateur)
+
+```python
+"""M4, halves of the split limits: the minimal routes to G and to not G, seven statements at most.
+
+An exploration, not a proof: two things and two situations, then three situations. A line may
+hold there only. Needs check_m4_halves.py and check_m4_rc.py in the same folder.
+"""
+import importlib.util
+import pathlib
+
+spec = importlib.util.spec_from_file_location("h", pathlib.Path(__file__).with_name("check_m4_halves.py"))
+h = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(h)
+for half, (word, pool) in h.POOLS.items():
+    for goal in ("G", "not G"):
+        for route in h.minimal_routes(half, word, pool, goal, 7):
+            print(half, "|", goal, "|", ", ".join(q for q in route if q != half))
+```
+
+### `check_m4_halves_text.py` : E-1 à E-6, F-1, F-2, registre et lexique (vérificateur)
+
+```python
+"""M4: E-1 to E-6, F-1, F-2 as asked, and what the register and the glossary say of M4.
+
+Texts are read with git show at the commit given (default 714fe50); the mutants read the
+commit before the corrections, 9a03ad5~1, where each check must fail.
+Usage: check_m4_halves_text.py REPO [COMMIT]
+"""
+import re
+import subprocess
+import sys
+
+REPO = sys.argv[1]
+M4 = "modules/m4/"
+NEW, OLD = sys.argv[2] if len(sys.argv) > 2 else "714fe50", "9a03ad5~1"
+HYP, RES, DEF, BIL = (M4 + f for f in ("hypotheses.md", "resultats.md", "definitions.md", "bilan.md"))
+REG, LEX = "socle/registre.md", "lexique.md"
+
+
+def read(commit, path):
+    return subprocess.run(["git", "-C", REPO, "show", f"{commit}:{path}"], capture_output=True, text=True, check=True).stdout
+
+
+TEXTS = {
+    "E-1": [(DEF, "« `y` est une partie de `x` ». Le mot n'exclut pas qu'une chose soit partie d'elle-même : c'est Lim_P2 qui l'exclut. Il n'implique aucune cause, dans aucun sens", "est une partie de `x`, autre que `x`")],
+    "E-2": [(HYP, "une chose, quelque part, est partie d'elle-même : « partie » se lit au sens large. Aucune contradiction : `{a} / ∅`, `a` partie de `a`.", "ne se lit plus à la lettre. Aucune contradiction : `{a}")],
+    "E-3": [(HYP, "MÉC ; choix, à la main", "T55, MÉC ou à la main"), (HYP, "| Kdep et H3_K ; Has et H3_F ; Pt, H3_L et Nht | `¬G` | l'une avec l'autre | T55, MÉC |", None)],
+    "E-4": [(HYP, "| Cnst_i, Sép, Perm | comme en A |", "| Cnst_i, Sép, Prov, Perm, H3_L |"), (HYP, "| Prov ; H3_C, H3_F, H3_KV | mêmes routes qu'en A, au sens (r) | les limites, énoncé propre des options de M4-10, comptent ici comme inscrites | |", None),
+            (BIL, "À cette date, elles ne valent au sens (r) que si M4-10 passe à (a).", "Elles ne valent au sens (r) que si")],
+    "E-5": [(HYP, "ses routes demandent Ptc (vers `G`), PdT et Uc (vers `¬G`), non inscrites | T57 (g), (h), MÉC", "sa route demande Ptc, non inscrite"),
+            (HYP, "l'existence du tout de *tous* les contingents ; l'existence de `k` au sens de D36.", None), (BIL, "l'existence du tout de *tous* les contingents ; l'existence de `k` au sens de D36.", None)],
+    "E-6": [(RES, "modèle 1, `a` partie de `a`)", "`a` partie de `a` )"), (RES, "avec TP, ou avec PdT, elle donne Uniq (T49 (f))", "avec TP, elle donne Uniq (T49 (f))")],
+    "F-1": [(RES, "TP à la place de PdT le donne aussi ([contrôle du report](tour2/verificateur-recontrole-2.md), partie 2).", None)],
+}
+
+
+def missing(name, commit):
+    return [w or "?" for path, w, gone in TEXTS[name] for t in [read(commit, path)] if w not in t or gone and gone in t]
+
+
+def six_lines(commit):
+    text = read(commit, HYP)
+    rows = [l for l in text.splitlines() if l.startswith("|") and l.count("|") == 5 and "À part" not in l]
+    return [r[:60] for r in rows if re.search(r"\| `¬?G`, à part \|", r)]
+
+
+def rows(path, commit):
+    return [l for l in read(commit, path).splitlines() if l.startswith("|") and "; M4 |" in l or l.startswith("|") and "modules/m4/" in l]
+
+
+def statuses(commit):
+    bad = [l[:70] for p in (REG, LEX) for l in rows(p, commit) if re.search(r"\badmise?s?\b", l) and "à admettre" not in l and not re.search(r"non admis|ni admis", l)]
+    ids = {i for l in read(commit, REG).splitlines() for i in re.findall(r"^\| (L\d+|T\d+) \|", l)}
+    lacking = [i for i in ["L14", "L15", "L16", *(f"T{n}" for n in range(46, 60))] if i not in ids]
+    halves = [h for h in ("Lim_K1e", "Lim_K1o", "Lim_C1e", "Lim_C1c", "Lim_F1e", "Lim_F1c", "H2_u") for p in (REG, LEX) if h not in read(commit, p)]
+    return bad + lacking + halves
+
+
+def main():
+    wrong = 0
+    for name in TEXTS:
+        now, before = missing(name, NEW), missing(name, OLD)
+        wrong += bool(now) or not before
+        print(f"{'ok  ' if not now else 'FAIL'} {name} | texts {len(TEXTS[name])} | lacking now {len(now)} | mutant, before: lacking {len(before)}" + (f" | {now}" if now else ""))
+    now, before = six_lines(NEW), six_lines(OLD)
+    wrong += len(now) != 6 or bool(before)
+    print(f"{'ok  ' if len(now) == 6 else 'FAIL'} F-2 | lines marked apart {len(now)} | mutant, before: {len(before)} | {now if len(now) != 6 else ''}")
+    now, before = statuses(NEW), statuses("714fe50~1")
+    wrong += bool(now) or not before
+    print(f"{'ok  ' if not now else 'FAIL'} register and glossary, M4 | faults {len(now)} | mutant, before 714fe50: {len(before)}" + (f" | {now}" if now else ""))
+    m3 = {w: w in read(NEW, REG) for w in ("n13", "n14", "six groupes")}
+    wrong += any(m3.values())
+    print(f"{'FAIL' if any(m3.values()) else 'ok  '} register lacks n13, n14, T45 (f) of M3 | present: {[w for w, v in m3.items() if v]}")
+    print("texts: checks failed:", wrong)
+    return 1 if wrong else 0
+
+
+sys.exit(main())
+```
+
+Sortie de `python3 -I check_m4_halves.py` :
+
+```text
+ok   L16 (c), T59: who has Q exists | count 4076 | failures 0
+ok   L16 (c), T54, T59: non-H3_J gives dep_J with Lim_K1e | count 5504 | failures 0
+ok   T53 (f): not dep_J with Lim_K1e | count 20850 | failures 0
+ok   camp G: not dep_J with Lim_K1e | count 20850 | failures 0
+ok   L16 (c), T54, T59: non-H3_C gives dep_C with Lim_C1e | count 5504 | failures 0
+ok   T53 (f): not dep_C with Lim_C1e | count 20850 | failures 0
+ok   camp G: not dep_C with Lim_C1e | count 20850 | failures 0
+ok   T53 (f), camp: not dep_C with Lim_C1c gives GP_C | count 2232 | failures 0
+ok   T53 (f), camp: not dep_C with Lim_C1c gives G | count 2232 | failures 0
+ok   T54: non-H3_C gives dep_C with Lim_C1c | count 176 | failures 0
+ok   L16 (c), T54, T59: non-H3_F gives dep_F with Lim_F1e | count 5504 | failures 0
+ok   T53 (f): not dep_F with Lim_F1e | count 20850 | failures 0
+ok   camp G: not dep_F with Lim_F1e | count 20850 | failures 0
+ok   T53 (f), camp: not dep_F with Lim_F1c gives GP_F | count 1536 | failures 0
+ok   T53 (f), camp: not dep_F with Lim_F1c gives G | count 1536 | failures 0
+ok   T54: non-H3_F gives dep_F with Lim_F1c | count 5228 | failures 0
+ok   T47, first sentence | count 121177 | failures 0
+ok   T47: a chooser that does not exist escapes | count 15 | failures 0 | [0] [] / [1] [(0, 1)] C=[[], [(0, 1)]]
+ok   T47 for every chooser, Lim_C1e added | count 90243 | failures 0
+ok   T53 (c): Prov gives Pr_c | count 64738 | failures 0
+ok   T53 (c): Prov in r gives Pr_c in r | count 74643 | failures 0
+ok   T53 (c) | count 212 | failures 0
+ok   T53 (e) | count 1396 | failures 0
+ok   T54 (c), C | count 879 | failures 0
+ok   T54 (g), C | count 95 | failures 0
+ok   T55 (g), C | count 244 | failures 0
+ok   T55 (i), C | count 113154 | failures 0
+ok   T56, R11: some C in r | count 1388 | failures 0
+ok   T54 (c), A | count 879 | failures 0
+ok   T54 (g), A | count 95 | failures 0
+ok   T55 (g), A | count 244 | failures 0
+ok   T55 (i), A | count 113154 | failures 0
+ok   T56, R11: some A in r | count 1388 | failures 0
+ok   T55 (h) | count 2620 | failures 0
+ok   T56 | count 54 | failures 0
+ok   Pc and Lim_C1c give Lim_C1e | count 1872 | failures 0
+ok   Pc and Lim_F1c give Lim_F1e | count 14400 | failures 0
+ok   Lim_C1e does not give Lim_C1c, even with Pc | count 3 | failures 0 | [] [] / [0] [] C=[[], [(0, 0)]]
+ok   Lim_C1c does not give Lim_C1e | count 4 | failures 0 | [] [] / [0] [(1, 0)] C=[[], [(1, 0)]]
+ok   Lim_F1e does not give Lim_F1c, even with Pc | count 3 | failures 0 | [] [] / [0] [] F=[[], [(0, 0)]]
+ok   Lim_F1c does not give Lim_F1e | count 4 | failures 0 | [] [] / [0] [(1, 0)] F=[[], [(1, 0)]]
+ok   Lim_K1e does not give Lim_K1o, even with Pc | count 2 | failures 0 | [] [] / [0] [] J=[[], [(0, 1)]]
+ok   Lim_K1o does not give Lim_K1e, even with Pc | count 2 | failures 0 | [] [] / [0] [] J=[[], [(1, 0)]]
+ok   new route: Lim_K1o, not Kdep | count 20850 | failures 0
+ok   new route: its last step, three things | count 165 | failures 0
+ok   R11, T51: some C in r, Cnst, H2_d | count 1033 | failures 0
+ok   R11, T51: some C in r, Cnst_i, H2_s | count 144 | failures 0
+ok   R11, T51: some A in r, Cnst, H2_d | count 1033 | failures 0
+ok   R11, T51: some A in r, Cnst_i, H2_s | count 144 | failures 0
+ok   new route: Lim_P1, not TP | count 14340 | failures 0
+ok   new route: Lim_P1, not PdT | count 14340 | failures 0
+ok   camp G, E1 held: not dep_J with Lim_K1e | count 20850 | failures 0
+ok   camp G, E1 held: not dep_C with Lim_C1e | count 20850 | failures 0
+ok   camp G, E1 held: not dep_C with Lim_C1c | count 48 | failures 0
+ok   camp G, E1 held: not dep_F with Lim_F1e | count 20850 | failures 0
+ok   camp G, E1 held: not dep_F with Lim_F1c | count 48 | failures 0
+ok   camp G, E1 held: Prov with Lim_F1c | count 1396 | failures 0
+ok   L7: E1 makes not Kdep and Lim_K1o superfluous | count 165 | failures 0
+ok   T52 (c), C, as named | count 16435 | failures 0
+ok   T52 (c), C, existence halves joined | count 16435 | failures 0
+ok   T52 (c), C, all joined | count 16435 | failures 0
+ok   T52 (c), A, as named | count 16435 | failures 0
+ok   T52 (c), A, existence halves joined | count 16435 | failures 0
+ok   T52 (c), A, all joined | count 16435 | failures 0
+ok   T52 (c), F, as named | count 16435 | failures 0
+ok   T52 (c), F, existence halves joined | count 16435 | failures 0
+ok   T52 (c), F, all joined | count 16435 | failures 0
+ok   T52 (c), KV, as named | count 810 | failures 0
+ok   T52 (c), KV, existence halves joined | count 810 | failures 0
+ok   T52 (c), KV, all joined | count 810 | failures 0
+ok   T52 (c), J, as named | count 16435 | failures 0
+ok   T52 (c), J, all joined | count 16435 | failures 0
+ok   witnesses of the halves, T53 (f) | count 7 | failures 0
+ok   witnesses of the halves, T47, T52 to T56 | count 7 | failures 0
+ok   witness of R11, T51, H2_s removed | count 2 | failures 0
+ok   witnesses of independence | count 6 | failures 0
+ok   witnesses of the new route, Lim_K1o | count 7 | failures 0
+checks: 77 ; checks failed: 0 ; checks without a mutant: []
+```
+
+Sortie de `python3 -I check_m4_halves_dated.py` :
+
+```text
+ok   T54 (h), C | count 735 | failures 0
+ok   w T54 (h), C | count 5 | failures 0
+ok   T55 (f), C | count 4845 | failures 0
+ok   w T55 (f), C | count 5 | failures 0
+ok   T54 (h), F | count 735 | failures 0
+ok   w T54 (h), F | count 5 | failures 0
+ok   T55 (f), F | count 4845 | failures 0
+ok   w T55 (f), F | count 5 | failures 0
+ok   T54 (h), KV | count 11760 | failures 0
+ok   w T54 (h), KV | count 6 | failures 0
+ok   T55 (f), KV | count 130768 | failures 0
+ok   w T55 (f), KV | count 6 | failures 0
+ok   K stays out of reach: G, GI_K | count 2 | failures 0 | [0] [] time=- {0: []} / [0] [] time=- {0: []} K=[[], [0]]
+ok   K stays out of reach: H3_K, not G | count 3144 | failures 0 | [0] [] time=- {0: []} / [0] [] time=- {0: []} K=[[], [0]]
+checks: 14 ; checks failed: 0
+```
+
+Sortie de `python3 -I check_m4_halves_text.py DEPOT` :
+
+```text
+ok   E-1 | texts 1 | lacking now 0 | mutant, before: lacking 1
+ok   E-2 | texts 1 | lacking now 0 | mutant, before: lacking 1
+ok   E-3 | texts 2 | lacking now 0 | mutant, before: lacking 2
+ok   E-4 | texts 3 | lacking now 0 | mutant, before: lacking 3
+ok   E-5 | texts 3 | lacking now 0 | mutant, before: lacking 3
+ok   E-6 | texts 2 | lacking now 0 | mutant, before: lacking 2
+ok   F-1 | texts 1 | lacking now 0 | mutant, before: lacking 1
+ok   F-2 | lines marked apart 6 | mutant, before: 0 | 
+ok   register and glossary, M4 | faults 0 | mutant, before 714fe50: 31
+ok   register lacks n13, n14, T45 (f) of M3 | present: []
+texts: checks failed: 0
+```
+
+Sortie de `python3 -I check_m4_halves_camps.py` :
+
+```text
+Lim_K1e | G | (b), Or_J, Pn_i, Pr_c, contingent, some J in r
+Lim_K1e | G | Cnst_i, Nec, Pc, not dep_J
+Lim_K1e | G | Cnst_i, Pc, Pr_c, not dep_J
+Lim_K1e | G | Nec, Pc, Pn_i, not dep_J
+Lim_K1e | G | Pc, Pn_i, Pr_c, not dep_J
+Lim_K1e | G | Pn_i, Pr_c, contingent, not dep_J
+Lim_K1o | G | Cnst_i, Nec, Pc, not dep_J
+Lim_K1o | G | Cnst_i, Pc, Pr_c, not dep_J
+Lim_K1o | G | Nec, Pc, Pn_i, not dep_J
+Lim_K1o | G | Pc, Pn_i, Pr_c, not dep_J
+Lim_C1e | G | (b), Or_C, Pn_i, Pr_c, contingent, some C in r
+Lim_C1e | G | Cnst_i, Lim_C1c, Nec, not dep_C
+Lim_C1e | G | Cnst_i, Lim_C1c, Pr_c, not dep_C
+Lim_C1e | G | Cnst_i, Nec, Pc, not dep_C
+Lim_C1e | G | Cnst_i, Pc, Pr_c, not dep_C
+Lim_C1e | G | Lim_C1c, Nec, Pn_i, not dep_C
+Lim_C1e | G | Lim_C1c, Pn_i, Pr_c, not dep_C
+Lim_C1e | G | Nec, Pc, Pn_i, not dep_C
+Lim_C1e | G | Pc, Pn_i, Pr_c, not dep_C
+Lim_C1e | G | Pn_i, Pr_c, contingent, not dep_C
+Lim_C1c | G | (b), Cnst_i, Nec, some C in r
+Lim_C1c | G | (b), Cnst_i, Pr_c, some C in r
+Lim_C1c | G | (b), Nec, Pn_i, some C in r
+Lim_C1c | G | (b), Pn_i, Pr_c, some C in r
+Lim_C1c | G | Cnst_i, Lim_C1e, Nec, not dep_C
+Lim_C1c | G | Cnst_i, Lim_C1e, Pr_c, not dep_C
+Lim_C1c | G | Cnst_i, Nec, Pc, not dep_C
+Lim_C1c | G | Cnst_i, Nec, not dep_C, some C in r
+Lim_C1c | G | Cnst_i, Pc, Pr_c, not dep_C
+Lim_C1c | G | Lim_C1e, Nec, Pn_i, not dep_C
+Lim_C1c | G | Lim_C1e, Pn_i, Pr_c, not dep_C
+Lim_C1c | G | Nec, Pc, Pn_i, not dep_C
+Lim_C1c | G | Nec, Pn_i, not dep_C, some C in r
+Lim_C1c | G | Pc, Pn_i, Pr_c, not dep_C
+Lim_C1c | not G | Cnst, H3_C, Lim_C2
+Lim_C1c | not G | Cnst, H3_C, contingent
+Lim_C1c | not G | Cnst, Lim_C2, not dep_C
+Lim_C1c | not G | Cnst, Lim_C2, some C in r
+Lim_C1c | not G | Cnst, contingent, not dep_C
+Lim_C1c | not G | Cnst, contingent, some C in r
+Lim_C1c | not G | Cnst_i, H3_C, Lim_C2
+Lim_C1c | not G | Cnst_i, H3_C, contingent
+Lim_C1c | not G | Cnst_i, Lim_C2, not dep_C
+Lim_C1c | not G | Cnst_i, contingent, not dep_C
+Lim_C1c | not G | Cnst_i, contingent, some C in r
+Lim_C1c | not G | Conn, H3_C, Lim_C2, Nec
+Lim_C1c | not G | Conn, Lim_C2, Nec, not dep_C
+Lim_C1c | not G | Conn, Lim_C2, Nec, some C in r
+Lim_C1c | not G | H3_C, Lim_C2, Nec, Pn_i
+Lim_C1c | not G | H3_C everywhere, Lim_C2
+Lim_C1c | not G | H3_C everywhere, contingent
+Lim_C1c | not G | dep_C, some C in r
+Lim_F1e | G | (b), Lim_F1c, Pn_i, Prov, contingent
+Lim_F1e | G | (b), Or_F, Pn_i, Pr_c, Prov, contingent
+Lim_F1e | G | (b), Or_F, Pn_i, Pr_c, contingent, some F in r
+Lim_F1e | G | Cnst_i, Lim_F1c, Nec, not dep_F
+Lim_F1e | G | Cnst_i, Lim_F1c, Pr_c, not dep_F
+Lim_F1e | G | Cnst_i, Lim_F1c, Prov, not dep_F
+Lim_F1e | G | Cnst_i, Nec, Pc, not dep_F
+Lim_F1e | G | Cnst_i, Pc, Pr_c, not dep_F
+Lim_F1e | G | Lim_F1c, Nec, Pn_i, not dep_F
+Lim_F1e | G | Lim_F1c, Pn_i, Pr_c, not dep_F
+Lim_F1e | G | Lim_F1c, Pn_i, Prov, not dep_F
+Lim_F1e | G | Nec, Pc, Pn_i, not dep_F
+Lim_F1e | G | Pc, Pn_i, Pr_c, not dep_F
+Lim_F1e | G | Pn_i, Pr_c, contingent, not dep_F
+Lim_F1c | G | (b), Cnst_i, E1, Pc, Prov
+Lim_F1c | G | (b), Cnst_i, Nec, some F in r
+Lim_F1c | G | (b), Cnst_i, Pr_c, some F in r
+Lim_F1c | G | (b), Cnst_i, Prov, some F in r
+Lim_F1c | G | (b), E1, Pc, Pn_i, Prov
+Lim_F1c | G | (b), Lim_F1e, Pn_i, Prov, contingent
+Lim_F1c | G | (b), Nec, Pn_i, some F in r
+Lim_F1c | G | (b), Pc, Prov, contingent
+Lim_F1c | G | (b), Pn_i, Pr_c, some F in r
+Lim_F1c | G | (b), Pn_i, Prov, some F in r
+Lim_F1c | G | Cnst_i, Lim_F1e, Nec, not dep_F
+Lim_F1c | G | Cnst_i, Lim_F1e, Pr_c, not dep_F
+Lim_F1c | G | Cnst_i, Lim_F1e, Prov, not dep_F
+Lim_F1c | G | Cnst_i, Nec, Pc, not dep_F
+Lim_F1c | G | Cnst_i, Nec, not dep_F, some F in r
+Lim_F1c | G | Cnst_i, Pc, Pr_c, not dep_F
+Lim_F1c | G | Cnst_i, Pc, Prov, not dep_F
+Lim_F1c | G | Lim_F1e, Nec, Pn_i, not dep_F
+Lim_F1c | G | Lim_F1e, Pn_i, Pr_c, not dep_F
+Lim_F1c | G | Lim_F1e, Pn_i, Prov, not dep_F
+Lim_F1c | G | Nec, Pc, Pn_i, not dep_F
+Lim_F1c | G | Nec, Pn_i, not dep_F, some F in r
+Lim_F1c | G | Pc, Pn_i, Pr_c, not dep_F
+Lim_F1c | G | Pc, Pn_i, Prov, not dep_F
+Lim_F1c | not G | Cnst, H3_F, contingent
+Lim_F1c | not G | Cnst, Prov, contingent
+Lim_F1c | not G | Cnst, contingent, not dep_F
+Lim_F1c | not G | Cnst, contingent, some F in r
+Lim_F1c | not G | Cnst_i, H3_F, contingent
+Lim_F1c | not G | Cnst_i, Prov, contingent
+Lim_F1c | not G | Cnst_i, contingent, not dep_F
+Lim_F1c | not G | Cnst_i, contingent, some F in r
+Lim_F1c | not G | H3_F, Has_c, contingent
+Lim_F1c | not G | Has_c, Prov, contingent
+Lim_F1c | not G | Has_c, contingent, not dep_F
+Lim_F1c | not G | Has_c, contingent, some F in r
+Lim_F1c | not G | Prov, contingent, dep_F
+Lim_F1c | not G | dep_F, some F in r
+```
+
+Dernières lignes des mutants, `check_m4_halves.py` puis `check_m4_halves_dated.py` :
+
+```text
+mutants: 314 ; not killed: 0 ; checks without a mutant: []
+mutants: 68 ; not killed: 0 ; checks without a mutant: []
 ```
