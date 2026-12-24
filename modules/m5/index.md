@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : le bien et le mal sont-ils objectifs ? (H4)
 
-**État : brouillon du formalisateur, 2026-12-24, avant premier tour.** Rien n'est relu, ni par le vérificateur, ni par les philosophes. Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « objectif » ni de « bon » élue. Treize décisions sont à arbitrer ([bilan](bilan.md)).
+**État : corrigé après deux tours, 2026-12-24.** Attaqué par les cinq membres, contrôlé deux fois par le vérificateur, corrigé d'après les [verdicts définitifs](debat.md) (corrections D-1 à D-26), non encore recontrôlées. Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « objectif » ni de « bon » élue. Les treize décisions ont une réponse [provisoire](../../methode/decisions-provisoires.md), sauf M5-4 et M5-8, non arbitrées ([bilan](bilan.md)).
 
 Point de départ : ce que les modules précédents transmettent.
 
@@ -30,14 +30,21 @@ Point de départ : ce que les modules précédents transmettent.
 
 ## Ce que le module propose, si ses définitions sont admises
 
-Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et SOUS la clause M4-2 (a), étendue aux mots de M5.
+Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et SOUS la lecture de travail M5-8 : les résultats sont écrits pour des bases et des observations sans `Bon`, `Mauvais` ni `Tient`.
 
-- Les mots de M5 ne donnent ni `G` ni `¬G` (L17). `G` et `¬G` sont chacune compatibles avec un bien objectif au sens le plus fort, avec un bien qui tient à un sujet fini, et avec l'absence de toute valeur (T61).
-- H4 et sa contraire sont vraies toutes deux si `G` est faux (T62). Les cinq lectures de « bon » sont séparées ; bon et personnel aussi, sauf deux passages (T63).
-- Sans mot de M5, aucune prémisse ne mène à « un être nécessaire est bon » au sens V, P, F ou S. Au sens I, si : un être nécessaire qui ne cause rien est innocent (T64).
-- **Vers `G`** : une chose a une valeur, toute valeur tient à une attitude, et aucune à celle d'un sujet fini (T65 (a)). **Vers `¬G`**, route sœur : une chose a une valeur, toute valeur tient à un être nécessaire s'il en existe un, et aucune ne tient à son attitude (T66 (a)). Le même couple se retrouve avec la valeur invariable à la place de l'indépendance (T65 (b), T66 (b)).
+- Les mots de M5 ne donnent ni `G` ni `¬G` (L17). `G` et `¬G` sont chacune compatibles avec un bien objectif au sens le plus fort, avec un bien qui tient à un sujet non nécessaire, et avec l'absence de toute valeur (T61).
+- H4 et sa contraire sont vraies toutes deux si `G` est faux ; réfuter l'une ou l'autre, c'est affirmer `G` (T62). Les six lectures de « bon » sont séparées ; bon et personnel aussi, sauf trois passages (T63).
+- Sans mot de M5, aucune prémisse ne mène à « un être nécessaire est bon » au sens V, P, F, S ou C. Au sens I, si : un être nécessaire qui ne cause rien n'a pas d'effet mauvais, faute d'effet (T64).
+- **Vers `G`** : une chose a une valeur, toute valeur tient à une attitude, et aucune à celle d'un sujet non nécessaire (T65 (a)). **Vers `¬G`** : une chose a une valeur, toute valeur tient à l'attitude d'un être nécessaire s'il en existe un, et aucune ne tient à son attitude (T66 (a)). Le même couple se retrouve avec la valeur invariable à la place de l'indépendance (T65 (b), T66 (b)).
+- Huit routes vont vers `G`, vingt-quatre vers `¬G`. Ces nombres dépendent de l'écriture, et ne mesurent ni la force d'un camp ni l'effort fait pour lui :
+
+| Camp | Routes | Une prémisse que la conclusion rend vraie | Une prémisse d'existence | Informatives | Récrites |
+|---|---|---|---|---|---|
+| Vers `G` | 8 | 3 | 8 | 8 | 0 |
+| Vers `¬G` | 24 | 22 | 8 | 23 | 1 |
+
 - Le mal sert les deux routes de la même façon que le bien : T65 (a) et T66 (a) partent d'une valeur, bonne ou mauvaise.
-- La valeur d'un être nécessaire ne tient à rien, ou à lui, ou seulement à d'autres. Aucun des trois cas ne contredit D2 ni `G` ; chacun contredit une hypothèse nommée (T68).
+- La valeur d'un être nécessaire ne tient à aucune attitude, ou à la sienne, ou seulement à celle d'autres. Aucun des trois cas ne contredit D2 ni `G` ; chacun contredit une hypothèse nommée (T68).
 - « Le bien ne tient à aucune attitude » et « toute valeur tient à une attitude » ne tiennent pas ensemble dès qu'une chose a une valeur, que `G` soit vrai ou faux (T69).
 
 Le module n'établit ni qu'une chose est bonne ou mauvaise, ni que le bien est objectif, ni qu'un être nécessaire est bon, ni qu'il ne l'est pas.
@@ -47,10 +54,9 @@ Le module n'établit ni qu'une chose est bonne ou mauvaise, ni que le bien est o
 1. [Définitions](definitions.md) : D38 à D43.
 2. [Hypothèses](hypotheses.md) : tables des camps, limites, refus et coût de chacune.
 3. [Prémisses](premisses.md) : signature, provenance, lectures suivies.
-4. [Résultats](resultats.md) : L17, L18, T60 à T70 ; pas fragiles ; contrôle mécanique.
-5. [Bilan](bilan.md) : décisions à arbitrer, questions pour l'utilisateur seul.
-
-Le débat s'écrira dans `debat.md`, au premier tour.
+4. [Résultats](resultats.md) : L17, L18, T60 à T71 ; pas fragiles ; contrôle mécanique.
+5. [Bilan](bilan.md) : routes par camp, décisions provisoires, questions pour l'utilisateur seul.
+6. [Débat](debat.md) : objections, répliques, verdicts définitifs.
 
 ## Renvoyé à plus tard
 
