@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Résultats de M6
 
-Écrits par le formalisateur, contrôlés par le vérificateur en deux tours, corrigés d'après les verdicts définitifs du [débat](debat.md). Les textes modifiés depuis sont **à recontrôler**. Chaque résultat repose sur D44 à D50 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L18 et de T71.
+Écrits par le formalisateur, contrôlés par le vérificateur en deux tours, corrigés d'après les verdicts définitifs du [débat](debat.md). Les textes modifiés depuis ont été recontrôlés ([recontrôle](tour2/verificateur-recontrole.md)). Chaque résultat repose sur D44 à D50 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L18 et de T71.
 
 Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre mention, le statut est DÉMONTRÉ, sans observation. « DÉMONTRÉ SOUS HYPOTHÈSES … » nomme toutes les hypothèses qu'une preuve emploie ; énoncés et refus aux [hypothèses](hypotheses.md), encodage aux [prémisses](premisses.md). « Dans `r` » : dans la situation réelle ; « partout » : dans toute situation possible.
 
@@ -41,7 +41,7 @@ Niveau : dérivation ; RC ; modèle. Statut : DÉMONTRÉ ; (d), qui parle de bas
 
 ## T73. Les lectures de H1
 
-Énoncé. (a) H1_u entraîne H1_p, qui entraîne H1_r. (b) Aucune réciproque. (c) H1_p entraîne `¬`Sv ; H1_u entraîne qu'un inévitable existe. (d) H1_r, H1_p, H1_u sont chacune compatibles avec `G` et avec `¬G`. (e) `¬`H1_r aussi. (f) `G` et H1_c, dans `r`, entraînent H1_r ; H1_c est compatible avec `G` et avec `¬G`, et n'est équivalente à aucune des trois précédentes. (g) H1_d est compatible avec `G` et avec `¬G`.
+Énoncé. (a) H1_u entraîne H1_p, qui entraîne H1_r. (b) Aucune réciproque. (c) H1_p entraîne `¬`Sv ; H1_u entraîne qu'un inévitable existe. (d) H1_r, H1_p, H1_u sont chacune compatibles avec `G` et avec `¬G`. (e) `¬`H1_r aussi. (f) `G` et H1_c, dans `r`, entraînent H1_r ; H1_c est compatible avec `G` et avec `¬G`, et n'est équivalente à aucune des trois précédentes. (g) H1_d est compatible avec `G` et avec `¬G`. La neuvième lecture, H1_F, est en T74, hors compte.
 
 En clair : « la logique dépend d'un être » peut être vrai sans que cet être soit Dieu, et faux sans que Dieu n'existe pas.
 
@@ -63,7 +63,7 @@ Preuve. (a), (c) RC, par les énoncés. (b), (d), (e) Modèles :
 
 (f) S'il existe un être nécessaire, H1_c en donne un qui porte la validité ; il existe dans `r`. Nier H1_c, c'est affirmer `G`.
 
-Niveau : RC ; modèle. Statut : (a) à (e) DÉMONTRÉ, les modèles SOUS la lecture de travail M6-2 ; (f), (g) **à contrôler par le vérificateur**, les modèles sous la même lecture. Conséquence. H1 ne sert `G` qu'avec d'autres prémisses, et T74 les nomme. **Coûte à** qui va de « partout, quelque chose porte la logique » à « quelque chose la porte partout ».
+Niveau : RC ; modèle. Statut : DÉMONTRÉ, les modèles SOUS la lecture de travail M6-2. Conséquence. Lue de l'une de ces façons, H1 ne sert `G` qu'avec d'autres prémisses, et T74 les nomme ; lue H1_F, elle le donne avec N seul. **Coûte à** qui va de « partout, quelque chose porte la logique » à « quelque chose la porte partout ».
 
 ## T74. Routes par la validité de la logique
 
@@ -83,7 +83,9 @@ Niveau : RC ; modèle. Statut : (a) à (e) DÉMONTRÉ, les modèles SOUS la lect
 | (d) | modèle 2, `Porte(a)` | Pd : modèle 1 ; Po_c : modèle 1, `Porte(a)` |
 | (e) | modèle 1 | Pd_F : modèle 2 ; Po_n : modèle 2, `Porte(a)` |
 
-Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (b), SOUS la lecture de travail M6-2, par L4 ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. Conséquence. (d) et (e) se répondent : (e) dit que seul du nécessaire porte, et que quelque chose porterait s'il n'y avait rien de nécessaire ; (d), que rien de nécessaire ne porte, et qu'un être nécessaire, s'il existait, le devrait. (d) n'emploie pas H1_r ; (c) l'emploie. `G` rend Pd_F vraie, comme `¬G` rend Pd vraie. Le miroir de (b) est déjà au registre : une situation vide donne `□¬G` (T10). **Coûte à** qui tient H1 pour un argument vers `G` sans dire Po_n, ou les prémisses de L4.
+**À contrôler par le vérificateur**, non comptée comme route : H1_F donne `G` avec N. S'il n'existait aucun être nécessaire, la logique ne vaudrait pas dans `r` (H1_F) ; or elle y vaut (N) ; donc `G`. Modèle 1 ; sans H1_F, modèle 2. `G` rend H1_F vraie : sous N, elle équivaut à `G`. Le recontrôle a dit valide, à la main, le passage de cette lecture et de N à `G` ; la rédaction, les deux modèles et l'équivalence restent à contrôler.
+
+Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (b), SOUS la lecture de travail M6-2, par L4 ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. Conséquence. (d) et (e) se répondent : (e) dit que seul du nécessaire porte, et que quelque chose porterait s'il n'y avait rien de nécessaire ; (d), que rien de nécessaire ne porte, et qu'un être nécessaire, s'il existait, le devrait. (d) n'emploie pas H1_r ; (c) l'emploie. `G` rend Pd_F vraie, comme `¬G` rend Pd vraie. Le miroir de (b) est déjà au registre : une situation vide donne `□¬G` (T10). **Coûte à** qui tient H1 pour un argument vers `G` sans dire Po_n, ou les prémisses de L4, ou qu'il prend H1_F, qui revient à affirmer `G`.
 
 ## T75. Nombres, lois, énoncés, valeurs : des êtres nécessaires ?
 
@@ -100,7 +102,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (b), SOUS la lect
 - **(c)** K_e, K_i, K_c, K_p : il existe un être nécessaire non personnel, donc `¬`H3_L. Par (a) et K_p.
 - **(d)** K_e, K_i, K_t, K_s : dans toute situation, une chose en connaît une autre ou elle-même. Mais ni `G`, ni une même chose qui connaît partout, n'en suivent.
 - **(e)** « `a` est bon » n'entraîne l'existence d'aucune seconde chose ; de même « ceci est vrai », « cette loi vaut ».
-- **(f)** T9 tient encore : joindre à la base de concevabilité des énoncés sans nom, comme le sont les hypothèses de M6 (H1_d aussi, si la logique n'y reçoit pas de nom : à contrôler), n'entraîne, si la base garde un modèle, `E(a)` pour aucun nom `a`.
+- **(f)** T9 tient encore : joindre à la base de concevabilité des énoncés sans nom, comme le sont les hypothèses de M6 (H1_d aussi, si la logique n'y reçoit pas de nom), n'entraîne, si la base garde un modèle, `E(a)` pour aucun nom `a`.
 
 Preuve de (d), seconde phrase : `{k, a} / {k, b}`, `a → k` dans `r`, `b → k` dans `s2`, `K(k)` partout, `Connaît(a, k)` dans `r`, `Connaît(b, k)` dans `s2`. Rien n'y est nécessaire. (e) Modèle 1, `Bon(a)`, `Valeur` vide : une seule chose. (f) Soit un modèle de la base ainsi étendue. Que chaque chose fiable n'y juge que `∃y (y = y)`, et chaque autre chose qui raisonne, que sa négation (L19 (b)) : aucune hypothèse de M6 ne change de valeur, et aucun jugement ne contient de nom. Donner alors au nom `a` un objet hors de tout domaine (§1), qui n'entre dans aucune extension : aucun énoncé sans ce nom ne change de valeur, et `E(a)` est faux.
 
@@ -128,7 +130,7 @@ En clair : que les règles soient bonnes ne dit pas que nous les suivions ; que 
 
 Preuve. (a) Par définition. (b) Fi_J sans Fi_P : `{a} / {a}`, `Fiable(a)` dans `r`, `Erre(a)` dans `s2`. Fi_D sans Fi_P : `{a, g} / {a, g}`, `g → a` partout, `Vise(g, a, a)` et `Fiable(a)` dans `r`, `Erre(a)` dans `s2`. Fi_P sans Fi_D : modèle 1, `Fiable(a)`. (c) Correction (§1) ; modèle 1, `Erre(a)`. (d) Dans ce modèle, L19 : rien n'y juge, puis tout y est fiable ; `Δ` reste vrai. (e) Par définition : la condition ajoutée par Fi_H est la négation de celle qu'ajoute Fi_D. Fi_J sans Fi_H : 𝔑, `Fiable(c)`, `Vise(g, c, c)`, qui est aussi Fi_P sans Fi_H. Fi_H sans Fi_D : modèle 1, `Fiable(a)`. Fi_H sans Fi_P : `{a} / {a}`, `Fiable(a)` dans `r`, `Erre(a)` dans `s2`. (f) Fi_J sans Fi_Φ : modèle 2, `a` juge `∃y (y = y)`, `∀y (y = y)` et `∃x □E(x)`, qui est faux ; `Φ` ne contient que le dernier. Fi_Φ sans Fi_J : modèle 2, `a` juge `∃y (y = y)` et les négations des deux premiers ; `Φ` ne contient que `∃y (y = y)`.
 
-Niveau : RC ; modèle. Statut : (a) à (d) DÉMONTRÉ, les modèles SOUS la lecture de travail M6-2 ; (e), (f) **à contrôler par le vérificateur**, les modèles sous la même lecture. Conséquence. Fi_D et Fi_H se partagent les choses fiables : élire l'une donnerait Sds par le mot, élire l'autre, Sh. Fi_E n'est pas atteinte par des énoncés sans mot de M6 : établir une fiabilité demande une prémisse qui en parle. **Coûte à** qui passe de « la logique est sûre » à « nous raisonnons sûrement ».
+Niveau : RC ; modèle. Statut : DÉMONTRÉ, les modèles SOUS la lecture de travail M6-2. Conséquence. Fi_D et Fi_H se partagent les choses fiables : élire l'une donnerait Sds par le mot, élire l'autre, Sh. Fi_E n'est pas atteinte par des énoncés sans mot de M6 : établir une fiabilité demande une prémisse qui en parle. **Coûte à** qui passe de « la logique est sûre » à « nous raisonnons sûrement ».
 
 ## T77. Ce que chaque option laisse possible
 
@@ -160,7 +162,7 @@ Niveau : modèle. Statut : DÉMONTRÉ, SOUS la lecture de travail M6-2. Conséqu
 | (b) | 𝔑, `Fiable(c)` | `G` : modèle 2, `Erre(a)` ; non-H3_K : modèle 1, `Connaît(a, a)`, `Erre(a)` ; Ord : modèle 1, `Erre(a)` ; Exr : modèle 1 |
 | (c) | modèle 2, `Fiable(a)` | Exh : modèle 2 ; Tri : modèle 2, `Erre(a)` |
 
-Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne, `G` comprise en (a), (b) ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. (a) et (b) valent pour chacune des trois lectures de « personnel » (D32), si c'est la même partout (M6-10). Conséquence. Chaque ligne doit une prémisse de pont : la véracité, l'ordre, ou le tri. Aucune n'est établie. Aucune ne dit qui garantit : leurs modèles communs sont au cas 4 de D49. Avec Gar_d, (a) donne le cas 1 pour une chose fiable ; (b) donne le cas 2 si l'on y met partout « Pers_K, Pers_C ou Pers_F » à la place de Pers_K, et sinon le cas 1 ou 2, car qui ne connaît rien peut choisir ou viser (phrase à contrôler par le vérificateur). Qui affirme « aucune garantie » doit Exf et la négation de Gar ; qui ne fait qu'écarter Gar ne doit rien, et n'a pas d'option. (a) et (b) ont `G` parmi leurs prémisses ; Exf obtenue par elles ne peut pas entrer en T79 sans cercle de prémisse (T82 (b)). (c) n'a ni `G` ni `¬G` : Exf obtenue par elle peut entrer en T79 comme en T80. La comparaison de ces charges n'est pas formulée : aucune charge n'est définie (M9). **Coûte à** qui demande à l'autre camp son pont sans montrer le sien.
+Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne, `G` comprise en (a), (b) ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. (a) et (b) valent pour chacune des trois lectures de « personnel » (D32), si c'est la même partout (M6-10). Conséquence. Chaque ligne doit une prémisse de pont : la véracité, l'ordre, ou le tri. Aucune n'est établie. Aucune ne dit qui garantit : leurs modèles communs sont au cas 4 de D49. Avec Gar_d, (a) donne le cas 1 pour une chose fiable ; (b) donne le cas 2 si l'on y met partout « Pers_K, Pers_C ou Pers_F » à la place de Pers_K, et sinon le cas 1 ou 2, car qui ne connaît rien peut choisir ou viser. Qui affirme « aucune garantie » doit Exf et la négation de Gar ; qui ne fait qu'écarter Gar ne doit rien, et n'a pas d'option. (a) et (b) ont `G` parmi leurs prémisses ; Exf obtenue par elles ne peut pas entrer en T79 sans cercle de prémisse (T82 (b)). (c) n'a ni `G` ni `¬G` : Exf obtenue par elle peut entrer en T79 comme en T80. La comparaison de ces charges n'est pas formulée : aucune charge n'est définie (M9). **Coûte à** qui demande à l'autre camp son pont sans montrer le sien.
 
 ## T79. De la fiabilité vers `G`
 
@@ -196,7 +198,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne, `G` comprise en (a), (b
 | (h) | modèle 1, `Fiable(a)` | Exf : modèle 2 ; Min_I : modèle 2, `Fiable(a)` |
 | (i) | modèle 1, `Fiable(a)`, `Bon(a)`, `Tient(a, a)` | Exf : modèle 2 ; V_R : modèle 2, `Fiable(a)` ; Fnd : modèle 2, `Fiable(a)`, `Bon(a)` ; O_F : le même, `Tient(a, a)` |
 
-À contrôler par le vérificateur, non comptée comme route : Exf, Gar_F et Gar_nF donnent aussi `G`, et `G` rend vraies Gar_F et Gar_nF ensemble, comme `¬G` rend vraies Gar_d et Gar_0 en T80 (a).
+Non comptée comme route : Exf, Gar_F et Gar_nF donnent aussi `G`, et `G` rend vraies Gar_F et Gar_nF ensemble, comme `¬G` rend vraies Gar_d et Gar_0 en T80 (a).
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (e), SOUS la lecture de travail M6-2 ; les modèles et témoins où un être nécessaire porte un mot de M6, SOUS la lecture de travail M6-2. (d) et (h) valent pour chacune des trois lectures de « personnel », si c'est la même partout (M6-10). Conséquence. En (b), Sds ne donne qu'un être qui vise, non un être nécessaire : il faut Dn. Sous Exf, ou sous Exe, les autres prémisses de (c), (f), et de (d), (h) lues vers leur conclusion propre, équivalent à cette conclusion : ces routes sont leur conclusion récrite, et restent informatives par Exf ou Exe. `G` rend vraies aussi Gar_F en (a′) et Sds_F en (b″). En (e), la fiabilité ne travaille pas. **Coûte à** qui présente Sds seule comme un argument vers `G`.
 
@@ -250,7 +252,7 @@ Niveau : modèle. Statut : (a) à (c) DÉMONTRÉ, SOUS la lecture de travail M6-
 
 ## T82. Les cercles, des deux côtés
 
-Énoncé. (a) Exf, ou une hypothèse qui l'entraîne, est une prémisse de T79 (a) à (e), (h), (i), et de T80 (a) à (c), (i), lignes accentuées comprises ; non de T79 (f), (g), ni de T80 (d) à (f), (h), (j) ; en T80 (g), Uf la donne avec E1. (b) Établir Exf à partir de `G` obtenu par T79 (a) à (d) est donc un cercle de prémisse ; à partir de `¬G` obtenu par T80 (a) ou (c) aussi. Par T79 (e) ou T80 (b), la prémisse, Exfs ou Exfc, donnait déjà Exf : l'établir ainsi n'apprend rien. (c) La démonstration de Fi_R, la correction, est un cercle de règle. Celui qui démontre que sa propre raison est fiable fait un cercle d'emploi. Une démonstration d'Exf n'est ni l'un ni l'autre par sa seule forme : elle conclut sur une chose, sans dire laquelle. (d) Sous Rj1 et Rj2, et si les établissements ont un premier, rien n'est établi par un raisonnement.
+Énoncé. (a) Exf, ou une hypothèse qui l'entraîne, est une prémisse de T79 (a) à (e), (h), (i), et de T80 (a) à (c), (i), lignes accentuées comprises ; non de T79 (f), (g), ni de T80 (d) à (f), (h), (j) ; en T80 (g), Uf la donne avec E1. (b) Établir Exf à partir de `G` obtenu par T79 (a), (a′), (a″), (b), (b″), (c), (d), (h) ou (i) est donc un cercle de prémisse ; à partir de `¬G` obtenu par T80 (a), (b′), (c) ou (i) aussi. Par T79 (b′), (e) ou T80 (b), (b″), la prémisse, Exfs ou Exfc, donnait déjà Exf : l'établir ainsi n'apprend rien. (c) La démonstration de Fi_R, la correction, est un cercle de règle. Celui qui démontre que sa propre raison est fiable fait un cercle d'emploi. Une démonstration d'Exf n'est ni l'un ni l'autre par sa seule forme : elle conclut sur une chose, sans dire laquelle. (d) Sous Rj1 et Rj2, et si les établissements ont un premier, rien n'est établi par un raisonnement.
 
 En clair : *établir* que la raison est fiable par un être que cette fiabilité a servi à établir, c'est tourner en rond ; par une histoire naturelle établie de même, aussi. Cela ne dit rien de la garantie elle-même, qui peut exister sans être établie. Et si l'on exige que la raison soit prouvée fiable avant de s'en servir, et que seul un raisonnement le prouve, plus personne n'établit rien par raisonnement.
 
@@ -268,7 +270,7 @@ En clair : l'examen suppose que ses pas sont suivis correctement, non que nous r
 
 Preuve. (a) Ces mots n'y figurent pas (D47, D48), et rien ne les suppose en silence : si les prémisses d'un résultat ont un modèle, elles en ont un où rien ne juge (L19 (a)) ; Exr et Exf y sont fausses. (b) Correction étendue (§1) ; modèle 1 et modèle 2, où rien ne juge. (c) Distinction de D50 : la règle est employée, non affirmée. (d) Dans le langage d'analyse, D47 ne permettant pas de l'écrire. Supposons que l'on juge `ψ`, « aucun jugement n'est juste ». Si `ψ` était vrai, ce jugement serait juste, contre `ψ`. Si `ψ` est faux, un jugement est juste, et ce n'est pas celui-là : il en faut un autre. S'il n'y en a pas, `ψ` n'est ni vrai ni faux. Pour « la plupart » : trois jugements, dont celui-là, deux faux ; il est vrai, et juste. (e) Modèles 1 et 2, `Fiable(a)`.
 
-Niveau : RC ; modèle. Statut : (a) DÉMONTRÉ, SOUS la lecture de travail M6-2 ; (b) DÉMONTRÉ ; (e) DÉMONTRÉ, son modèle 1 sous la même lecture ; (d) DÉMONTRÉ dans le langage d'analyse, où un énoncé peut n'avoir pas de valeur ; (c) est une remarque sur l'emploi, sans statut. Conséquence. Juger que rien n'est jugé juste ne peut pas être juste ; juger que la plupart ne l'est pas, si. Admettre Exf retirerait une prémisse à refuser à T79 (a) à (d) et à T80 (a) et (c), et ne trancherait rien. (a) parle des prémisses, non de qui les lit : elle ne dit pas que l'examen soit exempt de la question. **Coûte à** qui ferait de « tu raisonnes, donc… » un argument pour son camp.
+Niveau : RC ; modèle. Statut : (a) DÉMONTRÉ, SOUS la lecture de travail M6-2 ; (b) DÉMONTRÉ ; (e) DÉMONTRÉ, son modèle 1 sous la même lecture ; (d) DÉMONTRÉ dans le langage d'analyse, où un énoncé peut n'avoir pas de valeur ; (c) est une remarque sur l'emploi, sans statut. Conséquence. Juger que rien n'est jugé juste ne peut pas être juste ; juger que la plupart ne l'est pas, si. Admettre Exf retirerait une prémisse à refuser à T79 (a), (a′), (a″), (b), (b″), (c), (d), (h), (i) et à T80 (a), (b′), (c), (i), et ne trancherait rien. (a) parle des prémisses, non de qui les lit : elle ne dit pas que l'examen soit exempt de la question. **Coûte à** qui ferait de « tu raisonnes, donc… » un argument pour son camp.
 
 ## T84. La raison remonte-t-elle à sa source ?
 
@@ -295,7 +297,7 @@ Statut : DÉMONTRÉ. Conséquence. (f) et (g) disent chacune trois énoncés don
 | `G` | T74 (a), (b), (c), (e) | T75 (a), (a′), (a″), (g), (h) | T79 (a), (a′), (a″) | T79 (b), (b′), (b″), (g) | T79 (c), (d), (f), (h) | T79 (e) | T79 (i) |
 | `¬G` | T74 (d) | T75 (b), (b′), (b″) | T80 (a) | T80 (b), (b′), (b″), (h) | T80 (c), (d), (d′), (d″), (j) | T80 (e), (f), (g) | T80 (i) |
 
-Aucune route n'a ses prémisses établies. Leur nombre dépend du découpage. Compte et réserve : [bilan](bilan.md).
+Aucune route n'a ses prémisses établies. Leur nombre dépend du découpage. Hors compte : H1_F avec N (T74) ; Exf, Gar_F et Gar_nF (T79). Compte et réserve : [bilan](bilan.md).
 
 ## Pas fragiles
 
@@ -307,4 +309,4 @@ Aucune route n'a ses prémisses établies. Leur nombre dépend du découpage. Co
 
 ## Contrôle mécanique
 
-Un contrôle borné n'est pas une preuve. Les lignes d'origine de T74, T75, T78, T79 et T80, et les vingt routes ajoutées au débat, ont été contrôlées par les scripts du vérificateur ([annexes](../../annexes/verifications.md), « M6, réplique (2026-12-24) ») : ni contre-modèle, ni prémisse inutile. Les scripts du formalisateur et des autres membres ne sont pas versés au dépôt : rien ne s'appuie sur eux. À la main : les chaînes infinies (témoins de (b_L4) et de Exfs), L19, T72, T73, T75 (d) à (f), T76, T77, T81 à T85.
+Un contrôle borné n'est pas une preuve. Les lignes d'origine de T74, T75, T78, T79 et T80, et les vingt routes ajoutées au débat, ont été contrôlées par les scripts du vérificateur ([annexes](../../annexes/verifications.md), « M6, réplique (2026-12-24) » et « M6, recontrôle (2026-12-24) ») : ni contre-modèle, ni prémisse inutile. Les scripts du formalisateur et des autres membres ne sont pas versés au dépôt : rien ne s'appuie sur eux. À la main seulement : les choix successifs ; les chaînes infinies (témoins de (b_L4) et de Exfs) ; `Juge` lui-même, vu par des nombres de jugements ; L19 (b), (c) ; T72 ; T75 (f) ; T81 ; T82 (c), (d) ; T83 ; T12 (e) et M5-8, relus pour les mots de M6 ; Mth, Rj1 et Rj2 ; que H1_F et N donnent `G` (T74).
