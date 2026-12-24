@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## État
 
-**Module clos à titre provisoire** (2026-12-23), deux recontrôles (le second le 2026-12-24). Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées, recontrôle du vérificateur fait ([recontrôle](tour2/verificateur-recontrole.md)), ses corrections C-1 à C-14 appliquées ([débat](debat.md#recontrôle-après-les-corrections-définitives-2026-12-23)). Second recontrôle ([contrôle du report](tour2/verificateur-recontrole-2.md)) : C-1 à C-14 relues, E-1 à E-6, F-1 et F-2 appliquées le 2026-12-24 ; D35 perd « , autre que `x` », que seule Lim_P2 porte désormais. Le même jour, Lim_K1, Lim_C1 et Lim_F1 sont scindées en six hypothèses ([débat](debat.md), « Second recontrôle et scission des limites »). Ce dernier report n'est pas recontrôlé. « Provisoire » : aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur, et les treize décisions restent à ratifier.
+**Module clos à titre provisoire** (2026-12-23), deux recontrôles (le second le 2026-12-24). Deux tours faits, verdicts définitifs rendus, corrections D-1 à D-31 appliquées, recontrôle du vérificateur fait ([recontrôle](tour2/verificateur-recontrole.md)), ses corrections C-1 à C-14 appliquées ([débat](debat.md#recontrôle-après-les-corrections-définitives-2026-12-23)). Second recontrôle ([contrôle du report](tour2/verificateur-recontrole-2.md)) : C-1 à C-14 relues, E-1 à E-6, F-1 et F-2 appliquées le 2026-12-24 ; D35 perd « , autre que `x` », que seule Lim_P2 porte désormais. Le même jour, Lim_K1, Lim_C1 et Lim_F1 sont scindées en six hypothèses ([débat](debat.md), « Second recontrôle et scission des limites »). Ce dernier report est recontrôlé ([troisième recontrôle](tour2/verificateur-recontrole-3.md)). « Provisoire » : aucune définition, aucune hypothèse, aucun axiome n'est admis par l'utilisateur, et les treize décisions restent à ratifier.
 
 ## Validité
 
@@ -81,7 +81,7 @@ En bref, sans que le nombre mesure rien :
 
 ## Décisions provisoires
 
-Prises le 2026-12-23 en l'absence de l'utilisateur, **à ratifier**. Motifs, règle suivie et ce que changerait une autre option : [décisions provisoires](../../methode/decisions-provisoires.md), section M4, relue par le sceptique ([relecture](tour2/sceptique-decisions.md)). Elle finit par sept questions pour l'utilisateur.
+Prises le 2026-12-23 en l'absence de l'utilisateur, **à ratifier**. Motifs, règle suivie et ce que changerait une autre option : [décisions provisoires](../../methode/decisions-provisoires.md), section M4, relue par le sceptique ([relecture](tour2/sceptique-decisions.md)). Elle finit par huit questions pour l'utilisateur.
 
 | N° | Objet | Option retenue à titre provisoire |
 |---|---|---|
@@ -120,7 +120,6 @@ Prises le 2026-12-23 en l'absence de l'utilisateur, **à ratifier**. Motifs, rè
 
 - Au-delà des classes finies du [recontrôle](tour2/verificateur-recontrole.md), tout repose sur les preuves écrites.
 - Les choix successifs, et la validité des modèles infinis pour tout `n`, ne sont contrôlés qu'à la main.
-- La scission de Lim_K1, Lim_C1 et Lim_F1 : que chaque statut récrit nomme la bonne moitié est lu dans les preuves, et contrôlé en partie seulement ; la preuve par retrait est à refaire par le vérificateur. Lim_C1c mène aussi à `G`, avec `¬`Cdep, par Pc : à contrôler.
 
 À la main seulement ([recontrôle](tour2/verificateur-recontrole.md), partie 10) : les choix successifs, partout où ils sont nommés ; la validité pour un nombre quelconque de choses ou de situations ; tout modèle infini au-delà de ses 6, 9 et 12 premiers termes ; (b_ens) à l'infini ; T19 (a) non coupé, au-delà de la profondeur 4 ; MC_v dans g1 (M3) ; une observation quelconque en R10 ; la clause 1 de la table des camps ; les statuts, les citations et les renvois.
 
@@ -132,4 +131,4 @@ Provisoire : [index](index.md), « Renvoyé à plus tard ».
 
 ## Reports
 
-Faits le 2026-12-24, à titre provisoire et non ratifiés : [registre](../../socle/registre.md) (D28 à D37, L14 à L16, T46 à T59, hypothèses et limites de M4) et [lexique](../../lexique.md). Restent : sommaire, journal, vérifications ; n13, n14 et T45 (f) de M3 au registre ; M4-8 et M4-10 aux décisions provisoires, où la scission n'est pas écrite. Les fiches des membres se corrigent à part, d'après leurs certifications.
+Faits le 2026-12-24, à titre provisoire et non ratifiés : [registre](../../socle/registre.md) (D28 à D37, L14 à L16, T46 à T59, hypothèses et limites de M4) et [lexique](../../lexique.md). Restent : sommaire, journal, vérifications ; n13, n14 et T45 (f) de M3 au registre. Les fiches des membres se corrigent à part, d'après leurs certifications.

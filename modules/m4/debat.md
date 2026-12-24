@@ -1239,3 +1239,17 @@ La suite écrite sous M4-2 (b), en tête des [résultats](resultats.md), nomme a
 - Le type de coût des six moitiés, à relire ; celui de Mo, à l'utilisateur.
 - La position de chaque membre sur les six moitiés et sur Lim_P2, à l'ouverture de M5.
 - Les treize décisions provisoires et les sept questions à l'utilisateur ([décisions provisoires](../../methode/decisions-provisoires.md), section M4).
+
+## Troisième recontrôle : report (2026-12-24)
+
+Source : [troisième recontrôle](tour2/verificateur-recontrole-3.md), partie 5.
+
+- G-1 (T47 au registre, refus de Lim_C1c) : appliquée.
+- G-2 (mention E1 aux statuts de T51 (f), T53 (e), T54) : appliquée.
+- G-3 (T54 au registre) : appliquée.
+- G-4 (« aucun camp trouvé » pour Lim_K1o, Lim_P1 à Lim_P3) : appliquée.
+- G-5 (levées des mentions « à recontrôler ») : appliquée, sauf M4-10 aux [décisions provisoires](../../methode/decisions-provisoires.md) : écart, fichier hors du périmètre de ce report.
+- G-6 (n13, n14 et T45 (f) de M3 au registre et au lexique) : appliquée.
+- G-7 (huit questions, puce « Reports » du bilan) : appliquée.
+
+M4 est clos à titre provisoire, trois recontrôles ; restent à la main les choix successifs, la clause 1 et l'au-delà des classes finies.

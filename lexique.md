@@ -77,7 +77,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`τ1`, `τ2`, `τ3`](modules/m3/resultats.md) | les trois temps types des témoins de M3 (T31) |
 | [`Θ`, `𝒱`](modules/m3/resultats.md) | un ensemble d'énoncés datés ; un ensemble d'énoncés internes à une situation |
 | [`Γ`](modules/m3/hypotheses.md) | les prémisses qu'une hypothèse joint à elle pour servir un camp |
-| [`g1` à `g13`, `n1` à `n12`](modules/m3/resultats.md) | les routes par le temps, vers `G` et vers `¬G` (T44) |
+| [`g1` à `g13`, `n1` à `n14`](modules/m3/resultats.md) | les routes par le temps, vers `G` et vers `¬G` (T44) |
 | [« Fin L4 », « fin L7 »](modules/m3/resultats.md) | les prémisses qui mènent d'un inévitable à `G` : Pn_i, Pc partout et (b_L4) ; Pn_i et Pc partout, si l'inévitable est sans cause ; à ne pas confondre avec l'hypothèse Fin |
 | [`Choisit(x, y)`, `Connaît(x, y)`](modules/m4/definitions.md) | `x` produit `y` par choix ; `x` connaît que `y` existe (D29, D30) |
 | [`Vise(x, y, z)`](modules/m4/definitions.md) | `x` produit `y` en vue de ce que `z` existe (D31) |
