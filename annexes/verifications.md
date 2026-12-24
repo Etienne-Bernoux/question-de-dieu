@@ -18153,3 +18153,2266 @@ Dernières lignes des mutants, `check_m4_halves.py` puis `check_m4_halves_dated.
 mutants: 314 ; not killed: 0 ; checks without a mutant: []
 mutants: 68 ; not killed: 0 ; checks without a mutant: []
 ```
+
+## M5, premier tour (2026-12-24)
+
+Contrôles du vérificateur sur le brouillon de M5 (commit 8494a0a). Verdicts : [vérificateur, M5, premier tour](../modules/m5/tour1/verificateur.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. Les trois scripts vont dans le même dossier.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m5.py` | 0 | 1217 contrôles, 0 échec |
+| `python3 -I check_m5.py --all-mutants` | 0 | 8 mutants d'encodage, tous tués |
+| `python3 -I explore_m5.py` | 0 | listes minimales de prémisses ; exploration, non preuve |
+
+Codes de sortie lus directement, sans pipe.
+
+**Classes.** Domaines libres, vides compris : 2 choses et 2 situations, 3 et 2, 2 et 3, 3 et 3, avec chaque fois une chose de plus hors de tout domaine. Acyc n'est pas imposée ; (b) se lit « aucun cycle ». Chaque énoncé devient une formule propositionnelle, qu'un petit solveur, écrit pour l'occasion, examine en entier : « aucun contre-modèle » veut dire aucun dans ces quatre classes.
+
+**Contrôle de l'encodage.** Un second encodage, par ensembles, de 48 énoncés : 20 000 structures au hasard, aucun écart. Une énumération complète contre le solveur : 83 521 structures (2 choses, 2 situations, sans `Tient`), 289 (1, 2), 4 225 (2, 1) ; aucun écart. Huit mutants faussent une définition (nécessaire, fini, relié, valeur, FE, valeur qui change) ; tous font échouer des contrôles. Les mutants sautent les trois premiers contrôles, qui portent sur l'encodage même.
+
+**Mutants des prémisses.** Pour chaque route, chaque prémisse est retirée, avec et sans E1 tenue vraie ; chaque prémisse écrite « partout » est essayée « dans `r` ». 470 retraits, tous « tombe » ; aucune portée trop forte. Un témoin ou un modèle commun écrit au brouillon est évalué tel quel : 117 témoins, 41 modèles communs.
+
+**Échecs des lancements d'avant.**
+
+- Premier lancement : 7 échecs, 1 059 réussis. Des fautes du contrôle, sauf une : E1 retirée puis tenue vraie, et Lim_F1e jointe à une route qui n'en a pas besoin. La trouvaille : E1 est superflue dans T70 (d) vers `¬G`.
+- Ajout des sœurs par substitution : 2 échecs. T66 (g) par Fdep, et par Nht et Pt, demandent Lim_F1e de l'autre côté ; le contrôle « S11 sans Lim_F1e » le garde.
+- Un contrôle de T70 (d) sur Lim_BM ne disait pas ce que son nom annonçait ; corrigé, puis tout relancé.
+
+**Non contrôlé ici** : choix successifs, chaînes infinies, ensembles `Δ` quelconques de T61 et T64, L18 (b), clause 1 des camps.
+
+Noms : `X@r`, « dans `r` » ; `~X`, négation ; `Prc`, `Pc`, `Pni`, `b`, `bL4` ; `OT`, `OF`, `OD`, `ON` ; `Bffg`, `Bfsg`, toute chose finie est Bon_F, Bon_S ; `HasE`, Has lue des seules choses qui existent ; `Prf`, toute chose finie a une cause ; `KInv`, `FInv`, rien de causé ne connaît, ne vise ; `FinTemps`, `PtInv`, toute chose finie est dans le temps, rien de ce qui y est ne connaît ni ne vise. Structures : `g,c/g ; g>c ; B c ; T c g`, domaines, cause, `Bon(c)`, `Tient(c, g)`.
+
+### `m5_logic.py` : énoncés, solveur, structures écrites (vérificateur)
+
+```python
+"""Encoding of the M5 statements over finite structures, and a small CDCL solver.
+
+A class n/m has n nameable things, one thing outside every domain, m situations.
+Each statement is written once, over an abstract boolean algebra: solver literals
+or plain booleans. A second, set-based encoding lives in check_m5.py.
+"""
+MUT = set()
+
+
+class Solver:
+    def __init__(self):
+        self.n = 0
+        self.clauses = []
+        self.watch = {}
+        self.units = []
+        self.ok = True
+        self.act = [0.0]
+        self.phase = [False]
+        self.inc = 1.0
+
+    def var(self):
+        self.n += 1
+        self.watch[self.n] = []
+        self.watch[-self.n] = []
+        self.act.append(0.0)
+        self.phase.append(False)
+        return self.n
+
+    def add(self, lits):
+        c = list(dict.fromkeys(lits))
+        if any(-l in c for l in c):
+            return
+        if not c:
+            self.ok = False
+        elif len(c) == 1:
+            self.units.append(c[0])
+        else:
+            self.clauses.append(c)
+            self.watch[c[0]].append(c)
+            self.watch[c[1]].append(c)
+
+    def solve(self, assume=()):
+        if not self.ok:
+            return None
+        val, level, why, trail, lim = {}, {}, {}, [], []
+
+        def put(l, c):
+            val[l] = True
+            val[-l] = False
+            level[abs(l)] = len(lim)
+            why[abs(l)] = c
+            trail.append(l)
+
+        def undo(k):
+            while len(lim) > k:
+                p = lim.pop()
+                while len(trail) > p:
+                    l = trail.pop()
+                    self.phase[abs(l)] = l > 0
+                    del val[l], val[-l]
+
+        head = 0
+        for l in self.units:
+            if val.get(l) is False:
+                return None
+            if l not in val:
+                put(l, None)
+        while True:
+            conflict = None
+            while head < len(trail) and conflict is None:
+                f = -trail[head]
+                head += 1
+                old, keep = self.watch[f], []
+                for i, c in enumerate(old):
+                    if c[0] == f:
+                        c[0], c[1] = c[1], c[0]
+                    if val.get(c[0]) is True:
+                        keep.append(c)
+                        continue
+                    for k in range(2, len(c)):
+                        if val.get(c[k]) is not False:
+                            c[1], c[k] = c[k], c[1]
+                            self.watch[c[1]].append(c)
+                            break
+                    else:
+                        keep.append(c)
+                        if val.get(c[0]) is False:
+                            conflict = c
+                            keep.extend(old[i + 1:])
+                            break
+                        put(c[0], c)
+                self.watch[f] = keep
+            if conflict is not None:
+                if not lim:
+                    return None
+                seen, learnt, count, l, idx = set(), [], 0, None, len(trail) - 1
+                c = conflict
+                while True:
+                    for q in c:
+                        v = abs(q)
+                        if q != l and v not in seen and level[v] > 0:
+                            seen.add(v)
+                            self.act[v] += self.inc
+                            if level[v] == len(lim):
+                                count += 1
+                            else:
+                                learnt.append(q)
+                    while abs(trail[idx]) not in seen:
+                        idx -= 1
+                    l = trail[idx]
+                    idx -= 1
+                    count -= 1
+                    if count == 0:
+                        break
+                    c = why[abs(l)]
+                self.inc *= 1.05
+                if self.inc > 1e80:
+                    self.act = [a * 1e-80 for a in self.act]
+                    self.inc *= 1e-80
+                back = max((level[abs(q)] for q in learnt), default=0)
+                undo(back)
+                head = len(trail)
+                if learnt:
+                    k = max(range(len(learnt)), key=lambda i: level[abs(learnt[i])])
+                    learnt[0], learnt[k] = learnt[k], learnt[0]
+                    c = [-l] + learnt
+                    self.clauses.append(c)
+                    self.watch[c[0]].append(c)
+                    self.watch[c[1]].append(c)
+                    put(-l, c)
+                else:
+                    self.units.append(-l)
+                    if val.get(-l) is False:
+                        return None
+                    put(-l, None)
+                continue
+            nxt = None
+            for a in assume:
+                if val.get(a) is False:
+                    return None
+                if a not in val:
+                    nxt = a
+                    break
+            if nxt is None:
+                free = [v for v in range(1, self.n + 1) if v not in val]
+                if not free:
+                    return {v: val[v] for v in range(1, self.n + 1)}
+                v = max(free, key=self.act.__getitem__)
+                nxt = v if self.phase[v] else -v
+            lim.append(len(trail))
+            put(nxt, None)
+
+
+class Sym:
+    """Structure whose atoms are solver literals, created when first read."""
+
+    def __init__(self, n, m):
+        self.n, self.m = n, m
+        self.X = range(n + 1)
+        self.sits = range(m)
+        self.sat = Solver()
+        self.atoms, self.gates, self.memo = {}, {}, {}
+        for s in self.sits:
+            for x in self.X:
+                for y in self.X:
+                    "no_fe" in MUT or self.sat.add([-self.atom("C", s, x, y), self.atom("E", s, y)])
+                    self.sat.add([-self.atom("P", s, x, y), -self.atom("P", s, y, x)])
+                    for z in self.X:
+                        self.sat.add([-self.atom("P", s, x, y), -self.atom("P", s, y, z), self.atom("P", s, x, z)])
+                self.sat.add([-self.atom("C", s, x, x)])
+            self.sat.add([-self.atom("E", s, n)])
+
+    def atom(self, *k):
+        if k not in self.atoms:
+            self.atoms[k] = self.sat.var()
+        return self.atoms[k]
+
+    def no(self, a):
+        return (not a) if isinstance(a, bool) else -a
+
+    def all(self, it):
+        ls = set()
+        for a in it:
+            if a is False:
+                return False
+            if a is not True:
+                ls.add(a)
+        if not ls:
+            return True
+        if any(-l in ls for l in ls):
+            return False
+        if len(ls) == 1:
+            return next(iter(ls))
+        key = frozenset(ls)
+        if key not in self.gates:
+            g = self.sat.var()
+            self.gates[key] = g
+            for l in ls:
+                self.sat.add([-g, l])
+            self.sat.add([g] + [-l for l in ls])
+        return self.gates[key]
+
+    def any(self, it):
+        return self.no(self.all(self.no(a) for a in it))
+
+    def lits(self, names):
+        return [self.st(q) for q in names]
+
+    def st(self, name):
+        if name not in self.memo:
+            self.memo[name] = statement(self, name)
+        return self.memo[name]
+
+    def model(self, names):
+        """A structure of the class where every named statement holds, or None."""
+        ls = self.lits(names)
+        if any(l is False for l in ls):
+            return None
+        v = self.sat.solve([l for l in ls if l is not True])
+        if v is None:
+            return None
+        return Con(self.n, self.m, {k for k, i in self.atoms.items() if v[i]})
+
+
+class Con:
+    """Concrete structure: a set of true atoms."""
+
+    def __init__(self, n, m, true):
+        self.n, self.m, self.true = n, m, true
+        self.X = range(n + 1)
+        self.sits = range(m)
+        self.memo = {}
+
+    def atom(self, *k):
+        return k in self.true
+
+    no = staticmethod(lambda a: not a)
+    all = staticmethod(lambda it: all(list(it)))
+    any = staticmethod(lambda it: any(list(it)))
+
+    def st(self, name):
+        if name not in self.memo:
+            self.memo[name] = statement(self, name)
+        return self.memo[name]
+
+    def show(self):
+        nm = lambda x: "u" if x == self.n else "abcdefgh"[x]
+        out = [" / ".join("{" + ",".join(nm(x) for x in self.X if ("E", s, x) in self.true) + "}" for s in self.sits)]
+        tag = {"C": "%s->%s", "B": "Bon(%s)", "M": "Mauvais(%s)", "T": "Tient(%s,%s)", "K": "Connait(%s,%s)",
+               "V": "Vise(%s,%s,%s)", "H": "HorsTemps(%s)", "A": "Approuve(%s,%s)", "P": "%s<%s"}
+        for s in self.sits:
+            row = [tag[k[0]] % tuple(nm(i) for i in k[2:]) for k in sorted(self.true) if k[1] == s and k[0] in tag and k[0] != "P"]
+            if row:
+                out.append("s%d: %s" % (s + 1, " ".join(row)))
+        return " ; ".join(out)
+
+
+def imp(S, a, b):
+    return S.any([S.no(a), b])
+
+
+def inev(S, x):
+    return S.all(S.atom("E", s, x) for s in S.sits)
+
+
+def unc(S, s, x):
+    return S.all(S.no(S.atom("C", s, z, x)) for z in S.X)
+
+
+def nec(S, x):
+    if "nec_is_inev" in MUT:
+        return inev(S, x)
+    if "nec_uncaused_r" in MUT:
+        return S.all([inev(S, x), unc(S, 0, x)])
+    return S.all([inev(S, x)] + [unc(S, s, x) for s in S.sits])
+
+
+def reach(S, s, x, y):
+    if "reach_one_step" in MUT:
+        return S.atom("C", s, x, y)
+    if "reach_zero_step" in MUT and x == y:
+        return True
+    key = ("reach", s, x, y)
+    if key not in S.memo:
+        cur = {z: S.atom("C", s, z, y) for z in S.X}
+        for _ in S.X:
+            cur = {z: S.any([cur[z]] + [S.all([S.atom("C", s, z, w), cur[w]]) for w in S.X]) for z in S.X}
+        for z in S.X:
+            S.memo[("reach", s, z, y)] = cur[z]
+    return S.memo[key]
+
+
+def val(S, s, y):
+    if "val_is_bon" in MUT:
+        return S.atom("B", s, y)
+    return S.any([S.atom("B", s, y), S.atom("M", s, y)])
+
+
+def exist(S, s, y):
+    return S.atom("E", s, y)
+
+
+def cont(S, s, y):
+    return S.all([exist(S, s, y), S.no(inev(S, y))])
+
+
+def fini(S, s, x):
+    if "fini_is_cont" in MUT:
+        return cont(S, s, x)
+    return S.all([exist(S, s, x), S.no(nec(S, x))])
+
+
+def intime(S, s, x):
+    return S.all([exist(S, s, x), S.no(S.atom("H", s, x))])
+
+
+def every(S, ss, guard, body):
+    return S.all(imp(S, guard(s, y), body(s, y)) for s in ss for y in S.X)
+
+
+def some(S, ss, body):
+    return S.any(body(s, y) for s in ss for y in S.X)
+
+
+def isval(S):
+    return lambda s, y: S.all([exist(S, s, y), val(S, s, y)])
+
+
+def bon_l(S, L, x, g="B", b="M"):
+    if L == "V":
+        return S.any(S.atom(g, s, x) for s in S.sits)
+    if L == "I":
+        return S.no(some(S, S.sits, lambda s, y: S.all([exist(S, s, y), S.atom(b, s, y), reach(S, s, x, y)])))
+    if L == "P":
+        return some(S, S.sits, lambda s, y: S.all([exist(S, s, y), S.atom(g, s, y), reach(S, s, x, y)]))
+    if L == "F":
+        tri = [(s, y, z) for s in S.sits for y in S.X for z in S.X]
+        return S.all([S.any(S.atom("V", s, x, y, z) for s, y, z in tri)]
+                     + [imp(S, S.atom("V", s, x, y, z), S.atom(g, s, z)) for s, y, z in tri])
+    if L == "S":
+        return some(S, S.sits, lambda s, y: S.all([exist(S, s, x), exist(S, s, y), S.atom(g, s, y), S.atom("T", s, y, x)]))
+    raise KeyError(L)
+
+
+def pers(S, L, x):
+    if L == "K":
+        return S.any(S.all([exist(S, s, x), S.atom("K", s, x, z)]) for s in S.sits for z in S.X)
+    return S.any(S.all([exist(S, s, x), S.atom("V", s, x, y, z)]) for s in S.sits for y in S.X for z in S.X)
+
+
+def aims(S, s, x):
+    return S.any(S.atom("V", s, x, y, z) for y in S.X for z in S.X)
+
+
+def knows(S, s, x):
+    return S.any(S.atom("K", s, x, z) for z in S.X)
+
+
+def changes(S, s, y):
+    if "change_free" in MUT:
+        return True
+    return S.any(S.all([exist(S, t, y), S.no(S.all([iff(S, S.atom("B", s, y), S.atom("B", t, y)),
+                                                  iff(S, S.atom("M", s, y), S.atom("M", t, y))]))]) for t in S.sits)
+
+
+def iff(S, a, b):
+    return S.all([imp(S, a, b), imp(S, b, a)])
+
+
+def statement(S, name):
+    """'~X' is the negation of X; 'X@r' is X read in r only."""
+    if name.startswith("~"):
+        return S.no(S.st(name[1:]))
+    base, _, scope = name.partition("@")
+    ss = [0] if scope == "r" else list(S.sits)
+    r = [0]
+    N = lambda x: nec(S, x)
+    E = lambda s, y: exist(S, s, y)
+    G = S.any(N(x) for x in S.X)
+    head, _, L = base.partition("_")
+    if head in ("H4", "nonH4", "GB", "GN", "GM") and L in list("VIPFS"):
+        b = {x: bon_l(S, L, x, *(("M", "B") if head == "GM" else ("B", "M"))) for x in S.X}
+        if head == "H4":
+            return S.all(imp(S, N(x), b[x]) for x in S.X)
+        if head == "nonH4":
+            return S.all(S.no(S.all([N(x), b[x]])) for x in S.X)
+        if head in ("GB", "GM"):
+            return S.any(S.all([N(x), b[x]]) for x in S.X)
+        return S.all([G] + [S.no(S.all([N(x), b[x]])) for x in S.X])
+    if head == "GP" and L in ("K", "F"):
+        return S.any(S.all([N(x), pers(S, L, x)]) for x in S.X)
+    good = lambda s, y: S.all([E(s, y), S.atom("B", s, y)])
+    bad = lambda s, y: S.all([E(s, y), S.atom("M", s, y)])
+    V = isval(S)
+    caused = lambda s, y: S.no(unc(S, s, y))
+    table = {
+        "G": lambda: G,
+        "E1": lambda: some(S, r, E),
+        "Exv": lambda: some(S, r, V),
+        "Exb": lambda: some(S, r, good),
+        "Exm": lambda: some(S, r, bad),
+        "Cb": lambda: some(S, r, lambda s, y: S.all([cont(S, s, y), S.atom("B", s, y)])),
+        "Cm": lambda: some(S, r, lambda s, y: S.all([cont(S, s, y), S.atom("M", s, y)])),
+        "Cont": lambda: some(S, r, lambda s, y: cont(S, s, y)),
+        "Fnd": lambda: every(S, ss, V, lambda s, y: S.any(S.all([E(s, x), S.atom("T", s, y, x)]) for x in S.X)),
+        "FndC": lambda: imp(S, S.no(G), S.st("Fnd" + ("@r" if scope else ""))),
+        "Dep": lambda: imp(S, G, S.st("DepU" + ("@r" if scope else ""))),
+        "DepU": lambda: every(S, ss, V, lambda s, y: S.any(S.all([N(x), S.atom("T", s, y, x)]) for x in S.X)),
+        "OT": lambda: every(S, ss, V, lambda s, y: S.all(S.no(S.all([E(s, x), S.atom("T", s, y, x)])) for x in S.X)),
+        "OF": lambda: every(S, ss, V, lambda s, y: S.all(S.no(S.all([fini(S, s, x), S.atom("T", s, y, x)])) for x in S.X)),
+        "OD": lambda: every(S, ss, V, lambda s, y: S.all(S.no(S.all([N(x), S.atom("T", s, y, x)])) for x in S.X)),
+        "OFc": lambda: every(S, ss, V, lambda s, y: S.all(S.no(S.all([cont(S, s, x), S.atom("T", s, y, x)])) for x in S.X)),
+        "ON": lambda: S.all(imp(S, S.all([E(s, y), E(t, y)]), S.all([iff(S, S.atom("B", s, y), S.atom("B", t, y)),
+                            iff(S, S.atom("M", s, y), S.atom("M", t, y))])) for s in S.sits for t in S.sits if s < t for y in S.X),
+        "Varf": lambda: every(S, ss, V, lambda s, y: imp(S, S.any(S.all([fini(S, s, x), S.atom("T", s, y, x)]) for x in S.X), changes(S, s, y))),
+        "Vard": lambda: every(S, ss, V, lambda s, y: imp(S, S.any(S.all([N(x), S.atom("T", s, y, x)]) for x in S.X), changes(S, s, y))),
+        "Bdep": lambda: every(S, ss, good, caused),
+        "Mdep": lambda: every(S, ss, bad, caused),
+        "Bsc": lambda: every(S, ss, lambda s, y: S.all([E(s, y), unc(S, s, y)]), lambda s, y: S.atom("B", s, y)),
+        "OrB": lambda: every(S, r, lambda s, y: S.all([good(s, y), caused(s, y)]), lambda s, y: S.any(S.all([reach(S, s, z, y), S.atom("B", s, z)]) for z in S.X)),
+        "OrM": lambda: every(S, r, lambda s, y: S.all([bad(s, y), caused(s, y)]), lambda s, y: S.any(S.all([reach(S, s, z, y), S.atom("M", s, z)]) for z in S.X)),
+        "Tdep": lambda: S.all(imp(S, S.atom("T", s, y, x), S.atom("C", s, x, y)) for s in ss for y in S.X for x in S.X if x != y),
+        "LimTk": lambda: S.all(imp(S, S.atom("T", s, y, x), knows(S, s, x)) for s in ss for y in S.X for x in S.X),
+        "LimBM": lambda: S.all(S.no(S.all([S.atom("B", s, y), S.atom("M", s, y)])) for s in ss for y in S.X),
+        "LimBe": lambda: S.all(imp(S, S.atom("B", s, y), E(s, y)) for s in ss for y in S.X),
+        "LimMe": lambda: S.all(imp(S, S.atom("M", s, y), E(s, y)) for s in ss for y in S.X),
+        "LimTe": lambda: S.all(imp(S, S.atom("T", s, y, x), E(s, x)) for s in ss for y in S.X for x in S.X),
+        "LimTv": lambda: S.all(imp(S, S.atom("T", s, y, x), val(S, s, y)) for s in ss for y in S.X for x in S.X),
+        "Prc": lambda: every(S, ss, lambda s, y: cont(S, s, y), caused),
+        "Pr": lambda: every(S, ss, E, caused),
+        "Pc": lambda: S.all(imp(S, S.atom("C", s, x, y), E(s, x)) for s in ss for x in S.X for y in S.X),
+        "b": lambda: S.all(S.no(reach(S, s, x, x)) for s in ss for x in S.X),
+        "bL4": lambda: every(S, ss, lambda s, y: S.all([inev(S, y), caused(s, y)]), lambda s, y: S.any(S.all([reach(S, s, z, y), unc(S, s, z)]) for z in S.X)),
+        "Pni": lambda: S.all(imp(S, S.all([inev(S, x), S.any(E(t, y) for t in S.sits), S.atom("C", s, y, x)]), S.atom("C", t, y, x))
+                             for x in S.X for y in S.X for s in S.sits for t in S.sits if s != t),
+        "H2s": lambda: imp(S, G, every(S, ss, lambda s, y: cont(S, s, y), lambda s, y: S.any(S.all([N(z), reach(S, s, z, y)]) for z in S.X))),
+        "H2d": lambda: imp(S, G, every(S, ss, lambda s, y: cont(S, s, y), lambda s, y: S.any(S.all([N(z), S.atom("C", s, z, y)]) for z in S.X))),
+        "H2u": lambda: every(S, ss, lambda s, y: cont(S, s, y), lambda s, y: S.all(imp(S, N(z), reach(S, s, z, y)) for z in S.X)),
+        "Cnst": lambda: S.all(imp(S, S.all([N(x), S.atom("C", s, x, y)]), S.atom("C", t, x, y)) for x in S.X for y in S.X for s in S.sits for t in S.sits if s != t),
+        "Cnsti": lambda: S.all(imp(S, S.all([inev(S, x), S.atom("C", s, x, y)]), S.atom("C", t, x, y)) for x in S.X for y in S.X for s in S.sits for t in S.sits if s != t),
+        "Nec": lambda: every(S, S.sits, E, lambda s, y: inev(S, y)),
+        "Uniq": lambda: S.all(S.no(S.all([N(x), N(y)])) for x in S.X for y in S.X if x < y),
+        "Plur": lambda: S.any(S.all([N(x), N(y)]) for x in S.X for y in S.X if x < y),
+        "Nht": lambda: S.all(imp(S, N(x), S.atom("H", s, x)) for s in ss for x in S.X),
+        "Precf": lambda: S.all(imp(S, S.atom("C", s, x, y), S.all([intime(S, s, x), intime(S, s, y), S.atom("P", s, x, y)])) for s in ss for x in S.X for y in S.X),
+        "Pt": lambda: S.all(imp(S, S.all([E(s, x), S.any([aims(S, s, x), knows(S, s, x)])]), intime(S, s, x)) for s in ss for x in S.X),
+        "Has": lambda: S.all(S.no(aims(S, s, x)) for s in ss for x in S.X),
+        "HasE": lambda: S.all(S.no(S.all([E(s, x), E(s, y), S.atom("V", s, x, y, z)])) for s in ss for x in S.X for y in S.X for z in S.X),
+        "Fdep": lambda: S.all(imp(S, S.all([E(s, x), aims(S, s, x)]), caused(s, x)) for s in ss for x in S.X),
+        "Kdep": lambda: S.all(imp(S, S.all([E(s, x), knows(S, s, x)]), caused(s, x)) for s in ss for x in S.X),
+        "LimF1c": lambda: S.all(imp(S, S.atom("V", s, x, y, z), reach(S, s, x, y)) for s in ss for x in S.X for y in S.X for z in S.X),
+        "LimF1e": lambda: S.all(imp(S, S.atom("V", s, x, y, z), E(s, x)) for s in ss for x in S.X for y in S.X for z in S.X),
+        "LimF1y": lambda: S.all(imp(S, S.atom("V", s, x, y, z), E(s, y)) for s in ss for x in S.X for y in S.X for z in S.X),
+        "VisB": lambda: S.all(imp(S, S.atom("V", s, x, y, z), S.atom("B", s, z)) for s in ss for x in S.X for y in S.X for z in S.X),
+        "H3F": lambda: S.all(imp(S, N(x), pers(S, "F", x)) for x in S.X),
+        "Sdep": lambda: S.all(imp(S, S.all([E(s, x), good(s, y), S.atom("T", s, y, x)]), caused(s, x)) for s in ss for x in S.X for y in S.X),
+        "Bfsg": lambda: every(S, S.sits, lambda s, x: S.all([E(s, x), S.no(N(x))]), lambda s, x: bon_l(S, "S", x)),
+        "Bffg": lambda: every(S, S.sits, lambda s, x: S.all([E(s, x), S.no(N(x))]), lambda s, x: bon_l(S, "F", x)),
+        "RedD": lambda: S.all(iff(S, S.atom("B", s, y), S.all([E(s, y), S.any(S.all([N(x), S.atom("A", s, x, y)]) for x in S.X)])) for s in S.sits for y in S.X),
+        "RedH": lambda: S.all(iff(S, S.atom("B", s, y), S.all([E(s, y), S.any(S.all([fini(S, s, x), S.atom("A", s, x, y)]) for x in S.X)])) for s in S.sits for y in S.X),
+        "RedE": lambda: S.all(iff(S, S.atom("B", s, y), E(s, y)) for s in S.sits for y in S.X),
+        "Priv": lambda: S.all(iff(S, S.atom("M", s, y), S.all([E(s, y), S.no(S.atom("B", s, y))])) for s in S.sits for y in S.X),
+        "ExFini": lambda: some(S, r, lambda s, x: fini(S, s, x)),
+        "AllNec": lambda: every(S, S.sits, E, lambda s, y: N(y)),
+        "AllB": lambda: S.all(S.atom("B", s, y) for s in S.sits for y in S.X),
+        "AllBe": lambda: S.all(iff(S, S.atom("B", s, y), E(s, y)) for s in S.sits for y in S.X),
+        "AllM": lambda: S.all(S.atom("M", s, y) for s in S.sits for y in S.X),
+        "NoB": lambda: S.all(S.no(S.atom("B", s, y)) for s in S.sits for y in S.X),
+        "NoM": lambda: S.all(S.no(S.atom("M", s, y)) for s in S.sits for y in S.X),
+        "NoT": lambda: S.all(S.no(S.atom("T", s, y, x)) for s in S.sits for y in S.X for x in S.X),
+        "Tdiag": lambda: S.all(S.atom("T", s, y, y) for s in S.sits for y in S.X),
+        "NoAim": lambda: S.all(imp(S, N(x), S.no(aims(S, s, x))) for x in S.X for s in S.sits),
+        "ExIdle": lambda: S.any(S.all([N(x)] + [S.no(S.atom("C", s, x, y)) for s in S.sits for y in S.X]) for x in S.X),
+        "GP_Fany": lambda: S.all(imp(S, bon_l(S, "F", x), pers(S, "F", x)) for x in S.X),
+        "GP_Kany": lambda: S.all(imp(S, bon_l(S, "S", x), pers(S, "K", x)) for x in S.X),
+        "BonFnec": lambda: S.all(imp(S, S.all([N(x), bon_l(S, "F", x)]), pers(S, "F", x)) for x in S.X),
+        "Same": lambda: S.any(S.all([N(x), bon_l(S, "V", x), pers(S, "K", x)]) for x in S.X),
+        "NoEff": lambda: S.all(imp(S, N(x), S.no(S.atom("C", s, x, y))) for x in S.X for s in S.sits for y in S.X),
+        "GBVp": lambda: S.all(imp(S, N(x), S.atom("B", s, x)) for x in S.X for s in S.sits),
+        "GBVr": lambda: S.any(S.all([N(x), S.atom("B", 0, x)]) for x in S.X),
+        "GMVr": lambda: S.any(S.all([N(x), S.atom("M", 0, x)]) for x in S.X),
+        "InevR": lambda: S.any(S.all([inev(S, x)]) for x in S.X),
+        "KInv": lambda: S.all(S.no(S.all([E(s, x), knows(S, s, x), caused(s, x)])) for s in ss for x in S.X),
+        "FInv": lambda: S.all(S.no(S.all([E(s, x), aims(S, s, x), caused(s, x)])) for s in ss for x in S.X),
+        "Prf": lambda: S.all(imp(S, fini(S, s, x), caused(s, x)) for s in ss for x in S.X),
+        "PtInv": lambda: S.all(S.no(S.all([intime(S, s, x), S.any([aims(S, s, x), knows(S, s, x)])])) for s in ss for x in S.X),
+        "FinTemps": lambda: S.all(imp(S, S.all([E(s, x), S.no(N(x))]), intime(S, s, x)) for s in S.sits for x in S.X),
+    }
+    return table[base]()
+
+
+def parse(text):
+    """'a,b/a ; a>b ; B a ; T c g ; V g c c ; H a ; 2: b>a' ; situation 1 unless prefixed."""
+    parts = [p.strip() for p in text.split(";")]
+    doms = [[t for t in d.replace(" ", "").split(",") if t] for d in parts[0].split("/")]
+    names = sorted({x for d in doms for x in d})
+    ix = {x: i for i, x in enumerate(names)}
+    ix["u"] = len(names)
+    true = {("E", s, ix[x]) for s, d in enumerate(doms) for x in d}
+    for p in parts[1:]:
+        if not p:
+            continue
+        s = 0
+        if ":" in p:
+            q, p = p.split(":")
+            s = int(q) - 1
+        p = p.strip()
+        if ">" in p:
+            x, y = p.split(">")
+            true.add(("C", s, ix[x.strip()], ix[y.strip()]))
+        elif "<" in p:
+            x, y = p.split("<")
+            true.add(("P", s, ix[x.strip()], ix[y.strip()]))
+        else:
+            t = p.split()
+            true.add((t[0], s) + tuple(ix[x] for x in t[1:]))
+    out = Con(len(names), len(doms), true)
+    out.ix = ix
+    return out
+```
+
+### `check_m5.py` : routes, retraits, témoins, vide, sœurs, camps (vérificateur)
+
+```python
+"""M5, first round, formal verifier: L17, L18, T60 to T70, vacuity, sisters, camps.
+
+Run: python3 -I check_m5.py [--mutant NAME | --all-mutants]; m5_logic.py sits beside it.
+Exit code 0 when every expected verdict is met, 1 otherwise.
+"""
+import itertools
+import os
+import random
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import m5_logic as L
+from m5_logic import Sym, Con, parse, statement, nec, inev, exist
+
+CLASSES = [(2, 2), (3, 2), (2, 3), (3, 3)]
+BAD = []
+SYMS = {}
+
+
+def sym(c):
+    if c not in SYMS:
+        SYMS[c] = Sym(*c)
+    return SYMS[c]
+
+
+def say(ok, name, detail=""):
+    if not ok:
+        BAD.append(name)
+    print("%-4s %s%s" % ("ok" if ok else "FAIL", name, " | " + detail if detail else ""))
+
+
+def neg(c):
+    return c[1:] if c.startswith("~") else "~" + c
+
+
+def find(names, classes=CLASSES):
+    for c in classes:
+        m = sym(c).model(names)
+        if m is not None:
+            assert all(m.st(q) for q in names), names
+            return m
+    return None
+
+
+def valid(name, prem, concl, extra=()):
+    m = find(list(prem) + list(extra) + [neg(concl)])
+    say(m is None, "%s : %s => %s" % (name, ", ".join(prem) or "rien", concl), "contre-modele " + m.show() if m else "aucun contre-modele")
+
+
+def refuted(name, prem, concl):
+    m = find(list(prem) + [neg(concl)])
+    say(m is not None, "%s : %s =/=> %s" % (name, ", ".join(prem) or "rien", concl), m.show() if m else "aucun contre-modele trouve")
+
+
+def route(name, prem, concl, wit=None, common=(), weak=True):
+    """Validity, common model, one removal per premise with and without E1 held, 'in r' weakenings, written witnesses."""
+    valid(name, prem, concl)
+    m = find(prem)
+    say(m is not None, name + " modele commun", m.show() if m else "aucun")
+    for e in (["E1"], ["E1", "b"]):
+        m = find(list(prem) + e)
+        say(m is not None, name + " modele commun avec " + "+".join(e), m.show() if m else "aucun")
+    for p in prem:
+        rest = [q for q in prem if q != p]
+        m = find(rest + [neg(concl)])
+        say(m is not None, "%s sans %s" % (name, p), "tombe" if m else "SUPERFLUE")
+        if p not in ("b", "b@r", "E1"):
+            m = find(rest + [neg(concl), "E1"])
+            say(m is not None, "%s sans %s, E1 tenue" % (name, p), "tombe" if m else "SUPERFLUE")
+        if weak and "@" not in p and scoped(p):
+            m = find(rest + [p + "@r", neg(concl)])
+            print("     %s, %s dans r : %s" % (name, p, "tombe, il faut partout" if m else "tient, dans r suffit"))
+    for text in common:
+        c = parse(text)
+        say(all(c.st(q) for q in prem), name + " modele commun ecrit", text)
+    for p, texts in (wit or {}).items():
+        for text in texts if isinstance(texts, list) else [texts]:
+            c = parse(text)
+            good = all(c.st(q) for q in prem if q != p) and not c.st(concl)
+            say(good, "%s temoin ecrit sans %s" % (name, p), text)
+
+
+def scoped(p):
+    return p in ("Fnd", "Dep", "OT", "OF", "OD", "Bdep", "Mdep", "Bsc", "Varf", "Vard", "Prc", "Pc", "b", "H2s", "H2u", "Nht", "Precf", "Pt",
+                 "Has", "Fdep", "Kdep", "LimF1c", "LimTk", "Tdep")
+
+
+M1, M2, N1 = "a", "a/", "g,c/g ; g>c"
+PACK = ["Prc", "Pc", "Pni"]
+L7 = ["Prc@r", "b@r", "Pc", "Pni"]
+
+
+def t65():
+    route("T65 (a)", ["Exv", "Fnd@r", "OF@r"], "G", {
+        "Exv": M2, "Fnd@r": M2 + " ; B a", "OF@r": M2 + " ; B a ; T a a"}, [M1 + " ; B a ; T a a"])
+    route("T65 (a) mal", ["Exm", "Fnd@r", "OF@r"], "G", {
+        "Exm": M2, "Fnd@r": M2 + " ; M a", "OF@r": M2 + " ; M a ; T a a"}, [N1 + " ; M c ; T c g"])
+    route("T65 (b)", ["Exv", "Fnd@r", "ON", "Varf@r"], "G", {
+        "Exv": M2, "Fnd@r": M2 + " ; B a", "ON": "a/a/ ; B a ; T a a", "Varf@r": M2 + " ; B a ; T a a"}, [M1 + " ; B a ; T a a"])
+    route("T65 (c)", ["~Bdep"] + PACK, "GB_V", {
+        "~Bdep": "", "Prc": M2 + " ; B a", "Pc": "a/a ; B a ; 2: u>a", "Pni": "a,b/a,b ; B a ; 2: b>a"}, [M1 + " ; B a"])
+    route("T65 (c) vers G", ["~Bdep"] + PACK, "G", {
+        "~Bdep": "", "Prc": M2 + " ; B a", "Pc": "a/a ; B a ; 2: u>a", "Pni": "a,b/a,b ; B a ; a>b ; 2: b>a"}, [M1 + " ; B a"])
+    route("T65 (c) en mal", ["~Mdep"] + PACK, "GM_V", {}, [M1 + " ; M a"])
+
+
+def t66():
+    A = M1 + " ; B a ; T a a"
+    route("T66 (a)", ["Exv", "Dep@r", "OD@r"], "~G", {"Exv": M1, "Dep@r": M1 + " ; B a", "OD@r": A}, [M2 + " ; B a"])
+    route("T66 (b)", ["Exv", "Dep@r", "Vard@r", "ON"], "~G",
+          {"Exv": M1, "Dep@r": M1 + " ; B a", "ON": "a/a ; B a ; T a a", "Vard@r": A}, [M2 + " ; B a"])
+    route("T66 (c)", ["H4_S", "OD"], "~G", {"H4_S": M1, "OD": A}, [M2])
+    route("T66 (c')", ["nonH4_S", "Exb", "Dep@r"], "~G", {"nonH4_S": A, "Exb": M1, "Dep@r": M1 + " ; B a"}, [M2 + " ; B a"])
+    route("T66 (d)", ["H4_I", "H2s@r", "Cm"], "~G", {"H4_I": N1 + " ; M c", "H2s@r": "g,c/g ; M c", "Cm": M1}, [M2 + " ; M a"])
+    route("T66 (d')", ["nonH4_P", "H2s@r", "Cb"], "~G", {"nonH4_P": N1 + " ; B c", "H2s@r": "g,c/g ; B c", "Cb": M1}, [M2 + " ; B a"])
+    route("T66 (e)", ["H4_V", "Bdep"], "~G", {"H4_V": M1, "Bdep": M1 + " ; B a"}, [M2])
+    route("T66 (e')", ["nonH4_V", "Bsc@r"], "~G", {"nonH4_V": M1 + " ; B a", "Bsc@r": M1}, [M2 + " ; B a"])
+    late = {"Nht": N1 + " ; %s c ; g<c", "Precf": N1 + " ; %s c ; H g ; 2: H g"}
+    route("T66 (f)", ["H4_P", "Nht", "Precf"], "~G", dict({k: v % "B" for k, v in late.items()}, H4_P=M1 + " ; H a"), [M2])
+    route("T66 (f')", ["nonH4_I", "Nht", "Precf"], "~G", dict({k: v % "M" for k, v in late.items()}, nonH4_I=M1 + " ; H a"), [M2])
+    V = N1 + " ; B c ; V g c c"
+    route("T66 (g) Has", ["H4_F", "Has"], "~G", {"H4_F": M1, "Has": V}, [M2])
+    route("T66 (g) Fdep", ["H4_F", "Fdep"], "~G", {"H4_F": M1, "Fdep": V}, [M2])
+    route("T66 (g) Nht Pt", ["H4_F", "Nht", "Pt"], "~G", {"H4_F": M1 + " ; H a", "Nht": V, "Pt": V + " ; H g ; 2: H g"}, [M2])
+    route("T66 (g) Nht Precf LimF1c", ["H4_F", "Nht", "Precf", "LimF1c"], "~G", {
+        "H4_F": M1 + " ; H a", "Nht": V + " ; g<c", "Precf": V + " ; H g ; 2: H g", "LimF1c": M1 + " ; H a ; B a ; V a a a"}, [M2])
+    route("T66 (h) Kdep", ["H4_S", "LimTk", "Kdep"], "~G", {"H4_S": M1, "LimTk": A, "Kdep": A + " ; K a a"}, [M2])
+    route("T66 (h) Nht Pt", ["H4_S", "LimTk", "Nht", "Pt"], "~G", {
+        "H4_S": M1 + " ; H a", "LimTk": A + " ; H a", "Nht": A + " ; K a a", "Pt": A + " ; K a a ; H a"}, [M2])
+    c = parse(M1 + " ; B a ; V a u a")
+    say(c.st("H4_F") and c.st("HasE") and c.st("G") and not c.st("Has"),
+        "T66 (g) Has lue sur les seules choses qui existent : contre-modele", "{a}, Bon(a), Vise(a,u,a)")
+    refuted("T66 (g) Has lue sur ce qui existe", ["H4_F", "HasE"], "~G")
+    valid("T66 (g) Has lue sur ce qui existe, y produit existe", ["H4_F", "HasE", "LimF1y"], "~G")
+    valid("T66 (g) Has lue sur ce qui existe, avec LimF1c", ["H4_F", "HasE", "LimF1c"], "~G")
+
+
+def t67():
+    A = M1 + " ; B a ; T a a"
+    route("T67 (a)", ["Exb", "OrB"] + L7, "GBVr", {
+        "Exb": M1, "OrB": N1 + " ; B c", "Prc@r": M2 + " ; B a", "Pc": "a/a ; B a ; 2: u>a", "Pni": "a,b/a,b ; B a ; 2: b>a"}, [N1 + " ; B g ; B c"])
+    route("T67 (a) mal", ["Exm", "OrM"] + L7, "GMVr", {}, [N1 + " ; M g ; M c"])
+    route("T67 (b)", ["Exb", "Exm", "OrB", "OrM", "LimBM@r"] + L7, "Plur", {
+        "Exb": M1 + " ; M a", "Exm": M1 + " ; B a", "OrB": N1 + " ; B c ; M g", "OrM": N1 + " ; M c ; B g", "LimBM@r": M1 + " ; B a ; M a",
+        "Prc@r": "g,c/ ; B g ; M c", "Pc": "g,c/g,c ; B g ; M c ; 2: u>g", "Pni": "g,c/g,c ; B g ; M c ; 2: c>g"}, ["g,c ; B g ; M c"])
+    route("T67 (c) GB_S", ["Exb", "Fnd@r", "OF@r"], "GB_S", {"Exb": M1, "Fnd@r": M1 + " ; B a", "OF@r": M2 + " ; B a ; T a a"}, [A])
+    route("T67 (c) GP_K", ["Exv", "Fnd@r", "OF@r", "LimTk@r"], "GP_K", {
+        "Exv": M1, "Fnd@r": M1 + " ; B a", "OF@r": M2 + " ; B a ; T a a ; K a a", "LimTk@r": A}, [A + " ; K a a"])
+    route("T67 (d) Bdep", ["G", "Bdep"], "GN_V", {"G": M2, "Bdep": M1 + " ; B a"}, [N1 + " ; B c"])
+    route("T67 (d) OD", ["G", "OD"], "GN_S", {"G": M2, "OD": A}, [M1 + " ; B a"])
+    late = {"Nht": N1 + " ; %s c ; g<c", "Precf": N1 + " ; %s c ; H g ; 2: H g"}
+    route("T67 (e) GN_P", ["G", "Nht", "Precf"], "GN_P", dict({k: v % "B" for k, v in late.items()}, G=M2), [M1 + " ; H a"])
+    route("T67 (e) GB_I", ["G", "Nht", "Precf"], "GB_I", dict({k: v % "M" for k, v in late.items()}, G=M2), [M1 + " ; H a"])
+    route("T67 (e) H4_I", ["Nht", "Precf"], "H4_I", {k: v % "M" for k, v in late.items()}, [M1 + " ; H a"])
+    route("T67 (f) non-innocent", ["G", "H2s@r", "Cm"], "~H4_I", {"G": M2 + " ; M a", "H2s@r": "g,c/g ; M c", "Cm": M1}, [N1 + " ; M c"])
+    route("T67 (f) GN_I", ["G", "H2u@r", "Cm"], "GN_I", {"G": M2 + " ; M a", "H2u@r": "g,c/g ; M c", "Cm": M1}, [N1 + " ; M c"])
+    route("T67 (f) GB_P", ["G", "H2s@r", "Cb"], "GB_P", {"G": M2 + " ; B a", "H2s@r": "g,c/g ; B c", "Cb": M1}, [N1 + " ; B c"])
+    route("T67 (g) GB_V", ["G", "Bsc@r"], "GB_V", {"G": M2 + " ; B a", "Bsc@r": M1}, [M1 + " ; B a"])
+    valid("T67 (g) H4_V sans G", ["Bsc@r"], "H4_V")
+    valid("T67 (f) H2s donne GN_I ? (il faut H2u) avec Uniq", ["G", "H2s@r", "Uniq", "Cm"], "GN_I")
+    refuted("T67 (f) H2s seule vers GN_I", ["G", "H2s@r", "Cm"], "GN_I")
+
+
+def t60():
+    for c in CLASSES:
+        S = sym(c)
+        for s in S.sits:
+            e = lambda n: L.every(S, [s], L.isval(S), n)
+            ot = e(lambda s, y: S.all(S.no(S.all([exist(S, s, x), S.atom("T", s, y, x)])) for x in S.X))
+            of = e(lambda s, y: S.all(S.no(S.all([exist(S, s, x), S.no(nec(S, x)), S.atom("T", s, y, x)])) for x in S.X))
+            od = e(lambda s, y: S.all(S.no(S.all([nec(S, x), S.atom("T", s, y, x)])) for x in S.X))
+            allnec = S.all(L.imp(S, exist(S, s, y), nec(S, y)) for y in S.X)
+            for tag, f in [("(a)", L.iff(S, ot, S.all([of, od]))),
+                           ("(b) non-G", L.imp(S, S.no(S.st("G")), S.all([od, L.iff(S, of, ot)]))),
+                           ("(b) tout est necessaire", L.imp(S, allnec, S.all([of, L.iff(S, od, ot)])))]:
+                n = S.no(f)
+                sat = n is not False and S.sat.solve([] if n is True else [n]) is not None
+                say(not sat, "T60 %s situation %d classe %d/%d" % (tag, s + 1, *c))
+    for v, w, o in [("Varf", "OF", {"ON": "a/a/ ; B a ; T a a", "Varf": M2 + " ; B a ; T a a"}),
+                    ("Vard", "OD", {"ON": "a/a ; B a ; T a a", "Vard": M1 + " ; B a ; T a a"})]:
+        route("T60 (c) " + v, ["ON", v], w, o)
+        valid("T60 (c) dans r " + v, ["ON", v + "@r"], w + "@r")
+    for yes, no, text in [("OF ON", "OD OT", M1 + " ; B a ; T a a"), ("OD ON", "OF OT", N1 + " ; B c ; T c c"),
+                          ("OT OF OD", "ON", "g,c/g,c ; g>c ; 2: g>c ; B c")]:
+        c = parse(text)
+        say(all(c.st(q) for q in yes.split()) and not any(c.st(q) for q in no.split()), "T60 (d) %s sans %s" % (yes, no), text)
+    seps = {}
+    models = [parse(t) for t in (M1 + " ; B a ; T a a", N1 + " ; B c ; T c c", "g,c/g,c ; g>c ; 2: g>c ; B c")]
+    for a, b in itertools.permutations(["OT", "OF", "OD", "ON"], 2):
+        seps[a, b] = any(m.st(a) and not m.st(b) for m in models)
+    left = sorted(k for k, v in seps.items() if not v)
+    say(left == [("OT", "OD"), ("OT", "OF")], "T60 (d) seules implications restantes entre lectures", str(left))
+
+
+def t61():
+    for text, want in [("a", "G ~Exv"), ("a/", "~G ~Exv"), ("g,c,d/g ; g>c ; g>d ; B c ; M d", "G Exb Exm OT ON"), ("a,b/ ; B a ; M b", "~G Exb Exm OT ON"),
+                       (N1 + " ; B c ; T c c", "G Exb ~OF"), (M2 + " ; B a ; T a a", "~G Exb ~OF"),
+                       (N1 + " ; M c ; T c c", "G Exm ~OF"), (M2 + " ; M a ; T a a", "~G Exm ~OF")]:
+        c = parse(text)
+        say(all(c.st(q) for q in want.split()), "T61 (a) " + want, text)
+    for q, all_ in [("Exb", "AllB"), ("Exm", "AllM"), ("Exv", "AllB")]:
+        valid("T61 (b) extension pleine", ["E1", all_], q)
+    valid("T61 (b) extensions vides", ["NoB", "NoM"], "~Exv")
+    c = parse("/a ; 2: B a")
+    say(not c.st("E1") and not c.st("Exb"), "T61 consequence : une chose existe hors de r, r vide, Exb fausse sous toute extension", "{} / {a}")
+
+
+def t62():
+    for l in "VIPFS":
+        valid("T62 (a) " + l, ["~G"], "H4_" + l)
+        valid("T62 (a) non " + l, ["~G"], "nonH4_" + l)
+        valid("T62 (b) " + l, ["H4_" + l, "nonH4_" + l], "~G")
+        valid("T62 (c) non-H4 " + l, ["~nonH4_" + l], "GB_" + l)
+        valid("T62 (c) retour " + l, ["GB_" + l], "~nonH4_" + l)
+        valid("T62 (c) ~H4 " + l, ["~H4_" + l], "G")
+        for h in ("H4_", "nonH4_"):
+            m = find([h + l, "G"])
+            say(m is not None, "T62 %s%s compatible avec G" % (h, l), m.show() if m else "non")
+    valid("T62 (d)", ["ON", "H4_V"], "GBVp")
+    valid("T62 (d) retour, sans ON", ["GBVp"], "H4_V")
+    c = parse("a/a ; B a")
+    say(c.st("H4_V") and not c.st("GBVp") and not c.st("ON"), "T62 (d) temoin sans ON", "{a}/{a}, Bon(a) dans r")
+
+
+def t63():
+    for l, text in [("V", N1 + " ; B g ; M c"), ("I", "g"), ("P", "g,c,d/g ; g>c ; g>d ; B c ; M d"),
+                    ("F", "g,c,d/g ; g>c ; M c ; B d ; V g c d"), ("S", "g,c,d/g ; g>c ; M c ; B d ; T d g")]:
+        c = parse(text)
+        got = "".join(k for k in "VIPFS" if L.bon_l(c, k, c.ix["g"]))
+        say(got == l and nec(c, c.ix["g"]), "T63 (a) seule lecture " + l, text)
+    refuted("T63 (b) F, pour une chose quelconque, sans LimF1e", [], "GP_Fany")
+    valid("T63 (b) F, avec LimF1e", ["LimF1e"], "GP_Fany")
+    valid("T63 (b) F, pour un etre necessaire", [], "BonFnec")
+    valid("T63 (b) S, avec LimTk", ["LimTk"], "GP_Kany")
+    refuted("T63 (b) S, sans LimTk", [], "GP_Kany")
+    c = parse(M1 + " ; B a")
+    say(c.st("GB_V") and c.st("GB_I") and not c.st("GP_K") and not c.st("GP_F"), "T63 (c) bon V et I, impersonnel", M1 + " ; B a")
+    c = parse(N1 + " ; M c ; K g g ; V g c c")
+    say(c.st("GP_K") and c.st("GP_F") and not any(c.st("GB_" + k) for k in "VIPFS"), "T63 (c) personnel, bon en aucune lecture", N1 + " ; M c ; K g g ; V g c c")
+    c = parse("g,c ; B g ; K c c")
+    say(c.st("GB_V") and c.st("GP_K") and not c.st("Same"), "T63 (d) deux etres", "g,c ; B g ; K c c")
+    valid("T63 (d) avec Uniq", ["GB_V", "GP_K", "Uniq"], "Same")
+
+
+def t64():
+    for q in ["~GB_V", "~GB_P", "~GB_F", "~GB_S", "~GN_I"]:
+        valid("T64 (a) extensions vides", ["NoB", "NoM", "NoT"], q)
+    for q in ["~GN_V", "~GN_S"]:
+        valid("T64 (b) Bon pleine, Tient reflexive", ["AllB", "Tdiag"], q)
+    valid("T64 (c) si", ["ExIdle"], "GB_I")
+    valid("T64 (c) seulement si, Mauvais pleine", ["AllM", "GB_I"], "ExIdle")
+    valid("T64 (d) P si", ["G", "NoEff"], "GN_P")
+    valid("T64 (d) P seulement si, Bon pleine", ["AllB", "GN_P"], "NoEff")
+    valid("T64 (d) F si", ["G", "NoAim"], "GN_F")
+    valid("T64 (d) F seulement si, Bon pleine", ["AllB", "GN_F"], "NoAim")
+    refuted("T64 (d) F, Bon vraie des seules choses qui existent", ["AllBe", "GN_F"], "NoAim")
+    for l in "VIPFS":
+        valid("T64 GN_%s donne G" % l, ["GN_" + l], "G")
+
+
+def cases(S):
+    """T68: the three cases, for one necessary valued thing in r."""
+    out = []
+    for g in S.X:
+        base = [nec(S, g), L.val(S, 0, g)]
+        t = {x: S.all([exist(S, 0, x), S.atom("T", 0, g, x)]) for x in S.X}
+        i = S.no(S.any(t.values()))
+        ii = t[g]
+        iii = S.all([S.no(t[g]), S.any(t[x] for x in S.X if x != g)])
+        iiin = S.all([iii, S.any(S.all([t[x], nec(S, x)]) for x in S.X if x != g)])
+        iiif = S.all([iii, S.no(S.any(S.all([t[x], nec(S, x)]) for x in S.X if x != g))])
+        out.append((base, {"i": i, "ii": ii, "iii": iii, "iii nec": iiin, "iii fini": iiif}))
+    return out
+
+
+def t68():
+    def sat(S, ls):
+        ls = [l for l in ls if l is not True]
+        return not any(l is False for l in ls) and S.sat.solve(ls) is not None
+    table = {"i": [["Fnd@r"], ["Dep@r"]], "ii": [["OD@r"], ["OT@r"], ["ON", "Vard@r"]], "iii nec": [["Tdep@r"], ["OD@r"], ["OT@r"], ["ON", "Vard@r"]],
+             "iii fini": [["Tdep@r"], ["OF@r"], ["OT@r"], ["Dep@r"], ["ON", "Varf@r"]]}
+    for c in CLASSES:
+        S = sym(c)
+        ex, un, bad, possible = True, True, [], set()
+        for base, k in cases(S)[:-1]:
+            un &= not sat(S, base + [S.no(k["i"]), S.no(k["ii"]), S.no(k["iii"])])
+            for a, b in itertools.combinations(["i", "ii", "iii"], 2):
+                ex &= not sat(S, base + [k[a], k[b]])
+            for case, lists in table.items():
+                if sat(S, base + [k[case], S.st("G"), S.st("E1")]):
+                    possible.add(case)
+                for hyp in lists:
+                    if sat(S, base + [k[case]] + S.lits(hyp)):
+                        bad.append((case, hyp))
+                    for h in hyp:
+                        if len(hyp) > 1 and not sat(S, base + [k[case]] + S.lits([q for q in hyp if q != h])):
+                            bad.append((case, "superflue", h))
+        say(un and ex, "T68 (a) exhaustif et exclusif, classe %d/%d" % c)
+        say(not bad, "T68 (c) exclusions, classe %d/%d" % c, str(bad) if bad else "toutes")
+        say(possible == set(table), "T68 (b) chaque cas a un modele avec G, classe %d/%d" % c, ", ".join(sorted(possible)))
+    for case, text in [("i", M1 + " ; B a"), ("ii", M1 + " ; B a ; T a a"), ("iii nec", "a,c ; B a ; T a c"), ("iii fini", "a,c/a ; a>c ; B a ; T a c")]:
+        c = parse(text)
+        base, k = cases(c)[c.ix["a"]]
+        say(all(base) and k[case] and c.st("G"), "T68 modele ecrit, cas " + case, text)
+
+
+def t69():
+    route("T69 (a)", ["Exv", "Fnd@r"], "~OT@r", {"Exv": M1, "Fnd@r": M1 + " ; B a"}, [M1 + " ; B a ; T a a"])
+    prem = ["Exv", "Fnd@r", "Varf@r", "Vard@r", "ON"]
+    m = find(prem)
+    say(m is None, "T69 (b) sans modele")
+    for p, text in {"Exv": M1, "Fnd@r": M1 + " ; B a", "ON": "a/a ; B a ; T a a", "Varf@r": M2 + " ; B a ; T a a", "Vard@r": M1 + " ; B a ; T a a"}.items():
+        c = parse(text)
+        say(all(c.st(q) for q in prem if q != p), "T69 (b) temoin propose sans " + p, text)
+
+
+def t70():
+    route("T70 (a)", ["RedD", "Exb"], "G", {}, [M1 + " ; B a ; A a a"])
+    refuted("T70 (a) H4_V non vraie par definition", ["RedD"], "H4_V")
+    valid("T70 (b)", ["RedH", "Exb"], "ExFini")
+    refuted("T70 (b) pas G", ["RedH", "Exb"], "G")
+    refuted("T70 (b) pas non-G", ["RedH", "Exb"], "~G")
+    for a, b in [("Exb", "E1"), ("GB_V", "G"), ("nonH4_V", "~G"), ("Bdep", "Pr")]:
+        valid("T70 (c)", ["RedE", a], b)
+        valid("T70 (c)", ["RedE", b], a)
+    for q in ["H4_V", "Bsc"]:
+        valid("T70 (c)", ["RedE"], q)
+    valid("T70 (c)", ["RedE", "Bdep"], "~G")
+    valid("T70 (d)", ["Priv", "Exv"], "E1")
+    valid("T70 (d)", ["Priv", "E1"], "Exv")
+    route("T70 (d) vers G", ["Priv", "E1", "Fnd@r", "OF@r"], "G")
+    route("T70 (d) vers non-G, E1 retiree", ["Priv", "Dep@r", "OD@r"], "~G")
+    for w in ["RedD", "RedH", "RedE", "Priv"]:
+        refuted("T70 (e) " + w, [w, "E1"], "G")
+        refuted("T70 (e) " + w, [w, "E1"], "~G")
+    valid("T70 (d) LimBM partout sous Priv", ["Priv"], "LimBM")
+    m = find(["RedE", "E1", "NoB"])
+    say(m is None, "L17 : sous Red_E et E1, l'extension vide de Bon n'est pas permise")
+    m = find(["Priv", "E1", "NoB", "NoM"])
+    say(m is None, "L17 : sous Priv et E1, les extensions vides ne sont pas permises")
+
+
+OLD = ["G", "E1", "Prc", "Pc", "b", "bL4", "Pni", "H2s", "H2d", "H2u", "Cnst", "Cnsti", "Nec", "Uniq", "Nht", "Precf", "Pt", "Has", "Fdep", "Kdep", "LimF1c", "Cont"]
+SWAP = {"Exv": "Exv", "Exb": "Exm", "Cb": "Cm", "Fnd": "Fnd", "Dep": "Dep", "OT": "OT", "OF": "OF", "OD": "OD", "ON": "ON", "Varf": "Varf", "Vard": "Vard",
+        "Bdep": "Mdep", "OrB": "OrM", "Tdep": "Tdep", "LimTk": "LimTk", "LimBM": "LimBM"}
+
+
+def rand(rng, n, m, dens):
+    t = set()
+    for s in range(m):
+        dom = [x for x in range(n) if rng.random() < 0.75]
+        t |= {("E", s, x) for x in dom}
+        order = list(range(n + 1))
+        rng.shuffle(order)
+        for x in range(n + 1):
+            for y in range(n + 1):
+                if x != y and y in dom and rng.random() < dens:
+                    t.add(("C", s, x, y))
+                if x != y and order[x] < order[y]:
+                    t.add(("P", s, x, y))
+                for k, d in (("T", dens), ("K", dens / 2)):
+                    if rng.random() < d:
+                        t.add((k, s, x, y))
+                for z in range(n + 1):
+                    if rng.random() < dens / 6:
+                        t.add(("V", s, x, y, z))
+            for k in "BMH":
+                if rng.random() < 0.4:
+                    t.add((k, s, x))
+    return Con(n, m, t)
+
+
+def lemmas(count=6000):
+    rng = random.Random(5)
+    kept = swapped = asym = 0
+    for _ in range(count):
+        c = rand(rng, rng.choice([1, 2, 3]), rng.choice([1, 2, 3]), rng.choice([0.1, 0.3]))
+        bare = {k for k in c.true if k[0] not in "BMT"}
+        d = Con(c.n, c.m, bare | {k for k in rand(rng, c.n, c.m, 0.3).true if k[0] in "BMT"})
+        kept += all(c.st(q) == d.st(q) for q in OLD)
+        flip = {"B": "M", "M": "B"}
+        f = Con(c.n, c.m, {(flip.get(k[0], k[0]),) + k[1:] for k in c.true})
+        same = all(c.st(a) == f.st(b) for a, b in SWAP.items())
+        same &= all(L.bon_l(c, k, x) == L.bon_l(f, k, x, "M", "B") for k in "VIPFS" for x in c.X)
+        swapped += same
+        asym += any(c.st("H4_" + k) != f.st("H4_" + k) for k in "VIPFS")
+    say(kept == count, "L17 (a) : %d enonces anciens gardent leur valeur" % len(OLD), "%d structures" % kept)
+    say(swapped == count, "L18 (a) : echange fait aussi dans D41", "%d structures" % swapped)
+    say(asym > 0, "L18 (a) : D41 lue telle quelle change de valeur", "%d structures" % asym)
+
+
+def closure(pairs):
+    pairs = set(pairs)
+    while True:
+        more = {(x, w) for x, y in pairs for z, w in pairs if y == z} - pairs
+        if not more:
+            return pairs
+        pairs |= more
+
+
+def second(c):
+    """Independent set-based reading of premisses.md."""
+    T = c.true
+    D = [{k[2] for k in T if k[0] == "E" and k[1] == s} for s in range(c.m)]
+    C = [{k[2:] for k in T if k[0] == "C" and k[1] == s} for s in range(c.m)]
+    B = [{k[2] for k in T if k[0] == "B" and k[1] == s} for s in range(c.m)]
+    M = [{k[2] for k in T if k[0] == "M" and k[1] == s} for s in range(c.m)]
+    A = [{k[2:] for k in T if k[0] == "T" and k[1] == s} for s in range(c.m)]
+    K = [{k[2] for k in T if k[0] == "K" and k[1] == s} for s in range(c.m)]
+    W = [{k[2:] for k in T if k[0] == "V" and k[1] == s} for s in range(c.m)]
+    H = [{k[2] for k in T if k[0] == "H" and k[1] == s} for s in range(c.m)]
+    P = [{k[2:] for k in T if k[0] == "P" and k[1] == s} for s in range(c.m)]
+    R = [closure(x) for x in C]
+    Q = range(c.m)
+    I = set.intersection(*D)
+    N = {x for x in I if not any(y == x for s in Q for _, y in C[s])}
+    eff = [{y for _, y in C[s]} for s in Q]
+    v = [D[s] & (B[s] | M[s]) for s in Q]
+    src = lambda s, y: {x for z, x in A[s] if z == y}
+    moves = lambda s, y: any(y in D[t] and ((y in B[s]) != (y in B[t]) or (y in M[s]) != (y in M[t])) for t in Q)
+    bon = {"V": lambda x: any(x in B[s] for s in Q), "I": lambda x: not any((x, y) in R[s] for s in Q for y in M[s] & D[s]),
+           "P": lambda x: any((x, y) in R[s] for s in Q for y in B[s] & D[s]),
+           "F": lambda x: any(w[0] == x for s in Q for w in W[s]) and all(w[2] in B[s] for s in Q for w in W[s] if w[0] == x),
+           "S": lambda x: any(x in D[s] and (y, x) in A[s] for s in Q for y in B[s] & D[s])}
+    out = {
+        "G": bool(N), "Exv": bool(v[0]), "Exb": bool(B[0] & D[0]), "Exm": bool(M[0] & D[0]), "Cb": bool(B[0] & D[0] - I), "Cm": bool(M[0] & D[0] - I),
+        "Fnd": all(src(s, y) & D[s] for s in Q for y in v[s]), "Dep": not N or all(src(s, y) & N for s in Q for y in v[s]),
+        "OT": not any(src(s, y) & D[s] for s in Q for y in v[s]), "OF": not any((src(s, y) & D[s]) - N for s in Q for y in v[s]),
+        "OD": not any(src(s, y) & N for s in Q for y in v[s]),
+        "ON": all((y in B[s]) == (y in B[t]) and (y in M[s]) == (y in M[t]) for s in Q for t in Q for y in D[s] & D[t]),
+        "Varf": all(moves(s, y) for s in Q for y in v[s] if (src(s, y) & D[s]) - N), "Vard": all(moves(s, y) for s in Q for y in v[s] if src(s, y) & N),
+        "Bdep": all(B[s] & D[s] <= eff[s] for s in Q), "Mdep": all(M[s] & D[s] <= eff[s] for s in Q), "Bsc": all(D[s] - eff[s] <= B[s] for s in Q),
+        "OrB": all(any((z, y) in R[0] for z in B[0]) for y in B[0] & D[0] & eff[0]), "Tdep": all((x, y) in C[s] for s in Q for y, x in A[s] if x != y),
+        "LimTk": all(x in K[s] for s in Q for _, x in A[s]), "Prc": all(D[s] - I <= eff[s] for s in Q), "Pc": all(x in D[s] for s in Q for x, _ in C[s]),
+        "Pni": all((y, x) in C[t] for s in Q for y, x in C[s] if x in I and any(y in d for d in D) for t in Q),
+        "b": not any(x == y for s in Q for x, y in R[s]), "H2s": not N or all(any((z, y) in R[s] for z in N) for s in Q for y in D[s] - I),
+        "H2u": all((z, y) in R[s] for s in Q for y in D[s] - I for z in N), "Nht": all(x in H[s] for s in Q for x in N),
+        "Precf": all(x in D[s] and x not in H[s] and y not in H[s] and (x, y) in P[s] for s in Q for x, y in C[s]),
+        "Pt": all(x not in H[s] for s in Q for x in D[s] if x in K[s] or any(w[0] == x for w in W[s])), "Has": not any(W),
+        "Fdep": all(w[0] in eff[s] for s in Q for w in W[s] if w[0] in D[s]), "Kdep": all(x in eff[s] for s in Q for x in K[s] & D[s]),
+        "LimF1c": all((w[0], w[1]) in R[s] for s in Q for w in W[s])}
+    for l, f in bon.items():
+        out["H4_" + l] = all(f(x) for x in N)
+        out["nonH4_" + l] = not any(f(x) for x in N)
+        out["GB_" + l] = any(f(x) for x in N)
+    return out
+
+
+def crosscheck(count=20000):
+    rng = random.Random(7)
+    diff, seen = {}, {}
+    for _ in range(count):
+        c = rand(rng, rng.choice([1, 2, 3]), rng.choice([1, 2, 3]), rng.choice([0.05, 0.15, 0.4]))
+        for q, v in second(c).items():
+            seen.setdefault(q, set()).add(v)
+            if c.st(q) != v:
+                diff[q] = diff.get(q, 0) + 1
+    say(not diff, "deux encodages independants, %d enonces" % len(seen), "%d structures ; ecarts %s" % (count, diff))
+    flat = sorted(q for q, v in seen.items() if len(v) < 2)
+    say(not flat, "chaque enonce prend les deux valeurs dans le tirage", str(flat))
+
+
+def brute():
+    """Exhaustive enumeration at 2/2 without Tient, and at 1/2 and 2/1 with it, compared with the solver."""
+    def level(n, s, tient):
+        for dom in itertools.product([0, 1], repeat=n):
+            D = [x for x in range(n) if dom[x]]
+            atoms = [("C", s, x, y) for y in D for x in range(n + 1) if x != y] + [(k, s, y) for k in "BM" for y in D]
+            if tient:
+                atoms += [("T", s, y, x) for y in D for x in range(n)]
+            for bits in itertools.product([0, 1], repeat=len(atoms)):
+                yield {("E", s, x) for x in D} | {a for a, b in zip(atoms, bits) if b}
+    routes = [(["~Bdep"] + PACK, "GB_V"), (["H4_I", "H2s@r", "Cm"], "~G"), (["nonH4_P", "H2s@r", "Cb"], "~G"), (["H4_V", "Bdep"], "~G"),
+              (["nonH4_V", "Bsc@r"], "~G"), (["Exb", "OrB"] + L7, "GBVr"), (["Bdep@r", "Bsc@r"], "~G")]
+    with_t = [(["Exv", "Fnd@r", "OF@r"], "G"), (["Exv", "Fnd@r", "ON", "Varf@r"], "G"), (["Exv", "Dep@r", "OD@r"], "~G"), (["Exv", "Dep@r", "Vard@r", "ON"], "~G"),
+              (["H4_S", "OD"], "~G"), (["nonH4_S", "Exb", "Dep@r"], "~G"), (["Exb", "Fnd@r", "OF@r"], "GB_S")]
+    for (n, m), rs in [((2, 2), routes), ((1, 2), with_t), ((2, 1), with_t)]:
+        sets = {}
+        for prem, concl in rs:
+            for p in [None] + prem:
+                sets[tuple(q for q in prem if q != p) + (neg(concl),)] = 0
+        total = 0
+        layers = [list(level(n, s, rs is with_t)) for s in range(m)]
+        for combo in itertools.product(*layers):
+            total += 1
+            c = Con(n, m, set().union(*combo))
+            for k in sets:
+                sets[k] += all(c.st(q) for q in k)
+        S = sym((n, m))
+        wrong = [k for k, v in sets.items() if (v > 0) != (S.model(list(k)) is not None)]
+        dead = sum(1 for v in sets.values() if v == 0)
+        say(not wrong, "enumeration %d/%d contre solveur" % (n, m), "%d structures, %d listes, %d sans modele ; ecarts %s" % (total, len(sets), dead, wrong))
+
+
+ROUTES_NG = {
+    "T66 (a)": ["Exv", "Dep@r", "OD@r"], "T66 (b)": ["Exv", "Dep@r", "Vard@r", "ON"], "T66 (c)": ["H4_S", "OD"], "T66 (c')": ["nonH4_S", "Exb", "Dep@r"],
+    "T66 (d)": ["H4_I", "H2s@r", "Cm"], "T66 (d')": ["nonH4_P", "H2s@r", "Cb"], "T66 (e)": ["H4_V", "Bdep"], "T66 (e')": ["nonH4_V", "Bsc@r"],
+    "T66 (f)": ["H4_P", "Nht", "Precf"], "T66 (f')": ["nonH4_I", "Nht", "Precf"], "T66 (g) Has": ["H4_F", "Has"], "T66 (g) Fdep": ["H4_F", "Fdep"],
+    "T66 (g) Nht Pt": ["H4_F", "Nht", "Pt"], "T66 (g) Precf": ["H4_F", "Nht", "Precf", "LimF1c"], "T66 (h) Kdep": ["H4_S", "LimTk", "Kdep"],
+    "T66 (h) Pt": ["H4_S", "LimTk", "Nht", "Pt"]}
+ROUTES_G = {"T65 (a)": ["Exv", "Fnd@r", "OF@r"], "T65 (b)": ["Exv", "Fnd@r", "ON", "Varf@r"], "T65 (c)": ["~Bdep"] + PACK, "T65 (c) mal": ["~Mdep"] + PACK}
+
+
+def vacuity():
+    for concl, routes in (("~G", ROUTES_NG), ("G", ROUTES_G)):
+        for name, prem in routes.items():
+            free = [p for p in prem if find([concl, neg(p)]) is None]
+            rest = [p for p in prem if p not in free]
+            each = all(find([p, neg(concl), "E1"]) for p in prem)
+            say(each and (concl == "~G" or not free), "vide %s" % name,
+                "donnees par la conclusion : %s ; non donnees : %s ; chacune satisfiable avec la negation : %s" % (", ".join(free) or "aucune", ", ".join(rest) or "AUCUNE", each))
+
+
+def coherence():
+    for concl, routes in (("~G", ROUTES_NG), ("G", ROUTES_G)):
+        for name, prem in routes.items():
+            old = ["E1", "b"]
+            m = find(prem + old)
+            m2 = find(prem + old + ["Pc", "Pni"])
+            m3 = find(prem + old + PACK)
+            say(m is not None and m2 is not None, "coherence %s avec E1, (b), Pc, Pn_i" % name, "avec Pr_c en plus : %s" % ("modele" if m3 else "AUCUN"))
+
+
+def sisters():
+    route("S1 soeur de T65 (c)", ["Bdep@r", "Bsc@r"], "~G", {"Bdep@r": M1 + " ; B a", "Bsc@r": M1}, ["a/ ; u>a"], weak=False)
+    valid("S1 equivaut a Pr dans r", ["Bdep@r", "Bsc@r"], "Pr@r")
+    valid("S1 : Pr et tout est bon les donnent", ["Pr", "RedE"], "Bdep")
+    refuted("S1 : non-G ne donne pas Bdep", ["~G"], "Bdep@r")
+    refuted("S1 : non-G ne donne pas Bsc", ["~G"], "Bsc@r")
+    m = find(["Bdep@r", "Bsc@r", "E1", "Pc", "b"])
+    say(m is None, "S1 avec E1, Pc, (b) : sans modele")
+    m = find(["Bdep@r", "Bsc@r", "E1", "b"])
+    say(m is not None, "S1 avec E1 et (b), sans Pc : modele", m.show() if m else "")
+    m = find(["Bdep@r", "Bsc@r", "E1", "Pc"])
+    say(m is not None, "S1 avec E1 et Pc, sans (b) : modele", m.show() if m else "")
+    route("S1b non-Bsc", ["~Bsc"] + PACK, "G", {}, [M1])
+    valid("S1c sous Pr_c, Pc, Pn_i : non-G donne Bdep", PACK + ["~G"], "Bdep")
+    valid("S1c sous Pr_c, Pc, Pn_i : non-G donne Bsc", PACK + ["~G"], "Bsc")
+    route("S2 finie Bon_F, Has", ["E1", "Bffg", "Has"], "G")
+    route("S3 finie Bon_S, O_F", ["E1", "Bfsg", "OF"], "G")
+    route("S4 H4_S, Sdep", ["H4_S", "Sdep"], "~G")
+    route("S4' non-Sdep", ["~Sdep"] + PACK, "GB_S")
+    route("S5 non-H4_F, H3_F, tout vise est bon", ["nonH4_F", "H3F", "VisB"], "~G")
+    route("S6 Fnd conditionnelle a non-G", ["Exv", "FndC@r", "OF@r"], "G")
+    valid("S6 G donne Fnd conditionnelle", ["G"], "FndC@r")
+    valid("S6 Fnd donne sa forme conditionnelle", ["Fnd@r"], "FndC@r")
+    route("S7 Dep sans condition", ["Exv", "DepU@r"], "G")
+    route("S8 H4_F, Fdep ; soeur par non-Fdep", ["~Fdep"] + PACK, "GP_F")
+    refuted("S2 avec Fdep a la place de Has", ["E1", "Bffg", "Fdep"], "G")
+    refuted("S3 avec Lim_Tk et Kdep", ["E1", "Bfsg", "LimTk", "Kdep"], "G")
+    route("S10 soeur de (h) Kdep par substitution", ["E1", "Bfsg", "LimTk", "KInv", "Prf"], "G")
+    route("S11 soeur de (g) Fdep par substitution", ["E1", "Bffg", "LimF1e", "FInv", "Prf"], "G")
+    refuted("S11 sans Lim_F1e", ["E1", "Bffg", "FInv", "Prf"], "G")
+    route("S12 soeur de (g) Nht Pt par substitution", ["E1", "Bffg", "LimF1e", "FinTemps", "PtInv"], "G")
+    route("S13 soeur de (h) Nht Pt par substitution", ["E1", "Bfsg", "LimTk", "FinTemps", "PtInv"], "G")
+    route("S14 non-O_T, O_F", ["~OT@r", "OF@r"], "G", {"~OT@r": M2, "OF@r": M2 + " ; B a ; T a a"}, [M1 + " ; B a ; T a a"])
+    valid("S14 Exv et Fnd donnent non-O_T", ["Exv", "Fnd@r"], "~OT@r")
+    refuted("S14 non-O_T ne donne pas Fnd", ["~OT@r"], "Fnd@r")
+    route("S15 non-O_T, O_N, Var_f", ["~OT@r", "ON", "Varf@r"], "G")
+    route("S16 non-Exb, Bsc", ["~Exb", "Bsc@r"], "~G")
+    route("S9 non-Kdep", ["~Kdep"] + PACK, "GP_K")
+
+
+def refusals():
+    """Each refusal model of hypotheses.md, and the claims made in passing there."""
+    A = " ; B a ; T a a"
+    rows = {"LimBM": "a ; B a ; M a", "LimBe": "a/ ; 2: B a", "LimMe": "a/ ; 2: M a", "LimTe": "a ; T a u", "LimTv": "a ; T a a", "LimTk": "a" + A, "Fnd": "a ; B a",
+            "Dep": "a ; B a", "Tdep": "a,b ; B a ; T a b", "OT": "a" + A, "OF": "a/" + A, "OD": "a" + A, "ON": "a/a ; B a", "Varf": "a/" + A, "Vard": "a" + A,
+            "Bdep": "a ; B a", "Mdep": "a ; M a", "Bsc": "a", "OrB": "a,b ; b>a ; B a", "OrM": "a,b ; b>a ; M a", "H4_V": "a", "H4_P": "a", "H4_F": "a", "H4_S": "a",
+            "H4_I": N1 + " ; M c", "nonH4_V": "a ; B a", "Cb": "a ; B a", "Cm": "a ; M a", "Exv": "a", "Exb": "a/", "Exm": "a/"}
+    for p, text in rows.items():
+        c = parse(text)
+        say(not c.st(p) and c.st("E1"), "refus de " + p, text)
+    valid("Fnd et Dep", ["G", "Dep"], "Fnd")
+    c = parse(N1 + " ; B c ; T c c")
+    say(c.st("G") and c.st("Fnd") and not c.st("Dep"), "Fnd sans Dep, avec G", N1 + " ; B c ; T c c")
+    c = parse("a/ ; B a ; T a a")
+    say(c.st("Tdep") and not c.st("Bdep"), "Tdep : un contingent donne de la valeur a lui-meme, qui n'est pas son effet", "a/ ; B a ; T a a")
+    refuted("Or_M sans L7 : un etre necessaire n'est pas mauvais des qu'une chose l'est", ["G", "OrM", "Exm"], "GMVr")
+    refuted("H4_S sans G n'exige pas le refus de O_D", ["H4_S", "Exb"], "~OD")
+    c = parse("a/ ; 2: V a a a ; 2: B a")
+    say(L.bon_l(c, "F", c.ix["a"]) and not L.pers(c, "F", c.ix["a"]), "T63 (b) : contre-modele ecrit pour une chose contingente", "a/ ; 2: V a a a ; 2: B a")
+    m = find(["H4_I", "Cm", "Prc", "Pc", "b", "Pni"])
+    say(m is None, "coherence : H4_I, Cm et L7 (Pr_c, (b) partout) sans modele")
+    m = find(["nonH4_P", "Cb", "Prc", "Pc", "b", "Pni"])
+    say(m is None, "coherence : non-H4_P, Cb et L7 sans modele")
+    m = find(["H4_I", "Exm", "Prc", "Pc", "b", "Pni"])
+    say(m is not None, "coherence : H4_I, Exm et L7 avec modele", m.show() if m else "")
+
+
+def camps():
+    for name, prem, c in [("O_T vers non-G, par Dep", ["Exv", "Dep@r", "OT@r"], "~G"), ("O_T vers non-G, par H4_S", ["H4_S", "OT"], "~G"),
+                          ("non-Dep", ["~Dep"], "G"), ("non-OD", ["~OD"], "G"), ("non-Vard", ["~Vard"], "G"),
+                          ("H4_V, Fnd, OF, OD", ["H4_V", "Fnd", "OF", "OD"], "~G"), ("H4_V, Fnd, OT", ["H4_V", "Fnd", "OT"], "~G"),
+                          ("H4_V, Fnd, Tdep, OD", ["H4_V", "Fnd", "Tdep", "OD"], "~G"),
+                          ("Lim_BM", ["LimBM", "Dep", "Vard", "Bsc"], "~G"), ("Lim_Be", ["LimBe", "Dep", "OD", "H4_F"], "~G"),
+                          ("Dep et non-Fnd", ["Dep", "~Fnd"], "~G"),
+                          ("Cb, Cnst, H2d", ["Cb", "Cnst", "H2d"], "~G"), ("Cb, Cnsti, H2s", ["Cb", "Cnsti", "H2s"], "~G"),
+                          ("Cm, Nht, Precf, H2s", ["Cm", "Nht", "Precf", "H2s@r"], "~G"),
+                          ("OF, Fnd, Exb, nonH4_S", ["OF", "Fnd", "Exb", "nonH4_S"], "~G")]:
+        if name.startswith("OF, Fnd"):
+            m = find(prem)
+            say(m is None, "camp %s : pas de modele commun" % name)
+        else:
+            route("camp " + name, prem, c, weak=False)
+    for p in ["Exv", "Exb", "Exm", "Cb", "Cm", "Fnd", "Dep", "OT", "OF", "OD", "ON", "Varf", "Vard", "Bdep", "Mdep", "Bsc", "OrB", "OrM", "Tdep", "LimTk", "LimBM"]:
+        print("     donnee par G : %-5s ; donnee par non-G : %-5s ; %s" % (find(["G", "~" + p]) is None, find(["~G", "~" + p]) is None, p))
+    m = find(["Exv", "Fnd@r", "OFc@r", "~G"])
+    say(m is not None, "M5-7 (b) : fini = contingent, T65 (a) ne donne plus G", m.show() if m else "")
+    valid("M5-7 (b) : un inevitable dans r", ["Exv", "Fnd@r", "OFc@r"], "InevR")
+    route("M5-7 (b) : avec Pn_i, Pc partout, (b_L4)", ["Exv", "Fnd@r", "OFc@r", "Pni", "Pc", "bL4"], "G")
+
+
+CHECKS = [lemmas, crosscheck, brute, t60, t61, t62, t63, t64, t65, t66, t67, t68, t69, t70, vacuity, coherence, sisters, refusals, camps]
+MUTANTS = ["nec_is_inev", "nec_uncaused_r", "fini_is_cont", "reach_one_step", "reach_zero_step", "change_free", "val_is_bon", "no_fe"]
+
+
+def main(argv):
+    if argv[:1] == ["--all-mutants"]:
+        alive = 0
+        for m in MUTANTS:
+            p = subprocess.run([sys.executable, "-I", __file__, "--mutant", m], capture_output=True, text=True)
+            fails = [l for l in p.stdout.splitlines() if l.startswith("FAIL")]
+            alive += p.returncode == 0
+            print("%-16s code %d ; %d echecs ; %s" % (m, p.returncode, len(fails), fails[-1][:110] if fails else p.stderr.strip()[-110:]))
+        print("mutants d'encodage : %d ; non tues : %d" % (len(MUTANTS), alive))
+        return alive
+    if argv[:1] == ["--mutant"]:
+        L.MUT.add(argv[1])
+    for f in CHECKS[3:] if L.MUT else CHECKS:
+        print("== " + f.__name__)
+        f()
+    print("FAILURES : %d" % len(BAD), "; ".join(BAD))
+    return 1 if BAD else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+```
+
+Sortie, sans les 470 lignes « sans … | tombe » ; un modèle trop long est coupé par « ... ».
+
+```text
+== lemmas
+ok   L17 (a) : 22 enonces anciens gardent leur valeur | 6000 structures
+ok   L18 (a) : echange fait aussi dans D41 | 6000 structures
+ok   L18 (a) : D41 lue telle quelle change de valeur | 1436 structures
+== crosscheck
+ok   deux encodages independants, 48 enonces | 20000 structures ; ecarts {}
+ok   chaque enonce prend les deux valeurs dans le tirage | []
+== brute
+ok   enumeration 2/2 contre solveur | 83521 structures, 28 listes, 7 sans modele ; ecarts []
+ok   enumeration 1/2 contre solveur | 289 structures, 29 listes, 7 sans modele ; ecarts []
+ok   enumeration 2/1 contre solveur | 4225 structures, 29 listes, 9 sans modele ; ecarts []
+== t60
+ok   T60 (a) situation 1 classe 2/2
+ok   T60 (b) non-G situation 1 classe 2/2
+ok   T60 (b) tout est necessaire situation 1 classe 2/2
+ok   T60 (a) situation 2 classe 2/2
+ok   T60 (b) non-G situation 2 classe 2/2
+ok   T60 (b) tout est necessaire situation 2 classe 2/2
+ok   T60 (a) situation 1 classe 3/2
+ok   T60 (b) non-G situation 1 classe 3/2
+ok   T60 (b) tout est necessaire situation 1 classe 3/2
+ok   T60 (a) situation 2 classe 3/2
+ok   T60 (b) non-G situation 2 classe 3/2
+ok   T60 (b) tout est necessaire situation 2 classe 3/2
+ok   T60 (a) situation 1 classe 2/3
+ok   T60 (b) non-G situation 1 classe 2/3
+ok   T60 (b) tout est necessaire situation 1 classe 2/3
+ok   T60 (a) situation 2 classe 2/3
+ok   T60 (b) non-G situation 2 classe 2/3
+ok   T60 (b) tout est necessaire situation 2 classe 2/3
+ok   T60 (a) situation 3 classe 2/3
+ok   T60 (b) non-G situation 3 classe 2/3
+ok   T60 (b) tout est necessaire situation 3 classe 2/3
+ok   T60 (a) situation 1 classe 3/3
+ok   T60 (b) non-G situation 1 classe 3/3
+ok   T60 (b) tout est necessaire situation 1 classe 3/3
+ok   T60 (a) situation 2 classe 3/3
+ok   T60 (b) non-G situation 2 classe 3/3
+ok   T60 (b) tout est necessaire situation 2 classe 3/3
+ok   T60 (a) situation 3 classe 3/3
+ok   T60 (b) non-G situation 3 classe 3/3
+ok   T60 (b) tout est necessaire situation 3 classe 3/3
+ok   T60 (c) Varf : ON, Varf => OF | aucun contre-modele
+ok   T60 (c) Varf modele commun | {a} / {a,b} ; s1: Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: b->a Mauvais(a)
+ok   T60 (c) Varf modele commun avec E1 | {a} / {a,b} ; s1: Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: b->a Mauvais(a)
+ok   T60 (c) Varf modele commun avec E1+b | {a} / {a,b} ; s1: Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: b->a Mauvais(a)
+     T60 (c) Varf, Varf dans r : tombe, il faut partout
+ok   T60 (c) Varf temoin ecrit sans ON | a/a/ ; B a ; T a a
+ok   T60 (c) Varf temoin ecrit sans Varf | a/ ; B a ; T a a
+ok   T60 (c) dans r Varf : ON, Varf@r => OF@r | aucun contre-modele
+ok   T60 (c) Vard : ON, Vard => OD | aucun contre-modele
+ok   T60 (c) Vard modele commun | {a} / {b} ; s1: Mauvais(a) Tient(b,a) Tient(b,b) ; s2: Bon(a) Mauvais(b) Tient(b,b)
+ok   T60 (c) Vard modele commun avec E1 | {a} / {b} ; s1: Mauvais(a) Tient(b,a) Tient(b,b) ; s2: Bon(a) Mauvais(b) Tient(b,b)
+ok   T60 (c) Vard modele commun avec E1+b | {a} / {b} ; s1: Mauvais(a) Tient(b,a) Tient(b,b) ; s2: Bon(a) Mauvais(b) Tient(b,b)
+     T60 (c) Vard, Vard dans r : tombe, il faut partout
+ok   T60 (c) Vard temoin ecrit sans ON | a/a ; B a ; T a a
+ok   T60 (c) Vard temoin ecrit sans Vard | a ; B a ; T a a
+ok   T60 (c) dans r Vard : ON, Vard@r => OD@r | aucun contre-modele
+ok   T60 (d) OF ON sans OD OT | a ; B a ; T a a
+ok   T60 (d) OD ON sans OF OT | g,c/g ; g>c ; B c ; T c c
+ok   T60 (d) OT OF OD sans ON | g,c/g,c ; g>c ; 2: g>c ; B c
+ok   T60 (d) seules implications restantes entre lectures | [('OT', 'OD'), ('OT', 'OF')]
+== t61
+ok   T61 (a) G ~Exv | a
+ok   T61 (a) ~G ~Exv | a/
+ok   T61 (a) G Exb Exm OT ON | g,c,d/g ; g>c ; g>d ; B c ; M d
+ok   T61 (a) ~G Exb Exm OT ON | a,b/ ; B a ; M b
+ok   T61 (a) G Exb ~OF | g,c/g ; g>c ; B c ; T c c
+ok   T61 (a) ~G Exb ~OF | a/ ; B a ; T a a
+ok   T61 (a) G Exm ~OF | g,c/g ; g>c ; M c ; T c c
+ok   T61 (a) ~G Exm ~OF | a/ ; M a ; T a a
+ok   T61 (b) extension pleine : E1, AllB => Exb | aucun contre-modele
+ok   T61 (b) extension pleine : E1, AllM => Exm | aucun contre-modele
+ok   T61 (b) extension pleine : E1, AllB => Exv | aucun contre-modele
+ok   T61 (b) extensions vides : NoB, NoM => ~Exv | aucun contre-modele
+ok   T61 consequence : une chose existe hors de r, r vide, Exb fausse sous toute extension | {} / {a}
+== t62
+ok   T62 (a) V : ~G => H4_V | aucun contre-modele
+ok   T62 (a) non V : ~G => nonH4_V | aucun contre-modele
+ok   T62 (b) V : H4_V, nonH4_V => ~G | aucun contre-modele
+ok   T62 (c) non-H4 V : ~nonH4_V => GB_V | aucun contre-modele
+ok   T62 (c) retour V : GB_V => ~nonH4_V | aucun contre-modele
+ok   T62 (c) ~H4 V : ~H4_V => G | aucun contre-modele
+ok   T62 H4_V compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: Tient(b,b)
+ok   T62 nonH4_V compatible avec G | {a} / {a} ; s1: Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: Tient(b,b)
+ok   T62 (a) I : ~G => H4_I | aucun contre-modele
+ok   T62 (a) non I : ~G => nonH4_I | aucun contre-modele
+ok   T62 (b) I : H4_I, nonH4_I => ~G | aucun contre-modele
+ok   T62 (c) non-H4 I : ~nonH4_I => GB_I | aucun contre-modele
+ok   T62 (c) retour I : GB_I => ~nonH4_I | aucun contre-modele
+ok   T62 (c) ~H4 I : ~H4_I => G | aucun contre-modele
+ok   T62 H4_I compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: Tient(b,b)
+ok   T62 nonH4_I compatible avec G | {a,b} / {a} ; s1: Bon(a) a->b Mauvais(b) ; s2: Tient(b,b)
+ok   T62 (a) P : ~G => H4_P | aucun contre-modele
+ok   T62 (a) non P : ~G => nonH4_P | aucun contre-modele
+ok   T62 (b) P : H4_P, nonH4_P => ~G | aucun contre-modele
+ok   T62 (c) non-H4 P : ~nonH4_P => GB_P | aucun contre-modele
+ok   T62 (c) retour P : GB_P => ~nonH4_P | aucun contre-modele
+ok   T62 (c) ~H4 P : ~H4_P => G | aucun contre-modele
+ok   T62 H4_P compatible avec G | {a,b} / {a} ; s1: Bon(a) Bon(b) a->b ; s2: Mauvais(b) Tient(b,b)
+ok   T62 nonH4_P compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: Tient(b,b)
+ok   T62 (a) F : ~G => H4_F | aucun contre-modele
+ok   T62 (a) non F : ~G => nonH4_F | aucun contre-modele
+ok   T62 (b) F : H4_F, nonH4_F => ~G | aucun contre-modele
+ok   T62 (c) non-H4 F : ~nonH4_F => GB_F | aucun contre-modele
+ok   T62 (c) retour F : GB_F => ~nonH4_F | aucun contre-modele
+ok   T62 (c) ~H4 F : ~H4_F => G | aucun contre-modele
+ok   T62 H4_F compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(b) Tient(b,a) Tient(b,b) Vise(a,u,a) Vise(b,u,a) ; s2: Tient(b,b)
+ok   T62 nonH4_F compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(b) Tient(b,a) Tient(b,b) Vise(b,u,a) ; s2: Tient(b,b)
+ok   T62 (a) S : ~G => H4_S | aucun contre-modele
+ok   T62 (a) non S : ~G => nonH4_S | aucun contre-modele
+ok   T62 (b) S : H4_S, nonH4_S => ~G | aucun contre-modele
+ok   T62 (c) non-H4 S : ~nonH4_S => GB_S | aucun contre-modele
+ok   T62 (c) retour S : GB_S => ~nonH4_S | aucun contre-modele
+ok   T62 (c) ~H4 S : ~H4_S => G | aucun contre-modele
+ok   T62 H4_S compatible avec G | {a} / {a} ; s1: Bon(a) Mauvais(a) Mauvais(b) Tient(b,a) Tient(b,b) ; s2: Bon(a) Tient(a,a) Tient(b,b) Vise(a,u,a) Vise(b,u,a)
+ok   T62 nonH4_S compatible avec G | {b} / {b} ; s1: Bon(a) Tient(a,a) Tient(b,b) Vise(a,u,a) Vise(b,u,a)
+ok   T62 (d) : ON, H4_V => GBVp | aucun contre-modele
+ok   T62 (d) retour, sans ON : GBVp => H4_V | aucun contre-modele
+ok   T62 (d) temoin sans ON | {a}/{a}, Bon(a) dans r
+== t63
+ok   T63 (a) seule lecture V | g,c/g ; g>c ; B g ; M c
+ok   T63 (a) seule lecture I | g
+ok   T63 (a) seule lecture P | g,c,d/g ; g>c ; g>d ; B c ; M d
+ok   T63 (a) seule lecture F | g,c,d/g ; g>c ; M c ; B d ; V g c d
+ok   T63 (a) seule lecture S | g,c,d/g ; g>c ; M c ; B d ; T d g
+ok   T63 (b) F, pour une chose quelconque, sans LimF1e : rien =/=> GP_Fany | {a,b} / {a,b} ; s1: Bon(b) Mauvais(a) ; s2: Bon(b) Mauvais(a) Tient(b,b) Vise(a,u,b) Vise(b,u,b) Vise(u,u,b)
+ok   T63 (b) F, avec LimF1e : LimF1e => GP_Fany | aucun contre-modele
+ok   T63 (b) F, pour un etre necessaire : rien => BonFnec | aucun contre-modele
+ok   T63 (b) S, avec LimTk : LimTk => GP_Kany | aucun contre-modele
+ok   T63 (b) S, sans LimTk : rien =/=> GP_Kany | {a,b} / {} ; s1: Bon(a) Bon(b) Bon(u) Mauvais(a) Tient(a,a) Vise(a,u,b) Vise(b,u,b) ; s2: Bon(a) Bon(u) Mauvais(b) Vise(a,u,u) Vise(b,u,b)
+ok   T63 (c) bon V et I, impersonnel | a ; B a
+ok   T63 (c) personnel, bon en aucune lecture | g,c/g ; g>c ; M c ; K g g ; V g c c
+ok   T63 (d) deux etres | g,c ; B g ; K c c
+ok   T63 (d) avec Uniq : GB_V, GP_K, Uniq => Same | aucun contre-modele
+== t64
+ok   T64 (a) extensions vides : NoB, NoM, NoT => ~GB_V | aucun contre-modele
+ok   T64 (a) extensions vides : NoB, NoM, NoT => ~GB_P | aucun contre-modele
+ok   T64 (a) extensions vides : NoB, NoM, NoT => ~GB_F | aucun contre-modele
+ok   T64 (a) extensions vides : NoB, NoM, NoT => ~GB_S | aucun contre-modele
+ok   T64 (a) extensions vides : NoB, NoM, NoT => ~GN_I | aucun contre-modele
+ok   T64 (b) Bon pleine, Tient reflexive : AllB, Tdiag => ~GN_V | aucun contre-modele
+ok   T64 (b) Bon pleine, Tient reflexive : AllB, Tdiag => ~GN_S | aucun contre-modele
+ok   T64 (c) si : ExIdle => GB_I | aucun contre-modele
+ok   T64 (c) seulement si, Mauvais pleine : AllM, GB_I => ExIdle | aucun contre-modele
+ok   T64 (d) P si : G, NoEff => GN_P | aucun contre-modele
+ok   T64 (d) P seulement si, Bon pleine : AllB, GN_P => NoEff | aucun contre-modele
+ok   T64 (d) F si : G, NoAim => GN_F | aucun contre-modele
+ok   T64 (d) F seulement si, Bon pleine : AllB, GN_F => NoAim | aucun contre-modele
+ok   T64 (d) F, Bon vraie des seules choses qui existent : AllBe, GN_F =/=> NoAim | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) u->a Connait(b,u) Tient(u...
+ok   T64 GN_V donne G : GN_V => G | aucun contre-modele
+ok   T64 GN_I donne G : GN_I => G | aucun contre-modele
+ok   T64 GN_P donne G : GN_P => G | aucun contre-modele
+ok   T64 GN_F donne G : GN_F => G | aucun contre-modele
+ok   T64 GN_S donne G : GN_S => G | aucun contre-modele
+== t65
+ok   T65 (a) : Exv, Fnd@r, OF@r => G | aucun contre-modele
+ok   T65 (a) modele commun | {a,b} / {a,b} ; s1: Bon(b) Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+ok   T65 (a) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(b) Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(...
+ok   T65 (a) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(b) Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vis...
+ok   T65 (a) modele commun ecrit | a ; B a ; T a a
+ok   T65 (a) temoin ecrit sans Exv | a/
+ok   T65 (a) temoin ecrit sans Fnd@r | a/ ; B a
+ok   T65 (a) temoin ecrit sans OF@r | a/ ; B a ; T a a
+ok   T65 (a) mal : Exm, Fnd@r, OF@r => G | aucun contre-modele
+ok   T65 (a) mal modele commun | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(...
+ok   T65 (a) mal modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,...
+ok   T65 (a) mal modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) u->b Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,...
+ok   T65 (a) mal modele commun ecrit | g,c/g ; g>c ; M c ; T c g
+ok   T65 (a) mal temoin ecrit sans Exm | a/
+ok   T65 (a) mal temoin ecrit sans Fnd@r | a/ ; M a
+ok   T65 (a) mal temoin ecrit sans OF@r | a/ ; M a ; T a a
+ok   T65 (b) : Exv, Fnd@r, ON, Varf@r => G | aucun contre-modele
+ok   T65 (b) modele commun | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: u->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(...
+ok   T65 (b) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: u->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,...
+ok   T65 (b) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: u->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,...
+ok   T65 (b) modele commun ecrit | a ; B a ; T a a
+ok   T65 (b) temoin ecrit sans Exv | a/
+ok   T65 (b) temoin ecrit sans Fnd@r | a/ ; B a
+ok   T65 (b) temoin ecrit sans ON | a/a/ ; B a ; T a a
+ok   T65 (b) temoin ecrit sans Varf@r | a/ ; B a ; T a a
+ok   T65 (c) : ~Bdep, Prc, Pc, Pni => GB_V | aucun contre-modele
+ok   T65 (c) modele commun | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) a->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise...
+ok   T65 (c) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) a->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u...
+ok   T65 (c) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) a->b Connait(b,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a...
+     T65 (c), Prc dans r : tombe, il faut partout
+     T65 (c), Pc dans r : tombe, il faut partout
+ok   T65 (c) modele commun ecrit | a ; B a
+ok   T65 (c) temoin ecrit sans ~Bdep
+ok   T65 (c) temoin ecrit sans Prc | a/ ; B a
+ok   T65 (c) temoin ecrit sans Pc | a/a ; B a ; 2: u>a
+ok   T65 (c) temoin ecrit sans Pni | a,b/a,b ; B a ; 2: b>a
+ok   T65 (c) vers G : ~Bdep, Prc, Pc, Pni => G | aucun contre-modele
+ok   T65 (c) vers G modele commun | {a} / {a} ; s1: Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+ok   T65 (c) vers G modele commun avec E1 | {a} / {a} ; s1: Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+ok   T65 (c) vers G modele commun avec E1+b | {a} / {a} ; s1: Bon(u) Connait(a,u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Connait(b,u) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+     T65 (c) vers G, Prc dans r : tombe, il faut partout
+     T65 (c) vers G, Pc dans r : tombe, il faut partout
+ok   T65 (c) vers G modele commun ecrit | a ; B a
+ok   T65 (c) vers G temoin ecrit sans ~Bdep
+ok   T65 (c) vers G temoin ecrit sans Prc | a/ ; B a
+ok   T65 (c) vers G temoin ecrit sans Pc | a/a ; B a ; 2: u>a
+ok   T65 (c) vers G temoin ecrit sans Pni | a,b/a,b ; B a ; a>b ; 2: b>a
+ok   T65 (c) en mal : ~Mdep, Prc, Pc, Pni => GM_V | aucun contre-modele
+ok   T65 (c) en mal modele commun | {a,b} / {a} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) V...
+ok   T65 (c) en mal modele commun avec E1 | {a,b} / {a} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tien...
+ok   T65 (c) en mal modele commun avec E1+b | {a,b} / {a} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Ti...
+     T65 (c) en mal, Prc dans r : tombe, il faut partout
+     T65 (c) en mal, Pc dans r : tombe, il faut partout
+ok   T65 (c) en mal modele commun ecrit | a ; M a
+== t66
+ok   T66 (a) : Exv, Dep@r, OD@r => ~G | aucun contre-modele
+ok   T66 (a) modele commun | {a,b} / {a} ; s1: Bon(a) Bon(u) a->b b->a Connait(a,u) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b...
+ok   T66 (a) modele commun avec E1 | {a,b} / {a} ; s1: Bon(a) Bon(u) a->b b->a Connait(a,u) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,u...
+ok   T66 (a) modele commun avec E1+b | {a,b} / {a} ; s1: Bon(a) Bon(u) b->a u->b Connait(a,u) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u...
+ok   T66 (a) modele commun ecrit | a/ ; B a
+ok   T66 (a) temoin ecrit sans Exv | a
+ok   T66 (a) temoin ecrit sans Dep@r | a ; B a
+ok   T66 (a) temoin ecrit sans OD@r | a ; B a ; T a a
+ok   T66 (b) : Exv, Dep@r, Vard@r, ON => ~G | aucun contre-modele
+ok   T66 (b) modele commun | {a,b} / {a} ; s1: Bon(u) a->b b->a Connait(a,u) Mauvais(a) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a,u,u) Vi...
+ok   T66 (b) modele commun avec E1 | {a,b} / {a} ; s1: Bon(u) a->b b->a Connait(a,u) Mauvais(a) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise(a...
+ok   T66 (b) modele commun avec E1+b | {a,b} / {a} ; s1: Bon(u) b->a u->b Connait(a,u) Mauvais(a) Mauvais(b) Tient(u,u) ; s2: Connait(b,u) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) Vise...
+ok   T66 (b) modele commun ecrit | a/ ; B a
+ok   T66 (b) temoin ecrit sans Exv | a
+ok   T66 (b) temoin ecrit sans Dep@r | a ; B a
+ok   T66 (b) temoin ecrit sans ON | a/a ; B a ; T a a
+ok   T66 (b) temoin ecrit sans Vard@r | a ; B a ; T a a
+ok   T66 (c) : H4_S, OD => ~G | aucun contre-modele
+ok   T66 (c) modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) a->b b->a Connait(b,u) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(a,u) Mauvais(a) Tient(a,a) Tient(u,u) V...
+ok   T66 (c) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) a->b b->a Connait(b,u) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(a,u) Mauvais(a) Tient(a,a) Tien...
+ok   T66 (c) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) b->a u->b Connait(b,u) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Mauvais(a) Tient(a,a) Tient(u...
+     T66 (c), OD dans r : tombe, il faut partout
+ok   T66 (c) modele commun ecrit | a/
+ok   T66 (c) temoin ecrit sans H4_S | a
+ok   T66 (c) temoin ecrit sans OD | a ; B a ; T a a
+ok   T66 (c') : nonH4_S, Exb, Dep@r => ~G | aucun contre-modele
+ok   T66 (c') modele commun | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) T...
+ok   T66 (c') modele commun avec E1 | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tien...
+ok   T66 (c') modele commun avec E1+b | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Ti...
+ok   T66 (c') modele commun ecrit | a/ ; B a
+ok   T66 (c') temoin ecrit sans nonH4_S | a ; B a ; T a a
+ok   T66 (c') temoin ecrit sans Exb | a
+ok   T66 (c') temoin ecrit sans Dep@r | a ; B a
+ok   T66 (d) : H4_I, H2s@r, Cm => ~G | aucun contre-modele
+ok   T66 (d) modele commun | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(a) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,u) Mauvais...
+ok   T66 (d) modele commun avec E1 | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(a) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,u)...
+ok   T66 (d) modele commun avec E1+b | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(a) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,...
+ok   T66 (d) modele commun ecrit | a/ ; M a
+ok   T66 (d) temoin ecrit sans H4_I | g,c/g ; g>c ; M c
+ok   T66 (d) temoin ecrit sans H2s@r | g,c/g ; M c
+ok   T66 (d) temoin ecrit sans Cm | a
+ok   T66 (d') : nonH4_P, H2s@r, Cb => ~G | aucun contre-modele
+ok   T66 (d') modele commun | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,u) Mauvais(a) Mauvai...
+ok   T66 (d') modele commun avec E1 | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,u) Mauvais(a...
+ok   T66 (d') modele commun avec E1+b | {a} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) Connait(a,u) Connait(b,u) Mauvais...
+ok   T66 (d') modele commun ecrit | a/ ; B a
+ok   T66 (d') temoin ecrit sans nonH4_P | g,c/g ; g>c ; B c
+ok   T66 (d') temoin ecrit sans H2s@r | g,c/g ; B c
+ok   T66 (d') temoin ecrit sans Cb | a
+ok   T66 (e) : H4_V, Bdep => ~G | aucun contre-modele
+ok   T66 (e) modele commun | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(b) a->b Connait(a,u) Connait(b,u) Mauvais(a) Tient(a,a) Tient(a,b...
+ok   T66 (e) modele commun avec E1 | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(b) a->b Connait(a,u) Connait(b,u) Mauvais(a) Tient(a,a) T...
+ok   T66 (e) modele commun avec E1+b | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(b) a->b Connait(a,u) Connait(b,u) Mauvais(a) Tient(a,a)...
+     T66 (e), Bdep dans r : tombe, il faut partout
+ok   T66 (e) modele commun ecrit | a/
+ok   T66 (e) temoin ecrit sans H4_V | a
+ok   T66 (e) temoin ecrit sans Bdep | a ; B a
+ok   T66 (e') : nonH4_V, Bsc@r => ~G | aucun contre-modele
+ok   T66 (e') modele commun | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) T...
+ok   T66 (e') modele commun avec E1 | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tien...
+ok   T66 (e') modele commun avec E1+b | {a} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Connait(b,u) Mauvais(b) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Ti...
+ok   T66 (e') modele commun ecrit | a/ ; B a
+ok   T66 (e') temoin ecrit sans nonH4_V | a ; B a
+ok   T66 (e') temoin ecrit sans Bsc@r | a
+ok   T66 (f) : H4_P, Nht, Precf => ~G | aucun contre-modele
+ok   T66 (f) modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+ok   T66 (f) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise...
+ok   T66 (f) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vi...
+     T66 (f), Nht dans r : tombe, il faut partout
+     T66 (f), Precf dans r : tombe, il faut partout
+ok   T66 (f) modele commun ecrit | a/
+ok   T66 (f) temoin ecrit sans Nht | g,c/g ; g>c ; B c ; g<c
+ok   T66 (f) temoin ecrit sans Precf | g,c/g ; g>c ; B c ; H g ; 2: H g
+ok   T66 (f) temoin ecrit sans H4_P | a ; H a
+ok   T66 (f') : nonH4_I, Nht, Precf => ~G | aucun contre-modele
+ok   T66 (f') modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,b)
+ok   T66 (f') modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vis...
+ok   T66 (f') modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) a->b Connait(b,u) Mauvais(a) Tient(b,b) Tient(u,u) Vise(a,u,u) V...
+     T66 (f'), Nht dans r : tombe, il faut partout
+     T66 (f'), Precf dans r : tombe, il faut partout
+ok   T66 (f') modele commun ecrit | a/
+ok   T66 (f') temoin ecrit sans Nht | g,c/g ; g>c ; M c ; g<c
+ok   T66 (f') temoin ecrit sans Precf | g,c/g ; g>c ; M c ; H g ; 2: H g
+ok   T66 (f') temoin ecrit sans nonH4_I | a ; H a
+ok   T66 (g) Has : H4_F, Has => ~G | aucun contre-modele
+ok   T66 (g) Has modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait...
+ok   T66 (g) Has modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b)...
+ok   T66 (g) Has modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(...
+     T66 (g) Has, Has dans r : tombe, il faut partout
+ok   T66 (g) Has modele commun ecrit | a/
+ok   T66 (g) Has temoin ecrit sans H4_F | a
+ok   T66 (g) Has temoin ecrit sans Has | g,c/g ; g>c ; B c ; V g c c
+ok   T66 (g) Fdep : H4_F, Fdep => ~G | aucun contre-modele
+ok   T66 (g) Fdep modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(a,u,b) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) HorsTem...
+ok   T66 (g) Fdep modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(a,u,b) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a)...
+ok   T66 (g) Fdep modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(a,u,b) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(...
+     T66 (g) Fdep, Fdep dans r : tombe, il faut partout
+ok   T66 (g) Fdep modele commun ecrit | a/
+ok   T66 (g) Fdep temoin ecrit sans H4_F | a
+ok   T66 (g) Fdep temoin ecrit sans Fdep | g,c/g ; g>c ; B c ; V g c c
+ok   T66 (g) Nht Pt : H4_F, Nht, Pt => ~G | aucun contre-modele
+ok   T66 (g) Nht Pt modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) Connait(b,u) Mauvais(a) Tient(...
+ok   T66 (g) Nht Pt modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) Connait(b,u) Mauvais(a...
+ok   T66 (g) Nht Pt modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) Connait(b,u) Mauvais...
+     T66 (g) Nht Pt, Nht dans r : tombe, il faut partout
+     T66 (g) Nht Pt, Pt dans r : tombe, il faut partout
+ok   T66 (g) Nht Pt modele commun ecrit | a/
+ok   T66 (g) Nht Pt temoin ecrit sans H4_F | a ; H a
+ok   T66 (g) Nht Pt temoin ecrit sans Nht | g,c/g ; g>c ; B c ; V g c c
+ok   T66 (g) Nht Pt temoin ecrit sans Pt | g,c/g ; g>c ; B c ; V g c c ; H g ; 2: H g
+ok   T66 (g) Nht Precf LimF1c : H4_F, Nht, Precf, LimF1c => ~G | aucun contre-modele
+ok   T66 (g) Nht Precf LimF1c modele commun | {a,b} / {b} ; s1: Bon(a) Bon(u) a->b Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(a,a) Tient(a...
+ok   T66 (g) Nht Precf LimF1c modele commun avec E1 | {a,b} / {b} ; s1: Bon(a) Bon(u) a->b Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(a,a)...
+ok   T66 (g) Nht Precf LimF1c modele commun avec E1+b | {a,b} / {b} ; s1: Bon(a) Bon(u) a->b Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(a,...
+     T66 (g) Nht Precf LimF1c, Nht dans r : tombe, il faut partout
+     T66 (g) Nht Precf LimF1c, Precf dans r : tombe, il faut partout
+     T66 (g) Nht Precf LimF1c, LimF1c dans r : tombe, il faut partout
+ok   T66 (g) Nht Precf LimF1c modele commun ecrit | a/
+ok   T66 (g) Nht Precf LimF1c temoin ecrit sans H4_F | a ; H a
+ok   T66 (g) Nht Precf LimF1c temoin ecrit sans Nht | g,c/g ; g>c ; B c ; V g c c ; g<c
+ok   T66 (g) Nht Precf LimF1c temoin ecrit sans Precf | g,c/g ; g>c ; B c ; V g c c ; H g ; 2: H g
+ok   T66 (g) Nht Precf LimF1c temoin ecrit sans LimF1c | a ; H a ; B a ; V a a a
+ok   T66 (h) Kdep : H4_S, LimTk, Kdep => ~G | aucun contre-modele
+ok   T66 (h) Kdep modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(u,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) HorsTemps(b) Connai...
+ok   T66 (h) Kdep modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(u,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) HorsTemps(b...
+ok   T66 (h) Kdep modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(u,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) HorsTemps...
+     T66 (h) Kdep, LimTk dans r : tombe, il faut partout
+     T66 (h) Kdep, Kdep dans r : tombe, il faut partout
+ok   T66 (h) Kdep modele commun ecrit | a/
+ok   T66 (h) Kdep temoin ecrit sans H4_S | a
+ok   T66 (h) Kdep temoin ecrit sans LimTk | a ; B a ; T a a
+ok   T66 (h) Kdep temoin ecrit sans Kdep | a ; B a ; T a a ; K a a
+ok   T66 (h) Nht Pt : H4_S, LimTk, Nht, Pt => ~G | aucun contre-modele
+ok   T66 (h) Nht Pt modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) u->a HorsTemps(b) Connait(a,u) Connait(u,u) Tient(a,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) u->b HorsTemps(a) Connai...
+ok   T66 (h) Nht Pt modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) u->a Connait(a,u) Connait(b,u) Connait(u,u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u...
+ok   T66 (h) Nht Pt modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) u->a Connait(a,u) Connait(b,u) Connait(u,u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon...
+     T66 (h) Nht Pt, LimTk dans r : tombe, il faut partout
+     T66 (h) Nht Pt, Nht dans r : tombe, il faut partout
+     T66 (h) Nht Pt, Pt dans r : tombe, il faut partout
+ok   T66 (h) Nht Pt modele commun ecrit | a/
+ok   T66 (h) Nht Pt temoin ecrit sans H4_S | a ; H a
+ok   T66 (h) Nht Pt temoin ecrit sans LimTk | a ; B a ; T a a ; H a
+ok   T66 (h) Nht Pt temoin ecrit sans Nht | a ; B a ; T a a ; K a a
+ok   T66 (h) Nht Pt temoin ecrit sans Pt | a ; B a ; T a a ; K a a ; H a
+ok   T66 (g) Has lue sur les seules choses qui existent : contre-modele | {a}, Bon(a), Vise(a,u,a)
+ok   T66 (g) Has lue sur ce qui existe : H4_F, HasE =/=> ~G | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Connait(b,u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) H...
+ok   T66 (g) Has lue sur ce qui existe, y produit existe : H4_F, HasE, LimF1y => ~G | aucun contre-modele
+ok   T66 (g) Has lue sur ce qui existe, avec LimF1c : H4_F, HasE, LimF1c => ~G | aucun contre-modele
+== t67
+ok   T67 (a) : Exb, OrB, Prc@r, b@r, Pc, Pni => GBVr | aucun contre-modele
+ok   T67 (a) modele commun | {a} / {a} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,u,u)
+ok   T67 (a) modele commun avec E1 | {a} / {a} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,u,u)
+ok   T67 (a) modele commun avec E1+b | {a} / {a} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a...
+     T67 (a), Pc dans r : tombe, il faut partout
+ok   T67 (a) modele commun ecrit | g,c/g ; g>c ; B g ; B c
+ok   T67 (a) temoin ecrit sans Exb | a
+ok   T67 (a) temoin ecrit sans OrB | g,c/g ; g>c ; B c
+ok   T67 (a) temoin ecrit sans Prc@r | a/ ; B a
+ok   T67 (a) temoin ecrit sans Pc | a/a ; B a ; 2: u>a
+ok   T67 (a) temoin ecrit sans Pni | a,b/a,b ; B a ; 2: b>a
+ok   T67 (a) mal : Exm, OrM, Prc@r, b@r, Pc, Pni => GMVr | aucun contre-modele
+ok   T67 (a) mal modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) b->a HorsTemps(a) ...
+ok   T67 (a) mal modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) b->a HorsT...
+ok   T67 (a) mal modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) b->a HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) b->a Hor...
+     T67 (a) mal, Pc dans r : tombe, il faut partout
+ok   T67 (a) mal modele commun ecrit | g,c/g ; g>c ; M g ; M c
+ok   T67 (b) : Exb, Exm, OrB, OrM, LimBM@r, Prc@r, b@r, Pc, Pni => Plur | aucun contre-modele
+ok   T67 (b) modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tient(u,u) V...
+ok   T67 (b) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tien...
+ok   T67 (b) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(b) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Ti...
+     T67 (b), Pc dans r : tombe, il faut partout
+ok   T67 (b) modele commun ecrit | g,c ; B g ; M c
+ok   T67 (b) temoin ecrit sans Exb | a ; M a
+ok   T67 (b) temoin ecrit sans Exm | a ; B a
+ok   T67 (b) temoin ecrit sans OrB | g,c/g ; g>c ; B c ; M g
+ok   T67 (b) temoin ecrit sans OrM | g,c/g ; g>c ; M c ; B g
+ok   T67 (b) temoin ecrit sans LimBM@r | a ; B a ; M a
+ok   T67 (b) temoin ecrit sans Prc@r | g,c/ ; B g ; M c
+ok   T67 (b) temoin ecrit sans Pc | g,c/g,c ; B g ; M c ; 2: u>g
+ok   T67 (b) temoin ecrit sans Pni | g,c/g,c ; B g ; M c ; 2: c>g
+ok   T67 (c) GB_S : Exb, Fnd@r, OF@r => GB_S | aucun contre-modele
+ok   T67 (c) GB_S modele commun | {a} / {a,b} ; s1: Bon(a) Bon(b) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Tient(u,u...
+ok   T67 (c) GB_S modele commun avec E1 | {a} / {a,b} ; s1: Bon(a) Bon(b) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) T...
+ok   T67 (c) GB_S modele commun avec E1+b | {a} / {a,b} ; s1: Bon(a) Bon(b) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b)...
+ok   T67 (c) GB_S modele commun ecrit | a ; B a ; T a a
+ok   T67 (c) GB_S temoin ecrit sans Exb | a
+ok   T67 (c) GB_S temoin ecrit sans Fnd@r | a ; B a
+ok   T67 (c) GB_S temoin ecrit sans OF@r | a/ ; B a ; T a a
+ok   T67 (c) GP_K : Exv, Fnd@r, OF@r, LimTk@r => GP_K | aucun contre-modele
+ok   T67 (c) GP_K modele commun | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Connait(u,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b) Tient(b,...
+ok   T67 (c) GP_K modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Connait(u,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b) ...
+ok   T67 (c) GP_K modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Connait(u,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b...
+ok   T67 (c) GP_K modele commun ecrit | a ; B a ; T a a ; K a a
+ok   T67 (c) GP_K temoin ecrit sans Exv | a
+ok   T67 (c) GP_K temoin ecrit sans Fnd@r | a ; B a
+ok   T67 (c) GP_K temoin ecrit sans OF@r | a/ ; B a ; T a a ; K a a
+ok   T67 (c) GP_K temoin ecrit sans LimTk@r | a ; B a ; T a a
+ok   T67 (d) Bdep : G, Bdep => GN_V | aucun contre-modele
+ok   T67 (d) Bdep modele commun | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) HorsTemps(b) Tien...
+ok   T67 (d) Bdep modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) HorsTemps...
+ok   T67 (d) Bdep modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) HorsTem...
+     T67 (d) Bdep, Bdep dans r : tombe, il faut partout
+ok   T67 (d) Bdep modele commun ecrit | g,c/g ; g>c ; B c
+ok   T67 (d) Bdep temoin ecrit sans G | a/
+ok   T67 (d) Bdep temoin ecrit sans Bdep | a ; B a
+ok   T67 (d) OD : G, OD => GN_S | aucun contre-modele
+ok   T67 (d) OD modele commun | {a} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,b) Tient(u,u) Vise(b,a,u) ...
+ok   T67 (d) OD modele commun avec E1 | {a} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,b) Tient(u,u) Vise...
+ok   T67 (d) OD modele commun avec E1+b | {a} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,b) Tient(u,u) Vi...
+     T67 (d) OD, OD dans r : tombe, il faut partout
+ok   T67 (d) OD modele commun ecrit | a ; B a
+ok   T67 (d) OD temoin ecrit sans G | a/
+ok   T67 (d) OD temoin ecrit sans OD | a ; B a ; T a a
+ok   T67 (e) GN_P : G, Nht, Precf => GN_P | aucun contre-modele
+ok   T67 (e) GN_P modele commun | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Tient(a,...
+ok   T67 (e) GN_P modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) ...
+ok   T67 (e) GN_P modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b...
+     T67 (e) GN_P, Nht dans r : tombe, il faut partout
+     T67 (e) GN_P, Precf dans r : tombe, il faut partout
+ok   T67 (e) GN_P modele commun ecrit | a ; H a
+ok   T67 (e) GN_P temoin ecrit sans Nht | g,c/g ; g>c ; B c ; g<c
+ok   T67 (e) GN_P temoin ecrit sans Precf | g,c/g ; g>c ; B c ; H g ; 2: H g
+ok   T67 (e) GN_P temoin ecrit sans G | a/
+ok   T67 (e) GB_I : G, Nht, Precf => GB_I | aucun contre-modele
+ok   T67 (e) GB_I modele commun | {a,b} / {a} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Mau...
+ok   T67 (e) GB_I modele commun avec E1 | {a,b} / {a} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemp...
+ok   T67 (e) GB_I modele commun avec E1+b | {a,b} / {a} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTe...
+     T67 (e) GB_I, Nht dans r : tombe, il faut partout
+     T67 (e) GB_I, Precf dans r : tombe, il faut partout
+ok   T67 (e) GB_I modele commun ecrit | a ; H a
+ok   T67 (e) GB_I temoin ecrit sans Nht | g,c/g ; g>c ; M c ; g<c
+ok   T67 (e) GB_I temoin ecrit sans Precf | g,c/g ; g>c ; M c ; H g ; 2: H g
+ok   T67 (e) GB_I temoin ecrit sans G | a/
+ok   T67 (e) H4_I : Nht, Precf => H4_I | aucun contre-modele
+ok   T67 (e) H4_I modele commun | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Tient(a,...
+ok   T67 (e) H4_I modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) ...
+ok   T67 (e) H4_I modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b...
+     T67 (e) H4_I, Nht dans r : tombe, il faut partout
+     T67 (e) H4_I, Precf dans r : tombe, il faut partout
+ok   T67 (e) H4_I modele commun ecrit | a ; H a
+ok   T67 (e) H4_I temoin ecrit sans Nht | g,c/g ; g>c ; M c ; g<c
+ok   T67 (e) H4_I temoin ecrit sans Precf | g,c/g ; g>c ; M c ; H g ; 2: H g
+ok   T67 (f) non-innocent : G, H2s@r, Cm => ~H4_I | aucun contre-modele
+ok   T67 (f) non-innocent modele commun | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) H...
+ok   T67 (f) non-innocent modele commun avec E1 | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a) ...
+ok   T67 (f) non-innocent modele commun avec E1+b | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a...
+ok   T67 (f) non-innocent modele commun ecrit | g,c/g ; g>c ; M c
+ok   T67 (f) non-innocent temoin ecrit sans G | a/ ; M a
+ok   T67 (f) non-innocent temoin ecrit sans H2s@r | g,c/g ; M c
+ok   T67 (f) non-innocent temoin ecrit sans Cm | a
+ok   T67 (f) GN_I : G, H2u@r, Cm => GN_I | aucun contre-modele
+ok   T67 (f) GN_I modele commun | {a,b} / {a} ; s1: Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u...
+ok   T67 (f) GN_I modele commun avec E1 | {a,b} / {a} ; s1: Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(...
+ok   T67 (f) GN_I modele commun avec E1+b | {a,b} / {a} ; s1: Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bo...
+ok   T67 (f) GN_I modele commun ecrit | g,c/g ; g>c ; M c
+ok   T67 (f) GN_I temoin ecrit sans G | a/ ; M a
+ok   T67 (f) GN_I temoin ecrit sans H2u@r | g,c/g ; M c
+ok   T67 (f) GN_I temoin ecrit sans Cm | a
+ok   T67 (f) GB_P : G, H2s@r, Cb => GB_P | aucun contre-modele
+ok   T67 (f) GB_P modele commun | {a,b} / {a} ; s1: Bon(b) Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(b) Bon(u) Ho...
+ok   T67 (f) GB_P modele commun avec E1 | {a,b} / {a} ; s1: Bon(b) Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(b) B...
+ok   T67 (f) GB_P modele commun avec E1+b | {a,b} / {a} ; s1: Bon(b) Bon(u) a->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(b)...
+ok   T67 (f) GB_P modele commun ecrit | g,c/g ; g>c ; B c
+ok   T67 (f) GB_P temoin ecrit sans G | a/ ; B a
+ok   T67 (f) GB_P temoin ecrit sans H2s@r | g,c/g ; B c
+ok   T67 (f) GB_P temoin ecrit sans Cb | a
+ok   T67 (g) GB_V : G, Bsc@r => GB_V | aucun contre-modele
+ok   T67 (g) GB_V modele commun | {a,b} / {a} ; s1: Bon(a) u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u) HorsTemps(a) HorsTem...
+ok   T67 (g) GB_V modele commun avec E1 | {a,b} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b)...
+ok   T67 (g) GB_V modele commun avec E1+b | {a,b} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(...
+ok   T67 (g) GB_V modele commun ecrit | a ; B a
+ok   T67 (g) GB_V temoin ecrit sans G | a/ ; B a
+ok   T67 (g) GB_V temoin ecrit sans Bsc@r | a
+ok   T67 (g) H4_V sans G : Bsc@r => H4_V | aucun contre-modele
+ok   T67 (f) H2s donne GN_I ? (il faut H2u) avec Uniq : G, H2s@r, Uniq, Cm => GN_I | aucun contre-modele
+ok   T67 (f) H2s seule vers GN_I : G, H2s@r, Cm =/=> GN_I | {a,b,c} / {b,c} ; s1: Bon(u) c->a HorsTemps(a) HorsTemps(b) HorsTemps(c) Connait(a,u) Connait(b,u) Mauvais(a) Mauvais(b) Mauvai...
+== t68
+ok   T68 (a) exhaustif et exclusif, classe 2/2
+ok   T68 (c) exclusions, classe 2/2 | toutes
+ok   T68 (b) chaque cas a un modele avec G, classe 2/2 | i, ii, iii fini, iii nec
+ok   T68 (a) exhaustif et exclusif, classe 3/2
+ok   T68 (c) exclusions, classe 3/2 | toutes
+ok   T68 (b) chaque cas a un modele avec G, classe 3/2 | i, ii, iii fini, iii nec
+ok   T68 (a) exhaustif et exclusif, classe 2/3
+ok   T68 (c) exclusions, classe 2/3 | toutes
+ok   T68 (b) chaque cas a un modele avec G, classe 2/3 | i, ii, iii fini, iii nec
+ok   T68 (a) exhaustif et exclusif, classe 3/3
+ok   T68 (c) exclusions, classe 3/3 | toutes
+ok   T68 (b) chaque cas a un modele avec G, classe 3/3 | i, ii, iii fini, iii nec
+ok   T68 modele ecrit, cas i | a ; B a
+ok   T68 modele ecrit, cas ii | a ; B a ; T a a
+ok   T68 modele ecrit, cas iii nec | a,c ; B a ; T a c
+ok   T68 modele ecrit, cas iii fini | a,c/a ; a>c ; B a ; T a c
+== t69
+ok   T69 (a) : Exv, Fnd@r => ~OT@r | aucun contre-modele
+ok   T69 (a) modele commun | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) HorsTemps(b...
+ok   T69 (a) modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) Hor...
+ok   T69 (a) modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) HorsTemps(a) H...
+ok   T69 (a) modele commun ecrit | a ; B a ; T a a
+ok   T69 (a) temoin ecrit sans Exv | a
+ok   T69 (a) temoin ecrit sans Fnd@r | a ; B a
+ok   T69 (b) sans modele
+ok   T69 (b) temoin propose sans Exv | a
+ok   T69 (b) temoin propose sans Fnd@r | a ; B a
+ok   T69 (b) temoin propose sans ON | a/a ; B a ; T a a
+ok   T69 (b) temoin propose sans Varf@r | a/ ; B a ; T a a
+ok   T69 (b) temoin propose sans Vard@r | a ; B a ; T a a
+== t70
+ok   T70 (a) : RedD, Exb => G | aucun contre-modele
+ok   T70 (a) modele commun | {a,b} / {a,b} ; s1: Approuve(a,a) Bon(a) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Approuve(a,a) Bon...
+ok   T70 (a) modele commun avec E1 | {a,b} / {a,b} ; s1: Approuve(a,a) Bon(a) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Approuve(...
+ok   T70 (a) modele commun avec E1+b | {a,b} / {a,b} ; s1: Approuve(a,a) Bon(a) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Approuv...
+ok   T70 (a) modele commun ecrit | a ; B a ; A a a
+ok   T70 (a) H4_V non vraie par definition : RedD =/=> H4_V | {a,b} / {a,b} ; s1: HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: u->b ...
+ok   T70 (b) : RedH, Exb => ExFini | aucun contre-modele
+ok   T70 (b) pas G : RedH, Exb =/=> G | {a,b} / {a,b} ; s1: Approuve(b,a) Bon(a) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Approuve(b,a) Bon...
+ok   T70 (b) pas non-G : RedH, Exb =/=> ~G | {a,b} / {a,b} ; s1: Approuve(b,a) Bon(a) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: A...
+ok   T70 (c) : RedE, Exb => E1 | aucun contre-modele
+ok   T70 (c) : RedE, E1 => Exb | aucun contre-modele
+ok   T70 (c) : RedE, GB_V => G | aucun contre-modele
+ok   T70 (c) : RedE, G => GB_V | aucun contre-modele
+ok   T70 (c) : RedE, nonH4_V => ~G | aucun contre-modele
+ok   T70 (c) : RedE, ~G => nonH4_V | aucun contre-modele
+ok   T70 (c) : RedE, Bdep => Pr | aucun contre-modele
+ok   T70 (c) : RedE, Pr => Bdep | aucun contre-modele
+ok   T70 (c) : RedE => H4_V | aucun contre-modele
+ok   T70 (c) : RedE => Bsc | aucun contre-modele
+ok   T70 (c) : RedE, Bdep => ~G | aucun contre-modele
+ok   T70 (d) : Priv, Exv => E1 | aucun contre-modele
+ok   T70 (d) : Priv, E1 => Exv | aucun contre-modele
+ok   T70 (d) vers G : Priv, E1, Fnd@r, OF@r => G | aucun contre-modele
+ok   T70 (d) vers G modele commun | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(a,b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b)...
+ok   T70 (d) vers G modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(a,b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) Hors...
+ok   T70 (d) vers G modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(a,b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) Ho...
+ok   T70 (d) vers non-G, E1 retiree : Priv, Dep@r, OD@r => ~G | aucun contre-modele
+ok   T70 (d) vers non-G, E1 retiree modele commun | {} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTe...
+ok   T70 (d) vers non-G, E1 retiree modele commun avec E1 | {b} / {a,b} ; s1: u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) H...
+ok   T70 (d) vers non-G, E1 retiree modele commun avec E1+b | {b} / {a,b} ; s1: u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a)...
+ok   T70 (e) RedD : RedD, E1 =/=> G | {b} / {a,b} ; s1: u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(a,u,u)
+ok   T70 (e) RedD : RedD, E1 =/=> ~G | {b} / {a,b} ; s1: HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) T...
+ok   T70 (e) RedH : RedH, E1 =/=> G | {b} / {a,b} ; s1: u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(u,u) Vise(a,u,u)
+ok   T70 (e) RedH : RedH, E1 =/=> ~G | {b} / {a,b} ; s1: HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,u) T...
+ok   T70 (e) RedE : RedE, E1 =/=> G | {b} / {} ; s1: Bon(b) u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Mauvais(a) Mauvai...
+ok   T70 (e) RedE : RedE, E1 =/=> ~G | {b} / {b} ; s1: Bon(b) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,b) ; s2: Bon(b) HorsTemps(a) HorsTemps(b) Ma...
+ok   T70 (e) Priv : Priv, E1 =/=> G | {b} / {a,b} ; s1: u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(b,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait(a,...
+ok   T70 (e) Priv : Priv, E1 =/=> ~G | {b} / {a,b} ; s1: Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTemps(b) Connait...
+ok   T70 (d) LimBM partout sous Priv : Priv => LimBM | aucun contre-modele
+ok   L17 : sous Red_E et E1, l'extension vide de Bon n'est pas permise
+ok   L17 : sous Priv et E1, les extensions vides ne sont pas permises
+== vacuity
+ok   vide T66 (a) | donnees par la conclusion : Dep@r, OD@r ; non donnees : Exv ; chacune satisfiable avec la negation : True
+ok   vide T66 (b) | donnees par la conclusion : Dep@r, Vard@r ; non donnees : Exv, ON ; chacune satisfiable avec la negation : True
+ok   vide T66 (c) | donnees par la conclusion : H4_S, OD ; non donnees : AUCUNE ; chacune satisfiable avec la negation : True
+ok   vide T66 (c') | donnees par la conclusion : nonH4_S, Dep@r ; non donnees : Exb ; chacune satisfiable avec la negation : True
+ok   vide T66 (d) | donnees par la conclusion : H4_I, H2s@r ; non donnees : Cm ; chacune satisfiable avec la negation : True
+ok   vide T66 (d') | donnees par la conclusion : nonH4_P, H2s@r ; non donnees : Cb ; chacune satisfiable avec la negation : True
+ok   vide T66 (e) | donnees par la conclusion : H4_V ; non donnees : Bdep ; chacune satisfiable avec la negation : True
+ok   vide T66 (e') | donnees par la conclusion : nonH4_V ; non donnees : Bsc@r ; chacune satisfiable avec la negation : True
+ok   vide T66 (f) | donnees par la conclusion : H4_P, Nht ; non donnees : Precf ; chacune satisfiable avec la negation : True
+ok   vide T66 (f') | donnees par la conclusion : nonH4_I, Nht ; non donnees : Precf ; chacune satisfiable avec la negation : True
+ok   vide T66 (g) Has | donnees par la conclusion : H4_F ; non donnees : Has ; chacune satisfiable avec la negation : True
+ok   vide T66 (g) Fdep | donnees par la conclusion : H4_F ; non donnees : Fdep ; chacune satisfiable avec la negation : True
+ok   vide T66 (g) Nht Pt | donnees par la conclusion : H4_F, Nht ; non donnees : Pt ; chacune satisfiable avec la negation : True
+ok   vide T66 (g) Precf | donnees par la conclusion : H4_F, Nht ; non donnees : Precf, LimF1c ; chacune satisfiable avec la negation : True
+ok   vide T66 (h) Kdep | donnees par la conclusion : H4_S ; non donnees : LimTk, Kdep ; chacune satisfiable avec la negation : True
+ok   vide T66 (h) Pt | donnees par la conclusion : H4_S, Nht ; non donnees : LimTk, Pt ; chacune satisfiable avec la negation : True
+ok   vide T65 (a) | donnees par la conclusion : aucune ; non donnees : Exv, Fnd@r, OF@r ; chacune satisfiable avec la negation : True
+ok   vide T65 (b) | donnees par la conclusion : aucune ; non donnees : Exv, Fnd@r, ON, Varf@r ; chacune satisfiable avec la negation : True
+ok   vide T65 (c) | donnees par la conclusion : aucune ; non donnees : ~Bdep, Prc, Pc, Pni ; chacune satisfiable avec la negation : True
+ok   vide T65 (c) mal | donnees par la conclusion : aucune ; non donnees : ~Mdep, Prc, Pc, Pni ; chacune satisfiable avec la negation : True
+== coherence
+ok   coherence T66 (a) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (b) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (c) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (c') avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (d) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (d') avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (e) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (e') avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (f) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (f') avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (g) Has avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (g) Fdep avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (g) Nht Pt avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (g) Precf avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (h) Kdep avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T66 (h) Pt avec E1, (b), Pc, Pn_i | avec Pr_c en plus : AUCUN
+ok   coherence T65 (a) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : modele
+ok   coherence T65 (b) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : modele
+ok   coherence T65 (c) avec E1, (b), Pc, Pn_i | avec Pr_c en plus : modele
+ok   coherence T65 (c) mal avec E1, (b), Pc, Pn_i | avec Pr_c en plus : modele
+== sisters
+ok   S1 soeur de T65 (c) : Bdep@r, Bsc@r => ~G | aucun contre-modele
+ok   S1 soeur de T65 (c) modele commun | {a,b} / {} ; s1: Bon(a) b->a u->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,u,u)
+ok   S1 soeur de T65 (c) modele commun avec E1 | {a,b} / {} ; s1: Bon(a) b->a u->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,u,u)
+ok   S1 soeur de T65 (c) modele commun avec E1+b | {a,b} / {} ; s1: Bon(a) b->a u->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,u,u)
+ok   S1 soeur de T65 (c) modele commun ecrit | a/ ; u>a
+ok   S1 soeur de T65 (c) temoin ecrit sans Bdep@r | a ; B a
+ok   S1 soeur de T65 (c) temoin ecrit sans Bsc@r | a
+ok   S1 equivaut a Pr dans r : Bdep@r, Bsc@r => Pr@r | aucun contre-modele
+ok   S1 : Pr et tout est bon les donnent : Pr, RedE => Bdep | aucun contre-modele
+ok   S1 : non-G ne donne pas Bdep : ~G =/=> Bdep@r | {a,b} / {} ; s1: Bon(b) Bon(u) u->a HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) Tient...
+ok   S1 : non-G ne donne pas Bsc : ~G =/=> Bsc@r | {a,b} / {} ; s1: Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) T...
+ok   S1 avec E1, Pc, (b) : sans modele
+ok   S1 avec E1 et (b), sans Pc : modele | {b} / {} ; s1: Bon(a) Bon(b) u->b HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) Vise(b,a,u) ; s2: HorsTemps(a) HorsTem...
+ok   S1 avec E1 et Pc, sans (b) : modele | {a,b} / {} ; s1: Bon(a) Bon(b) Bon(u) a->b b->a Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: HorsTemps(a) HorsTemps(b) Tient(u,u) Vise(a,...
+ok   S1b non-Bsc : ~Bsc, Prc, Pc, Pni => G | aucun contre-modele
+ok   S1b non-Bsc modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: a->b Tient(u,u) Vise(a,u,u)
+ok   S1b non-Bsc modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: a->b Tient(u,u) Vise(a,u,u)
+ok   S1b non-Bsc modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: a->b Tient(u,u) Vise(a,u,u)
+     S1b non-Bsc, Prc dans r : tombe, il faut partout
+     S1b non-Bsc, Pc dans r : tombe, il faut partout
+ok   S1b non-Bsc modele commun ecrit | a
+ok   S1c sous Pr_c, Pc, Pn_i : non-G donne Bdep : Prc, Pc, Pni, ~G => Bdep | aucun contre-modele
+ok   S1c sous Pr_c, Pc, Pn_i : non-G donne Bsc : Prc, Pc, Pni, ~G => Bsc | aucun contre-modele
+ok   S2 finie Bon_F, Has : E1, Bffg, Has => G | aucun contre-modele
+ok   S2 finie Bon_F, Has modele commun | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2: Bon(a) ...
+ok   S2 finie Bon_F, Has modele commun avec E1 | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2:...
+ok   S2 finie Bon_F, Has modele commun avec E1+b | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s...
+     S2 finie Bon_F, Has, Has dans r : tombe, il faut partout
+ok   S3 finie Bon_S, O_F : E1, Bfsg, OF => G | aucun contre-modele
+ok   S3 finie Bon_S, O_F modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2: Bon(a) Bon(u) Ho...
+ok   S3 finie Bon_S, O_F modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2: Bon(a) B...
+ok   S3 finie Bon_S, O_F modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2: Bon(a)...
+     S3 finie Bon_S, O_F, OF dans r : tombe, il faut partout
+ok   S4 H4_S, Sdep : H4_S, Sdep => ~G | aucun contre-modele
+ok   S4 H4_S, Sdep modele commun | {b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: Bon(a) Bon(b...
+ok   S4 H4_S, Sdep modele commun avec E1 | {b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: Bon(...
+ok   S4 H4_S, Sdep modele commun avec E1+b | {b} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) Vise(b,a,u) ; s2: Bo...
+ok   S4' non-Sdep : ~Sdep, Prc, Pc, Pni => GB_S | aucun contre-modele
+ok   S4' non-Sdep modele commun | {a} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,b) Tient(u...
+ok   S4' non-Sdep modele commun avec E1 | {a} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,b)...
+ok   S4' non-Sdep modele commun avec E1+b | {a} / {a,b} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(a,u) Connait(b,u) Mauvais(b) Mauvais(u) Tient(a,b) Tient(b,a) Tient(b,...
+     S4' non-Sdep, Prc dans r : tombe, il faut partout
+     S4' non-Sdep, Pc dans r : tombe, il faut partout
+ok   S5 non-H4_F, H3_F, tout vise est bon : nonH4_F, H3F, VisB => ~G | aucun contre-modele
+ok   S5 non-H4_F, H3_F, tout vise est bon modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) a->b b->a Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) H...
+ok   S5 non-H4_F, H3_F, tout vise est bon modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) a->b b->a Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) ...
+ok   S5 non-H4_F, H3_F, tout vise est bon modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) a->b u->a Connait(a,u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps...
+ok   S6 Fnd conditionnelle a non-G : Exv, FndC@r, OF@r => G | aucun contre-modele
+ok   S6 Fnd conditionnelle a non-G modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(u) a->b Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) ...
+ok   S6 Fnd conditionnelle a non-G modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) a->b Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsT...
+ok   S6 Fnd conditionnelle a non-G modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) a->b Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) Hor...
+ok   S6 G donne Fnd conditionnelle : G => FndC@r | aucun contre-modele
+ok   S6 Fnd donne sa forme conditionnelle : Fnd@r => FndC@r | aucun contre-modele
+ok   S7 Dep sans condition : Exv, DepU@r => G | aucun contre-modele
+ok   S7 Dep sans condition modele commun | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTe...
+ok   S7 Dep sans condition modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u...
+ok   S7 Dep sans condition modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) a->b Connait(a,u) Mauvais(b) Mauvais(u) Tient(a,a) Tient(a,b) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon...
+ok   S8 H4_F, Fdep ; soeur par non-Fdep : ~Fdep, Prc, Pc, Pni => GP_F | aucun contre-modele
+ok   S8 H4_F, Fdep ; soeur par non-Fdep modele commun | {a,b} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) Hors...
+ok   S8 H4_F, Fdep ; soeur par non-Fdep modele commun avec E1 | {a,b} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps...
+ok   S8 H4_F, Fdep ; soeur par non-Fdep modele commun avec E1+b | {a,b} / {b} ; s1: Bon(a) Bon(u) b->a Connait(a,u) Mauvais(u) Tient(b,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTem...
+     S8 H4_F, Fdep ; soeur par non-Fdep, Prc dans r : tombe, il faut partout
+     S8 H4_F, Fdep ; soeur par non-Fdep, Pc dans r : tombe, il faut partout
+ok   S2 avec Fdep a la place de Has : E1, Bffg, Fdep =/=> G | {a,b} / {b} ; s1: Bon(a) Bon(b) a->b b->a u->a Connait(a,u) Mauvais(b) Tient(u,u) Vise(b,a,b) ; s2: Bon(a) Bon(u) HorsTemps(a...
+ok   S3 avec Lim_Tk et Kdep : E1, Bfsg, LimTk, Kdep =/=> G | {a,b} / {b} ; s1: Bon(a) Bon(b) a->b b->a u->a Connait(a,u) Connait(b,u) Connait(u,u) Mauvais(b) Tient(a,b) Tient(b,a) Tient(u...
+ok   S10 soeur de (h) Kdep par substitution : E1, Bfsg, LimTk, KInv, Prf => G | aucun contre-modele
+ok   S10 soeur de (h) Kdep par substitution modele commun | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(u,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bon(b) Bon(u...
+ok   S10 soeur de (h) Kdep par substitution modele commun avec E1 | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(u,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bon(...
+ok   S10 soeur de (h) Kdep par substitution modele commun avec E1+b | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) HorsTemps(a) HorsTemps(b) Connait(u,u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bo...
+     S10 soeur de (h) Kdep par substitution, LimTk dans r : tombe, il faut partout
+ok   S11 soeur de (g) Fdep par substitution : E1, Bffg, LimF1e, FInv, Prf => G | aucun contre-modele
+ok   S11 soeur de (g) Fdep par substitution modele commun | {b} / {b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Tie...
+ok   S11 soeur de (g) Fdep par substitution modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) Hors...
+ok   S11 soeur de (g) Fdep par substitution modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(a) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTemps(a) Ho...
+ok   S11 sans Lim_F1e : E1, Bffg, FInv, Prf =/=> G | {a,b} / {} ; s1: Bon(a) Bon(b) a->b b->a u->a Connait(a,u) Mauvais(b) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) Ho...
+ok   S12 soeur de (g) Nht Pt par substitution : E1, Bffg, LimF1e, FinTemps, PtInv => G | aucun contre-modele
+ok   S12 soeur de (g) Nht Pt par substitution modele commun | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) Connait(a,u) Ti...
+ok   S12 soeur de (g) Nht Pt par substitution modele commun avec E1 | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) Connait...
+ok   S12 soeur de (g) Nht Pt par substitution modele commun avec E1+b | {a} / {a} ; s1: Bon(a) Bon(b) Bon(u) Mauvais(b) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(a) Conna...
+ok   S13 soeur de (h) Nht Pt par substitution : E1, Bfsg, LimTk, FinTemps, PtInv => G | aucun contre-modele
+ok   S13 soeur de (h) Nht Pt par substitution modele commun | {b} / {b} ; s1: Bon(a) Bon(u) Connait(u,u) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(b) Connait(b,u) Connait...
+ok   S13 soeur de (h) Nht Pt par substitution modele commun avec E1 | {b} / {b} ; s1: Bon(a) Bon(u) Connait(u,u) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(b) Connait(b,u)...
+ok   S13 soeur de (h) Nht Pt par substitution modele commun avec E1+b | {b} / {b} ; s1: Bon(a) Bon(u) Connait(u,u) Mauvais(u) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) HorsTemps(b) Connait(b,...
+     S13 soeur de (h) Nht Pt par substitution, LimTk dans r : tombe, il faut partout
+ok   S14 non-O_T, O_F : ~OT@r, OF@r => G | aucun contre-modele
+ok   S14 non-O_T, O_F modele commun | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u) a->b ...
+ok   S14 non-O_T, O_F modele commun avec E1 | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(...
+ok   S14 non-O_T, O_F modele commun avec E1+b | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bo...
+ok   S14 non-O_T, O_F modele commun ecrit | a ; B a ; T a a
+ok   S14 non-O_T, O_F temoin ecrit sans ~OT@r | a/
+ok   S14 non-O_T, O_F temoin ecrit sans OF@r | a/ ; B a ; T a a
+ok   S14 Exv et Fnd donnent non-O_T : Exv, Fnd@r => ~OT@r | aucun contre-modele
+ok   S14 non-O_T ne donne pas Fnd : ~OT@r =/=> Fnd@r | {a,b} / {a,b} ; s1: Bon(u) b->a HorsTemps(b) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,b) Tient(u,u) ; s2: Bon(b) Bon(u)...
+ok   S15 non-O_T, O_N, Var_f : ~OT@r, ON, Varf@r => G | aucun contre-modele
+ok   S15 non-O_T, O_N, Var_f modele commun | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u...
+ok   S15 non-O_T, O_N, Var_f modele commun avec E1 | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(...
+ok   S15 non-O_T, O_N, Var_f modele commun avec E1+b | {a} / {a,b} ; s1: Bon(b) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bo...
+ok   S16 non-Exb, Bsc : ~Exb, Bsc@r => ~G | aucun contre-modele
+ok   S16 non-Exb, Bsc modele commun | {a} / {a,b} ; s1: Bon(b) Bon(u) b->a Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u) a->b b->a Connait(a,u) T...
+ok   S16 non-Exb, Bsc modele commun avec E1 | {a} / {a,b} ; s1: Bon(b) Bon(u) b->a Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u) a->b b->a Connai...
+ok   S16 non-Exb, Bsc modele commun avec E1+b | {a} / {a,b} ; s1: Bon(b) Bon(u) b->a Connait(b,u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(b,a) Tient(u,u) ; s2: Bon(b) Bon(u) a->b u->a Conn...
+ok   S9 non-Kdep : ~Kdep, Prc, Pc, Pni => GP_K | aucun contre-modele
+ok   S9 non-Kdep modele commun | {b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(b) Bon(u) b->a HorsTemps(b) Connait(a,u) Connait(b,u) Tient(b,a) Tient(u,u)
+ok   S9 non-Kdep modele commun avec E1 | {b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(b) Bon(u) b->a HorsTemps(b) Connait(a,u) Connait(b,u) Tient(b,a) Tien...
+ok   S9 non-Kdep modele commun avec E1+b | {b} / {a,b} ; s1: Bon(a) Bon(u) HorsTemps(b) Mauvais(u) Tient(u,u) ; s2: Bon(b) Bon(u) b->a HorsTemps(b) Connait(a,u) Connait(b,u) Tient(b,a) Ti...
+     S9 non-Kdep, Prc dans r : tombe, il faut partout
+     S9 non-Kdep, Pc dans r : tombe, il faut partout
+== refusals
+ok   refus de LimBM | a ; B a ; M a
+ok   refus de LimBe | a/ ; 2: B a
+ok   refus de LimMe | a/ ; 2: M a
+ok   refus de LimTe | a ; T a u
+ok   refus de LimTv | a ; T a a
+ok   refus de LimTk | a ; B a ; T a a
+ok   refus de Fnd | a ; B a
+ok   refus de Dep | a ; B a
+ok   refus de Tdep | a,b ; B a ; T a b
+ok   refus de OT | a ; B a ; T a a
+ok   refus de OF | a/ ; B a ; T a a
+ok   refus de OD | a ; B a ; T a a
+ok   refus de ON | a/a ; B a
+ok   refus de Varf | a/ ; B a ; T a a
+ok   refus de Vard | a ; B a ; T a a
+ok   refus de Bdep | a ; B a
+ok   refus de Mdep | a ; M a
+ok   refus de Bsc | a
+ok   refus de OrB | a,b ; b>a ; B a
+ok   refus de OrM | a,b ; b>a ; M a
+ok   refus de H4_V | a
+ok   refus de H4_P | a
+ok   refus de H4_F | a
+ok   refus de H4_S | a
+ok   refus de H4_I | g,c/g ; g>c ; M c
+ok   refus de nonH4_V | a ; B a
+ok   refus de Cb | a ; B a
+ok   refus de Cm | a ; M a
+ok   refus de Exv | a
+ok   refus de Exb | a/
+ok   refus de Exm | a/
+ok   Fnd et Dep : G, Dep => Fnd | aucun contre-modele
+ok   Fnd sans Dep, avec G | g,c/g ; g>c ; B c ; T c c
+ok   Tdep : un contingent donne de la valeur a lui-meme, qui n'est pas son effet | a/ ; B a ; T a a
+ok   Or_M sans L7 : un etre necessaire n'est pas mauvais des qu'une chose l'est : G, OrM, Exm =/=> GMVr | {a,b} / {a} ; s1: Bon(a) Bon(u) HorsTemps(a) Connait(b,u) Mauvais(b) Mauvais(u) T...
+ok   H4_S sans G n'exige pas le refus de O_D : H4_S, Exb =/=> ~OD | {a} / {a} ; s1: Bon(a) Bon(u) u->a HorsTemps(b) Connait(a,u) Mauvais(b) Tient(a,a) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u...
+ok   T63 (b) : contre-modele ecrit pour une chose contingente | a/ ; 2: V a a a ; 2: B a
+ok   coherence : H4_I, Cm et L7 (Pr_c, (b) partout) sans modele
+ok   coherence : non-H4_P, Cb et L7 sans modele
+ok   coherence : H4_I, Exm et L7 avec modele | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Conna...
+== camps
+ok   camp O_T vers non-G, par Dep : Exv, Dep@r, OT@r => ~G | aucun contre-modele
+ok   camp O_T vers non-G, par Dep modele commun | {b} / {a,b} ; s1: Bon(b) Bon(u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(u,u)
+ok   camp O_T vers non-G, par Dep modele commun avec E1 | {b} / {a,b} ; s1: Bon(b) Bon(u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(...
+ok   camp O_T vers non-G, par Dep modele commun avec E1+b | {b} / {a,b} ; s1: Bon(b) Bon(u) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b Tient(u,u)
+ok   camp O_T vers non-G, par H4_S : H4_S, OT => ~G | aucun contre-modele
+ok   camp O_T vers non-G, par H4_S modele commun | {b} / {a,b} ; s1: Bon(u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(u,u)
+ok   camp O_T vers non-G, par H4_S modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(u,u)
+ok   camp O_T vers non-G, par H4_S modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(u,u) ; s2: Bon(u) a->b Tient(u,u)
+ok   camp non-Dep : ~Dep => G | aucun contre-modele
+ok   camp non-Dep modele commun | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,u) Mauva...
+ok   camp non-Dep modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,...
+ok   camp non-Dep modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(...
+ok   camp non-OD : ~OD => G | aucun contre-modele
+ok   camp non-OD modele commun | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,u) Tient(...
+ok   camp non-OD modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,u...
+ok   camp non-OD modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a...
+ok   camp non-Vard : ~Vard => G | aucun contre-modele
+ok   camp non-Vard modele commun | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,u) Mauv...
+ok   camp non-Vard modele commun avec E1 | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait(a,u) Mauvais...
+ok   camp non-Vard modele commun avec E1+b | {b} / {a,b} ; s1: Bon(u) HorsTemps(b) Mauvais(a) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(u) b->a HorsTemps(b) Connait...
+ok   camp H4_V, Fnd, OF, OD : H4_V, Fnd, OF, OD => ~G | aucun contre-modele
+ok   camp H4_V, Fnd, OF, OD modele commun | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(a,b) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, OF, OD modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b b->a Connait(a,u) Tient(a,b) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, OF, OD modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) b->a Connait(a,u) Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b Tient(a,b) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, OT : H4_V, Fnd, OT => ~G | aucun contre-modele
+ok   camp H4_V, Fnd, OT modele commun | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, OT modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, OT modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(u) Tient(b,b) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,a) Tient(u,u)
+ok   camp H4_V, Fnd, Tdep, OD : H4_V, Fnd, Tdep, OD => ~G | aucun contre-modele
+ok   camp H4_V, Fnd, Tdep, OD modele commun | {a,b} / {a,b} ; s1: Bon(b) Bon(u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) a->b b->a Mauvais(b) Tient(a,a) ...
+ok   camp H4_V, Fnd, Tdep, OD modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(b) Bon(u) Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) a->b b->a Mauvais(b) Tie...
+ok   camp H4_V, Fnd, Tdep, OD modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(b) Bon(u) b->a Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) a->b Mauvais(b) T...
+ok   camp Lim_BM : LimBM, Dep, Vard, Bsc => ~G | aucun contre-modele
+ok   camp Lim_BM modele commun | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) a->b b->a Tient(a,a) Tient(b,b) Tient(u,u)
+ok   camp Lim_BM modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) a->b b->a Tient(a,a) Tient(b,b) Tient(u,u)
+ok   camp Lim_BM modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(a) Bon(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(b) Bon(u) a->b u->a Tient(a,a) Tient(b,b) Tient(u,u)
+ok   camp Lim_Be : LimBe, Dep, OD, H4_F => ~G | aucun contre-modele
+ok   camp Lim_Be modele commun | {a,b} / {a,b} ; s1: b->a Mauvais(u) Tient(u,u) ; s2: a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,a)
+ok   camp Lim_Be modele commun avec E1 | {a,b} / {a,b} ; s1: b->a Mauvais(u) Tient(u,u) ; s2: a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,a)
+ok   camp Lim_Be modele commun avec E1+b | {a,b} / {a,b} ; s1: b->a Mauvais(u) Tient(u,u) ; s2: a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,a)
+ok   camp Dep et non-Fnd : Dep, ~Fnd => ~G | aucun contre-modele
+ok   camp Dep et non-Fnd modele commun | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(a) Mauvais(u) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,u)
+ok   camp Dep et non-Fnd modele commun avec E1 | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(a) Mauvais(u) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,u)
+ok   camp Dep et non-Fnd modele commun avec E1+b | {a,b} / {a,b} ; s1: Bon(u) b->a Mauvais(a) Mauvais(u) Tient(u,u) ; s2: Bon(u) a->b Tient(a,a) Tient(b,b) Tient(u,u) Vise(a,u,u) Vise(b,u,u)
+ok   camp Cb, Cnst, H2d : Cb, Cnst, H2d => ~G | aucun contre-modele
+ok   camp Cb, Cnst, H2d modele commun | {a,b} / {a} ; s1: Bon(a) Bon(b) Bon(u) a->b b->a Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(u) HorsTemps(b) Tient(a,a) Tient(b,a) Tient(...
+ok   camp Cb, Cnst, H2d modele commun avec E1 | {a,b} / {a} ; s1: Bon(a) Bon(b) Bon(u) a->b b->a Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(u) HorsTemps(b) Tient(a,a) Tient(b,a...
+ok   camp Cb, Cnst, H2d modele commun avec E1+b | {a,b} / {a} ; s1: Bon(a) Bon(b) Bon(u) a->b u->a Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(u) HorsTemps(b) Mauvais(u) Tient(a,a) Tient(b...
+ok   camp Cb, Cnsti, H2s : Cb, Cnsti, H2s => ~G | aucun contre-modele
+ok   camp Cb, Cnsti, H2s modele commun | {a,b} / {b} ; s1: Bon(a) Bon(b) Bon(u) u->a u->b Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Mauvais(u) Tient(a,b) Tient(b,b) Tient(u,u) ...
+ok   camp Cb, Cnsti, H2s modele commun avec E1 | {a,b} / {b} ; s1: Bon(a) Bon(b) Bon(u) u->a u->b Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Mauvais(u) Tient(a,b) Tient(b,b) Tie...
+ok   camp Cb, Cnsti, H2s modele commun avec E1+b | {a,b} / {b} ; s1: Bon(a) Bon(b) Bon(u) u->a u->b Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Mauvais(u) Tient(a,b) Tient(b,b) T...
+ok   camp Cm, Nht, Precf, H2s : Cm, Nht, Precf, H2s@r => ~G | aucun contre-modele
+ok   camp Cm, Nht, Precf, H2s modele commun | {a,b} / {b} ; s1: Bon(b) Bon(u) a->b Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Tient(a,b) Tient(b,b) Tient(u...
+ok   camp Cm, Nht, Precf, H2s modele commun avec E1 | {a,b} / {b} ; s1: Bon(b) Bon(u) a->b Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Tient(a,b) Tient(b,b)...
+ok   camp Cm, Nht, Precf, H2s modele commun avec E1+b | {a,b} / {b} ; s1: Bon(b) Bon(u) a->b Mauvais(a) Mauvais(u) Tient(a,a) Tient(b,a) Tient(u,u) ; s2: Bon(a) Bon(u) Tient(a,b) Tient(b,...
+ok   camp OF, Fnd, Exb, nonH4_S : pas de modele commun
+     donnee par G : False ; donnee par non-G : False ; Exv
+     donnee par G : False ; donnee par non-G : False ; Exb
+     donnee par G : False ; donnee par non-G : False ; Exm
+     donnee par G : False ; donnee par non-G : False ; Cb
+     donnee par G : False ; donnee par non-G : False ; Cm
+     donnee par G : False ; donnee par non-G : False ; Fnd
+     donnee par G : False ; donnee par non-G : True  ; Dep
+     donnee par G : False ; donnee par non-G : False ; OT
+     donnee par G : False ; donnee par non-G : False ; OF
+     donnee par G : False ; donnee par non-G : True  ; OD
+     donnee par G : False ; donnee par non-G : False ; ON
+     donnee par G : False ; donnee par non-G : False ; Varf
+     donnee par G : False ; donnee par non-G : True  ; Vard
+     donnee par G : False ; donnee par non-G : False ; Bdep
+     donnee par G : False ; donnee par non-G : False ; Mdep
+     donnee par G : False ; donnee par non-G : False ; Bsc
+     donnee par G : False ; donnee par non-G : False ; OrB
+     donnee par G : False ; donnee par non-G : False ; OrM
+     donnee par G : False ; donnee par non-G : False ; Tdep
+     donnee par G : False ; donnee par non-G : False ; LimTk
+     donnee par G : False ; donnee par non-G : False ; LimBM
+ok   M5-7 (b) : fini = contingent, T65 (a) ne donne plus G | {a,b} / {b} ; s1: Bon(b) Bon(u) u->a u->b Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) Mauvais(u) Tient(a,b) Tient(b,b) Tient(u,u...
+ok   M5-7 (b) : un inevitable dans r : Exv, Fnd@r, OFc@r => InevR | aucun contre-modele
+ok   M5-7 (b) : avec Pn_i, Pc partout, (b_L4) : Exv, Fnd@r, OFc@r, Pni, Pc, bL4 => G | aucun contre-modele
+ok   M5-7 (b) : avec Pn_i, Pc partout, (b_L4) modele commun | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(b) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u) HorsTem...
+ok   M5-7 (b) : avec Pn_i, Pc partout, (b_L4) modele commun avec E1 | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(b) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(u)...
+ok   M5-7 (b) : avec Pn_i, Pc partout, (b_L4) modele commun avec E1+b | {a,b} / {b} ; s1: Bon(u) b->a HorsTemps(b) Mauvais(b) Mauvais(u) Tient(a,a) Tient(b,b) Tient(u,u) ; s2: Bon(a) Bon(...
+     M5-7 (b) : avec Pn_i, Pc partout, (b_L4), Pc dans r : tombe, il faut partout
+FAILURES : 0 
+```
+
+Mutants d'encodage :
+
+```text
+nec_is_inev      code 1 ; 67 echecs ; FAILURES : 66 T65 (c) sans Pc; T65 (c) sans Pc, E1 tenue; T65 (c) sans Pni; T65 (c) sans Pni, E1 tenue; T65 (c
+nec_uncaused_r   code 1 ; 22 echecs ; FAILURES : 21 T65 (c) temoin ecrit sans Pc; T65 (c) temoin ecrit sans Pni; T65 (c) vers G temoin ecrit sans Pc
+fini_is_cont     code 1 ; 20 echecs ; FAILURES : 19 T65 (a) : Exv, Fnd@r, OF@r => G; T65 (a) mal : Exm, Fnd@r, OF@r => G; T65 (b) : Exv, Fnd@r, ON, 
+reach_one_step   code 1 ; 7 echecs ; FAILURES : 6 T67 (a) : Exb, OrB, Prc@r, b@r, Pc, Pni => GBVr; T67 (a) mal : Exm, OrM, Prc@r, b@r, Pc, Pni => G
+reach_zero_step  code 1 ; 167 echecs ; FAILURES : 166 T60 (c) Varf modele commun avec E1+b; T60 (c) Vard modele commun avec E1+b; T63 (a) seule lectu
+change_free      code 1 ; 20 echecs ; FAILURES : 19 T60 (c) Varf : ON, Varf => OF; T60 (c) dans r Varf : ON, Varf@r => OF@r; T60 (c) Vard : ON, Vard
+val_is_bon       code 1 ; 7 echecs ; FAILURES : 6 T61 (a) G Exm ~OF; T61 (a) ~G Exm ~OF; T65 (a) mal : Exm, Fnd@r, OF@r => G; T70 (d) : Priv, E1 =>
+no_fe            code 1 ; 6 echecs ; FAILURES : 5 T64 (c) seulement si, Mauvais pleine : AllM, GB_I => ExIdle; T64 (d) P seulement si, Bon pleine :
+mutants d'encodage : 8 ; non tues : 0
+```
+
+### `explore_m5.py` : listes minimales vers `G` et vers `¬G` (vérificateur)
+
+```python
+"""Minimal routes to G and to not-G over the pool of M5 and earlier statements, E1 held.
+
+Sets up to MAXSIZE premises, minimal in class 2/2, then confirmed in 3/2, 2/3 and 3/3.
+A route found by table A uses one M5 statement, its negation included, and earlier ones.
+Run: python3 -I explore_m5.py
+"""
+import itertools
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from m5_logic import Sym
+
+NEW = ("Exv Exb Exm Cb Cm Fnd Dep OT OF OD ON Varf Vard Bdep Mdep Bsc OrB OrM Tdep LimTk LimBM LimBe LimTe LimTv ~Exv ~Exb ~Exm ~Cb ~Cm ~Fnd ~OT ~OF ~ON ~Varf ~Bdep ~Mdep ~Bsc "
+       "~Tdep ~LimTk " + " ".join(h + l for h in ("H4_", "nonH4_") for l in "VIPFS")).split()
+OLD = "Prc Pc b bL4 Pni H2s H2d H2u Cnst Cnsti Nec Uniq Nht Precf Pt Has Fdep Kdep LimF1c Cont".split()
+CL = [Sym(*c) for c in [(2, 2), (3, 2), (2, 3), (3, 3)]]
+
+
+def minimal(pool, target, fond, size, keep):
+    """All sets up to the given size inconsistent with fond and not-target, none of whose parts is."""
+    S = CL[0]
+    base = fond + [target[1:] if target[0] == "~" else "~" + target]
+    masks, found, tested = [], [], 0
+    bit = {p: 1 << i for i, p in enumerate(pool)}
+    for k in range(1, size + 1):
+        for c in itertools.combinations(pool, k):
+            if not keep(c):
+                continue
+            m = sum(bit[p] for p in c)
+            if any(f & m == f for f, _ in found):
+                continue
+            hit = next((i for i, x in enumerate(masks) if x & m == m), None)
+            if hit is not None:
+                if hit > 20:
+                    masks.insert(0, masks.pop(hit))
+                continue
+            tested += 1
+            con = next((x for x in (T.model(base + list(c)) for T in CL) if x is not None), None)
+            if con is None:
+                found.append((m, c))
+            else:
+                masks.insert(0, sum(bit[p] for p in pool if con.st(p)))
+    return found, tested
+
+
+def report(title, pool, target, fond, size, keep=lambda c: True, show=lambda c: True):
+    found, tested = minimal(pool, target, fond, size, keep)
+    out = []
+    for _, c in found:
+        if show(c):
+            common = next((x for x in (T.model(fond + list(c)) for T in CL) if x is not None), None)
+            out.append((c, common is not None))
+    good = [c for c, ok in out if ok]
+    print("== %s ; fond %s ; taille <= %d ; %d appels au solveur ; %d listes minimales avec modele commun, %d sans" % (title, "+".join(fond), size, tested, len(good), len(out) - len(good)))
+    for c in good:
+        print("   " + ", ".join(c) + "  =>  " + target)
+
+
+one = lambda c: sum(p in NEW for p in c) <= 1
+has = lambda c: any(p in NEW for p in c)
+for goal in ("G", "~G"):
+    report("table A, un seul enonce de M5", NEW + OLD, goal, ["E1"], 4, one, has)
+    report("table A, sous Pr_c, Pc, Pn_i partout", NEW + [o for o in OLD if o not in ("Prc", "Pc", "Pni", "b", "bL4")], goal, ["E1", "Prc", "Pc", "Pni"], 2, one, has)
+    report("table B, enonces de M5 seuls", NEW, goal, ["E1"], 3)
+    report("table B, M5 et anciens", NEW + OLD, goal, ["E1"], 3, lambda c: True, lambda c: 1 < sum(p in NEW for p in c) < len(c))
+rare = ("Tdep", "LimTk", "LimBM", "LimBe", "LimTe", "LimTv", "OrB", "OrM")
+plain = [p for p in NEW if not p.startswith("~")]
+for goal in ("G", "~G"):
+    report("table B, taille 4, enonces de M5 non nies, routes avec Tdep, Or ou une limite", plain, goal, ["E1"], 4, lambda c: True, lambda c: any(p in rare for p in c))
+```
+
+```text
+== table A, un seul enonce de M5 ; fond E1 ; taille <= 4 ; 85 appels au solveur ; 9 listes minimales avec modele commun, 2 sans
+   ~Bdep, Prc, Pc, Pni  =>  G
+   ~Bdep, Pc, Pni, Nec  =>  G
+   ~Bdep, Pc, Cnsti, Nec  =>  G
+   ~Mdep, Prc, Pc, Pni  =>  G
+   ~Mdep, Pc, Pni, Nec  =>  G
+   ~Mdep, Pc, Cnsti, Nec  =>  G
+   ~Bsc, Prc, Pc, Pni  =>  G
+   ~Bsc, Pc, Pni, Nec  =>  G
+   ~Bsc, Pc, Cnsti, Nec  =>  G
+== table A, sous Pr_c, Pc, Pn_i partout ; fond E1+Prc+Pc+Pni ; taille <= 2 ; 21 appels au solveur ; 3 listes minimales avec modele commun, 2 sans
+   ~Bdep  =>  G
+   ~Mdep  =>  G
+   ~Bsc  =>  G
+== table B, enonces de M5 seuls ; fond E1 ; taille <= 3 ; 118 appels au solveur ; 10 listes minimales avec modele commun, 36 sans
+   OF, ~OT  =>  G
+   Exv, Fnd, OF  =>  G
+   Exb, Fnd, OF  =>  G
+   Exm, Fnd, OF  =>  G
+   Cb, Fnd, OF  =>  G
+   Cm, Fnd, OF  =>  G
+   Fnd, OF, ~ON  =>  G
+   Fnd, OF, ~Bdep  =>  G
+   Fnd, OF, ~Mdep  =>  G
+   ON, Varf, ~OT  =>  G
+== table B, M5 et anciens ; fond E1 ; taille <= 3 ; 169 appels au solveur ; 0 listes minimales avec modele commun, 4 sans
+== table A, un seul enonce de M5 ; fond E1 ; taille <= 4 ; 174 appels au solveur ; 22 listes minimales avec modele commun, 4 sans
+   H4_F, Has  =>  ~G
+   H4_F, Fdep  =>  ~G
+   Cb, H2s, Cnsti  =>  ~G
+   Cb, H2d, Cnst  =>  ~G
+   Cb, H2d, Cnsti  =>  ~G
+   Cb, H2u, Cnsti  =>  ~G
+   Cm, H2s, Cnsti  =>  ~G
+   Cm, H2d, Cnst  =>  ~G
+   Cm, H2d, Cnsti  =>  ~G
+   Cm, H2u, Cnsti  =>  ~G
+   H4_P, Nht, Precf  =>  ~G
+   H4_F, Nht, Pt  =>  ~G
+   nonH4_I, Nht, Precf  =>  ~G
+   Cb, Prc, Nht, Precf  =>  ~G
+   Cb, H2s, Nht, Precf  =>  ~G
+   Cb, H2d, Nht, Precf  =>  ~G
+   Cb, H2u, Nht, Precf  =>  ~G
+   Cm, Prc, Nht, Precf  =>  ~G
+   Cm, H2s, Nht, Precf  =>  ~G
+   Cm, H2d, Nht, Precf  =>  ~G
+   Cm, H2u, Nht, Precf  =>  ~G
+   H4_F, Nht, Precf, LimF1c  =>  ~G
+== table A, sous Pr_c, Pc, Pn_i partout ; fond E1+Prc+Pc+Pni ; taille <= 2 ; 48 appels au solveur ; 2 listes minimales avec modele commun, 2 sans
+   H4_F, Has  =>  ~G
+   H4_F, Fdep  =>  ~G
+== table B, enonces de M5 seuls ; fond E1 ; taille <= 3 ; 301 appels au solveur ; 54 listes minimales avec modele commun, 36 sans
+   Dep, ~Fnd  =>  ~G
+   OT, H4_S  =>  ~G
+   OD, H4_S  =>  ~G
+   Bdep, Bsc  =>  ~G
+   Bdep, H4_V  =>  ~G
+   Bsc, ~Exv  =>  ~G
+   Bsc, ~Exb  =>  ~G
+   Bsc, nonH4_V  =>  ~G
+   H4_V, nonH4_V  =>  ~G
+   H4_I, nonH4_I  =>  ~G
+   H4_P, nonH4_P  =>  ~G
+   H4_F, nonH4_F  =>  ~G
+   H4_S, nonH4_S  =>  ~G
+   Exv, Dep, OT  =>  ~G
+   Exv, Dep, OD  =>  ~G
+   Exb, Dep, OT  =>  ~G
+   Exb, Dep, OD  =>  ~G
+   Exb, Dep, nonH4_S  =>  ~G
+   Exm, Dep, OT  =>  ~G
+   Exm, Dep, OD  =>  ~G
+   Cb, Dep, OT  =>  ~G
+   Cb, Dep, OD  =>  ~G
+   Cb, Dep, nonH4_S  =>  ~G
+   Cm, Dep, OT  =>  ~G
+   Cm, Dep, OD  =>  ~G
+   Fnd, OT, Bsc  =>  ~G
+   Fnd, OT, H4_V  =>  ~G
+   Fnd, OT, H4_P  =>  ~G
+   Fnd, OT, nonH4_I  =>  ~G
+   Dep, OT, Bsc  =>  ~G
+   Dep, OT, ~ON  =>  ~G
+   Dep, OT, ~Bdep  =>  ~G
+   Dep, OT, ~Mdep  =>  ~G
+   Dep, OT, H4_V  =>  ~G
+   Dep, OT, H4_P  =>  ~G
+   Dep, OT, nonH4_I  =>  ~G
+   Dep, OD, Bsc  =>  ~G
+   Dep, OD, ~OT  =>  ~G
+   Dep, OD, ~OF  =>  ~G
+   Dep, OD, ~ON  =>  ~G
+   Dep, OD, ~Varf  =>  ~G
+   Dep, OD, ~Bdep  =>  ~G
+   Dep, OD, ~Mdep  =>  ~G
+   Dep, OD, H4_V  =>  ~G
+   Dep, OD, H4_P  =>  ~G
+   Dep, OD, nonH4_I  =>  ~G
+   Dep, Vard, ~Varf  =>  ~G
+   Dep, Bsc, nonH4_S  =>  ~G
+   Dep, ~Bdep, nonH4_S  =>  ~G
+   Dep, H4_V, nonH4_S  =>  ~G
+   Dep, H4_P, nonH4_S  =>  ~G
+   ON, Vard, H4_S  =>  ~G
+   ON, ~Exv, H4_V  =>  ~G
+   ON, ~Exb, H4_V  =>  ~G
+== table B, M5 et anciens ; fond E1 ; taille <= 3 ; 565 appels au solveur ; 7 listes minimales avec modele commun, 1 sans
+   Cb, nonH4_P, H2s  =>  ~G
+   Cb, nonH4_P, H2d  =>  ~G
+   Cb, nonH4_P, H2u  =>  ~G
+   Cm, H4_I, H2s  =>  ~G
+   Cm, H4_I, H2d  =>  ~G
+   Cm, H4_I, H2u  =>  ~G
+   LimTk, H4_S, Kdep  =>  ~G
+== table B, taille 4, enonces de M5 non nies, routes avec Tdep, Or ou une limite ; fond E1 ; taille <= 4 ; 106 appels au solveur ; 0 listes minimales avec modele commun, 0 sans
+== table B, taille 4, enonces de M5 non nies, routes avec Tdep, Or ou une limite ; fond E1 ; taille <= 4 ; 426 appels au solveur ; 13 listes minimales avec modele commun, 0 sans
+   Cb, Dep, Tdep, nonH4_P  =>  ~G
+   Cm, Dep, Tdep, H4_I  =>  ~G
+   Fnd, OT, LimBe, H4_F  =>  ~G
+   Fnd, OD, Bsc, Tdep  =>  ~G
+   Fnd, OD, Tdep, H4_V  =>  ~G
+   Fnd, Bsc, Tdep, nonH4_S  =>  ~G
+   Fnd, Tdep, H4_V, nonH4_S  =>  ~G
+   Dep, OT, LimBe, H4_F  =>  ~G
+   Dep, OD, LimBe, H4_F  =>  ~G
+   Dep, Vard, Bsc, LimBM  =>  ~G
+   Dep, LimBe, H4_F, nonH4_S  =>  ~G
+   Bdep, Tdep, H4_S, nonH4_P  =>  ~G
+   Tdep, H4_S, nonH4_V, nonH4_P  =>  ~G
+```
