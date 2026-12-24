@@ -132,8 +132,8 @@ Quinze questions, reprises des [décisions provisoires](../../methode/decisions-
 
 ## Reste à contrôler
 
-- Les choix successifs, les chaînes infinies, L18 (b), les ensembles quelconques de T61 et T64, le sens de `Vient`, la portée de la clause M5-8.
-- Les choix successifs, les modèles infinis, L17, L18, T64 et T70 (a), (b), (d) ne sont contrôlés qu'à la main.
+- À la main seulement : les choix successifs, les chaînes infinies, (b_fin) et (b_ens) en T55 (a), L18 (b), les ensembles quelconques de T61 et T64, la portée de la clause M5-8.
+- Ni par script, ni à la main : le sens de `Vient`, ce qui compte comme une attitude.
 
 ## Transmis à la suite
 

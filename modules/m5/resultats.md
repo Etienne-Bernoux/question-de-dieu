@@ -328,8 +328,8 @@ Lettres de T65 pour `G`, de T66 pour `¬G`. Ce que chacun doit : vers `G`, un ap
 
 ## Pas fragiles
 
-5. T65 (a), pas 3 et 4 : ce qui n'est pas non nécessaire est nécessaire, par définition ; sous M5-7 (b), on n'a qu'un inévitable.
-6. L18 (b) : ce que l'obligation demanderait de plus que cette forme.
+1. T65 (a), pas 3 et 4 : ce qui n'est pas non nécessaire est nécessaire, par définition ; sous M5-7 (b), on n'a qu'un inévitable.
+2. L18 (b) : ce que l'obligation demanderait de plus que cette forme.
 
 ## Contrôle mécanique
 

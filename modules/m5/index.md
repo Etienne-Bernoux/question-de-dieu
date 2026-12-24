@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : le bien et le mal sont-ils objectifs ? (H4)
 
-**État : corrigé après deux tours, 2026-12-24.** Attaqué par les cinq membres, contrôlé deux fois par le vérificateur, corrigé d'après les [verdicts définitifs](debat.md) (corrections D-1 à D-26), recontrôlées. Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « objectif » ni de « bon » élue. Les treize décisions ont une réponse [provisoire](../../methode/decisions-provisoires.md), sauf M5-4 et M5-8, non arbitrées ([bilan](bilan.md)).
+**État : clos à titre provisoire (2026-12-24), un recontrôle.** Deux tours, verdicts définitifs ([débat](debat.md)), corrections D-1 à D-26 appliquées et recontrôlées ([recontrôle](tour2/verificateur-recontrole.md)), puis corrections R-1 à R-9 reportées. Les décisions sont arbitrées à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M5), sauf M5-4 et M5-8, non arbitrées ([bilan](bilan.md)). Fiches des membres certifiées le 2026-12-24. Rien n'est admis : définitions proposées, hypothèses inscrites avec leur refus, aucune lecture de « objectif » ni de « bon » élue.
 
 Point de départ : ce que les modules précédents transmettent.
 

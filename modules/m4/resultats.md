@@ -347,7 +347,7 @@ Positions, dans les termes demandés par chaque tenant :
 
 L'« autre écriture » du nécessitariste demande aussi les limites d'existence, Lim_K1e, Lim_C1e et Lim_F1e (T54, équivalences). 𝔑⁺ et 𝔑⁻ ont le même modèle du socle : une fois `G` accordé, aucun énoncé sans mot nouveau, évalué dans 𝔑, ne les sépare.
 
-## Pas fragiles, à contrôler d'abord
+## Pas fragiles
 
 1. L16 (a) : Or_Q au lieu de Tr_Q, un pas au moins par reprise ; choix successifs ; Pc partout au seul pas 4 ; (b_ens) (R4).
 2. L16 (c) : la condition d'existence de `Q` ; Pr_c et Pc partout.
