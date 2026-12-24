@@ -324,3 +324,13 @@ Nouveau :
 Des lignes de la fiche que le commit n'a pas touchées emploient encore les anciens noms, contre le même engagement : l. 84 (Lim_F1), l. 127 (Lim_K1), l. 128 (Lim_F1), l. 129 (Lim_C1). À reprendre au passage suivant.
 
 *Signé : le nécessitariste, 2026-12-24.*
+
+## Complément (2026-12-24)
+
+1. **Moitiés de la fiche du sceptique, certifiées, aucune corrigée.** M1 D5 : Lim_F1c, elle seule rend sans dessein la chose sans cause ([hypothèses](../../m4/hypotheses.md), Lim_F1c ; [premier tour M4](../../m4/tour1/sceptique.md), O4).
+2. Or et dépendances : Lim_K1e, pour `¬`Kdep vers « connaît » ([résultats](../../m4/resultats.md), T53 (f)). Prov : Lim_F1c (T53 (e) ; [réplique M4](../../m4/tour2/sceptique.md), 3.2).
+3. Pht_i : Lim_C1c, qui avec Lim_C2 dit ce qu'est le choix (T47) ; Lim_C1e n'ajoute rien à « pourquoi à cet instant ? ».
+4. L'intitulé « Limites » garde les anciens noms sans changement : ils abrègent la conjonction ([hypothèses](../../m4/hypotheses.md), « Scission »), et la ligne nomme les six moitiés qu'il suspend.
+5. **Var_d, « non comptée » : je signe.** Vraie à vide par O_D, elle ne compte pas comme appui, comme O_D elle-même ([réplique M5](necessitariste.md) ; [premier tour M5](../tour1/necessitariste.md), « acquise à vide par O_D »).
+
+*Signé : le nécessitariste, 2026-12-24.*
