@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Cette page aide à lire les symboles et les identifiants de l'examen : pour chacun, une lecture en mots courants, son statut quand il en a un, et un lien vers l'endroit où il est énoncé. C'est un index de lecture, non une source : chaque énoncé vit à l'endroit lié, qui seul fait foi ; une lecture courte n'en donne jamais les clauses. Les statuts sont repris du [registre](socle/registre.md). Point d'entrée : [sommaire](sommaire.md).
 
-Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T107 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal, dans T11 un ensemble de noms et, en M8, « il existe un être nécessaire » ; `L` est une vérité logique dans T5 et T8, la série L1 à L22 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. En M5, `V`, `I`, `P`, `F`, `S` et `C` nomment les lectures de « bon » ; `O`, suivi d'un indice, une lecture d'« objectif » ; `g` y est un être nécessaire et `N` l'ensemble des nécessaires. En M6, `K` désigne une sorte de choses (abstrait, énoncé, loi, valeur, nombre) ; `φ` et `ψ` sont des énoncés jugés, `Φ` et `Δ` des ensembles d'énoncés ; `l` est la logique prise comme une chose, `k` un seuil. En M7, `D`, `A`, `Fo`, `V` et `O` nomment des lectures (but donné, but pris, fonction, ce qui vaut, obligation ; « Fo » évite « F », prise par Pers_F) ; `L` y parcourt ces lectures ; `R-1` à `R-18` sont des routes, à ne pas confondre avec les points `R-1` à `R-20` du recontrôle ni avec R1 et R2 ; `D-1` à `D-30` sont des corrections du débat ; `ℭ` est un modèle ; `Chv` (M7) n'est pas `ChV` (M4). Le contexte tranche.
+Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T107 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal, dans T11 un ensemble de noms et, en M8, « il existe un être nécessaire » ; `L` est une vérité logique dans T5 et T8, la série L1 à L22 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. En M5, `V`, `I`, `P`, `F`, `S` et `C` nomment les lectures de « bon » ; `O`, suivi d'un indice, une lecture d'« objectif » ; `g` y est un être nécessaire et `N` l'ensemble des nécessaires. En M6, `K` désigne une sorte de choses (abstrait, énoncé, loi, valeur, nombre) ; `φ` et `ψ` sont des énoncés jugés, `Φ` et `Δ` des ensembles d'énoncés ; `l` est la logique prise comme une chose, `k` un seuil. En M7, `D`, `A`, `Fo`, `V` et `O` nomment des lectures (but donné, but pris, fonction, ce qui vaut, obligation ; « Fo » évite « F », prise par Pers_F) ; `L` y parcourt ces lectures ; `R-1` à `R-18` sont des routes, à ne pas confondre avec les points `R-1` à `R-20` du recontrôle ni avec R1 et R2 ; `D-1` à `D-30` sont des corrections du débat ; `ℭ` est un modèle ; `Chv` (M7) n'est pas `ChV` (M4). Le contexte tranche. En M9, `C9-1` à `C9-9` sont des constats de compte, à ne pas confondre avec les corrections `C-1` à `C-39` ; `P1` à `P28` des positions, homonymes du principe P1 ; `X1` à `X13` des conjonctions incohérentes ; `T`, `N`, `A`, `S`, `M` y abrègent le théiste, le nécessitariste, le naturaliste, le sceptique et le moraliste dans les tables ; (é), (l), (p) des branches de D-23 de M8.
 
 ## Symboles
 
@@ -126,6 +126,8 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | `DoitE(x, y)`, `Croit(y)` | termes proposés, NON ADMIS : « tenu d’empêcher » ; « `y` tient qu’un être nécessaire existe » ([M8](modules/m8/definitions.md)) |
 | « `P` est plus attendu si `H` que si non-`H` » | terme proposé, NON ADMIS (M8-6, (b′)) ([M8](modules/m8/definitions.md)) |
 | 𝔑★ | le modèle de T97 (b) : `{g, d, c} / {g} / {g, c}` ([M8](modules/m8/resultats.md)) |
+| `t`, `t′`, `n`, `n∧`, `s`, `é`, `p`, `v`, `-` | codes des réponses dans la table des bifurcations de M9 : admise, tenue par conséquence, niée, conjonction niée, suspendue, écartée sans nier, position non prise, vraie à vide ou par la seule thèse sur `G`, aucune ligne trouvée ([M9](modules/m9/premisses.md)) |
+| (é), (l), (p) | branches de la portée de D-23 de M8 dans M9 : la seule réponse sur `G` ; ce que la position entraîne, refus seuls ; ce que la position écrit, avec une ligne de paiement nommée ; non tranchées ([M9](modules/m9/resultats.md)) |
 
 ## Définitions
 
@@ -306,6 +308,26 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M8-7](modules/m8/bilan.md) | `Faute` : (a) terme premier ; (b) si elle est définie par `Doit`, qui nie tout devoir n’attribue aucune faute, et Ign lui coûte moins | non tranché |
 | [D-4 de M8](modules/m8/bilan.md) | sens de `Veut` : vouloir tout compte fait, ou désirer ; (b) si un sens est fixé, la prémisse qui employait l’autre perd son motif ; sans rapport avec D4 | non tranché |
 | [M8-8](modules/m8/bilan.md) | `KM` : (a) « sait que `y` existe », (b) terme à part « sait que `y` est mauvais » ; (a) seule inscrite tant que l’utilisateur n’a pas admis le terme | provisoire |
+| [D69](modules/m9/definitions.md) | position : un ensemble de réponses aux bifurcations ; un personnage n’en est pas une | proposée |
+| [D70](modules/m9/definitions.md) | bifurcation : énoncé ou petit groupe d’énoncés d’un module de M0 à M8, ni établi ni nié par un résultat, non admis par l’utilisateur | proposée |
+| [D71](modules/m9/definitions.md) | cohérente, dans la borne : une structure vérifie ce que la position tient et nie ; texte corrigé, à l’utilisateur ; le cas d’un modèle infini n’est pas tranché | proposée |
+| [D72](modules/m9/definitions.md) | coût reconnu (écrit par le tenant dans sa fiche) et coût imputé (écrit contre lui par une autre voix) | proposée |
+| [D73](modules/m9/definitions.md) | coût commun (toutes les positions comparées le paient) et coût propre (une seule) ; même bifurcation, même sorte de réponse, même classe | proposée |
+| [D74](modules/m9/definitions.md) | dominée au sens strict : paie tous les coûts de l’autre et au moins un de plus, sous une convention de comptage écrite | proposée |
+| [P1 à P28, P2-A, P2-B](modules/m9/premisses.md) | les 30 positions écrites de M9 : P1 à P5 pour les cinq membres (théiste, nécessitariste, naturaliste, sceptique, moraliste) ; P2-A, P2-B et P6 à P28 sans tenant ; P27 et P28 hors du langage ; homonymes du principe P1 | proposée |
+| [Lignes nouvelles](modules/m9/premisses.md) | lignes ajoutées aux 77 sans entrer dans leurs comptes : *Exj ; Njo*, *un mal issu de l’être nécessaire*, *règle de tenue* (n’admettre que l’établi), VM_e et KM_e séparées, Mc et Ign séparées, une par conjonction niée ; Loi_n n’y est pas inscrite | provisoire |
+| [D-23 de M8, portée dans M9](modules/m9/bilan.md) | (é), (l), (p) : une existence, un `G` ou un `¬G` déjà contenu dans la position de qui refuse est compté une fois ; « contient » veut-il dire écrit ou entraîne | non tranché |
+| [M9-1](modules/m9/bilan.md) | quelles positions entrent : (a) les cinq et les positions nommées par un module, par paires entières | provisoire |
+| [M9-2](modules/m9/bilan.md) | convention de compte : (a) celle du brouillon ; (b) avec vrai à vide et déjà compté ; (c) chaque ligne de fiche une fois ; (d) aucun compte | non tranché |
+| [M9-3](modules/m9/bilan.md) | coût d’une position non prise : (a) ce que la fiche écrit ; (b) toujours épistémique ; (c) néant | non tranché |
+| [M9-4](modules/m9/bilan.md) | coût d’expression : (a) hors classes ; (b) quatrième classe ; (c) dans l’épistémique | à l’utilisateur ; lecture de travail (a) |
+| [M9-5](modules/m9/bilan.md) | réponses sans type, trois sous-points : le critère ; le type commun d’Exs, Exj, Eb_A et Exa ; une phrase pour plusieurs énoncés | non tranché |
+| [M9-6](modules/m9/bilan.md) | règle de pesée et ponts ; aucune règle retenue | à l’utilisateur, non tranché |
+| [M9-7](modules/m9/bilan.md) | coût existentiel : (a) montré à part, jamais compté ; (c), le compter, à l’utilisateur | provisoire |
+| [M9-8](modules/m9/bilan.md) | ligne du moraliste : (a) gardée tant que M7-13 est ouvert ; (b) non | à l’utilisateur ; lecture de travail (a) |
+| [M9-9](modules/m9/bilan.md) | forme d’évidence de la souffrance : (a) une bifurcation sans jugement ; (b) la paire entière si « plus attendu si » est admis ; (c) hors de M9 | non tranché ; lecture de travail (a) |
+| [M9-10](modules/m9/bilan.md) | grain des bifurcations : (a) les 77 groupées, corrigées ; Np_r et Lj_n, et la lecture des groupes, à part | provisoire ; deux sous-points non tranchés |
+| [M9-11](modules/m9/bilan.md) | charges imputées par autrui : (a) à part, avec la réplique du visé | provisoire |
 
 ## Axiomes et principes
 
@@ -496,6 +518,16 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [(a) à (d), étape 4 de T11](modules/m0/resultats.md) | les cas de l'étape 4 de la preuve de T11 | |
 | [Niveaux « dérivation », « RC », « modèle »](socle/registre.md) | comment un résultat est démontré : par les règles de R ; par le raisonnement par cas ; par un modèle ou un contre-modèle | |
 | [Routes vers une possibilité](modules/m0/hypotheses.md) | les deux voies que le cadre donne vers `◇Q` (L5, L1) ; qu'il n'y en ait pas d'autres n'est pas démontré | |
+| [C9-1](modules/m9/resultats.md) | comptes classe par classe, sous les deux lectures de D-23 | constat de compte, provisoire |
+| [C9-2](modules/m9/resultats.md) | 12 coûts communs aux cinq, tous épistémiques ; 20 sans le moraliste | constat de compte, provisoire |
+| [C9-3](modules/m9/resultats.md) | coûts qu’une seule position paie, sous chaque lecture de D-23 | constat de compte, provisoire |
+| [C9-4](modules/m9/resultats.md) | aucune domination stricte, classes réunies, sous les conventions essayées | constat de compte, provisoire |
+| [C9-5](modules/m9/resultats.md) | domination sur la seule classe métaphysique ; non « par construction » | constat de compte, provisoire |
+| [C9-6](modules/m9/resultats.md) | répondre et suspendre coûtent autrement | constat de compte, provisoire |
+| [C9-7](modules/m9/resultats.md) | le total dépend de la convention ; aucun total retenu | constat de compte, provisoire |
+| [C9-8](modules/m9/resultats.md) | les pesées des membres sur eux-mêmes, citées, non employées | constat de compte, provisoire |
+| [C9-9](modules/m9/resultats.md) | une inclusion des réponses, vraie par le sens des mots, qui ne range personne | constat de compte, provisoire |
+| [X1 à X13](modules/m9/premisses.md) | conjonctions incohérentes par un résultat inscrit, recopiées ; liste incomplète, sans compte | repris de résultats antérieurs |
 
 ## Hypothèses et thèses
 
@@ -752,6 +784,30 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Signalée](modules/m0/hypotheses.md) | qualificatif d'une hypothèse qui sert une conclusion, G ou ¬G | |
 | [Clause d'indépendance](modules/m0/debat.md) | terme périmé des traces : ancienne clause de D18 issue de Q5, remplacée | |
 | [Clause d'indispensabilité](modules/m0/debat.md) | terme périmé des traces : remplacé par la clause de minimalité de D18 | |
+| [Pes_0](modules/m9/hypotheses.md) | ne rien peser : les coûts sont énumérés, jamais comparés | hypothèse, non admise ; sert qui suspend |
+| [Pes_n](modules/m9/hypotheses.md) | compter tous les coûts métaphysiques et épistémiques | hypothèse, non admise ; contre `G` sur ces tables |
+| [Pes_M](modules/m9/hypotheses.md) | la classe métaphysique d’abord | hypothèse, non admise ; qui suspend, puis `¬G` |
+| [Pes_E](modules/m9/hypotheses.md) | la classe épistémique d’abord | hypothèse, non admise ; contre qui suspend sur ces tables, et entre `G` et `¬G` pour `¬G` |
+| [Pes_L](modules/m9/hypotheses.md) | comparer le coût le plus lourd ; aucun ordre | hypothèse, non admise ; aucun camp trouvé |
+| [Pes_X](modules/m9/hypotheses.md) | compter aussi l’existentiel ; contredit la contrainte 3 dès qu’on en conclut | hypothèse, non admise ; contre `G` sur ces tables |
+| [Pes_A](modules/m9/hypotheses.md) | ne charger que ce qui est affirmé ou nié | hypothèse, non admise ; qui suspend |
+| [Pes_Q](modules/m9/hypotheses.md) | compter les questions laissées sans réponse | hypothèse, non admise ; `G` |
+| [Pes_d](modules/m9/hypotheses.md) | une position dominée est moins bonne | hypothèse, non admise ; aucun camp, classes réunies ; qui suspend sur la métaphysique seule |
+| [Pes_r](modules/m9/hypotheses.md) | les coûts des réponses divisés par le nombre de réponses | hypothèse, signée de personne |
+| [Pes_rt](modules/m9/hypotheses.md) | le moins de coûts par bifurcation répondue | hypothèse, signée de personne |
+| [Pes_h](modules/m9/hypotheses.md) | le moins d’énoncés admis sans appui | hypothèse, signée de personne |
+| [Pes_s](modules/m9/hypotheses.md) | une thèse sans route assumée coûte plus que la contraire avec route assumée | hypothèse, signée de personne |
+| [Pes_I](modules/m9/hypotheses.md) | la position dont les réponses sont incluses dans une autre est préférable | hypothèse, signée de personne |
+| [Pes_u](modules/m9/hypotheses.md) | un coût qui suit d’une thèse déjà comptée ne compte pas deux fois | hypothèse, signée de personne |
+| [Pes_c](modules/m9/hypotheses.md) | comparer seulement là où les deux positions tiennent ou nient | hypothèse, signée de personne ; camp instable |
+| [Pes_S](modules/m9/hypotheses.md) | sans départage, il faut suspendre | hypothèse, signée de personne |
+| [Pes_P](modules/m9/hypotheses.md) | sans départage, il est permis de tenir l’une ou l’autre | hypothèse, signée de personne |
+| [Nm](modules/m9/hypotheses.md) | on doit tenir la position la moins coûteuse, s’il n’y en a qu’une | hypothèse, signée de personne |
+| [Pvr_f](modules/m9/hypotheses.md) | la moins coûteuse de deux positions est plus crédible | hypothèse, signée de personne |
+| [Pvr_p](modules/m9/hypotheses.md) | un coût moindre donne une raison de préférer, non de croire | hypothèse, signée de personne |
+| [Pvr_R](modules/m9/hypotheses.md) | le pont : sous la règle R et la convention K, ce que tient l’unique position la moins coûteuse d’une liste complète est vrai, ce qu’elle nie est faux | hypothèse, aucun membre ne la signe ; camp celui de R |
+| [Pvr](modules/m9/hypotheses.md) | le pont du brouillon, « la position la moins coûteuse est vraie » ; mal formé sans clause d’unicité, remplacé par Pvr_R | écarté comme mal formé |
+| [Poids de l’erreur qui nuit](modules/m9/hypotheses.md) | « une erreur qui nuit à quelqu’un pèse plus qu’une erreur qui ne nuit pas » : prémisse morale sans définition de « nuire » | en attente, utilisateur seul (M9-6) ; non inscrite comme hypothèse |
 
 ## Paramètres
 
@@ -767,6 +823,10 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Universels (R) seuls](modules/m1/parametres.md) | valeur : seules les lois démontrées du seul socle entrent dans une base | non retenue (M1) |
 | [Universels (R) et (O)](socle/cadre/4-definitions.md) | valeur : les lois démontrées et celles tirées de l'observation entrent dans une base | retenue (M1) |
 | [Écriture par identité, écriture modale, écriture miroir](modules/m1/resultats.md) | les façons d'écrire une valeur sélective : raison de soi, base `{□E(t)} ∪ C`, base `{E(t) ∧ ◇¬E(t)} ∪ C` | |
+| [Convention de comptage](modules/m9/resultats.md) | paramètre des comptes de M9 : classes comptées (métaphysique, épistémique ; l’existentiel à part), « déjà compté », vrai à vide, sous condition, sans type, lignes absentes | non tranché (M9-2) |
+| [Portée de D-23](modules/m9/resultats.md) | paramètre : (é), (l), (p) ; la table de coûts est écrite sous (é) et marque les cellules que (l) ôterait | non tranché |
+| [Lignes 1, 7, 8, 10, 11](modules/m9/resultats.md) | les lignes de totaux de M9 : brouillon ; D-23 étroite ; large ; les deux dernières avec toutes les réponses sans type typées | aucune n’est retenue |
+| [Règle de pesée](modules/m9/hypotheses.md) | paramètre de comparaison : quelle règle range les positions | aucune retenue (M9-6) |
 
 ## Modules et questions
 
@@ -781,7 +841,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M6](modules/m6/index.md) | qu'est-ce qui garantit la fiabilité de la raison ? attaqué, contrôlé, corrigé, recontrôlé (2026-12-24), à ratifier |
 | [M7](modules/m7/index.md) | que devient le but de l'existence selon chaque option ? attaqué, contrôlé, corrigé, recontrôlé (2026-12-24), à ratifier |
 | [M8](modules/m8/index.md) | les objections : souffrance, silence, cohérence des attributs ; débattu, corrigé (report de R-1 à R-25 non recontrôlé), arbitrage provisoire à ratifier, aucune conclusion |
-| [M9](sommaire.md) | le tableau comparatif des coûts de chaque position cohérente |
+| [M9](modules/m9/index.md) | le tableau comparatif des coûts de chaque position cohérente ; débattu, contrôlé, corrigé, recontrôlé (2026-12-24 ; report des relevés du recontrôle non recontrôlé), arbitrage provisoire à ratifier, aucune conclusion |
 | [Q1](methode/journal.md) | décision de l'utilisateur sur l'identité entre situations |
 | [Q1 bis](methode/journal.md) | décision sur la situation vide |
 | [Q2](methode/journal.md) | décision sur le raisonnement par cas |
