@@ -57,4 +57,4 @@ Ce que les modules renvoient à M9. Tout M2 à M8 est **provisoire**, non ratifi
 |---|---|---|
 | Le choix d'une règle de pesée | utilisateur (M9-6) | chaque règle qui range sert ou dessert un camp |
 | Le poids de l'erreur qui nuit | utilisateur (M9-6) | aucune charge n'est définie (T78) |
-| Le contrôle de cohérence des positions après M8 | vérificateur | hors du rôle du formalisateur |
+| Le contrôle de cohérence des positions après M8 | vérificateur | hors du rôle du formalisateur ; fait au [tour 1](tour1/verificateur.md) ; P2, P9, P2-A et P2-B, récrites depuis, NON CONTRÔLÉES |

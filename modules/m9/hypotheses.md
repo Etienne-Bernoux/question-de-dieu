@@ -77,7 +77,7 @@ Chaque position est jugée sur son coût le plus lourd, tel que son tenant le d�
 - **Donne** (brouillon) : 57 : naturaliste ; 60 : moraliste ; 68 : sceptique ; 87 : nécessitariste ; 90 : théiste. L'existentiel seul : 6 : théiste, naturaliste ; 7 : nécessitariste, sceptique ; 8 : moraliste.
 - **Si tu la nies**, tu gardes la contrainte 3 : l'existentiel est pertinent, non probant.
 - **Accepter coûte aussi** : la règle **contredit la contrainte 3** du [protocole](../../methode/protocole.md) dès qu'on en tire une conclusion ; elle ferait d'un manque d'espérance une raison. T95 : la table de vie n'est prémisse de rien.
-- **Camp** : sur ces tables, contre `G`, comme Pes_n ; l'existentiel seul ne range presque rien. En principe, chaque camp peut l'invoquer : l'espérance pour `G`, l'absence de réponse à qui souffre contre lui.
+- **Camp** : sur ces tables, contre `G`, comme Pes_n ; l'existentiel seul (7, 7, 6, 21, 8) charge le sceptique depuis C-20. En principe, chaque camp peut l'invoquer : l'espérance pour `G`, l'absence de réponse à qui souffre contre lui.
 
 ## Pes_A. Ne charger que ce qui est affirmé ou nié
 
