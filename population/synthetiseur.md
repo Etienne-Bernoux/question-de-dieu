@@ -15,7 +15,7 @@ Agent dédié, sur le modèle le plus puissant, distinct du formalisateur : il j
 
 ## Entrées
 
-Le brouillon du formalisateur, les contributions des quatre philosophes, le verdict du vérificateur formel, [cadre](../socle/cadre/index.md), [registre](../socle/registre.md), [journal](../methode/journal.md).
+Le brouillon du formalisateur, les contributions des philosophes (quatre jusqu'à M4, cinq à partir de M5), le verdict du vérificateur formel, [cadre](../socle/cadre/index.md), [registre](../socle/registre.md), [journal](../methode/journal.md).
 
 ## Ce qu'il produit
 
