@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : « tableau comparatif des coûts de chaque position cohérente ».
 
-**État : brouillon (2026-12-24), premier jet du formalisateur.** Ni débattu, ni contrôlé, ni inscrit au registre. Aucune conclusion sur `G` ni sur `¬G`.
+**État : clos à titre provisoire (2026-12-24), un recontrôle et une relecture du registre.** Débattu en deux tours ; corrections C-1 à C-39 et R-1 à R-22 reportées ; [recontrôle](tour2/verificateur-recontrole.md) du vérificateur (15 mutants sur 15) ; registre et lexique relus ([registre](tour2/verificateur-registre.md)), corrections G-1 à G-17 reportées ; l'effet des reports R-n et G-n n'est pas recontrôlé. Cinq fiches certifiées sous réserve puis corrigées, non relues après correction ; la table des [coûts](couts.md) n'est pas accordée aux fiches mises à jour. Aucune conclusion sur `G` ni sur `¬G` ; dix points non tranchés ([décisions provisoires](../../methode/decisions-provisoires.md), section M9).
 
 ## Point de départ
 
