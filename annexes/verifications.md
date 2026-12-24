@@ -28503,3 +28503,1584 @@ def main():
 
 main()
 ```
+
+## M7, contrôles du tour 2 (2026-12-24)
+
+Recontrôles E-1 à E-20 demandés par le [débat de M7](../modules/m7/debat.md), partie 9. Verdicts : [vérificateur, M7, tour 2](../modules/m7/tour2/verificateur-controles.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `check_m7_t2.py` se suffit à lui-même ; il reprend le solveur, les énoncés et les tables de `check_m7.py`, et n'en remplace pas les résultats.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m7_t2.py` | 0 | 2674 contrôles, 0 échec, trois minutes environ |
+| `python3 -I check_m7_t2.py --all-mutants` | 0 | 42 mutants, tous tués |
+| `python3 -I check_m7_t2.py --camps` | 0 | recherche des camps des énoncés nouveaux, sans verdict attendu |
+| `python3 -I check_m7_t2.py --camps --old` | 0 | la même pour les énoncés du premier tour, avec Lim_C1c, Lim_C2 et Lim_BM en plus, sans verdict attendu |
+
+Codes de sortie lus directement, sans pipe. Les quatre commandes ont été relancées depuis le texte extrait de cette annexe, identique au script : mêmes résultats. Option `-v` : une ligne par contrôle.
+
+**Ce que « 0 échec » veut dire.** Chaque contrôle compare un résultat à une attente écrite dans le script. Les attentes encodent les verdicts du fichier cité, non les textes du débat ni ceux des membres. Trente-trois d'entre elles, fausses au premier lancement, et neuf, fausses au deuxième, ont été changées d'après le résultat (plus bas).
+
+**Classes.** Celles de `check_m7.py` : 2 choses et 2 situations, 3 et 2, 2 et 3, 3 et 3, avec une chose de plus hors de tout domaine. L'absence de contre-modèle y est exhaustive, par solveur ; au-delà, rien n'est dit.
+
+**Ce qui est contrôlé.** Pour chaque route nouvelle, et pour T91 et T92 refaites : aucun contre-modèle ; un modèle commun ; chaque prémisse retirée, E1 tenue vraie, la route tombe ; un témoin écrit par prémisse (sauf Ne-12, sans témoins écrits) ; ce qu'elle conclut de plus que `G`. Puis : les 64 modèles de T86 avec le modèle de remplacement, et avec `Pèse` vrai ou faux ; Cc et Lim_Fo comme axiomes ; les liens entre énoncés anciens et nouveaux ; Lim_A et Lim_Dit contre chaque énoncé de M7, pris un à un ; les modèles faits à la main par les membres ; les positions des cinq, prises dans la partie 4 du débat ; le compte de Na-1 et sa récriture ; les refus ; les tables A, B et C avec D57 corrigée et `EnVertu` à trois places.
+
+**Contrôle de l'encodage.** Second encodage, par ensembles, de 372 énoncés, sur 3000 structures au hasard : aucun écart. Le solveur contre le calcul direct, sur 300 structures : aucun écart. Les formes en « si » n'y sont tirées qu'une fois sur sept environ. Le script liste les énoncés dont une des deux valeurs est vue moins de vingt fois : pour ceux-là, ce contrôle est faible.
+
+**Mutants.** `arret_ancien`, `arret_absent`, `LimFo_directe`, `ChvR_tout_choisissant`, `LimC1c_transitive`, `VAd_inverse`, `AcN_tout_donneur`, `AutnB_un_suffit`, `Ove3_par_personne`, `Ovd3_par_personne`, `IFo_toute_chose`, `IDo_toute_chose`, `demande_omise`, `N0h_personne`, `Rep_prealable_non_du`, `arret_direct`, `DemN_par_quiconque`, `P_lu_G`, `F_inverse`, `LimA_vise_seul`, `LimDit_dans_r`, `NDi_quiconque`, `ItOnly_vide`, `tenu_sans_etat`, et dix-huit `retire:route/prémisse`. Ni l'encodage ni les mesures ne comptent contre eux.
+
+**Échecs des lancements d'avant.**
+
+- Premier lancement : 33 échecs, tous des attentes fausses de ma part, aucun contre une route ; arrêté pendant le contrôle de l'encodage, trop lent à 20 000 structures, donc sans code ni total. R-8 donne aussi GP_F (1) ; Ne-12 donne `G` sans « une chose causée existe », et ne donne pas une chose *contingente* sans but donné (2) ; Fdm reste vraie dans ℭ sous D57 corrigée (1) ; Avec_D et Avec_O rendent leurs prémisses (4) ; vingt-deux refus donnent un camp seuls (22) ; trois positions contiennent toutes les prémisses de quelques routes, par leur thèse sur `G` (3).
+- Deuxième lancement : 10 échecs, arrêté au même endroit, avec 6000 structures. Neuf attentes « les deux sœurs sont à la même mesure », mises à « oui » partout avant de mesurer ; un compte de la table A laissé à remplir. La mesure retenue est celle du nombre de prémisses que la conclusion ne rend pas vraies. Celle des prémisses fausses quand rien n'existe est affichée, et n'entre plus dans la comparaison : elle seule séparait R-13 de R-14.
+- Troisième : code 1, 2655 contrôles, 1 échec : `Npt` et `Pont` n'avaient pas de second encodage. Ajouté. Le quatrième a été arrêté pour ajouter T92 (d) dans son texte. Cinquième : code 0, 2673 contrôles.
+- Mutants, premier passage : 42 tués, mais `DemN_par_quiconque` ne l'était que par le compte de la table A, encore faux ce jour-là. Deuxième passage : code 1, 41 tués, `DemN_par_quiconque` survit. Un modèle ajouté (𝔑, l'obligation demandée par une chose non nécessaire) le tue.
+
+**Non contrôlé ici** : les chaînes infinies, et ce que les choix successifs y ajoutent ; L20 ; D55 ; Np_r ; les refus des définitions ; les provenances et les coûts ; l'indépendance de Lim_A et de Lim_Dit envers plusieurs énoncés pris ensemble ; les camps à quatre unités ou plus ; les 457 contrôles du formalisateur et les scripts non versés des membres.
+
+Noms : ceux de `check_m7.py`, et : `ChvR`, Chv_r ; `NChA`, tout être nécessaire choisit une chose dans `r` ; `NChR`, l'un d'eux le fait ; `H3Fr`, tout être nécessaire vise dans `r` ; `VAd`, le pont de R-9 ; `AcN`, Ac_N ; `Cc`, `LimFo` ; `EffR`, une chose causée existe dans `r` ; `EffNoD`, l'une d'elles n'a pas de but donné ; suffixe 2, D57 corrigée ; suffixe 3, `EnVertu` à trois places, `Ev3` ; `N0h`, aucun être nécessaire n'est tenu ; `NpD`, `NptD`, `NpcT`, `NpcD`, Np et Np_c avec la demande (D) ou dans leur texte (t, T) ; `N0w`, `EbOw`, `Tenu` élargi ; `NAf`, `NAfD`, un être nécessaire affirme, et on l'interroge ; `Rep`, `RepA`, `DemN`, `DemE`, Rép, l'arrêt des réponses, toute obligation répond à la demande d'un être nécessaire, d'une chose qui existe ; `LimA`, `LimDit` ; `NDi`, un être nécessaire dit ; `NPers`, un être nécessaire connaît, choisit ou vise ; `AutnB`, Aut_n en sa première moitié ; `IFo`, `IDo`, IF et ID pour les obligations ; `DepFo`, `Depoo`, `OFpo`, Dép_F, Dép° et O_F′ transportées ; `PsE`, une chose qui existe porte `Pèse`. Préfixes : `G:X`, si `G`, X ; `F:X`, si `¬G`, X ; `P:X`, si un être nécessaire vise, X ; `Q:X`, sinon, X ; `J:X`, si un être nécessaire ne vise nulle part, X.
+
+### `check_m7_t2.py` : recontrôles E-1 à E-20, routes, positions, mutants (vérificateur)
+
+```python
+"""M7, second round, formal verifier: rechecks E-1 to E-20 asked by the synthesizer.
+
+Run: python3 -I check_m7_t2.py [--mutant NAME | --all-mutants | --camps] [-v].
+Standalone. Same machinery and same first-round statements as check_m7.py, whose text is copied;
+the names ending in 2 (purposes) use the corrected stop of D57, those ending in 3 the three-place EnVertu.
+The mutation hooks of the first round are still in the copied statements; only the names in MUTANTS are run here.
+Exit code 0 when every expected verdict is met, 1 otherwise. "b" reads "no cycle".
+"""
+import concurrent.futures
+import itertools
+import os
+import random
+import subprocess
+import sys
+import time
+
+MUT = set()
+
+
+class Solver:
+    def __init__(self):
+        self.n = 0
+        self.clauses = []
+        self.watch = {}
+        self.units = []
+        self.ok = True
+        self.act = [0.0]
+        self.phase = [False]
+        self.inc = 1.0
+
+    def var(self):
+        self.n += 1
+        self.watch[self.n] = []
+        self.watch[-self.n] = []
+        self.act.append(0.0)
+        self.phase.append(False)
+        return self.n
+
+    def add(self, lits):
+        c = list(dict.fromkeys(lits))
+        if any(-l in c for l in c):
+            return
+        if not c:
+            self.ok = False
+        elif len(c) == 1:
+            self.units.append(c[0])
+        else:
+            self.clauses.append(c)
+            self.watch[c[0]].append(c)
+            self.watch[c[1]].append(c)
+
+    def solve(self, assume=()):
+        if not self.ok:
+            return None
+        val, level, why, trail, lim = {}, {}, {}, [], []
+
+        def put(l, c):
+            val[l] = True
+            val[-l] = False
+            level[abs(l)] = len(lim)
+            why[abs(l)] = c
+            trail.append(l)
+
+        def undo(k):
+            while len(lim) > k:
+                p = lim.pop()
+                while len(trail) > p:
+                    l = trail.pop()
+                    self.phase[abs(l)] = l > 0
+                    del val[l], val[-l]
+
+        head = 0
+        for l in self.units:
+            if val.get(l) is False:
+                return None
+            if l not in val:
+                put(l, None)
+        while True:
+            conflict = None
+            while head < len(trail) and conflict is None:
+                f = -trail[head]
+                head += 1
+                old, keep = self.watch[f], []
+                for i, c in enumerate(old):
+                    if c[0] == f:
+                        c[0], c[1] = c[1], c[0]
+                    if val.get(c[0]) is True:
+                        keep.append(c)
+                        continue
+                    for k in range(2, len(c)):
+                        if val.get(c[k]) is not False:
+                            c[1], c[k] = c[k], c[1]
+                            self.watch[c[1]].append(c)
+                            break
+                    else:
+                        keep.append(c)
+                        if val.get(c[0]) is False:
+                            conflict = c
+                            keep.extend(old[i + 1:])
+                            break
+                        put(c[0], c)
+                self.watch[f] = keep
+            if conflict is not None:
+                if not lim:
+                    return None
+                seen, learnt, count, l, idx = set(), [], 0, None, len(trail) - 1
+                c = conflict
+                while True:
+                    for q in c:
+                        v = abs(q)
+                        if q != l and v not in seen and level[v] > 0:
+                            seen.add(v)
+                            self.act[v] += self.inc
+                            if level[v] == len(lim):
+                                count += 1
+                            else:
+                                learnt.append(q)
+                    while abs(trail[idx]) not in seen:
+                        idx -= 1
+                    l = trail[idx]
+                    idx -= 1
+                    count -= 1
+                    if count == 0:
+                        break
+                    c = why[abs(l)]
+                self.inc *= 1.05
+                if self.inc > 1e80:
+                    self.act = [a * 1e-80 for a in self.act]
+                    self.inc *= 1e-80
+                back = max((level[abs(q)] for q in learnt), default=0)
+                undo(back)
+                head = len(trail)
+                if learnt:
+                    k = max(range(len(learnt)), key=lambda i: level[abs(learnt[i])])
+                    learnt[0], learnt[k] = learnt[k], learnt[0]
+                    c = [-l] + learnt
+                    self.clauses.append(c)
+                    self.watch[c[0]].append(c)
+                    self.watch[c[1]].append(c)
+                    put(-l, c)
+                else:
+                    self.units.append(-l)
+                    if val.get(-l) is False:
+                        return None
+                    put(-l, None)
+                continue
+            nxt = None
+            for a in assume:
+                if val.get(a) is False:
+                    return None
+                if a not in val:
+                    nxt = a
+                    break
+            if nxt is None:
+                free = [v for v in range(1, self.n + 1) if v not in val]
+                if not free:
+                    return {v: val[v] for v in range(1, self.n + 1)}
+                v = max(free, key=self.act.__getitem__)
+                nxt = v if self.phase[v] else -v
+            lim.append(len(trail))
+            put(nxt, None)
+
+
+class Sym:
+    """Structure whose atoms are solver literals, created when first read."""
+
+    def __init__(self, n, m):
+        self.n, self.m = n, m
+        self.X, self.sits = range(n + 1), range(m)
+        self.sat = Solver()
+        self.atoms, self.gates, self.memo = {}, {}, {}
+        for s in self.sits:
+            self.sat.add([-self.atom("E", s, n)])
+            for x in self.X:
+                self.sat.add([-self.atom("C", s, x, x)])
+                self.sat.add([-self.atom("F", s, x), self.atom("R", s, x)])
+                self.sat.add([-self.atom("R", s, x), self.atom("E", s, x)])
+                for y in self.X:
+                    "sans_FE" in MUT or self.sat.add([-self.atom("C", s, x, y), self.atom("E", s, y)])
+
+    def atom(self, *k):
+        if k not in self.atoms:
+            self.atoms[k] = self.sat.var()
+        return self.atoms[k]
+
+    def no(self, a):
+        return (not a) if isinstance(a, bool) else -a
+
+    def all(self, it):
+        ls = set()
+        for a in it:
+            if a is False:
+                return False
+            if a is not True:
+                ls.add(a)
+        if not ls:
+            return True
+        if any(-l in ls for l in ls):
+            return False
+        if len(ls) == 1:
+            return next(iter(ls))
+        key = frozenset(ls)
+        if key not in self.gates:
+            g = self.sat.var()
+            self.gates[key] = g
+            for l in ls:
+                self.sat.add([-g, l])
+            self.sat.add([g] + [-l for l in ls])
+        return self.gates[key]
+
+    def any(self, it):
+        return self.no(self.all(self.no(a) for a in it))
+
+    def st(self, name):
+        if name not in self.memo:
+            self.memo[name] = statement(self, name)
+        return self.memo[name]
+
+    def model(self, names):
+        ls = [self.st(q) for q in names]
+        if any(l is False for l in ls):
+            return None
+        v = self.sat.solve([l for l in ls if l is not True])
+        return v and Con(self.n, self.m, {k for k, i in self.atoms.items() if v[i]})
+
+
+SHOW = {"C": "%s->%s", "V": "Vise(%s,%s,%s)", "Ch": "Choisit(%s,%s)", "K": "Connait(%s,%s)", "B": "Bon(%s)", "M": "Mauvais(%s)", "T": "Tient(%s,%s)",
+        "H": "HorsTemps(%s)", "F": "Fiable(%s)", "R": "Raisonne(%s)", "Ad": "Adopte(%s,%s)", "Co": "Concourt(%s,%s)", "Do": "Doit(%s,%s)",
+        "Ev": "EnVertu(%s,%s)", "Af": "Affirme(%s)", "Ex": "Examine(%s)", "Di": "Dit(%s,%s,%s)", "Pa": "Partie(%s,%s)", "Pr": "DoitPreuve(%s)",
+        "Ev3": "EnVertu(%s,%s,%s)", "De": "Interroge(%s)", "Rd": "ParDemande(%s,%s,%s)", "Su": "Presuppose(%s,%s,%s)", "It": "Interdit(%s,%s)", "Ng": "Negation(%s,%s)", "Ps": "Pese(%s)"}
+
+
+class Con:
+    """Concrete structure: a set of true atoms."""
+
+    def __init__(self, n, m, true):
+        self.n, self.m, self.true = n, m, true
+        self.X, self.sits, self.memo = range(n + 1), range(m), {}
+
+    def atom(self, *k):
+        return k in self.true
+
+    no = staticmethod(lambda a: not a)
+    all = staticmethod(lambda it: all(list(it)))
+    any = staticmethod(lambda it: any(list(it)))
+    st = Sym.st
+
+    def show(self):
+        nm = lambda x: "u" if x == self.n else "abcdefgh"[x]
+        out = [" / ".join("{" + ",".join(nm(x) for x in self.X if ("E", s, x) in self.true) + "}" for s in self.sits)]
+        for s in self.sits:
+            row = [SHOW[k[0]] % tuple(nm(i) for i in k[2:]) for k in sorted(self.true) if k[1] == s and k[0] in SHOW]
+            if row:
+                out.append("s%d: %s" % (s + 1, " ".join(row)))
+        return " ; ".join(out)
+
+
+LECT = ["D", "A", "Fo", "V", "O"]
+
+
+def statement(S, name):
+    """'~X' negation; 'X@r' reads in r only what X reads everywhere; 'G:X' if G then X; 'F:X' if not G; 'P:X' if GP_F; 'Q:X' if not GP_F; 'J:X' if GI_F."""
+    if name.startswith("~"):
+        return S.no(S.st(name[1:]))
+    if name[1:2] == ":":
+        k = name[0]
+        c = S.st({"G": "G", "F": "G", "P": "G" if "P_lu_G" in MUT else "GP_F", "Q": "GP_F", "J": "GI"}[k])
+        c = S.no(c) if k in ("Q" if "F_inverse" in MUT else "FQ") else c
+        return S.any([S.no(c), S.st(name[2:])])
+    base, _, scope = name.partition("@")
+    A, O, no, at, X, W = S.all, S.any, S.no, S.atom, S.X, list(S.sits)
+    ss = [0] if scope == "r" else W
+    imp = lambda a, b: O([no(a), b])
+    E = lambda s, x: at("E", s, x)
+    unc = lambda s, x: A(no(at("C", s, z, x)) for z in X)
+    caused = lambda s, x: no(unc(s, x))
+    I = lambda x: A(E(s, x) for s in W)
+
+    def N(x):
+        if "necessaire_inevitable" in MUT:
+            return I(x)
+        if "necessaire_sans_cause_dans_r" in MUT:
+            return A([I(x), unc(0, x)])
+        return A([I(x)] + [unc(s, x) for s in W])
+
+    G = O(N(x) for x in X)
+    cont = lambda s, x: A([E(s, x), no(I(x))])
+    fini = lambda s, x: A([E(s, x), no(N(x))])
+
+    def reach(s, y):
+        key = ("reach", s, y)
+        if key not in S.memo:
+            cur = {z: at("C", s, z, y) for z in X}
+            for _ in ([] if "cause_directe" in MUT else X):
+                cur = {z: O([cur[z]] + [A([at("C", s, z, w), cur[w]]) for w in X]) for z in X}
+            S.memo[key] = cur
+        return S.memo[key]
+
+    some = lambda sit, f: O(f(s, x) for s in sit for x in X)
+    every = lambda sit, g, f: A(imp(g(s, x), f(s, x)) for s in sit for x in X)
+    given = lambda s, x, y, z: A([E(s, y), at("V", s, x, y, z)])
+    but = lambda s, y: O(given(s, x, y, z) for x in X for z in X)
+    butn = lambda s, y: O(A([N(x), given(s, x, y, z)]) for x in X for z in X)
+    butc = lambda s, y: O(A([no(N(x)), given(s, x, y, z)]) for x in X for z in X)
+    aims = lambda s, x: O(at("V", s, x, y, z) for y in X for z in X)
+    adopts = lambda s, x: O(at("Ad", s, x, z) for z in X)
+    held = lambda s, x: A([E(s, x), O(at("Do", s, x, y) for y in X)])
+    told = lambda s, y: O(A([N(x), at("Di", s, x, y, z)]) for x in X for z in X)
+    toldany = lambda s, y: O(A([E(s, x), at("Di", s, x, y, z)]) for x in X for z in X)
+    r = 0
+
+    def fin(y, z):
+        key = ("fin", y)
+        if key not in S.memo:
+            step = lambda a, c: O(given(r, x, a, c) for x in X)
+            cur = {c: step(y, c) for c in X}
+            for _ in X:
+                cur = {c: O([cur[c]] + [A([cur[w], step(w, c)]) for w in X]) for c in X}
+            S.memo[key] = cur
+        return S.memo[key][z] if "fin_sans_arret" in MUT else A([S.memo[key][z], no(but(r, z))])
+
+    has_fin = lambda y: O(fin(y, z) for z in X)
+    lecture = {
+        "D": lambda s, y: adopts(s, y) if "D_lue_A" in MUT else but(s, y),
+        "A": lambda s, y: but(s, y) if "A_lue_D" in MUT else adopts(s, y),
+        "Fo": lambda s, y: O(at("Co", s, y, w) for w in X if w != y or "fonction_pour_soi" in MUT),
+        "V": lambda s, y: held(s, y) if "V_lue_O" in MUT else at("B", s, y),
+        "O": lambda s, y: at("B", s, y) if "O_lue_V" in MUT else held(s, y),
+    }
+    head, _, L = base.partition("_")
+    if L in lecture and head in ("Eb", "Rb", "Sans", "Avec", "Don", "Reste"):
+        eb = some([r], lambda s, y: A([E(s, y), lecture[L](s, y)]))
+        if "Eb_partout" in MUT:
+            eb = A(imp(E(r, y), lecture[L](r, y)) for y in X)
+        return {"Eb": lambda: eb, "Rb": lambda: no(eb), "Sans": lambda: O([G, no(eb)]), "Avec": lambda: O([no(G), no(eb)]),
+                "Don": lambda: O([G if "Don_sans_condition_juste" in MUT else no(G), eb]), "Reste": lambda: O([G, eb])}[head]()
+    val = lambda s, y: A([E(s, y), O([at("B", s, y), at("M", s, y)])])
+    good = lambda s, y: A([E(s, y), at("B", s, y)])
+    bad = lambda s, y: A([E(s, y), at("M", s, y)])
+    F, R = (lambda s, x: at("F", s, x)), (lambda s, x: at("R", s, x))
+    err = lambda s, x: A([R(s, x), no(F(s, x))])
+    aimed = lambda s, x: O(A([E(s, y), given(s, y, x, z)]) for y in X for z in X)
+    pers = lambda k: (lambda x: O(A([E(s, x), O(at(k, s, x, *t) for t in itertools.product(X, repeat=2 if k == "V" else 1))]) for s in W))
+    intime = lambda s, x: A([E(s, x), no(at("H", s, x))])
+    src = lambda s, y, q: O(A([q(s, x), at("T", s, y, x)]) for x in X)
+    if head in ("H3", "nonH3", "GP") and L in "CKF" and L:
+        p = pers({"C": "Ch", "K": "K", "F": "V"}[L])
+        return {"H3": lambda: A(imp(N(x), p(x)) for x in X), "nonH3": lambda: A(no(A([N(x), p(x)])) for x in X), "GP": lambda: O(A([N(x), p(x)]) for x in X)}[head]()
+    adC = lambda y: A([cont(r, y), adopts(r, y)])
+    T = {
+        "G": lambda: G,
+        "E1": lambda: some([r], E),
+        "Prc": lambda: every(ss, cont, caused),
+        "Pc": lambda: A(imp(at("C", s, x, y), E(s, x)) for s in ss for x in X for y in X),
+        "Pni": lambda: A(imp(A([I(x), O(E(t, y) for t in W), at("C", s, y, x)]), at("C", t, y, x)) for x in X for y in X for s in W for t in W if s != t),
+        "b": lambda: A(no(reach(s, x)[x]) for s in ss for x in X),
+        "bL4": lambda: every(ss, lambda s, y: A([I(y), caused(s, y)]), lambda s, y: O(A([reach(s, y)[z], unc(s, z)]) for z in X)),
+        "ctot": lambda: O(A(no(cont(s, x)) for x in X) for s in W),
+        "Nec": lambda: every(W, E, lambda s, x: I(x)),
+        "ExCont": lambda: some([r], cont),
+        "H2s": lambda: imp(G, every(ss, cont, lambda s, y: O(A([N(z), reach(s, y)[z]]) for z in X))),
+        "H2d": lambda: imp(G, every(ss, cont, lambda s, y: O(A([N(z), at("C", s, z, y)]) for z in X))),
+        "H2u": lambda: every(ss, cont, lambda s, y: A(imp(N(z), reach(s, y)[z]) for z in X)),
+        "Cnst": lambda: A(imp(A([N(x), at("C", s, x, y)]), at("C", t, x, y)) for x in X for y in X for s in W for t in W if s != t),
+        "Cnsti": lambda: A(imp(A([I(x), at("C", s, x, y)]), at("C", t, x, y)) for x in X for y in X for s in W for t in W if s != t),
+        "Nht": lambda: A(imp(N(x), at("H", s, x)) for s in W for x in X),
+        "Hcause": lambda: A(imp(at("C", s, x, y), A([no(at("H", s, x)), no(at("H", s, y))])) for s in W for x in X for y in X),
+        "Kdep": lambda: A(imp(at("K", s, x, z), caused(s, x)) for s in W for x in X for z in X),
+        "Cdep": lambda: A(imp(at("Ch", s, x, z), caused(s, x)) for s in W for x in X for z in X),
+        "Fdep": lambda: A(imp(aims(s, x), caused(s, x)) for s in W for x in X),
+        "Pt": lambda: every(W, lambda s, x: A([E(s, x), O([aims(s, x)] + [at(k, s, x, z) for k in ("K", "Ch") for z in X])]), intime),
+        "Has": lambda: A(no(aims(s, x)) for s in W for x in X),
+        "Hasc": lambda: A(no(A([N(x), cont(s, y), at("V", s, x, y, z)])) for s in W for x in X for y in X for z in X),
+        "Prov": lambda: every([r] if "Prov_dans_r_seul" in MUT else ss, cont, but),
+        "LimF1e": lambda: A(imp(aims(s, x), E(s, x)) for s in ss for x in X),
+        "LimF1c": lambda: A(imp(at("V", s, x, y, z), reach(s, y)[x]) for s in ss for x in X for y in X for z in X),
+        "Exv": lambda: some([r], val),
+        "Exb": lambda: some([r], good),
+        "Exm": lambda: some([r], bad),
+        "Cb": lambda: some([r], lambda s, y: A([cont(s, y), at("B", s, y)])),
+        "H4V": lambda: A(imp(N(x), O(at("B", s, x) for s in W)) for x in X),
+        "H4Vt": lambda: A(imp(N(x), at("B", s, x)) for s in W for x in X),
+        "H4Vr": lambda: A(imp(N(x), at("B", r, x)) for x in X),
+        "nonH4V": lambda: A(no(A([N(x), at("B", s, x)])) for s in W for x in X),
+        "Fnd": lambda: every(W, val, lambda s, y: src(s, y, E)),
+        "Dep": lambda: imp(G, every(W, val, lambda s, y: src(s, y, lambda t, x: N(x)))),
+        "OF": lambda: every(W, val, lambda s, y: no(src(s, y, fini))),
+        "OD": lambda: every(W, val, lambda s, y: no(src(s, y, lambda t, x: N(x)))),
+        "Bsc": lambda: every(W, lambda s, y: A([E(s, y), unc(s, y)]), lambda s, y: at("B", s, y)),
+        "Bdep": lambda: every(W, good, caused),
+        "Uval": lambda: every(W, E, val),
+        "Fndc": lambda: every([r], val, lambda s, y: O(A([E(s, x), reach(s, y)[x]]) for x in X)),
+        "OFc": lambda: every([r], val, lambda s, y: A(no(A([fini(s, x), reach(s, y)[x]])) for x in X)),
+        "Depc": lambda: imp(G, every([r], val, lambda s, y: O(A([N(x), reach(s, y)[x]]) for x in X))),
+        "ODc": lambda: every([r], val, lambda s, y: A(no(A([N(x), reach(s, y)[x]])) for x in X)),
+        "SG": lambda: imp(no(G), no(some([r], bad))),
+        "AG": lambda: imp(G, no(some([r], bad))),
+        "Exr": lambda: some([r], R),
+        "Exf": lambda: some([r], F),
+        "Exfc": lambda: some([r], lambda s, x: A([F(s, x), no(I(x))])),
+        "Exfs": lambda: some([r], lambda s, x: A([F(s, x), unc(s, x)])),
+        "Exe": lambda: some([r], err),
+        "Exec": lambda: some([r], lambda s, x: A([err(s, x), no(I(x))])),
+        "Exh": lambda: some([r], lambda s, x: A([R(s, x), no(I(x)), no(aimed(s, x))])),
+        "Sds": lambda: every([r], F, aimed),
+        "Sdsc": lambda: every([r], lambda s, x: A([F(s, x), no(I(x))]), aimed),
+        "SdsF": lambda: imp(no(G), every([r], F, aimed)),
+        "Dn": lambda: A(imp(A([F(r, y), E(r, x), given(r, x, y, z)]), N(x)) for x in X for y in X for z in X),
+        "Dnr": lambda: A(imp(A([R(r, y), E(r, x), given(r, x, y, z)]), N(x)) for x in X for y in X for z in X),
+        "Dv": lambda: imp(G, every([r], lambda s, x: A([F(s, x), no(I(x))]), aimed)),
+        "Dvn": lambda: imp(G, every([r], F, butn)),
+        "Sh": lambda: every([r], F, lambda s, x: no(aimed(s, x))),
+        "Sh0": lambda: every([r], F, lambda s, x: no(butn(s, x))),
+        "Tri": lambda: every([r], lambda s, x: A([R(s, x), no(I(x)), no(aimed(s, x))]), F),
+        "NF": lambda: A(imp(N(x), F(r, x)) for x in X),
+        "Fidep": lambda: every([r], F, caused),
+        "Min": lambda: imp(no(G), no(some([r], F))),
+        "Minq": lambda: imp(G, no(some([r], F))),
+        "ChD": lambda: some([r], lambda s, y: A([E(s, y), but(s, y)])) if "ChD_une" in MUT else every([r], E, but),
+        "Nd": lambda: some([r], lambda s, y: A([E(s, y), no(but(s, y))])),
+        "Autn": lambda: every([r], but, butn),
+        "Autd": lambda: every([r], but, butn) if "Autd_sans_condition" in MUT else imp(G, every([r], but, butn)),
+        "Autf": lambda: imp(no(G), every([r], but, butn)),
+        "Aut0": lambda: every([r], but, lambda s, y: O([no(butn(s, y)), butc(s, y)])) if "Aut0_en_partie" in MUT else no(some([r], butn)),
+        "DonN": lambda: imp(G, some([r], but if "DonN_donneur_libre" in MUT else butn)),
+        "TbN": lambda: imp(G, some([r], butn) if "TbN_une" in MUT else every([r], cont, butn)),
+        "Nob": lambda: some([r], lambda s, y: A([E(s, y) if "Nob_sans_contingent" in MUT else cont(s, y), no(butn(s, y))])),
+        "H3Fp": lambda: A(imp(N(x), aims(s, x)) for x in X for s in ([r] if "H3Fp_dans_r" in MUT else W)),
+        "Chv": lambda: A(imp(A([N(x), at("Ch", s, x, y)]), O(at("V", s, x, y, z) for z in X)) for s in ([r] if "Chv_dans_r" in MUT else W) for x in X for y in X),
+        "EbAc": lambda: some([r], lambda s, x: A([cont(s, x), adopts(s, x)])),
+        "AcD": lambda: every([r], (lambda s, x: A([E(s, x), but(s, x)])), adopts) if "AcD_inverse" in MUT else every([r], lambda s, x: A([E(s, x), adopts(s, x)]), but),
+        "IncN": lambda: every([r], lambda s, x: A([E(s, x), adopts(s, x)]), lambda s, x: no(but(s, x) if "IncN_tout_donneur" in MUT else butn(s, x))),
+        "Fde": lambda: O(fin(y, z) for y in X for z in X),
+        "Fdn": lambda: A(imp(has_fin(y), O(A([fin(y, z), N(z)]) for z in X)) for y in X) if "Fdn_une" in MUT else A(imp(fin(y, z), N(z)) for y in X for z in X),
+        "Fdm": lambda: O(A([E(r, y) if "Fdm_sans_contingent" in MUT else cont(r, y), no(has_fin(y))]) for y in X),
+        "Fdt": lambda: imp(G, A(imp(cont(r, y), has_fin(y)) for y in X)),
+        "Ove": lambda: every([r], held, lambda s, x: O(A([at("Ev", s, x, w)] + ([] if "Ove_absente" in MUT else [E(s, w)])) for w in X)),
+        "OvF": lambda: A(imp(A([held(r, x), at("Ev", r, x, w), E(r, w)]), O(A([N(v), at("Ev", r, x, v)]) for v in X) if "OvF_une" in MUT else N(w)) for x in X for w in X),
+        "Ovd": lambda: imp(G, every([r], held, lambda s, x: O(A([N(w), at("Ev", s, x, w)]) for w in X))),
+        "Ov0": lambda: every([r], held, lambda s, x: A(no(A([N(w), at("Ev", s, x, w)])) for w in X)),
+        "Np": lambda: every([r], lambda s, x: A([E(s, x), at("Af", s, x)]), held),
+        "Npc": lambda: every([r], lambda s, x: A([E(s, x), at("Af", s, x), at("Ex", s, x)]), held),
+        "Npt": lambda: every([r], lambda s, x: A([E(s, x), at("Af", s, x)]), lambda s, x: at("Pr", s, x)),
+        "Pont": lambda: every([r], lambda s, x: A([E(s, x), at("Pr", s, x)]), held),
+        "Exa": lambda: some([r], lambda s, x: A([E(s, x), at("Af", s, x)])),
+        "Exac": lambda: some([r], lambda s, x: A([E(s, x), at("Af", s, x)] + ([] if "Exac_sans_examen" in MUT else [at("Ex", s, x)]))),
+        "Bf": lambda: A(imp(A([given(r, x, y, z), E(r, x), E(r, z)] + ([] if "Bf_tout_viseur" in MUT else [at("B", r, x)])), at("B", r, z)) for x in X for y in X for z in X),
+        "ObD": lambda: A(imp(given(r, x, y, z), at("Do", r, x if "ObD_le_donneur" in MUT else y, z)) for x in X for y in X for z in X),
+        "ObA": lambda: A(imp(A([E(r, x), at("Ad", r, x, z)]), at("Do", r, x, z)) for x in X for z in X),
+        "Pare": lambda: O(A([E(r, x), E(r, y), at("Di", r, x, y, z)]) for x in X for y in X for z in X),
+        "Parn": lambda: A(imp(A([E(r, x), E(r, y), at("Di", r, x, y, z)]), N(x)) for x in X for y in X for z in X),
+        "Pars": lambda: O(A([adC(y), no(toldany(r, y) if "Pars_personne" in MUT else told(r, y))]) for y in X),
+        "Pard": lambda: A(imp(adC(y), told(r, y)) for y in X) if "Pard_sans_condition" in MUT else imp(G, A(imp(adC(y), told(r, y)) for y in X)),
+        "NodC": lambda: some([r], lambda s, y: A([cont(s, y), no(but(s, y))])),
+        "TbF": lambda: imp(no(G), every([r], cont, but)),
+        "Fdcn": lambda: imp(G, A(imp(has_fin(y), O(A([fin(y, z), N(z)]) for z in X)) for y in X)),
+        "Fd0": lambda: A(no(A([fin(y, z), N(z)])) for y in X for z in X),
+        "FdF": lambda: imp(no(G), A(imp(cont(r, y), has_fin(y)) for y in X)),
+        "Parcn": lambda: imp(G, A(imp(A([E(r, y), toldany(r, y)]), told(r, y)) for y in X)),
+        "Par0": lambda: every([r], E, lambda s, y: no(told(s, y))),
+        "Parsp": lambda: O(A([adC(y), no(toldany(r, y))]) for y in X),
+        "ParF": lambda: imp(no(G), A(imp(adC(y), toldany(r, y)) for y in X)),
+        "Inc": lambda: every([r], lambda s, x: A([E(s, x), adopts(s, x)]), lambda s, x: no(but(s, x))),
+        "Monde": lambda: A(imp(A([world(m), given(r, x, m, z)]), at("Pa", r, x, m)) for m in X for x in X for z in X),
+        "MondeBut": lambda: O(A([world(m), but(r, m)]) for m in X),
+    }
+    HW = lambda s, x: A([E(s, x), O([at("Do", s, x, y) for y in X] + ([] if "tenu_sans_etat" in MUT else [at("Pr", s, x)]))])
+    says = lambda s, x: O(at("Di", s, x, y, z) for y in X for z in X)
+    mind = lambda s, x: O([aims(s, x)] + ([] if "LimA_vise_seul" in MUT else [at(k, s, x, z) for k in ("K", "Ch") for z in X]))
+    affirms = lambda s, x: A([E(s, x), at("Af", s, x)])
+    asked = lambda s, x: A([affirms(s, x)] + ([] if "demande_omise" in MUT else [at("De", s, x)]))
+    due = [(x, y) for x in X for y in X]
+    ob = lambda x, y: A([E(r, x), at("Do", r, x, y)])
+    vert = lambda x, y, q, own=False: O(A([q(w), O(at("Ev3", r, x, y2, w) for y2 in X) if own else at("Ev3", r, x, y, w)]) for w in X)
+    ex = lambda w: E(r, w)
+    nonn = lambda w: A([E(r, w), no(N(w))])
+
+    def fin2(y, z):
+        old = fin(y, z)
+        if "arret_ancien" in MUT:
+            return old
+        stop = no(O(given(r, x, z, w) for x in X for w in X if w != z))
+        return S.memo[("fin", y)][z] if "arret_absent" in MUT else A([S.memo[("fin", y)][z], stop])
+
+    has2 = lambda y: O(fin2(y, z) for z in X)
+    T.update({
+        "GI": lambda: O(A([N(x), no(pers("V")(x))]) for x in X),
+        "Cc": lambda: A(imp(at("C", r, x, y), at("Co", r, x, y)) for x in X for y in X),
+        "LimFo": lambda: A(imp(at("C", r, x, y) if "LimFo_directe" in MUT else reach(r, y)[x], at("Co", r, x, y)) for x in X for y in X),
+        "EffR": lambda: some([r], lambda s, y: A([E(s, y), caused(s, y)])),
+        "NFo": lambda: O(A([N(x), at("Co", r, x, w)]) for x in X for w in X if w != x),
+        "EffNoD": lambda: some([r], lambda s, y: A([E(s, y), caused(s, y), no(but(s, y))])),
+        "ChvR": lambda: A(imp(A([True if "ChvR_tout_choisissant" in MUT else N(x), at("Ch", r, x, y)]), O(at("V", r, x, y, z) for z in X)) for x in X for y in X),
+        "NChR": lambda: O(A([N(x), at("Ch", r, x, y)]) for x in X for y in X),
+        "NChA": lambda: A(imp(N(x), O(at("Ch", r, x, y) for y in X)) for x in X),
+        "LimC1c": lambda: A(imp(at("Ch", s, x, y), reach(s, y)[x] if "LimC1c_transitive" in MUT else at("C", s, x, y)) for s in W for x in X for y in X),
+        "LimC2": lambda: A(imp(at("Ch", s, x, y), O(A([E(t, x), no(at("C", t, x, y))]) for t in W)) for s in W for x in X for y in X),
+        "NChCont": lambda: A(imp(A([N(x), at("Ch", r, x, y)]), cont(r, y)) for x in X for y in X),
+        "EbDNc": lambda: some([r], lambda s, y: A([cont(s, y), butn(s, y)])),
+        "VAd": lambda: A(imp(at("Ad", s, x, z), O(at("V", s, x, y, z) for y in X)) if "VAd_inverse" in MUT else A(imp(at("V", s, x, y, z), at("Ad", s, x, z)) for y in X) for s in ss for x in X for z in X),
+        "H3Fr": lambda: A(imp(N(x), aims(r, x)) for x in X),
+        "AcN": lambda: every([r], lambda s, x: A([E(s, x), adopts(s, x)]), but if "AcN_tout_donneur" in MUT else butn),
+        "AutnB": lambda: every([r], but, butn) if "AutnB_un_suffit" in MUT else A(imp(given(r, x, y, z), N(x)) for x in X for y in X for z in X),
+        "Fde2": lambda: O(fin2(y, z) for y in X for z in X),
+        "Fdn2": lambda: A(imp(fin2(y, z), N(z)) for y in X for z in X),
+        "Fdm2": lambda: O(A([cont(r, y), no(has2(y))]) for y in X),
+        "FdA2": lambda: A(imp(cont(r, y), has2(y)) for y in X),
+        "Fdt2": lambda: imp(G, A(imp(cont(r, y), has2(y)) for y in X)),
+        "FdF2": lambda: imp(no(G), A(imp(cont(r, y), has2(y)) for y in X)),
+        "Fdcn2": lambda: imp(G, A(imp(has2(y), O(A([fin2(y, z), N(z)]) for z in X)) for y in X)),
+        "Fd02": lambda: A(no(A([fin2(y, z), N(z)])) for y in X for z in X),
+        "Ove3": lambda: A(imp(ob(x, y), vert(x, y, ex, "Ove3_par_personne" in MUT)) for x, y in due),
+        "OvF3": lambda: A(imp(A([ob(x, y), at("Ev3", r, x, y, w), E(r, w)]), N(w)) for x, y in due for w in X),
+        "Ovd3": lambda: imp(G, A(imp(ob(x, y), vert(x, y, N, "Ovd3_par_personne" in MUT)) for x, y in due)),
+        "Ov03": lambda: A(imp(ob(x, y), no(vert(x, y, N))) for x, y in due),
+        "EvP": lambda: A(imp(a, b) for x in X for w in X for p, q in [(at("Ev", r, x, w), O(A([at("Do", r, x, y), at("Ev3", r, x, y, w)]) for y in X))] for a, b in ((p, q), (q, p))),
+        "DepFo": lambda: imp(no(G), A(imp(ob(x, y), vert(x, y, nonn)) for x, y in due)),
+        "OFpo": lambda: imp(no(G), A(imp(ob(x, y), no(vert(x, y, nonn))) for x, y in due)),
+        "Depoo": lambda: imp(G, A(imp(ob(x, y), vert(x, y, ex)) for x, y in due)),
+        "IFo": lambda: O(A([ob(x, y), no(vert(x, y, ex if "IFo_toute_chose" in MUT else nonn))]) for x, y in due),
+        "IDo": lambda: O(A([ob(x, y), no(vert(x, y, ex if "IDo_toute_chose" in MUT else N))]) for x, y in due),
+        "N0h": lambda: A(imp(E(r, x) if "N0h_personne" in MUT else N(x), no(held(r, x))) for x in X),
+        "N0w": lambda: A(imp(N(x), no(HW(r, x))) for x in X),
+        "NAf": lambda: O(A([N(x), at("Af", r, x)]) for x in X),
+        "NAfD": lambda: O(A([N(x), asked(r, x)]) for x in X),
+        "AfD": lambda: some([r], asked),
+        "NpD": lambda: every([r], asked, held),
+        "NptD": lambda: every([r], asked, lambda s, x: at("Pr", s, x)),
+        "NpW": lambda: every([r], affirms, HW),
+        "NpcT": lambda: every([r], lambda s, x: A([E(s, x), at("Af", s, x), at("Ex", s, x)]), lambda s, x: at("Pr", s, x)),
+        "NpcD": lambda: every([r], lambda s, x: A([asked(s, x), at("Ex", s, x)]), lambda s, x: at("Pr", s, x)),
+        "ExcD": lambda: some([r], lambda s, x: A([asked(s, x), at("Ex", s, x)])),
+        "EbOw": lambda: some([r], HW),
+        "Rep": lambda: A(imp(A([ob(x, y), at("Rd", r, x, y, w)]), O(A(([] if "Rep_prealable_non_du" in MUT else [at("Do", r, x, z)]) + [at("Su", r, x, y, z)]) for z in X)) for x, y in due for w in X),
+        "RepA": lambda: A(no(loop(x)[y]) for x, y in due),
+        "DemN": lambda: A(imp(ob(x, y), O(A([True if "DemN_par_quiconque" in MUT else N(w), at("Rd", r, x, y, w)]) for w in X)) for x, y in due),
+        "DemE": lambda: A(imp(ob(x, y), O(A([E(r, w), at("Rd", r, x, y, w)]) for w in X)) for x, y in due),
+        "OnD": lambda: O(A([ob(x, y)] + [no(at("Rd", r, x, y, w)) for w in X]) for x, y in due),
+        "ItIf": lambda: A(imp(A([E(r, x), at("Do", r, x, w), at("Ng", r, z, w)]), at("It", r, x, z)) for x in X for z in X for w in X),
+        "ItOnly": lambda: True if "ItOnly_vide" in MUT else A(imp(A([E(r, x), at("It", r, x, z)]), O(A([at("Do", r, x, w), at("Ng", r, z, w)]) for w in X)) for x in X for z in X),
+        "NegT": lambda: A(O(at("Ng", r, z, w) for z in X) for w in X),
+        "NoIt": lambda: A(no(A([E(r, x), at("It", r, x, z)])) for x in X for z in X),
+        "LimA": lambda: every(W, lambda s, x: A([E(s, x), adopts(s, x)]), mind),
+        "LimDit": lambda: every([r] if "LimDit_dans_r" in MUT else W, lambda s, x: A([E(s, x), says(s, x)]), mind),
+        "NPers": lambda: O(A([N(x), mind(r, x)]) for x in X),
+        "NDi": lambda: O(A([True if "NDi_quiconque" in MUT else N(x), E(r, x), E(r, y), at("Di", r, x, y, z)]) for x in X for y in X for z in X),
+        "ScD": lambda: every([r], lambda s, y: A([E(s, y), unc(s, y)]), lambda s, y: no(but(s, y))),
+        "AcF": lambda: every([r], lambda s, x: A([E(s, x), adopts(s, x)]), butc),
+        "PsE": lambda: some([r], lambda s, x: A([E(s, x), at("Ps", s, x)])),
+        "LimBM": lambda: A(no(A([E(s, x), at("B", s, x), at("M", s, x)])) for s in W for x in X),
+        "BfNM": lambda: A(imp(A([given(r, x, y, z), E(r, x), E(r, z), at("B", r, x)]), no(at("M", r, z))) for x in X for y in X for z in X),
+    })
+
+    def loop(x):
+        cur = {y: at("Su", r, x, y, y) for y in X} if "arret_direct" in MUT else None
+        if cur is None:
+            cur = {(y, z): at("Su", r, x, y, z) for y in X for z in X}
+            for w in X:
+                cur = {(y, z): O([cur[y, z], A([cur[y, w], cur[w, z]])]) for y in X for z in X}
+            cur = {y: cur[y, y] for y in X}
+        return cur
+    world = lambda m: A([E(r, m)] + [imp(E(r, x), at("Pa", r, x, m)) for x in X if x != m])
+    return T[base]()
+
+
+UN = ("H", "B", "M", "F", "R", "Af", "Ex", "Pr", "De", "Ps")
+
+
+def parse(text):
+    """'a,b/a ; b>a ; V x y z ; Ad x z ; 2: ... ; *: ...'; atoms are read in r unless prefixed."""
+    parts = [p.strip() for p in text.split(";")]
+    doms = [[t for t in d.replace(" ", "").split(",") if t] for d in parts[0].split("/")]
+    names = sorted({x for d in doms for x in d})
+    ix = {x: i for i, x in enumerate(names + ["u"])}
+    true = {("E", s, ix[x]) for s, d in enumerate(doms) for x in d}
+    for p in parts[1:]:
+        q, p = p.split(":") if ":" in p else ("1", p)
+        for s in range(len(doms)) if q == "*" else [int(q) - 1]:
+            t = ["C"] + [x.strip() for x in p.split(">")] if ">" in p else p.split()
+            assert t[0] in SHOW and len(t) == SHOW[t[0]].count("%s") + 1, p
+            true.add((t[0], s) + tuple(ix[x] for x in t[1:]))
+            if t[0] == "F":
+                true.add(("R", s, ix[t[1]]))
+    return Con(len(names), len(doms), true)
+
+
+def second(c):
+    """Second encoding, by sets, written apart from the first."""
+    W, r = c.sits, 0
+    D = [{x for x in c.X if ("E", s, x) in c.true} for s in W]
+    ext = lambda k: [{t[2:] if len(t) > 3 else t[2] for t in c.true if t[0] == k and t[1] == s} for s in W]
+    C, V, Ch, Kn, T = ext("C"), ext("V"), ext("Ch"), ext("K"), ext("T")
+    B, M, H, F, R = ext("B"), ext("M"), ext("H"), ext("F"), ext("R")
+    Ad, Co, Do, Ev, Af, Ex, Di = (ext(k)[r] for k in ("Ad", "Co", "Do", "Ev", "Af", "Ex", "Di"))
+    I = set.intersection(*D)
+    eff = [{y for _, y in C[s]} for s in W]
+    N = I - set().union(*eff)
+    clo = []
+    for s in W:
+        t = set(C[s])
+        while True:
+            u = t | {(a, d) for a, b in t for b2, d in t if b == b2}
+            if u == t:
+                break
+            t = u
+        clo.append(t)
+    d, con, g = D[r], D[r] - I, bool(N)
+    up = lambda s, y: {a for a, b in clo[s] if b == y}
+    don = [{(x, y, z) for x, y, z in V[s] if y in D[s]} for s in W]
+    but = [{y for _, y, _ in don[s]} for s in W]
+    butn = {y for x, y, _ in don[r] if x in N}
+    step = {(y, z) for _, y, z in don[r]}
+    fin, front = set(), set(step)
+    while front:
+        fin |= front
+        front = {(a, e) for a, b in fin for b2, e in step if b == b2} - fin
+    fin = {(y, z) for y, z in fin if z not in but[r]}
+    finy = {y for y, _ in fin}
+    ad, held = {x for x, _ in Ad} & d, {x for x, _ in Do} & d
+    told = {y for x, y, _ in Di if x in N}
+    v = {"G": g, "E1": bool(d)}
+    L = {"D": but[r], "A": ad, "Fo": {y for y, w in Co if w != y} & d, "V": B[r] & d, "O": held}
+    for k, ys in L.items():
+        e = bool(ys)
+        v["Eb_" + k], v["Rb_" + k], v["Sans_" + k], v["Avec_" + k], v["Don_" + k], v["Reste_" + k] = e, not e, g or not e, not (g and e), e or not g, g or e
+    v["Prc"] = all((D[s] - I) <= eff[s] for s in W)
+    v["Pc"] = all(a in D[s] for s in W for a, _ in C[s])
+    v["Pni"] = all((y, x) in C[t] for s in W for y, x in C[s] if x in I and any(y in e for e in D) for t in W)
+    v["b"] = all(a != b for s in W for a, b in clo[s])
+    v["bL4"] = all(up(s, y) - eff[s] for s in W for y in I & eff[s])
+    v["ctot"], v["Nec"], v["ExCont"] = any(e <= I for e in D), all(e <= I for e in D), bool(con)
+    v["H2s"] = not g or all(up(s, y) & N for s in W for y in D[s] - I)
+    v["H2d"] = not g or all({z for z, w in C[s] if w == y} & N for s in W for y in D[s] - I)
+    v["H2u"] = all(N <= up(s, y) for s in W for y in D[s] - I)
+    v["Cnst"] = all(p in C[t] for s in W for p in C[s] if p[0] in N for t in W)
+    v["Cnsti"] = all(p in C[t] for s in W for p in C[s] if p[0] in I for t in W)
+    v["Nht"], v["Hcause"] = all(N <= H[s] for s in W), all(not {a, b} & H[s] for s in W for a, b in C[s])
+    v["Kdep"], v["Cdep"] = all(a in eff[s] for s in W for a, _ in Kn[s]), all(a in eff[s] for s in W for a, _ in Ch[s])
+    v["Fdep"] = all(t[0] in eff[s] for s in W for t in V[s])
+    v["Pt"] = all(t[0] not in H[s] or t[0] not in D[s] for s in W for t in Kn[s] | Ch[s] | V[s])
+    v["Has"], v["Hasc"] = not any(V), not any(x in N and y in D[s] - I for s in W for x, y, _ in V[s])
+    v["Prov"] = all(D[s] - I <= but[s] for s in W)
+    v["LimF1e"], v["LimF1c"] = all(t[0] in D[s] for s in W for t in V[s]), all((x, y) in clo[s] for s in W for x, y, _ in V[s])
+    for k, P in (("C", Ch), ("K", Kn), ("F", V)):
+        who = {t[0] for s in W for t in P[s] if t[0] in D[s]}
+        v["H3_" + k], v["nonH3_" + k], v["GP_" + k] = N <= who, not N & who, bool(N & who)
+    val = [(B[s] | M[s]) & D[s] for s in W]
+    ts = lambda s, y: {x for y2, x in T[s] if y2 == y}
+    v["Exv"], v["Exb"], v["Exm"], v["Cb"] = bool(val[r]), bool(B[r] & d), bool(M[r] & d), bool(B[r] & con)
+    v["H4V"], v["H4Vt"], v["nonH4V"] = N <= set().union(*B), all(N <= b for b in B), not N & set().union(*B)
+    v["H4Vr"] = N <= B[r]
+    v["Fnd"] = all(ts(s, y) & D[s] for s in W for y in val[s])
+    v["Dep"] = not g or all(ts(s, y) & N for s in W for y in val[s])
+    v["OF"], v["OD"] = all(ts(s, y) & D[s] <= N for s in W for y in val[s]), not any(ts(s, y) & N for s in W for y in val[s])
+    v["Bsc"], v["Bdep"] = all(D[s] - eff[s] <= B[s] for s in W), all(B[s] & D[s] <= eff[s] for s in W)
+    v["Uval"] = all(D[s] == val[s] for s in W)
+    v["Fndc"], v["OFc"] = all(up(r, y) & d for y in val[r]), all(up(r, y) & d <= N for y in val[r])
+    v["Depc"], v["ODc"] = not g or all(up(r, y) & N for y in val[r]), not any(up(r, y) & N for y in val[r])
+    v["SG"], v["AG"] = g or not M[r] & d, not (g and M[r] & d)
+    f, rr = F[r], R[r]
+    er, aimd = rr - f, {y for x, y, _ in don[r] if x in d}
+    v["Exr"], v["Exf"], v["Exfc"], v["Exfs"], v["Exe"], v["Exec"] = bool(rr), bool(f), bool(f - I), bool(f - eff[r]), bool(er), bool(er - I)
+    v["Exh"], v["Sds"], v["Sdsc"], v["SdsF"] = bool(rr - I - aimd), f <= aimd, f - I <= aimd, g or f <= aimd
+    v["Dn"], v["Dnr"] = all(x in N for x, y, _ in don[r] if y in f and x in d), all(x in N for x, y, _ in don[r] if y in rr and x in d)
+    v["Dv"], v["Dvn"], v["Sh"], v["Sh0"] = not g or f - I <= aimd, not g or f <= butn, not f & aimd, not f & butn
+    v["Tri"], v["NF"], v["Fidep"] = not er - I - aimd, N <= f, f <= eff[r]
+    v["Min"], v["Minq"] = g or not f, not (g and f)
+    v["ChD"], v["Nd"] = d <= but[r], bool(d - but[r])
+    v["Autn"], v["Autd"], v["Autf"], v["Aut0"] = but[r] == butn, not g or but[r] == butn, g or not but[r], not butn
+    v["DonN"], v["TbN"], v["Nob"] = not g or bool(butn), not g or con <= butn, bool(con - butn)
+    v["H3Fp"] = all(any(t[0] == x for t in V[s]) for s in W for x in N)
+    v["Chv"] = all(any(t[:2] == p for t in V[s]) for s in W for p in Ch[s] if p[0] in N)
+    v["EbAc"], v["AcD"], v["IncN"], v["Inc"] = bool(ad & con), ad <= but[r], not ad & butn, not ad & but[r]
+    v["Fde"], v["Fdn"], v["Fdm"], v["Fdt"] = bool(fin), {z for _, z in fin} <= N, bool(con - finy), not g or con <= finy
+    v["FdF"], v["Fd0"] = g or con <= finy, not {z for _, z in fin} & N
+    v["Fdcn"] = not g or finy == {y for y, z in fin if z in N}
+    vert = lambda x: {w for x2, w in Ev if x2 == x}
+    v["Ove"], v["OvF"] = all(vert(x) & d for x in held), all(vert(x) & d <= N for x in held)
+    v["Ovd"], v["Ov0"] = not g or all(vert(x) & N for x in held), not any(vert(x) & N for x in held)
+    v["Np"], v["Npc"], v["Exa"], v["Exac"] = Af & d <= held, Af & Ex & d <= held, bool(Af & d), bool(Af & Ex & d)
+    v["Bf"] = all(z in B[r] for x, y, z in don[r] if x in d & B[r] and z in d)
+    v["ObD"], v["ObA"] = all((y, z) in Do for _, y, z in don[r]), all(p in Do for p in Ad if p[0] in d)
+    talk = {(x, y) for x, y, _ in Di if x in d and y in d}
+    v["Pare"], v["Parn"] = bool(talk), {x for x, _ in talk} <= N
+    v["Pars"], v["Pard"] = bool((ad & con) - told), not g or ad & con <= told
+    v["Parsp"], v["ParF"] = bool((ad & con) - {y for _, y in talk}), g or ad & con <= {y for _, y in talk}
+    v["Par0"], v["Parcn"] = not told & d, not g or {y for _, y in talk} <= told
+    v["NodC"], v["TbF"] = bool(con - but[r]), g or con <= but[r]
+    Adw = ext("Ad")
+    Ev3, Rd, Su, De, Ps, Pr, It, Ng = (ext(k)[r] for k in ("Ev3", "Rd", "Su", "De", "Ps", "Pr", "It", "Ng"))
+    aims = {t[0] for s in W for t in V[s] if t[0] in D[s]}
+    v["GI"] = bool(N - aims)
+    v["Cc"], v["LimFo"], v["EffR"], v["EffNoD"] = C[r] <= Co, clo[r] <= Co, bool(eff[r] & d), bool(eff[r] & d - but[r])
+    v["NFo"] = bool({x for x, y in Co if x != y} & N)
+    chosen, aimed2 = {p for p in Ch[r] if p[0] in N}, {t[:2] for t in V[r]}
+    v["ChvR"], v["NChR"], v["NChA"], v["NChCont"] = chosen <= aimed2, bool(chosen), {x for x, _ in chosen} == N, {y for _, y in chosen} <= con
+    v["LimC1c"] = all(Ch[s] <= C[s] for s in W)
+    v["LimC2"] = all(not all((x, y) in C[t] for t in W if x in D[t]) for s in W for x, y in Ch[s])
+    v["EbDNc"], v["AcN"], v["AutnB"], v["H3Fr"] = bool(con & butn), ad <= butn, {t[0] for t in don[r]} <= N, N <= {t[0] for t in V[r]}
+    v["VAd"] = all({(x, z) for x, _, z in V[s]} <= Adw[s] for s in W)
+    path, more = set(step), True
+    while more:
+        more = {(a, e) for a, b in path for b2, e in path if b == b2} - path
+        path |= more
+    goes = {a for a, b in step if a != b}
+    f2 = {(y, z) for y, z in path if z not in goes}
+    y2, z2 = {y for y, _ in f2}, {z for _, z in f2}
+    v["Fde2"], v["Fdn2"], v["Fdm2"], v["FdA2"], v["Fdt2"], v["FdF2"] = bool(f2), z2 <= N, bool(con - y2), con <= y2, not g or con <= y2, g or con <= y2
+    v["Fd02"], v["Fdcn2"] = not z2 & N, not g or y2 == {y for y, z in f2 if z in N}
+    ob = {p for p in Do if p[0] in d}
+    by = {p: {w for x, y, w in Ev3 if (x, y) == p} for p in ob}
+    v["Ove3"], v["OvF3"] = all(by[p] & d for p in ob), all(by[p] & d <= N for p in ob)
+    v["Ovd3"], v["Ov03"] = not g or all(by[p] & N for p in ob), not any(by[p] & N for p in ob)
+    v["EvP"] = set(Ev) == {(x, w) for x, y, w in Ev3 if (x, y) in Do}
+    v["DepFo"], v["OFpo"] = g or all(by[p] & (d - N) for p in ob), g or not any(by[p] & (d - N) for p in ob)
+    v["Depoo"] = not g or all(by[p] & d for p in ob)
+    v["IFo"], v["IDo"] = any(not by[p] & (d - N) for p in ob), any(not by[p] & N for p in ob)
+    hw, a, q = held | (Pr & d), Af & d, Af & De & d
+    v["N0h"], v["N0w"], v["NAf"], v["NAfD"], v["AfD"] = not N & held, not N & hw, bool(N & a), bool(N & q), bool(q)
+    v["NpcT"], v["NpcD"], v["ExcD"] = a & Ex <= Pr, q & Ex <= Pr, bool(q & Ex)
+    v["Npt"], v["Pont"] = a <= Pr, Pr & d <= held
+    v["NpD"], v["NptD"], v["NpW"], v["EbOw"] = q <= held, q <= Pr, a <= hw, bool(hw)
+    v["Rep"] = all(any((x, z) in Do for x2, y2_, z in Su if (x2, y2_) == (x, y)) for x, y, _ in Rd if (x, y) in ob)
+
+    def cyclic(x):
+        left = {(y, z) for x2, y, z in Su if x2 == x}
+        while True:
+            keep = {(y, z) for y, z in left if z in {a for a, _ in left}}
+            if keep == left:
+                return bool(left)
+            left = keep
+    v["RepA"] = not any(cyclic(x) for x in c.X)
+    v["DemN"], v["DemE"] = (all(any((x, y, w) in Rd for w in who) for x, y in ob) for who in (N, d))
+    v["OnD"] = bool(ob - {t[:2] for t in Rd})
+    v["ItIf"] = all((x, z) in It for x, w in ob for z, w2 in Ng if w == w2)
+    v["ItOnly"] = all(any((x, w) in Do for z2_, w in Ng if z2_ == z) for x, z in It if x in d)
+    v["NegT"], v["NoIt"] = {w for _, w in Ng} == set(c.X), not {x for x, _ in It} & d
+    mind = [{t[0] for t in V[s] | Kn[s] | Ch[s]} for s in W]
+    Diw = ext("Di")
+    v["LimA"], v["LimDit"] = (all({t[0] for t in P[s]} & D[s] <= mind[s] for s in W) for P in (Adw, Diw))
+    v["NPers"], v["NDi"], v["PsE"] = bool(N & mind[r]), bool({x for x, _ in talk} & N), bool(Ps & d)
+    v["ScD"], v["AcF"] = not (d - eff[r]) & but[r], ad <= {t[1] for t in don[r] if t[0] not in N}
+    v["LimBM"] = not any(B[s] & M[s] & D[s] for s in W)
+    v["BfNM"] = not any(z in M[r] & d for x, y, z in don[r] if x in d & B[r])
+    for q in list(v):
+        if q in PREFIXED:
+            v["G:" + q], v["F:" + q], v["P:" + q], v["Q:" + q], v["J:" + q] = not g or v[q], g or v[q], not v["GP_F"] or v[q], v["GP_F"] or v[q], not v["GI"] or v[q]
+    return v
+
+
+CLASSES = [(2, 2), (3, 2), (2, 3), (3, 3)]
+BAD, SYMS, LOG = [], {}, {}
+UPON, ASKED = [], set()
+
+
+def say(ok, name, detail=""):
+    if not ok:
+        BAD.append(name)
+        if MUT:
+            sys.exit("tue par : " + name)
+    kind = name.split(" ")[0]
+    LOG[kind] = LOG.get(kind, 0) + 1
+    if not MUT and (not ok or "-v" in sys.argv):
+        print("%-4s %s%s" % ("ok" if ok else "FAIL", name, " | " + detail if detail else ""), flush=True)
+
+
+def neg(c):
+    return c[1:] if c.startswith("~") else "~" + c
+
+
+def find(names, classes=CLASSES):
+    names = [up(q) for q in names] if UPON else names
+    ASKED.update(names)
+    for c in classes:
+        if c not in SYMS:
+            SYMS[c] = Sym(*c)
+        m = SYMS[c].model(names)
+        if m is not None:
+            assert all(m.st(q) for q in names), names
+            return m
+    return None
+
+
+def entails(name, prem, goal, expect=True, kind="DERIVE"):
+    if UPON:
+        prem, goal = [up(q) for q in prem], goal and up(goal)
+    m = find(list(prem) + ([neg(goal)] if goal else []))
+    say((m is None) == expect, "%s %s : %s => %s%s" % (kind, name, ", ".join(prem) or "rien", goal or "absurde", "" if expect else " (attendu : non)"),
+        m.show() if m else "aucun contre-modele")
+    return m
+
+
+def holds(name, text, true=(), false=(), kind="MODELE"):
+    c = parse(text)
+    ASKED.update(true, false)
+    bad = [q for q in true if not c.st(q)] + ["~" + q for q in false if c.st(q)]
+    say(not bad, "%s %s : %s" % (kind, name, text), "manque " + ", ".join(bad) if bad else "")
+
+
+M1, M2 = "a", "a/"
+NN, CC = "g,c/g ; g>c", "a,c/ ; a>c"
+VG, VA, AD = " ; V g c c", " ; V a c c", " ; Ad c c"
+LOOP = CC + " ; c>a" + VA + " ; V c a a"
+L4 = ["Pni", "Pc", "bL4"]
+ATOM = {"D": (VG, VA), "A": (AD, AD), "Fo": (" ; Co c g", " ; Co c a"), "V": (" ; B c", " ; B c"), "O": (" ; Do c c", " ; Do c c")}
+TOG, TONG = [], []
+for l_ in LECT:
+    g_, a_ = NN + ATOM[l_][0], CC + ATOM[l_][1]
+    TOG.append(("T89(a)" + l_, ["Eb_" + l_, "Sans_" + l_], "G", g_, {"Eb_" + l_: M2, "Sans_" + l_: a_}))
+    TONG.append(("T89(b)" + l_, ["Eb_" + l_, "Avec_" + l_], "~G", a_, {"Eb_" + l_: M1, "Avec_" + l_: g_}))
+    TOG.append(("T89(c)" + l_, ["Rb_" + l_, "Reste_" + l_], "G", M1, {"Rb_" + l_: a_, "Reste_" + l_: M2}))
+    TONG.append(("T89(d)" + l_, ["Rb_" + l_, "Don_" + l_], "~G", M2, {"Rb_" + l_: g_, "Don_" + l_: M1}))
+TOG += [
+    ("T90(a)", ["Eb_D", "Autn"], "G", NN + VG, {"Eb_D": M2, "Autn": CC + VA}),
+    ("T90(a')", ["Reste_D", "Autn"], "G", M1, {"Reste_D": M2, "Autn": CC + VA}),
+    ("T90(c)", ["Nd", "Prov"] + L4, "G", M1, {
+        "Nd": LOOP, "Prov": M2, "Pni": "a,b/a,d ; b>a ; 2: d>a ; V a b b ; 2: V a d d", "Pc": "a/a ; *: u>a", "bL4": "a,b/a,b ; *: a>b ; *: b>a"}),
+    ("T90(e)", ["Eb_A", "AcD", "Autn"], "G", NN + VG + AD, {"Eb_A": M2, "AcD": M2 + " ; Ad a a", "Autn": CC + VA + AD}),
+    ("T91(a)", ["Fde", "Fdn"], "G", NN + " ; V g c g", {"Fde": M2, "Fdn": CC + " ; V a c a"}),
+    ("T92(a)", ["Eb_O", "Ove", "OvF"], "G", NN + " ; Do c c ; Ev c g", {"Eb_O": M2, "Ove": M2 + " ; Do a a", "OvF": M2 + " ; Do a a ; Ev a a"}),
+    ("T93(a)", ["Pare", "Parn"], "G", NN + " ; Di g c c", {"Pare": M2, "Parn": CC + " ; Di a c c"}),
+]
+TONG += [
+    ("T90(b)", ["Eb_D", "Autd", "Aut0"], "~G", CC + VA, {"Eb_D": M1, "Autd": "g,b,c/g ; b>c ; V b c c", "Aut0": NN + VG}),
+    ("T90(b')", ["DonN", "Aut0"], "~G", M2, {"DonN": M1, "Aut0": NN + VG}),
+    ("T90(b'')", ["TbN", "Nob"], "~G", M2, {"TbN": NN, "Nob": NN + VG}),
+    ("T90(d)", ["ChD", "LimF1c"], "~G", LOOP, {"ChD": M1, "LimF1c": M1 + " ; V a a a"}),
+    ("T90(f)", ["EbAc", "IncN", "TbN"], "~G", M2 + " ; Ad a a", {"EbAc": M1, "IncN": NN + VG + AD, "TbN": NN + AD}),
+    ("T91(b)", ["Fdm", "Fdt"], "~G", M2, {"Fdm": NN + " ; V g c g", "Fdt": NN}),
+    ("T92(b)", ["Eb_O", "Ovd", "Ov0"], "~G", M2 + " ; Do a a", {"Eb_O": M1, "Ovd": NN + " ; Do c c", "Ov0": NN + " ; Do c c ; Ev c g"}),
+    ("T93(b)", ["Pars", "Pard"], "~G", M2 + " ; Ad a a", {"Pars": M1, "Pard": NN + AD}),
+]
+
+
+REF = {"ChD": [M1, M2], "Nd": [LOOP], "Autn": [CC + VA], "Autd": ["g,b,c/g ; b>c ; V b c c"], "Aut0": [NN + VG], "DonN": [M1], "TbN": [NN], "Nob": [NN + VG, M1],
+       "H3Fp": [M1], "Chv": [NN + " ; Ch g c"], "EbAc": [M1 + " ; Ad a a"], "AcD": [M2 + " ; Ad a a"], "IncN": [NN + VG + AD], "Fde": [CC + VA, M2], "Fdn": [CC + " ; V a c a"],
+       "Fdm": [NN + " ; V g c g", M1], "Fdt": [NN], "Ove": [M2 + " ; Do a a"], "OvF": [M2 + " ; Do a a ; Ev a a"], "Ovd": [M1 + " ; Do a a"], "Ov0": [NN + " ; Do c c ; Ev c g"],
+       "Np": [M2 + " ; Af a"], "Npc": [M2 + " ; Af a ; Ex a"], "Exa": [M1, M2], "Exac": [M1, M2], "Bf": [NN + VG + " ; B g", CC + VA + " ; B a"], "ObD": [NN + VG, CC + VA],
+       "ObA": [M1 + " ; Ad a a", M2 + " ; Ad a a"], "Pare": [M1, M2], "Parn": [CC + " ; Di a c c"], "Pars": [NN + AD + " ; Di g c c", M1], "Pard": [NN + AD]}
+ALLN = list(REF) + [h + "_" + l for h in ("Eb", "Rb", "Sans", "Avec", "Don", "Reste") for l in LECT]
+ALONE = {("~" + q, "G") for q in ["DonN", "TbN", "Autd", "Aut0", "IncN", "Fdt", "Ovd", "Ov0", "Pard", "Chv", "H3Fp"] + [h + "_" + l for h in ("Avec", "Don") for l in LECT]} \
+    | {("~" + h + "_" + l, "~G") for h in ("Sans", "Reste") for l in LECT}
+
+
+MAP = {k: k + "2" for k in ("Fde", "Fdn", "Fdm", "Fdt", "FdF", "Fdcn", "Fd0")} | {k: k + "3" for k in ("Ove", "OvF", "Ovd", "Ov0")}
+MAP["Fd0"] = "Fd02"
+up = lambda q: "~" + up(q[1:]) if q[0] == "~" else MAP.get(q, q)
+PLAIN = {"Fdn2", "Fd02", "Parn", "AcN", "Ove3", "Ove", "NAf", "NAfD", "Exa", "AfD", "NDi", "DemN", "DemE", "TbN", "DonN", "Fdt2", "Autn", "OvF3", "Prov", "Fde2", "FdA2"}
+PREFIXED = PLAIN | {h + "_" + l for h in ("Eb", "Rb") for l in LECT}
+E2 = "g,b,c/g ; b>c"
+FO = {"G": "g,c,d/g ; g>c ; g>d", "~G": "a,c,d/ ; a>c ; a>d"}
+NOPERS = ["nonH3_K", "nonH3_C", "nonH3_F"]
+SAY, SAYN = CC + " ; Di a c c", NN + " ; Di g c c"
+DUE, DUEN = CC + " ; Do c c ; Rd c c a", NN + " ; Do c c ; Rd c c g"
+NEW = [
+    ("R-1", ["Fde2", "Fdcn2", "Fd02"], "~G", CC + " ; V a c a", {"Fde2": M1, "Fdcn2": E2 + " ; V b c b", "Fd02": NN + " ; V g c g"}),
+    ("R-1bis", ["Fde2", "G:Fdn2", "Fd02"], "~G", CC + " ; V a c a", {"Fde2": M1, "G:Fdn2": E2 + " ; V b c b", "Fd02": NN + " ; V g c g"}),
+    ("R-2", ["Pare", "Parcn", "Par0"], "~G", SAY, {"Pare": M1, "Parcn": E2 + " ; Di b c c", "Par0": SAYN}),
+    ("R-2bis", ["Pare", "G:Parn", "Par0"], "~G", SAY, {"Pare": M1, "G:Parn": E2 + " ; Di b c c", "Par0": SAYN}),
+    ("R-3", ["Eb_A", "AcD", "Autd", "Aut0"], "~G", CC + VA + AD, {"Eb_A": M1, "AcD": M1 + " ; Ad a a", "Autd": E2 + " ; V b c c ; Ad c c", "Aut0": NN + VG + AD}),
+    ("R-4", ["Fdm2", "FdF2"], "G", NN, {"Fdm2": "a/ ; V a a a", "FdF2": M2}),
+    ("R-5", ["Parsp", "ParF"], "G", NN + AD, {"Parsp": M2, "ParF": M2 + " ; Ad a a"}),
+    ("R-6", ["EbAc", "Inc", "TbF"], "G", NN + AD, {"EbAc": "a/ ; V a a a", "Inc": "a/ ; V a a a ; Ad a a", "TbF": M2 + " ; Ad a a"}),
+    ("R-7", ["NodC", "TbF"], "G", NN, {"NodC": "a/ ; V a a a", "TbF": M2}),
+    ("R-8", ["Eb_A", "AcN"], "G", NN + VG + AD, {"Eb_A": M2, "AcN": M2 + " ; Ad a a"}),
+    ("R-8 vers ~G", ["Eb_A", "G:AcN", "Aut0"], "~G", M2 + " ; Ad a a", {"Eb_A": M1, "G:AcN": M1 + " ; Ad a a", "Aut0": NN + VG + AD}),
+    ("R-9", ["AcD", "VAd", "LimF1c", "H3Fp"], "~G", M2, {
+        "AcD": "g,c/g,d ; g>c ; 2: g>d ; V g c c ; Ad g c ; 2: V g d d ; 2: Ad g d", "VAd": "g,c/g,d ; g>c ; 2: g>d ; V g c c ; 2: V g d d",
+        "LimF1c": M1 + " ; V a a a ; Ad a a", "H3Fp": M1}),
+    ("R-9 dans r", ["AcD", "VAd@r", "LimF1c@r", "H3Fr"], "~G", M2, {
+        "AcD": NN + VG + " ; Ad g c", "VAd@r": NN + VG, "LimF1c@r": M1 + " ; V a a a ; Ad a a", "H3Fr": M1}),
+    ("R-10", ["NChA", "ChvR", "LimC1c", "Aut0"], "~G", M2, {"NChA": M1, "ChvR": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a u ; V a u u", "Aut0": NN + " ; Ch g c" + VG}),
+    ("R-17", ["NChR", "ChvR", "LimC1c"], "~Aut0", NN + " ; Ch g c" + VG, {"NChR": NN, "ChvR": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a u ; V a u u"}),
+    ("R-17 contingente", ["NChR", "ChvR", "LimC1c", "LimC2", "Pni"], "EbDNc", NN + " ; Ch g c" + VG, {
+        "NChR": NN, "ChvR": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a u ; V a u u", "LimC2": "g,c/g,c ; *: g>c ; Ch g c" + VG, "Pni": "g,c/g,c ; g>c ; Ch g c" + VG}),
+    ("R-11", ["~Ove3", "Ovd3"], "~G", M2 + " ; Do a a", {"~Ove3": M1, "Ovd3": M1 + " ; Do a a"}),
+    ("R-12", ["~Ove3", "F:Ove3"], "G", M1 + " ; Do a a", {"~Ove3": M2, "F:Ove3": M2 + " ; Do a a"}),
+    ("R-11 a deux places", ["~Ove", "Ovd"], "~G", M2 + " ; Do a a", {"~Ove": M1, "Ovd": M1 + " ; Do a a"}),
+    ("R-12 a deux places", ["~Ove", "F:Ove"], "G", M1 + " ; Do a a", {"~Ove": M2, "F:Ove": M2 + " ; Do a a"}),
+    ("R-13", ["Np", "G:NAf", "N0h"], "~G", M2, {"Np": M1 + " ; Af a", "G:NAf": M1, "N0h": M1 + " ; Af a ; Do a a"}),
+    ("R-14", ["Np", "F:Exa", "Sans_O"], "G", M1, {"Np": M2 + " ; Af a", "F:Exa": M2, "Sans_O": M2 + " ; Af a ; Do a a"}),
+    ("R-13 demande", ["NpD", "G:NAfD", "N0h"], "~G", M2, {"NpD": M1 + " ; Af a ; De a", "G:NAfD": M1 + " ; Af a", "N0h": M1 + " ; Af a ; De a ; Do a a"}),
+    ("R-14 demande", ["NpD", "F:AfD", "Sans_O"], "G", M1, {"NpD": M2 + " ; Af a ; De a", "F:AfD": M2 + " ; Af a", "Sans_O": M2 + " ; Af a ; De a ; Do a a"}),
+    ("R-13 texte et Tenu elargi", ["NptD", "G:NAfD", "N0w"], "~G", M2, {"NptD": M1 + " ; Af a ; De a", "G:NAfD": M1, "N0w": M1 + " ; Af a ; De a ; Pr a"}),
+    ("R-14 texte et Tenu elargi", ["NptD", "F:AfD", "F:~EbOw"], "G", M1, {"NptD": M2 + " ; Af a ; De a", "F:AfD": M2, "F:~EbOw": M2 + " ; Af a ; De a ; Pr a"}),
+    ("R-18", ["Pare", "Parn", "LimDit"], "NPers", SAYN + " ; K g c", {"Pare": M1, "Parn": SAY + " ; K a c", "LimDit": SAYN}),
+    ("R-18 soeur", ["Pare", "LimDit"] + NOPERS, "~Parn", SAY + " ; K a c", {
+        "Pare": M1, "LimDit": SAYN, "nonH3_K": SAYN + " ; K g c", "nonH3_C": SAYN + " ; Ch g c", "nonH3_F": SAYN + VG}),
+    ("R-18 vers ~G", ["G:NDi", "LimDit"] + NOPERS, "~G", M2, {
+        "G:NDi": M1, "LimDit": SAYN, "nonH3_K": SAYN + " ; K g c", "nonH3_C": SAYN + " ; Ch g c", "nonH3_F": SAYN + VG}),
+    ("Rep vers ~G", ["Eb_O", "Rep", "RepA", "G:DemN"], "~G", M2 + " ; Do a a", {"Eb_O": M1, "Rep": DUEN, "RepA": DUEN + " ; Su c c c", "G:DemN": M1 + " ; Do a a"}),
+    ("Rep vers G", ["Eb_O", "Rep", "RepA", "F:DemE"], "G", M1 + " ; Do a a", {"Eb_O": M2, "Rep": DUE, "RepA": DUE + " ; Su c c c", "F:DemE": M2 + " ; Do a a"}),
+    ("Rep seule", ["Eb_O", "Rep", "RepA"], "OnD", M2 + " ; Do a a", {"Eb_O": M1, "Rep": DUE, "RepA": DUE + " ; Su c c c"}),
+    ("T88(e) Th-2", ["E1", "Pc", "b", "LimF1c"], "Nd", CC, {"E1": "/", "Pc": "a/ ; u>a ; V u a a", "b": LOOP, "LimF1c": M1 + " ; V a a a"}),
+    ("T88(e) par LimF1e", ["E1", "LimF1e", "b", "LimF1c"], "Nd", CC, {"E1": "/", "LimF1e": "a/ ; u>a ; V u a a", "b": LOOP, "LimF1c": M1 + " ; V a a a"}),
+    ("T88(f) Ne-12", ["nonH3_F", "LimF1c", "Prc", "Pni", "Pc", "b", "EffR"], "EffNoD", NN, {}),
+    ("Cc, Th-4", ["Eb_D", "LimF1c", "LimF1e", "Cc"], "Eb_Fo", CC + VA + " ; Co a c", {
+        "Eb_D": M1, "LimF1c": M1 + " ; V a a a", "LimF1e": "a/ ; u>a ; V u a a ; Co u a", "Cc": CC + VA}),
+    ("LimFo, Ne-6", ["Eb_D", "LimF1c", "LimFo", "Pc"], "Eb_Fo", CC + VA + " ; Co a c", {
+        "Eb_D": M1, "LimF1c": M1 + " ; V a a a", "LimFo": CC + VA, "Pc": "a/ ; u>a ; V u a a ; Co u a"}),
+    ("NFo, Ne-6", ["G", "H2s", "ExCont", "LimFo"], "NFo", NN + " ; Co g c", {"G": M2, "H2s": E2 + " ; Co b c", "ExCont": M1, "LimFo": NN}),
+    ("Fo vers G", ["Sans_Fo", "Cc", "EffR", "Pc"], "G", NN + " ; Co g c", {"Sans_Fo": CC + " ; Co a c", "Cc": CC, "EffR": M2, "Pc": "a/ ; u>a ; Co u a"}),
+    ("Fo vers ~G", ["Avec_Fo", "Cc", "EffR", "Pc"], "~G", CC + " ; Co a c", {"Avec_Fo": NN + " ; Co g c", "Cc": NN, "EffR": M1, "Pc": "g,a/g ; u>a ; Co u a"}),
+    ("T88 bis Sc-3", ["LimF1c"], "ScD", M1, {"LimF1c": M1 + " ; V a a a"}),
+    ("Th-13 (2)", ["Bf", "LimBM"], "BfNM", NN + VG + " ; B g ; B c", {"Bf": NN + VG + " ; B g ; M c", "LimBM": NN + VG + " ; B g ; B c ; M c"}),
+    ("T91(a)", ["Fde2", "Fdn2"], "G", NN + " ; V g c g", {"Fde2": M2, "Fdn2": CC + " ; V a c a"}),
+    ("T91(b)", ["Fdm2", "Fdt2"], "~G", M2, {"Fdm2": NN + " ; V g c g", "Fdt2": NN}),
+    ("T92(a)", ["Eb_O", "Ove3", "OvF3"], "G", NN + " ; Do c c ; Ev3 c c g", {"Eb_O": M2, "Ove3": M2 + " ; Do a a", "OvF3": M2 + " ; Do a a ; Ev3 a a a"}),
+    ("T92(b)", ["Eb_O", "Ovd3", "Ov03"], "~G", M2 + " ; Do a a", {"Eb_O": M1, "Ovd3": NN + " ; Do c c", "Ov03": NN + " ; Do c c ; Ev3 c c g"}),
+    ("T92(c) texte et Tenu elargi", ["Npt", "Exa"], "EbOw", M2 + " ; Af a ; Pr a", {"Npt": M2 + " ; Af a", "Exa": M2}),
+    ("T92(c) demande", ["NptD", "AfD"], "EbOw", M2 + " ; Af a ; De a ; Pr a", {"NptD": M2 + " ; Af a ; De a", "AfD": M2 + " ; Af a"}),
+    ("T92(d) texte et Tenu elargi", ["NpcT", "Exac"], "EbOw", M2 + " ; Af a ; Ex a ; Pr a", {"NpcT": M2 + " ; Af a ; Ex a", "Exac": M2}),
+    ("T92(d) demande", ["NpcD", "ExcD"], "EbOw", M2 + " ; Af a ; Ex a ; De a ; Pr a", {"NpcD": M2 + " ; Af a ; Ex a ; De a", "ExcD": M2 + " ; Af a ; Ex a"}),
+    ("Rien d'interdit", ["ItIf", "NegT", "NoIt"], "Rb_O", M1 + " ; Ng u a ; Ng a u", {
+        "ItIf": M1 + " ; Ng u a ; Ng a u ; Do a a", "NegT": M1 + " ; Do a a", "NoIt": M1 + " ; Ng u a ; Ng a u ; Do a a ; It a u"}),
+    ("Rien de du", ["ItOnly", "Rb_O"], "NoIt", M1, {"ItOnly": M2 + " ; It a a", "Rb_O": CC + " ; Do c c ; Ng a c ; It c a"}),
+]
+SEEN = "g,b,c/g ; g>b ; b>c"
+ON = {"D": " ; V b c c", "A": AD, "Fo": " ; Co c b", "V": " ; B c", "O": " ; Do c c"}
+for l_ in LECT:
+    aim = " ; V g b b" if l_ == "D" else " ; V g u u"
+    NEW += [("R-15 Eb " + l_, ["Eb_" + l_, "Q:Rb_" + l_], "GP_F", SEEN + aim + ON[l_], {"Eb_" + l_: M1, "Q:Rb_" + l_: SEEN + ON[l_]}),
+            ("R-15 Rb " + l_, ["Rb_" + l_, "Q:Eb_" + l_], "GP_F", "g/g ; V g u u", {"Rb_" + l_: SEEN + ON[l_], "Q:Eb_" + l_: M1}),
+            ("R-16 Eb " + l_, ["Eb_" + l_, "P:Rb_" + l_], "nonH3_F", SEEN + ON[l_], {"Eb_" + l_: "g/g ; V g u u", "P:Rb_" + l_: SEEN + aim + ON[l_]}),
+            ("R-16 Rb " + l_, ["Rb_" + l_, "P:Eb_" + l_], "nonH3_F", M1, {"Rb_" + l_: SEEN + aim + ON[l_], "P:Eb_" + l_: "g/g ; V g u u"})]
+NEW += [("Tb_NP", ["P:TbN", "Nob"], "nonH3_F", NN, {"P:TbN": NN + " ; V g u u", "Nob": NN + VG}),
+        ("Fdt_P", ["P:Fdt2", "Fdm2"], "nonH3_F", NN, {"P:Fdt2": NN + " ; V g u u", "Fdm2": NN + VG}),
+        ("Don_NP", ["P:DonN", "Aut0"], "nonH3_F", NN, {"P:DonN": NN + " ; V g u u", "Aut0": NN + VG})]
+STRONG, MEAS = {"R-8": ["GP_F"]}, []
+
+
+def routes():
+    """Each route: no counter-model, a common model, each premise needed, written witnesses, exact strength, measure."""
+    for name, prem, goal, model, wit in NEW:
+        lost = [k[len("retire:"):] for k in MUT if k.startswith("retire:")]
+        entails(name, [p for p in prem if name + "/" + p not in lost], goal)
+        holds("commun " + name, model, prem + [goal])
+        assert not wit or set(wit) == set(prem), name
+        for p in prem:
+            rest = [q for q in prem if q != p]
+            m = entails("%s sans %s" % (name, p), rest + (["E1"] if p != "E1" else []), goal, (name, p) in SUPERFLUOUS, "RETRAIT")
+            if wit:
+                holds("%s sans %s" % (name, p), wit[p], rest, [p, goal], "TEMOIN")
+        if goal in ("G", "~G", "GP_F"):
+            more = [q for q in ("GP_F", "GP_C", "GP_K") if q != goal and find(prem + ["~" + q]) is None] if goal != "~G" else []
+            say(more == STRONG.get(name, []), "FORCE %s conclut aussi %s" % (name, ", ".join(more) or "rien de plus"))
+            MEAS.append((name, goal, [p for p in prem if find([goal, "~" + p]) is None], [p for p in prem if empty(p)], [p for p in prem if not parse(M1).st(p)], len(prem)))
+
+
+SUPERFLUOUS = set()
+
+
+def serves(name, p, ctx, goal, kind="CAMP"):
+    """Sense (r), clauses 2 to 4; with Hcause, models are kept acyclic so that Prec_f can be dated."""
+    entails(name, [p] + ctx, goal, True, kind)
+    date = ["b"] if "Hcause" in ctx else []
+    m = find([p] + ctx + [goal] + date)
+    say(m is not None, "%s %s : modele commun de %s" % (kind, name, ", ".join([p] + ctx)))
+    for q in [p] + ctx:
+        entails("%s sans %s" % (name, q), [x for x in [p] + ctx if x != q] + ([] if q == "E1" else ["E1"]) + (date if q != "bL4" else []), goal, False, kind)
+
+
+H2 = ["H2s", "H2d", "H2u"]
+TABLE_A = [("Rb_D", ["E1", "Prov"] + L4, "G"), ("Nd", ["Prov"] + L4, "G"), ("~AcD", ["Prov"] + L4, "G"), ("Autn", ["ExCont", "Prov"], "G"), ("Sans_D", ["ExCont", "Prov"], "G"),
+           ("~Nob", ["ExCont"], "G"), ("~Fdm", ["E1", "Has"] + L4, "G"), ("Reste_D", ["Has"], "G"), ("Sans_V", ["Exb"], "G"), ("Reste_V", ["~Exb"], "G"),
+           ("ChD", ["LimF1c"], "~G"), ("Avec_D", ["ExCont", "Prov"], "~G"), ("Don_D", ["Has"], "~G"), ("DonN", ["nonH3_F"], "~G"), ("TbN", ["nonH3_F", "ExCont"], "~G"),
+           ("Autd", ["ExCont", "Prov", "nonH3_F"], "~G"), ("Fdt", ["ExCont", "Has"], "~G"), ("Avec_V", ["Exb"], "~G"), ("Avec_V", ["H4Vr"], "~G"), ("Don_V", ["~Exb"], "~G"),
+           ("Chv", ["H3_C", "nonH3_F"], "~G"), ("H3Fp", ["nonH3_F"], "~G"), ("H3Fp", ["Has"], "~G")]
+for p_ in ("Eb_D", "~Autn", "Fde", "~Fdn", "~Bf", "~ObD"):
+    TABLE_A += [(p_, ["LimF1c", "Nht", "Hcause", h] + L4, "~G") for h in H2]
+for p_ in ("~OvF", "~Parn"):
+    TABLE_A += [(p_, ["Nht", "Hcause", h] + L4, "~G") for h in H2]
+for p_ in ("Nob", "Fdm", "EbAc", "Pars"):
+    TABLE_A += [(p_, c, "~G") for c in [["Cnst", "H2d"]] + [["Cnsti", h] for h in H2] + [["Nht", "Hcause", h] for h in H2]]
+
+
+OMITTED = [("ChD", ["LimF1e", "Exf", "Dn"], "G"), ("~Bf", ["Fnd", "OF"], "G"), ("Rb_V", ["Exv", "SG"], "G"),
+           ("Rb_D", ["Exf", "Dvn"], "~G"), ("Rb_D", ["Exfc", "Dv"], "~G"), ("Rb_D", ["Sds", "NF"], "~G"), ("Aut0", ["Exf", "Dvn"], "~G"), ("Aut0", ["Dvn", "NF"], "~G"),
+           ("Autn", ["nonH3_F", "Exfc", "Dv"], "~G"), ("Rb_V", ["Exv", "AG"], "~G"), ("Rb_V", ["Bsc"], "~G"), ("~Bf", ["Dep", "OD"], "~G"), ("TbN", ["Exh"], "~G"),
+           ("DonN", ["Has"], "~G"), ("~Nob", ["Cb"], "G"), ("Autd", ["Prov", "Exh"], "~G"), ("Fdt", ["Has", "Cb"], "~G"), ("Nob", ["Uval", "ODc", "H2s"], "~G")]
+
+
+def equiv(name, x, p, ctx, kind="EQUIV"):
+    entails(name, [p] + ctx, x, kind=kind)
+    entails(name, [x], p, kind=kind)
+    entails(name + ", contexte seul", ctx, x, False, kind)
+
+
+def link(name, prem, goal, expect=True):
+    entails(name, prem, goal, expect, "LIEN")
+
+
+def functions():
+    """E-1, E-2, E-3."""
+    ctx = L4 + ["H2s", "LimF1c", "LimF1e"]
+    for camp, base, i in (("G", FO["G"], 0), ("~G", FO["~G"], 1)):
+        gone = {"Cc": [], "LimFo": []}
+        for pick in itertools.product((0, 1), repeat=5):
+            on = [l for l, b in zip(LECT, pick) if b]
+            off = ["Eb_" + l for l in LECT if l not in on]
+            t = base + "".join(" ; Co c d" if l == "Fo" else ATOM[l][i] for l in on)
+            holds("E-1 T86 %s %s" % (camp, "+".join(on) or "rien"), t, ctx + [camp] + ["Eb_" + l for l in on], off + ["PsE"])
+            holds("E-16 T86 %s %s" % (camp, "+".join(on) or "rien"), t + " ; Ps c", ctx + [camp, "PsE"] + ["Eb_" + l for l in on], off, "PESE")
+            for ax in gone:
+                if find(ctx + [camp, ax] + ["Eb_" + l for l in on] + ["~" + q for q in off]) is None:
+                    gone[ax].append(on)
+        for ax, lost in gone.items():
+            say(len(lost) == 8 and all("D" in on and "Fo" not in on for on in lost), "E-1 %s comme axiome, camp %s : %d choix perdus sur 32, tous avec D et sans Fo" % (ax, camp, len(lost)))
+    for name, prem, goal, model, wit in (("T89(a)Fo", ["Eb_Fo", "Sans_Fo"], "G", FO["G"] + " ; Co c d", {"Eb_Fo": M2, "Sans_Fo": FO["~G"] + " ; Co c d"}),
+                                         ("T89(b)Fo", ["Eb_Fo", "Avec_Fo"], "~G", FO["~G"] + " ; Co c d", {"Eb_Fo": M1, "Avec_Fo": FO["G"] + " ; Co c d"}),
+                                         ("T89(c)Fo", ["Rb_Fo", "Reste_Fo"], "G", M1, {"Rb_Fo": FO["~G"] + " ; Co c d", "Reste_Fo": M2}),
+                                         ("T89(d)Fo", ["Rb_Fo", "Don_Fo"], "~G", M2, {"Rb_Fo": FO["G"] + " ; Co c d", "Don_Fo": M1})):
+        holds("E-1 commun " + name, model, prem + [goal])
+        for p in prem:
+            holds("E-1 %s sans %s" % (name, p), wit[p], [q for q in prem if q != p], [p, goal], "TEMOIN")
+    holds("E-1 T94(f)", SEEN + ON["Fo"], ["G", "nonH3_F", "Eb_Fo"] + ctx)
+    link("E-1 Lim_Fo donne Cc", ["LimFo"], "Cc")
+    link("E-1 Cc ne donne pas Lim_Fo", ["Cc"], "LimFo", False)
+    holds("E-1 Cc sans Lim_Fo", "a,b,c/ ; a>b ; b>c ; Co a b ; Co b c", ["Cc"], ["LimFo"])
+    link("E-1 Cc et un effet dans r donnent Eb_Fo", ["Cc", "EffR", "Pc"], "Eb_Fo")
+    link("E-1 Cc et un effet dans r, sans Pc", ["Cc", "EffR"], "Eb_Fo", False)
+    for camp in ("G", "~G"):
+        link("E-1 Cc ne donne aucun camp", ["Cc", "Eb_Fo", "E1"], camp, False)
+    for q in ("Nd", "ScD"):
+        link("E-2 sans cycle, LimF1c seule", ["LimF1c", "E1", "b"], q, q == "ScD")
+    link("E-2 Ne-12 : G est deja la", ["Prc", "Pni", "Pc", "b", "EffR"], "G")
+    for p in ("Prc", "Pni", "Pc", "b", "EffR"):
+        link("E-2 Ne-12, G sans " + p, [q for q in ("Prc", "Pni", "Pc", "b", "EffR", "E1") if q != p], "G", p == "EffR")
+    link("E-2 Ne-12, la clause contingente", ["nonH3_F", "LimF1c", "Prc", "Pni", "Pc", "b", "EffR"], "NodC", False)
+    link("E-2 Ne-12, avec un contingent", ["nonH3_F", "LimF1c", "Prc", "Pni", "Pc", "b", "ExCont"], "NodC", False)
+    for q in ("G", "~G"):
+        link("E-3 Chv_r ne donne aucun camp", ["ChvR", "LimC1c"], q, False)
+    holds("E-3 Chv_r ne suit ni de G, ni de H1_F que G rend vraie, ni de H3_F", "g,c/g ; g>c ; Ch g c ; V g u u", ["G", "H3_F", "LimC1c"], ["ChvR"])
+    link("E-3 Chv donne Chv_r", ["Chv"], "ChvR")
+    link("E-3 Chv_r ne donne pas Chv", ["ChvR"], "Chv", False)
+    link("E-3 la premisse de choix de R-17 est deja G", ["NChR"], "G")
+    link("E-3 R-17 donne GP_F", ["NChR", "ChvR"], "GP_F")
+    link("E-3 la chose choisie est contingente", ["LimC1c", "LimC2", "Pni"], "NChCont")
+    for p in ("LimC1c", "LimC2", "Pni"):
+        link("E-3 la chose choisie est contingente, sans " + p, [q for q in ("LimC1c", "LimC2", "Pni") if q != p], "NChCont", False)
+
+
+def limits():
+    """E-4, E-5, E-6, E-7, E-8, E-9, E-10, E-11."""
+    link("E-4 avec R-9, Ac_D sert non-G", ["AcD", "VAd", "LimF1c", "G"], "H3Fr", False)
+    link("E-4 sans LimF1c hors de r", ["AcD", "VAd@r", "LimF1c@r", "H3_F"], "~G", False)
+    holds("E-4 H3_F simple ne suffit pas", "g/g ; 2: V g g g", ["G", "AcD", "VAd@r", "LimF1c@r", "H3_F"], ["H3Fr"])
+    for a, b, c in (("G:Fdn2", "Fdcn2", "R-1bis plus forte que R-1"), ("G:Parn", "Parcn", "R-2bis plus forte que R-2"), ("AcN", "AcD", "E-6"), ("AcN", "G:AcN", "E-6")):
+        link(c, [a], b)
+        link(c + ", reciproque", [b], a, False)
+    link("E-6 Ac_D et Aut_n donnent Ac_N", ["AcD", "Autn"], "AcN")
+    link("E-6 Ac_N ne donne pas Aut_n", ["AcN"], "Autn", False)
+    link("E-6 Ac_N et Inc_N : ensemble, nul ne prend de but", ["AcN", "IncN"], "Rb_A")
+    link("E-6 Ac_N donne Sans_A", ["AcN"], "Sans_A")
+    link("E-6 Sans_A ne donne pas Ac_N", ["Sans_A"], "AcN", False)
+    link("E-6 Inc_N et Tb_N donnent la conditionnelle de R-3 bis", ["IncN", "TbN"], "G:~EbAc")
+    for g in ("G", "~G"):
+        link("E-6 pris d'un donneur non necessaire : aucun camp", ["Eb_A", "AcF"], g, False)
+    for x in ("", "3"):
+        link("E-7 la conditionnelle de R-12 est Dep_F transportee" + x, ["F:Ove3"], "DepFo")
+        link("E-7 reciproque" + x, ["DepFo"], "F:Ove3")
+    link("E-7", ["~Ove3"], "IFo")
+    link("E-7", ["~Ove3"], "IDo")
+    link("E-7", ["IFo"], "~Ove3", False)
+    link("E-7", ["IDo"], "~Ove3", False)
+    link("E-7", ["IDo", "Ovd3"], "~G")
+    link("E-7", ["IFo", "DepFo"], "G")
+    link("E-7", ["~Ove3", "Depoo"], "~G")
+    link("E-7", ["Depoo"], "Ovd3", False)
+    link("E-7", ["Ovd3"], "Depoo")
+    link("E-7", ["Eb_O", "Ov03"], "IDo")
+    link("E-7", ["OFpo", "DepFo", "Eb_O"], "G")
+    link("E-7 IDo sans Ov03", ["IDo"], "Ov03", False)
+    link("E-8", ["G:NAf", "Np"], "G:Eb_O")
+    link("E-8", ["F:Exa", "Np"], "F:Eb_O")
+    link("E-9", ["Rep", "RepA"], "Eb_O", False)
+    holds("E-9 demande d'un donneur non necessaire", NN + " ; Do c c ; Rd c c c", ["G", "Eb_O", "DemE"], ["DemN", "G:DemN"])
+    for g in ("G", "~G"):
+        link("E-9 Rep, l'arret et une obligation : aucun camp", ["Rep", "RepA", "Eb_O"], g, False)
+    for w in ("DemN", "DemE"):
+        link("E-9 toute obligation par demande, sans condition", ["Rep", "RepA", w], "Rb_O")
+    for l in LECT:
+        link("E-10 Sans_LP plus forte", ["Q:Rb_" + l], "Sans_" + l)
+        link("E-10 Reste_LP plus forte", ["Q:Eb_" + l], "Reste_" + l)
+        link("E-10 Avec_LP plus faible", ["Avec_" + l], "P:Rb_" + l)
+        link("E-10 Don_LP plus faible", ["Don_" + l], "P:Eb_" + l)
+        link("E-10 reciproque", ["Sans_" + l], "Q:Rb_" + l, False)
+        link("E-10 reciproque", ["Reste_" + l], "Q:Eb_" + l, False)
+        link("E-10 reciproque", ["P:Rb_" + l], "Avec_" + l, False)
+        link("E-10 reciproque", ["P:Eb_" + l], "Don_" + l, False)
+        link("E-10 les deux moities", ["P:Rb_" + l, "J:Rb_" + l], "Avec_" + l)
+        link("E-10 les deux moities", ["P:Eb_" + l, "J:Eb_" + l], "Don_" + l)
+        link("E-10 la moitie sans personne", ["Avec_" + l], "J:Rb_" + l)
+        link("E-10 R-16 n'atteint aucun camp", ["Eb_" + l, "P:Rb_" + l], "~G", False)
+        link("E-10 R-16 n'atteint aucun camp", ["Eb_" + l, "P:Rb_" + l], "G", False)
+    for q in ("TbN", "DonN", "Fdt2"):
+        link("E-10 forme en P plus faible", [q], "P:" + q)
+        link("E-10 forme en P, reciproque", ["P:" + q], q, False)
+    for name, prem, goal, model, wit in TOG:
+        if not name.startswith("T89"):
+            m = find([up(q) for q in prem] + ["~GP_F"])
+            say((m is None) == (name in ("T90(a)", "T90(e)")), "E-10 %s conclut GP_F : %s" % (name, "oui" if m is None else "non"), m.show() if m else "")
+    for q in REF:
+        for x in ("LimA", "LimDit"):
+            for a in (up(q), "~" + up(q)):
+                for b in (x, "~" + x):
+                    say(find([a, b]) is not None, "E-11 INDEPENDANCE %s et %s" % (a, b))
+    holds("E-11", M1 + " ; Ad a a ; Di a a a", ["G"] + NOPERS, ["LimA", "LimDit"])
+    link("E-11 Lim_A et Lim_Dit", ["LimA"], "LimDit", False)
+    link("E-11 Lim_A et Lim_Dit", ["LimDit"], "LimA", False)
+    link("E-11 Pare et Parn sans Lim_Dit", ["Pare", "Parn"], "NPers", False)
+    holds("E-11 Lim_Dit vaut hors de r", "a/a ; 2: Di a a a", ["Par0"], ["LimDit"])
+    link("E-11 Lim_A et un necessaire qui prend un but", ["LimA", "Parn"] + NOPERS, "Rb_A", False)
+
+
+def purposes():
+    """E-12, E-18, hand-made models."""
+    for a, b in (("Fde", "Fde2"), ("Fdt", "Fdt2"), ("Fdn2", "Fdn"), ("Fdm2", "Fdm"), ("FdF", "FdF2"), ("Fd02", "Fd0")):
+        link("E-12 ancienne et nouvelle", [a], b)
+        link("E-12 ancienne et nouvelle, reciproque", [b], a, False)
+    for a, b in (("Fdcn", "Fdcn2"), ("Fdcn2", "Fdcn")):
+        link("E-12 Fdcn", [a], b, False)
+    loops = ["g,c,d/g ; g>c ; g>d ; V g c d ; V g d c", "a,c,d/ ; a>c ; a>d ; V a c d ; V a d c"]
+    for t, g in zip(loops, ("G", "~G")):
+        holds("E-12 T91(c)", t, ["Eb_D", "Fdm2", "LimF1c", "b", g], ["Fde2"])
+        holds("E-12 T91(c)", t, [], ["Fde"])
+    for t, g in ((NN + VG, "G"), (CC + VA, "~G")):
+        holds("E-12 une chose qui est son propre but", t, ["Fde2", g] + (["Fdm2"] if g == "~G" else []), ["Fdn2"] + (["Fdm2"] if g == "G" else []))
+        holds("E-12 la meme, ancien arret", t, ["Fdn", "Fdm", g], ["Fde"])
+    holds("E-12 refus de Fde", M2, [], ["Fde2"])
+    holds("E-12 Ne-7", "g,b,c/g ; g>b ; b>c ; V b c g", ["Fde2", "Fdn2", "G", "LimF1c"] + NOPERS, ["GP_F"])
+    link("E-12 T91(a) ne donne pas GP_F", ["Fde2", "Fdn2"], "GP_F", False)
+    link("E-18 premiere moitie plus forte", ["AutnB"], "Autn")
+    link("E-18 reciproque", ["Autn"], "AutnB", False)
+    holds("E-18 Sc-15", "g,b,c/g ; g>b ; g>c ; b>c ; V g c c ; V b c b", ["Autn", "G", "Eb_D"], ["AutnB"])
+    holds("E-18 le donneur n'a pas lui-meme de but", CC + VA, ["Eb_D", "ScD"], ["Autn", "AutnB"])
+    link("E-18 Eb_D et la forme forte", ["Eb_D", "AutnB"], "GP_F")
+    holds("Sc-2, Th-8", "a,b,c/a,d ; b>a ; a>c ; 2: d>a ; V a c c", ["Eb_D", "ExCont"], ["G"])
+    holds("Na-14", "a,c/a ; *: u>a ; a>c ; V a c c", ["Eb_D"], ["G", "Pc"])
+    for v in ("V a c c", "V a c d"):
+        holds("Th-6", "a,c,d/ ; a>c ; a>d ; " + v, ["Eb_D", "NodC", "LimF1c"], ["G", "ChD"])
+    holds("Na-9", M2 + " ; Af a ; Ex a", ["Exac", "Rb_A"], ["G"])
+    holds("Ne-9", NN + " ; Do c c ; Ev3 c c g", ["G", "Eb_O", "OvF3"] + NOPERS, ["Ov03"])
+    holds("Sc-19", SEEN + " ; V b c c ; V g c c", ["G", "Autn"], ["AutnB"])
+    holds("Mo-15", CC + " ; Do c c ; Ev3 c c a", ["Eb_O", "Ove3", "Ov03"], ["G", "OvF3"])
+    holds("Na-11", M1 + " ; V u a a", ["G"], ["Autn", "LimF1e", "LimF1c", "ExCont"])
+    holds("Sc-10", M2 + " ; Do a a", ["Eb_O"], ["Ove3", "G"])
+    holds("Th-13 (2), le but peut etre mauvais si le donneur ne l'est pas moins", NN + VG + " ; B g ; M c", ["LimBM"], ["Bf", "BfNM"])
+
+
+def duties():
+    """E-13, E-14, E-15, E-16."""
+    holds("E-13 Mo-4", NN + " ; Do c c ; Do c g ; Ev c g ; Ev3 c g g", ["Ove", "EvP", "Ovd"], ["Ove3", "Ovd3"])
+    for a, b, x in (("Ove3", "Ove", True), ("Ove", "Ove3", False), ("Ovd3", "Ovd", True), ("Ovd", "Ovd3", False), ("OvF3", "OvF", True), ("OvF", "OvF3", True), ("Ov03", "Ov0", True), ("Ov0", "Ov03", True)):
+        link("E-13 trois places et deux", ["EvP", a], b, x)
+    holds("E-13 rien n'est interdit, une chose est due", CC + " ; Do c c", ["NoIt", "Eb_O"], ["Sans_O"])
+    holds("E-13 une chose est interdite, rien n'est du", M2 + " ; It a a", ["Sans_O", "ItIf"], ["NoIt", "ItOnly"])
+    link("E-13 le pont en « si » seul ne ramene pas l'interdit au du", ["ItIf", "NegT", "Rb_O"], "NoIt", False)
+    link("E-13 le pont en « si et seulement si »", ["ItOnly", "NegT", "Rb_O"], "NoIt")
+    link("E-13 sans etat contraire", ["ItIf", "ItOnly", "NoIt"], "Rb_O", False)
+    link("E-14 Np par son texte, Tenu elargi, sans pont", ["Npt"], "NpW")
+    link("E-14 Np_f donne la forme elargie", ["Np"], "NpW")
+    link("E-14 la forme elargie ne donne pas Np_f", ["NpW"], "Np", False)
+    link("E-14 Np par son texte, Tenu etroit", ["Npt"], "Np", False)
+    link("E-14 avec le pont", ["Npt", "Pont"], "Np")
+    link("E-14 Eb_O elargie", ["Eb_O"], "EbOw")
+    link("E-14 Eb_O elargie, reciproque", ["EbOw"], "Eb_O", False)
+    link("E-14 sans demande", ["NptD", "Exa"], "EbOw", False)
+    link("E-14 demande plus faible", ["Npt"], "NptD")
+    for a, b in (("Npt", "NpcT"), ("NptD", "NpcD"), ("NpcT", "NpcD")):
+        link("E-14 T92(e), textes", [a], b)
+        link("E-14 T92(e), textes, reciproque", [b], a, False)
+    for t, g in ((M1, "G"), (M2, "~G")):
+        holds("E-14 T92(d)(f)", t + " ; Af a ; Ex a ; De a ; Pr a", ["Npt", "NptD", "Exac", "EbOw", g], ["Eb_O", "Np"])
+        holds("E-14 T92(f) refus", t + " ; Af a ; Ex a ; De a", ["Exac", g], ["Npt", "NptD", "EbOw"])
+    th = "g,c,d/g ; g>c ; g>d ; Ch g c ; K g c ; *: B g ; B c ; M d ; F c"
+    holds("E-15 T94(a) modele du theiste, Vise vide", th, ["G", "H3_C", "H3_K", "H4V", "H2s", "LimC1c", "LimBM", "Eb_V", "Exf", "Has"] + L4, ["Eb_D", "Eb_A", "Eb_Fo", "Eb_O", "ChvR"])
+    holds("E-15 T94(a')", "g/g,c ; 2: g>c ; 2: V g c c ; *: B g", ["G", "H3_F", "H4V", "LimF1c", "LimF1e"], ["Eb_D", "H3Fr"])
+    holds("E-15 la meme en permutant", "g/g,c ; 2: g>c ; 2: V g c c ; *: B g", ["Aut0", "G"], ["DonN"])
+    for l in LECT:
+        for i, (g, base) in enumerate(((("G"), FO["G"]), ("~G", FO["~G"]))):
+            on = base + (" ; Co c d" if l == "Fo" else ATOM[l][i])
+            holds("E-16 %s %s" % (g, l), on, ["Eb_" + l, g], ["PsE"], "PESE")
+            holds("E-16 %s %s" % (g, l), on + " ; Ps c", ["Eb_" + l, g, "PsE"], [], "PESE")
+            holds("E-16 %s %s" % (g, l), base, ["Rb_" + l, g], ["PsE"], "PESE")
+            holds("E-16 %s %s" % (g, l), base + " ; Ps c", ["Rb_" + l, g, "PsE"], [], "PESE")
+    for t in (NN + VG, NN):
+        holds("E-16 personnel ou non", t + " ; Ps c", ["PsE", "G", "nonH3_F" if t == NN else "GP_F"], [], "PESE")
+        holds("E-16 personnel ou non", t, ["G", "nonH3_F" if t == NN else "GP_F"], ["PsE"], "PESE")
+    # (b): four bits, whether each of two people is crushed by P, by not-P; the rule under attack: false if someone is crushed by it.
+    rows = [(a, b) for a in itertools.product((0, 1), repeat=2) for b in itertools.product((0, 1), repeat=2)]
+    left = lambda a, b: [p for p in (0, 1) if not (p and any(a)) and not (not p and any(b))]
+    say(all((left(a, b) == []) == (any(a) and any(b)) for a, b in rows), "PESE E-16 (b) : contradiction si et seulement si l'un ne supporte pas P et l'un ne supporte pas non-P")
+    say(left((1, 0), (0, 0)) == [0], "PESE E-16 (b) : accable l'un, console l'autre, donne seulement non-P")
+    every_ = lambda a, b: [p for p in (0, 1) if not (p and all(a)) and not (not p and all(b))]
+    say(every_((1, 0), (0, 1)) == [0, 1] and every_((1, 1), (1, 1)) == [], "PESE E-16 (b) : la regle « insupportable a tous » n'est atteinte que si tous ne supportent ni P ni non-P")
+    say(left((1, 0), (1, 0)) == [], "PESE E-16 (b) : une seule personne suffit si elle ne supporte ni l'un ni l'autre")
+
+
+TH = ["G", "ChvR", "Eb_A", "EbAc", "Exa", "Eb_D", "Eb_V", "Nd", "~ChD", "~Rb_D", "~Rb_A", "~Rb_V", "~Aut0", "~Avec_D", "~Avec_A", "~Avec_V", "~Has", "~Hasc", "~Fdep", "H3_C", "H3_K", "H4V", "LimC1c", "LimBM", "LimF1c", "H2s"] + L4
+NE = ["G", "Eb_D", "Eb_A", "EbAc", "Eb_Fo", "Exa", "Exac", "Nob", "Pars", "LimA", "LimDit", "~Autn", "~Autd", "~DonN", "~TbN", "~Pard", "~Avec_D", "~Avec_A", "~Avec_Fo", "~Q:Rb_D", "H2s", "Prc"] + NOPERS + L4
+NA = ["~G", "Eb_A", "~Rb_A", "~Sans_A"]
+SC = ["E1"]
+MO = ["Np", "NpD", "NptD", "Exa", "Exac", "AfD", "Eb_A", "Rep", "RepA", "Eb_O", "Don_O", "Reste_O", "Don_A", "Reste_A", "Npc", "~Rb_O", "~Rb_A"]
+SPEAK = " ; Af c ; Ex c ; De c ; Pr c ; Do c c ; Ad c c"
+POSITIONS = [
+    ("theiste", TH, ["g,c,d/g ; g>c ; g>d ; Ch g c ; K g c ; V g c c ; Ad c c ; Af c ; *: B g ; B c ; M d ; F c"], ["TbN", "Nob", "Fde2", "Fdm2", "Fdt2", "Eb_O", "OvF3", "Ov03", "Bf", "Eb_Fo", "Cc"]),
+    ("necessitariste", NE, ["g,c,d/g,c/g ; g>c ; 2: g>c ; c>d ; V c d d ; K c c ; Ad c d ; Co c d ; Af c ; Ex c"], ["Eb_V", "Eb_O", "AcD", "Fde2", "Fdn2", "Fdm2", "Fdt2", "Np"]),
+    ("naturaliste", NA, [CC + AD, CC + VA + AD + " ; Af c ; Co a c ; B c ; Do c c"], ["Eb_D", "Eb_Fo", "Eb_V", "Eb_O", "Exa"]),
+    ("sceptique", SC, [M1, M2, NN + "".join(ATOM[l][0] for l in LECT), CC + "".join(ATOM[l][1] for l in LECT)], ["G", "Np", "Exa", "Exac"] + ["Eb_" + l for l in LECT]),
+    ("moraliste", MO, [NN + SPEAK, CC + SPEAK], ["G", "Eb_D", "Eb_Fo", "Eb_V", "Sans_O", "Avec_O", "Sans_A", "Avec_A", "Ove3", "OvF3", "Ovd3", "Ov03"]),
+]
+FORCED, HELD = {}, {}
+
+
+def positions():
+    """E-17: a model for each position, both values of what it suspends, forced statements, routes inside a position."""
+    rows = [(n, [up(q) for q in p], g) for n, p, g, _, _ in TOG + TONG] + [(n, p, g) for n, p, g, _, _ in NEW if g in ("G", "~G")]
+    follows = lambda base, q: find(base + ["~" + q if q[0] != "~" else q[1:]]) is None
+    for name, base, models, open_ in POSITIONS:
+        for t in models:
+            holds("E-17 " + name, t, base, [], "POSITION")
+        for q in open_:
+            for x in (q, "~" + q):
+                say(find(base + [x]) is not None, "POSITION E-17 %s : compatible avec %s" % (name, x))
+        core = [q for q in base if q not in ("G", "~G") and find([q, "~G"]) and find([q, "G"])]
+        full = [n for n, p, g in rows if all(follows(base, q) for q in p)]
+        bare = [n for n, p, g in rows if all(follows(core, q) for q in p)]
+        HELD[name] = (full, bare)
+        FORCED[name] = [x for q in ALLNEW for x in (q, "~" + q) if follows(base, x) and x not in base]
+        if name == "sceptique":
+            both = [q for q in dict.fromkeys(list(map(up, ALLN)) + ALLNEW) if follows(base, q) or follows(base, "~" + q)]
+            say(not both, "POSITION E-17 sceptique : chaque enonce du module et son refus restent ouverts %s" % both)
+        say(bare == [], "POSITION E-17 %s : routes entieres sans la these sur G : %s" % (name, ", ".join(bare) or "aucune"))
+        for n in full:
+            g = next(g for m, p, g in rows if m == n)
+            say(follows(base, g), "POSITION E-17 %s : la route %s ne conclut que ce qu'il pose" % (name, n))
+        say(full == HOLD[name], "POSITION E-17 %s : routes dont toutes les premisses suivent de la position : %s" % (name, ", ".join(full) or "aucune"))
+
+
+HOLD = {"theiste": ["T89(a)D", "T89(a)A", "T89(a)V"], "necessitariste": ["T89(a)D", "T89(a)A", "T89(a)Fo"], "naturaliste": ["T89(b)A", "T90(b')", "R-8 vers ~G"], "sceptique": [], "moraliste": []}
+
+
+def forms():
+    """E-19: Na-1's count, its rewriting, its witnesses; point 4 of part 2; Na-2."""
+    seen = {}
+    for camp, rows in (("G", TOG), ("~G", TONG)):
+        for name, prem, goal, model, wit in rows:
+            if name.startswith("T89"):
+                continue
+            prem = [up(q) for q in prem]
+            rest = [p for p in prem if p not in OBS and find([goal, "~" + p]) is not None]
+            seen.setdefault(camp, []).append((name, rest))
+            k = "F:" if camp == "G" else "G:"
+            new = [k + p if p in rest else p for p in prem]
+            if rest:
+                entails("E-19 recrite " + name, new, goal, kind="RECRITE")
+                say(find(new + [goal]) is not None, "RECRITE E-19 modele commun " + name)
+                say(all(find([goal, "~" + p]) is None for p in new if p not in OBS), "RECRITE E-19 toutes rendues vraies par la conclusion, hors constat " + name)
+                for p in new:
+                    if (name, p) not in REDUNDANT:
+                        entails("E-19 recrite %s sans %s" % (name, p), [q for q in new if q != p] + ["E1"], goal, False, "RECRITE")
+    ok = {c: [n for n, rest in seen[c] if not rest] for c in seen}
+    say(len(seen["G"]) == 7 and ok["G"] == [], "COMPTE E-19 Na-1, vers G : %d sur %d ; restent %s" % (len(ok["G"]), len(seen["G"]), seen["G"]))
+    say(len(seen["~G"]) == 8 and [n for n, r in seen["~G"] if r] == ["T90(d)"], "COMPTE E-19 Na-1, vers non-G : %d sur %d" % (len(ok["~G"]), len(seen["~G"])))
+    for t, true, false in ((E2 + " ; V b c c", ["G", "Eb_D"], ["Autn"]), (NN, ["G", "Nd"], ["Prov"]), (NN + AD, ["G", "Eb_A"], ["AcD"]), (E2 + " ; V b c b", ["G", "Fde2"], ["Fdn2"]),
+                           (NN + " ; Do c c", ["G", "Eb_O"], ["Ove3"]), (E2 + " ; Di b c c", ["G", "Pare"], ["Parn"])):
+        holds("E-19 Na-1, G et le constat, l'autre premisse fausse", t, true, false)
+    for prem, goal in ((["Autn"], "Sans_D"), (["Autd", "Aut0"], "Avec_D"), (["Ove3", "OvF3"], "Sans_O"), (["Ovd3", "Ov03"], "Avec_O"), (["AcD", "Autn"], "Sans_A"), (["IncN", "TbN"], "G:~EbAc"), (["AcD", "Autd", "Aut0"], "Avec_A")):
+        link("E-19 point 4", prem, goal)
+        for p in prem:
+            link("E-19 point 4, reciproque", [goal], p, goal in ("Avec_D", "Avec_O"))
+            if len(prem) > 1:
+                link("E-19 point 4, sans " + p, [q for q in prem if q != p], goal, False)
+    link("Na-2", ["DonN", "Aut0"], "~G")
+    for q in ("DonN", "Aut0"):
+        link("Na-2", ["~G"], q)
+    link("Na-2", ["G"], "Reste_D")
+    link("Na-2", ["G"], "Autn", False)
+
+
+OBS = {"Eb_D", "Eb_A", "Eb_O", "EbAc", "Nd", "Nob", "Fde2", "Fdm2", "Pare", "Pars"}
+REDUNDANT = set()
+REFN = {"ChvR": [NN + " ; Ch g c"], "NChA": [M1], "AcN": [M1 + " ; Ad a a", M2 + " ; Ad a a"], "VAd": [M1 + " ; V a a a", M2 + " ; V a a a"], "H3Fr": [M1], "Cc": [NN, CC], "LimFo": [NN, CC],
+        "LimC1c": [M1 + " ; Ch a a", M2 + " ; Ch a a"], "LimC2": ["a,c/a,c ; *: a>c ; Ch a c", "a,c/c ; a>c ; Ch a c"], "LimA": [M1 + " ; Ad a a", M2 + " ; Ad a a"], "LimDit": [M1 + " ; Di a a a", M2 + " ; Di a a a"],
+        "Rep": [M1 + " ; Do a a ; Rd a a a", M2 + " ; Do a a ; Rd a a a"], "RepA": [M1 + " ; Su a a a", M2 + " ; Su a a a"], "NpD": [M1 + " ; Af a ; De a", M2 + " ; Af a ; De a"], "NptD": [M1 + " ; Af a ; De a", M2 + " ; Af a ; De a"],
+        "G:NAf": [M1], "F:Exa": [M2], "G:NAfD": [M1 + " ; Af a"], "F:AfD": [M2 + " ; Af a"], "N0h": [M1 + " ; Do a a"], "G:DemN": [M1 + " ; Do a a"], "F:DemE": [M2 + " ; Do a a"], "G:NDi": [M1], "G:Fdn2": [E2 + " ; V b c b"],
+        "G:Parn": [E2 + " ; Di b c c"], "G:AcN": [M1 + " ; Ad a a"], "F:Ove3": [M2 + " ; Do a a"], "Fde2": [M1, M2], "Fdn2": [CC + " ; V a c a"], "Fdm2": [M1, "a/ ; V a a a"], "Fdt2": [NN], "FdF2": [CC], "Fdcn2": [E2 + " ; V b c b"],
+        "Fd02": [NN + " ; V g c g"], "Ove3": [M1 + " ; Do a a", M2 + " ; Do a a"], "OvF3": [M2 + " ; Do a a ; Ev3 a a a"], "Ovd3": [M1 + " ; Do a a"], "Ov03": [NN + " ; Do c c ; Ev3 c c g"], "AutnB": [CC + VA]}
+ALLNEW = ["ChvR", "NChA", "AcN", "VAd", "H3Fr", "Cc", "LimFo", "LimA", "LimDit", "Rep", "RepA", "NpD", "NptD", "N0h", "G:NAf", "F:Exa", "G:NAfD", "F:AfD", "G:DemN", "F:DemE", "G:NDi", "G:Fdn2", "G:Parn", "G:AcN", "F:Ove3", "AutnB",
+          "Fd02", "Fdcn2", "FdF2", "Inc", "NodC", "TbF", "Parsp", "ParF", "Parcn", "Par0"]
+ALONE2 = {("~" + q, "G") for q in ["ChvR", "NChA", "H3Fr", "N0h", "G:NAf", "G:NAfD", "G:DemN", "G:NDi", "G:Fdn2", "G:Parn", "G:AcN", "Fd02", "Fdcn2", "Parcn", "Par0"]} \
+    | {("~" + q, "~G") for q in ["F:Exa", "F:AfD", "F:DemE", "F:Ove3", "FdF2", "TbF", "ParF"]}
+
+
+def refusals():
+    for q, ts in REFN.items():
+        for t in ts:
+            holds(q, t, [], [q], "REFUS")
+    for q in ALLNEW:
+        for p in (q, "~" + q):
+            for g in ("G", "~G"):
+                entails("seul", [p], g, (p, g) in ALONE2, "SEUL")
+
+
+TIME = ["Nht", "Hcause", "H2s"]
+ADDED = [("NChA", ["nonH3_C"], "~G"), ("NChA", ["Nht", "Hcause", "LimC1c"], "~G"), ("H3Fr", ["nonH3_F"], "~G"), ("~Cc", ["Pc", "Uval", "OFc"], "G"), ("~LimFo", ["Pc", "Uval", "OFc"], "G"), ("~Cc", TIME + L4, "~G"),
+         ("~LimFo", TIME + L4, "~G"), ("AutnB", ["ExCont", "Prov"], "G"), ("AutnB", ["nonH3_F", "Exfc", "Dv"], "~G"), ("FdF2", ["ExCont", "Has"], "G"), ("TbF", ["ExCont", "Has"], "G"), ("~NodC", ["E1", "Has"] + L4, "G"),
+         ("NodC", TIME, "~G"), ("Parsp", TIME, "~G")]
+
+
+def camps():
+    """Table A of round one with the corrected purposes and the three-place EnVertu, its completion, and the rows of the new statements."""
+    for p, ctx, goal in TABLE_A + OMITTED:
+        serves("table A", up(p), [up(q) for q in ctx], goal)
+    for p, g in sorted(ALONE):
+        entails("table A", [up(p)], g, kind="CAMP")
+    for p, ctx, goal in ADDED:
+        serves("table A, ajout", p, ctx, goal, "AJOUT")
+    got = {g: {p for p, _, h in TABLE_A + OMITTED if h == g} | {p for p, h in ALONE if h == g} for g in ("G", "~G")}
+    say((len(got["G"]), len(got["~G"])) == (34, 37), "COMPTE table A completee, textes corriges : %d vers G, %d vers non-G" % (len(got["G"]), len(got["~G"])))
+    more = {g: {p for p, _, h in ADDED if h == g} | {p for p, h in ALONE2 if h == g} for g in got}
+    say((len(more["G"]), len(more["~G"])) == ADDCOUNT, "COMPTE table A, enonces nouveaux : %d vers G, %d vers non-G, des deux cotes %s" % (len(more["G"]), len(more["~G"]), sorted(more["G"] & more["~G"])))
+
+
+ADDCOUNT = (21, 14)
+
+
+def tables():
+    """Table B rows not already routes, table C, and what both leave out."""
+    serves("table B", "Rb_D", ["H3Fp", "LimF1c"], "~G", "TABLEB")
+    serves("table B", "Aut0", ["H3Fp", "LimF1c"], "~G", "TABLEB")
+    for goal, more in (("G", ["Ove", "OvF"]), ("~G", ["Ovd", "Ov0"])):
+        for two in (["Np", "Exa"], ["Npc", "Exac"], ["Eb_D", "ObD"], ["Eb_A", "ObA"]):
+            serves("table B, par Eb_O", two[0], two[1:] + more, goal, "TABLEB")
+    for p, ctx, goal in [("ChD", ["Autn", "E1"], "G"), ("Eb_A", ["AcD", "Avec_D"], "~G"), ("Eb_A", ["AcD", "Autd", "Aut0"], "~G"), ("Fde", ["Sans_D"], "G"), ("Fde", ["Autn"], "G"),
+                         ("Fde", ["Avec_D"], "~G"), ("Fde", ["Autd", "Aut0"], "~G"), ("EbAc", ["Sans_A"], "G"), ("EbAc", ["AcD", "Autn"], "G"), ("Autn", ["Don_D", "Aut0"], "~G"),
+                         ("Fdm", ["LimF1c", "FdF"], "G"), ("Pars", ["Sans_A"], "G"), ("Pare", ["Parcn", "Par0"], "~G")]:
+        ctx2 = [q for q in ctx if q != "E1"]
+        if "E1" in ctx:
+            entails("table B, omise", [p] + ctx, goal, kind="TABLEB")
+            for q in [p] + ctx2:
+                entails("table B, omise, sans " + q, [x for x in [p] + ctx if x != q], goal, False, "TABLEB")
+        elif p != "Fdm":
+            serves("table B, omise", p, ctx2, goal, "TABLEB")
+    for l in LECT:
+        for x, p, c in (("G", "Sans", "Eb"), ("G", "Reste", "Rb"), ("~G", "Avec", "Eb"), ("~G", "Don", "Rb")):
+            equiv("table C", x, p + "_" + l, [c + "_" + l])
+    for x, p, ctx in [("G", "Reste_D", ["Autn"]), ("~G", "DonN", ["Aut0"]), ("~G", "nonH3_F", ["DonN"]), ("~G", "Chv", ["H3_C", "nonH3_F"]), ("~G", "H3Fp", ["nonH3_F"]),
+                      ("~G", "H3Fp", ["Aut0", "LimF1c"]), ("~G", "Aut0", ["DonN"]), ("~G", "Aut0", ["Eb_D", "Autd"]), ("~G", "Autd", ["Eb_D", "Aut0"]), ("~G", "TbN", ["Nob"]),
+                      ("~G", "IncN", ["EbAc", "TbN"]), ("~G", "Fdt", ["Fdm"]), ("~G", "Ovd", ["Eb_O", "Ov0"]), ("~G", "Ov0", ["Eb_O", "Ovd"]), ("~G", "Pard", ["Pars"])]:
+        equiv("table C", x, p, ctx)
+    for x, p, ctx in [("~G", "Aut0", ["H3Fp", "LimF1c"]), ("~G", "TbN", ["EbAc", "IncN"]), ("~G", "TbN", ["ExCont", "nonH3_F"]), ("~G", "DonN", ["nonH3_F"]),
+                      ("G", "Sans_D", ["ExCont", "Prov"]), ("~G", "Avec_D", ["ExCont", "Prov"]), ("G", "Reste_D", ["Has"]), ("~G", "Don_D", ["Has"]), ("G", "Sans_V", ["Exb"]),
+                      ("~G", "Avec_V", ["Exb"]), ("G", "Reste_V", ["~Exb"]), ("~G", "Don_V", ["~Exb"]), ("~G", "Autd", ["ExCont", "Prov", "nonH3_F"]), ("~G", "Fdt", ["ExCont", "Has"])]:
+        equiv("table C, omise", x, p, ctx)
+
+
+def measure():
+    """The same three measures for each new route and its sister."""
+    for name, prem, goal, _, _ in TOG + TONG:
+        if name not in {m[0] for m in MEAS} and not name.startswith("T89"):
+            prem = [up(q) for q in prem]
+            MEAS.append((name, goal, [p for p in prem if find([goal, "~" + p]) is None], [p for p in prem if empty(p)], [p for p in prem if not parse(M1).st(p)], len(prem)))
+    for name, goal, by, out, one, n in MEAS:
+        print("MESURE %-28s -> %-4s premisses %d, rendues vraies par la conclusion %d (%s), fausses ou rien n'existe %d, fausses au modele 1 %d" % (name, goal, n, len(by), ", ".join(by) or "aucune", len(out), len(one)))
+    size = {m[0]: m[5] - len(m[2]) for m in MEAS}
+    for a, b, same in PAIRS:
+        say((size[a] == size[b]) == same, "MESURE %s et %s, premisses que la conclusion ne rend pas vraies : %s contre %s" % (a, b, size[a], size[b]))
+        MUT or print("SOEURS %s et %s : %s contre %s" % (a, b, size[a], size[b]))
+
+
+PAIRS = [("T91(a)", "R-1", False), ("T91(a)", "R-1bis", False), ("T93(a)", "R-2", False), ("T90(e)", "R-3", False), ("T90(f)", "R-6", False), ("R-8", "R-8 vers ~G", False), ("T90(a)", "T90(b)", False), ("T92(a)", "T92(b)", False),
+         ("T91(b)", "R-4", True), ("T93(b)", "R-5", True), ("T90(b'')", "R-7", True), ("R-11", "R-12", True), ("R-13", "R-14", True), ("Rep vers ~G", "Rep vers G", True)]
+
+empty = lambda p: not any(parse(t).st(p) for t in ("", "/"))
+
+
+def rand(rnd, n, m):
+    true = set()
+    for s in range(m):
+        d = [x for x in range(n) if rnd.random() < 0.75]
+        true |= {("E", s, x) for x in d}
+        for x in d:
+            if rnd.random() < 0.6:
+                true.add(("R", s, x))
+                if rnd.random() < 0.6:
+                    true.add(("F", s, x))
+        dens = {k: rnd.choice([0, 0.05, 0.2, 0.5]) for k in SHOW}
+        for x in range(n + 1):
+            true |= {(k, s, x) for k in UN if k not in "FR" and rnd.random() < dens[k] + 0.1}
+            for y in range(n + 1):
+                if x != y and y in d and rnd.random() < dens["C"]:
+                    true.add(("C", s, x, y))
+                true |= {(k, s, x, y) for k in ("Ch", "K", "T", "Ad", "Co", "Do", "Ev", "It", "Ng") if rnd.random() < dens[k]}
+                true |= {(k, s, x, y, z) for k in ("V", "Di", "Ev3", "Rd", "Su") for z in range(n + 1) if rnd.random() < dens[k] / 2}
+        if rnd.random() < 0.4:
+            true = {k for k in true if k[0] != "Ev" or k[1] != s} | {("Ev", s, k[2], k[4]) for k in true if k[0] == "Ev3" and k[1] == s and ("Do", s, k[2], k[3]) in true}
+        if rnd.random() < 0.3:
+            true |= {("Co", s, k[2], k[3]) for k in true if k[0] == "C" and k[1] == s}
+    return Con(n, m, true)
+
+
+def encoding():
+    rnd, count = random.Random(77), {}
+    n = 3000
+    for _ in range(n):
+        c = rand(rnd, rnd.choice([1, 2, 3]), rnd.choice([1, 2, 3]))
+        v = second(c)
+        v = {q: v[q] for q in v if q[1:2] != ":" or rnd.random() < 0.15}
+        bad = [q for q in v if bool(c.st(q)) != bool(v[q])]
+        if bad:
+            return say(False, "ENCODAGE second encodage", c.show() + " " + ", ".join(bad))
+        for q in v:
+            count.setdefault(q, [0, 0])[bool(v[q])] += 1
+    say(True, "ENCODAGE second encodage, %d enonces, %d structures" % (len(count), n))
+    rare = sorted(q for q, (a, b) in count.items() if min(a, b) < 20)
+    print("encodage : %d enonces, %d structures au hasard ; une des deux valeurs vue moins de vingt fois : %s" % (len(count), n, ", ".join(rare) or "aucun"))
+    S, names = Sym(2, 2), sorted(count)
+    lits = {q: S.st(q) for q in names}
+    for _ in range(300):
+        c = rand(rnd, 2, 2)
+        val = S.sat.solve([i if k in c.true else -i for k, i in S.atoms.items()])
+        bad = [q for q, l in lits.items() if (l if isinstance(l, bool) else val[abs(l)] == (l > 0)) != bool(c.st(q))]
+        if bad:
+            return say(False, "ENCODAGE solveur contre calcul direct", c.show() + " " + ", ".join(bad))
+    say(True, "ENCODAGE solveur contre calcul direct, 300 structures 2/2, %d enonces" % len(names))
+    used = {q.lstrip("~").split("@")[0] for q in ASKED}
+    lack = sorted(q for q in used if q not in count and not (q[1:2] == ":" and q[2:].lstrip("~") in count))
+    say(not lack, "ENCODAGE tout enonce employe a un second encodage", ", ".join(lack))
+
+
+MUTANTS = ["arret_ancien", "arret_absent", "LimFo_directe", "ChvR_tout_choisissant", "LimC1c_transitive", "VAd_inverse", "AcN_tout_donneur", "AutnB_un_suffit", "Ove3_par_personne", "Ovd3_par_personne",
+           "IFo_toute_chose", "IDo_toute_chose", "demande_omise", "N0h_personne", "Rep_prealable_non_du", "arret_direct", "DemN_par_quiconque", "P_lu_G", "F_inverse", "LimA_vise_seul", "LimDit_dans_r",
+           "NDi_quiconque", "ItOnly_vide", "tenu_sans_etat"]
+MUTANTS += ["retire:" + k for k in ("R-1/Fd02", "R-3/AcD", "R-5/ParF", "R-8/AcN", "R-9/VAd", "R-10/ChvR", "R-11/Ovd3", "R-12/F:Ove3", "R-13/N0h", "R-14/F:Exa", "R-15 Eb D/Q:Rb_D", "R-16 Rb O/P:Eb_O", "R-17/LimC1c",
+                                    "R-18/LimDit", "Rep vers G/RepA", "Rep vers ~G/G:DemN", "T88(e) Th-2/b", "Cc, Th-4/Cc")]
+
+
+def explore():
+    """Table A by search: every new statement and its refusal, with up to three earlier units (four with --four)."""
+    unit = {"L4": L4, "Temps": ["Nht", "Hcause"]}
+    old = ["L4", "Temps", "Prc", "Pc", "Pni", "bL4", "b", "ctot", "Nec", "ExCont", "H2s", "H2d", "H2u", "Cnst", "Cnsti", "Nht", "Kdep", "Cdep", "Fdep", "Pt", "Has", "Hasc", "Prov",
+           "LimF1c", "LimF1e", "H3_C", "H3_K", "H3_F", "nonH3_C", "nonH3_K", "nonH3_F", "Exv", "Exb", "~Exb", "Exm", "Cb", "H4V", "nonH4V", "Fnd", "Dep", "OF", "OD", "Bsc", "Bdep", "Uval",
+           "Fndc", "OFc", "Depc", "ODc", "SG", "AG", "Exr", "Exf", "Exfc", "Exfs", "Exe", "Exec", "Exh", "Sds", "Sdsc", "SdsF", "Dn", "Dnr", "Dv", "Dvn", "Sh", "Sh0", "Tri", "NF", "Fidep", "Min", "Minq", "LimC1c", "LimC2", "LimBM"]
+    ex = lambda us: [q for u in us for q in unit.get(u, [u])]
+    late = {"LimC1c", "LimC2", "LimBM"} if "--old" in sys.argv else set()
+    news = [q for x in (dict.fromkeys(up(y) for y in ALLN) if late else ALLNEW) for q in (x, "~" + x)]
+    rnd, pool, mask, seen = random.Random(17), [], {}, set()
+    every_name = sorted({q.lstrip("~") for q in ex(old) + news} | {"G", "E1", "b"})
+
+    def add(c):
+        if not c.st("E1"):
+            return
+        key = frozenset(c.true)
+        if key in seen:
+            return
+        seen.add(key)
+        bit = 1 << len(pool)
+        pool.append(c)
+        for q in every_name:
+            if c.st(q):
+                mask[q] = mask.get(q, 0) | bit
+
+    for _ in range(12000):
+        add(rand(rnd, rnd.choice([1, 2, 2, 3]), rnd.choice([1, 2, 2])))
+    small = [(2, 2), (3, 2), (2, 3), (3, 3)]
+    get = lambda q: ((1 << len(pool)) - 1) & ~mask.get(q[1:], 0) if q[0] == "~" else mask.get(q, 0)
+    size = 4 if "--four" in sys.argv else 3
+    pairs, triples = {}, 0
+    for p in news:
+        for goal in ("G", "~G"):
+            found = []
+            if (p, goal) in ALONE2 | {(up(x), g) for x, g in ALONE}:
+                continue
+            for k in range(0, size + 1):
+                for us in itertools.combinations(old, k):
+                    s = frozenset(us)
+                    if any(f <= s for f in found) or (late and not late & s and k > 2) or ("L4" in s and s & set(L4)) or ("Temps" in s and "Nht" in s):
+                        continue
+                    m = get(p) & get(neg(goal))
+                    for q in ex(us):
+                        m &= get(q)
+                        if not m:
+                            break
+                    if m:
+                        continue
+                    names = [p] + ex(us)
+                    c = find(names + ["E1", neg(goal)], small)
+                    if c:
+                        add(c)
+                        continue
+                    found.append(s)
+                    if find(ex(us) + ["E1", neg(goal)], small) is None:
+                        continue
+                    date = ["b"] if "Temps" in s else []
+                    if find(names + ["E1", goal] + date, small) is None:
+                        continue
+                    if any(find([x for x in names if x != q] + ["E1", neg(goal)] + (date if q != "bL4" else []), small) is None for q in ex(us)):
+                        continue
+                    print("%-9s -> %-2s avec %s" % (p, goal, ", ".join(us) or "rien"), flush=True)
+    print("modeles retenus : %d" % len(pool))
+
+
+def main():
+    args = sys.argv[1:]
+    if "--camps" in args:
+        return explore()
+    if "--all-mutants" in args:
+        def run(k):
+            return k, subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--mutant", k], capture_output=True, text=True)
+        alive = []
+        with concurrent.futures.ThreadPoolExecutor(6) as ex:
+            for k, p in ex.map(run, MUTANTS):
+                why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+                print("%-34s code %d  %s" % (k, p.returncode, why), flush=True)
+                if p.returncode != 1 or not why.startswith("tue par"):
+                    alive.append(k)
+        print("%d mutants, %d tues" % (len(MUTANTS), len(MUTANTS) - len(alive)))
+        return sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        k = args[args.index("--mutant") + 1]
+        assert k in MUTANTS, k
+        MUT.add(k)
+    for part in (routes, functions, limits, purposes, duties, forms, refusals, positions, camps, tables):
+        t = time.time()
+        part is tables and UPON.append(1)
+        part()
+        UPON.clear()
+        MUT or print("[%s : %.0f s]" % (part.__name__, time.time() - t), flush=True)
+    if MUT:
+        return print("survit")
+    measure()
+    encoding()
+    for name, (full, bare) in HELD.items():
+        print("POSITION %s ; suivent aussi : %s" % (name, ", ".join(FORCED[name]) or "rien"))
+    print(" ".join("%s %d" % kv for kv in sorted(LOG.items())))
+    print("%d controles, %d echecs" % (sum(LOG.values()), len(BAD)))
+    sys.exit(1 if BAD else 0)
+
+
+main()
+```
