@@ -106,6 +106,26 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [`Dit(x, y, z)`](modules/m7/definitions.md) | `x` dit à `y` que `z` est ce en vue de quoi `y` existe (D58) |
 | [`Tenu(x)`](modules/m7/premisses.md) | abréviation de M7 : `x` existe dans `r` et doit quelque chose ; n'élargit pas le `Tenu` de M5-9 |
 | [`ℭ`](modules/m7/resultats.md) | le modèle `{a, c} / ∅`, `a → c`, sœur de `𝔑` où `¬G` est vraie |
+| `Souffre(x)`, `Jouit(x)` | termes premiers : « `x` souffre », « `x` éprouve une joie » (D59) ([M8](modules/m8/definitions.md)) |
+| `Ma(x)` | lettre de schéma, non un prédicat : « un mal », lue M `Mauvais`, S `Souffre`, T `Lésé`, E `Erre`, aucune lecture élue (D60) ([M8](modules/m8/definitions.md)) |
+| `Lésé(w)`, `Répare(z, w)` | termes premiers : « `w` a subi un tort », « `z` répare le tort de `w` » (D61) ([M8](modules/m8/definitions.md)) |
+| `Peut(x, y)` | terme premier : « `x` peut empêcher que `y` existe » (D62) ([M8](modules/m8/definitions.md)) |
+| `Peut_◇(x, y)` | lecture écartée de `Peut` : il y a une situation où `x` existe et non `y` (D62) ([M8](modules/m8/definitions.md)) |
+| `Veut(x, y)` | terme premier : « `x` veut que `y` n’existe pas » ; deux lectures, D-4 non tranché (D63) ([M8](modules/m8/definitions.md)) |
+| `Laisse(x, y)` | abréviation : `E(y)`, `Connaît(x, y)`, `Peut(x, y)` et `¬Veut(x, y)` ; au seul sens de vouloir employé dans Eff (D63) ([M8](modules/m8/definitions.md)) |
+| `Req`, Req_m, Req_K | trois formes de « requis », M8-4 non tranché : `□(E(z) → E(y))` ; `□(E(z) → E(y) ∧ Ma(y))` ; `□(E(z) → ∃y′ Ma(y′))` (D64) ([M8](modules/m8/definitions.md)) |
+| `Empo(z, y)` | terme premier : « `z` l’emporte sur `y` », irréflexif (D64) ([M8](modules/m8/definitions.md)) |
+| `Grat(y)` | abréviation : `E(y)`, `Ma(y)` et aucun bien qui le requiert (`Req`) et l’emporte sur lui ; « gratuit » (D64) ([M8](modules/m8/definitions.md)) |
+| `Faute(y, x)` | terme premier : « `y` ne connaît pas `x` par sa faute » ; M8-7 non tranché (D65) ([M8](modules/m8/definitions.md)) |
+| `Ign(y)` | `y` existe, est contingent, connaît quelque chose, ne connaît aucun être nécessaire et n’est en faute d’aucun ; « ignore sans faute » (D65) ([M8](modules/m8/definitions.md)) |
+| `N(x)` | « `x` est nécessaire » (D2), écriture de D65 ([M8](modules/m8/definitions.md)) |
+| `N` (M8, hypothèses) | homonyme : « il existe un être nécessaire » ([M8](modules/m8/definitions.md)) |
+| `Lou(x)` | terme premier : « `x` mérite qu’on le loue d’être bon » (D68) ([M8](modules/m8/definitions.md)) |
+| `Sait_e`, `Peut_e`, `Veut_e` | termes proposés, NON ADMIS : savoir, pouvoir empêcher, vouloir, portant sur la souffrance d’une chose ([M8](modules/m8/definitions.md)) |
+| `SaitMal(x, y)` | terme proposé, NON ADMIS : « `x` sait que `y` est mauvais » (M8-8) ([M8](modules/m8/definitions.md)) |
+| `DoitE(x, y)`, `Croit(y)` | termes proposés, NON ADMIS : « tenu d’empêcher » ; « `y` tient qu’un être nécessaire existe » ([M8](modules/m8/definitions.md)) |
+| « `P` est plus attendu si `H` que si non-`H` » | terme proposé, NON ADMIS (M8-6, (b′)) ([M8](modules/m8/definitions.md)) |
+| 𝔑★ | le modèle de T97 (b) : `{g, d, c} / {g} / {g, c}` ([M8](modules/m8/resultats.md)) |
 
 ## Définitions
 
@@ -270,6 +290,22 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [D58, parole](modules/m7/definitions.md) | dire à une chose ce en vue de quoi elle existe ; ne dit pas que ce soit vrai, ni compris ; ni promesse ni commandement | définition proposée, retenue à titre provisoire |
 | [Lecture de travail M7-1](modules/m7/definitions.md) | les résultats de M7 sont écrits pour des bases et des observations sans aucun mot nouveau de M7 | lecture de travail, non arbitrée |
 | [Lecture de travail M7-8, pour `Doit`](modules/m7/definitions.md) | on doit une chose à faire exister ; devoir un état de choses n'est pas écrit | lecture de travail, non arbitrée pour le sens du mot |
+| [D59](modules/m8/definitions.md) | souffrir ; pendant, éprouver une joie ; lectures S_r (ressenti comme douleur) et S_v (ressenti et voulu fini), aucune élue | terme premier, proposée |
+| [D60](modules/m8/definitions.md) | un mal : lettre `Ma`, quatre lectures (valeur, souffrance, tort, erreur), aucune élue ; sous S, T et E les ponts parlent de l’existence de la victime, non de son état | lettre de schéma, proposée |
+| [D61](modules/m8/definitions.md) | tort et réparation | termes premiers, proposée |
+| [D62](modules/m8/definitions.md) | pouvoir empêcher que quelque chose existe | terme premier, proposée |
+| [D63](modules/m8/definitions.md) | vouloir que quelque chose n’existe pas ; abréviation `Laisse` | terme premier, proposée ; D-4 non tranché |
+| [D64](modules/m8/definitions.md) | requis (trois formes), l’emporter, gratuit ; lecture causale rivale de `Req` | proposée ; M8-4 non tranché |
+| [D65](modules/m8/definitions.md) | caché, ignorance sans faute : `Faute` et `Ign` | proposée ; M8-7 non tranché |
+| [D66](modules/m8/definitions.md) | quatre portées de la puissance : Om_U, Om_A, Om_C, Om_E, aucune élue, aucune dans D2 | proposée |
+| [D67](modules/m8/definitions.md) | invariance d’une situation à l’autre (Cnst, Imm_C, Imm_K, Imm_F), limite Lim_F2, simplicité Simp_p (rien n’est partie de `x`) ou Simp_a (`x` n’a aucun accident), aucune élue | proposée |
+| [D68](modules/m8/definitions.md) | louable d’être bon | terme premier, proposée |
+| [M8-1](modules/m8/bilan.md) | les mots de M8 dans une base ou une observation : lecture de travail (a) ; (c′) : si `Souffre` de soi-même est observé, alors Exs est un constat ; (b) : si tous les mots de M8 entrent dans une base, alors T12 (e) et les bases de L7 sont à refaire, et Exs est établie | non tranché |
+| [M8-4](modules/m8/bilan.md) | `Req` : Req, Req_m, Req_K côte à côte, chacune avec son refus et son camp ; lecture causale en branche | non tranché |
+| [M8-6](modules/m8/bilan.md) | forme d’évidence : (a) si elle n’est pas formulée, le module ne la juge pas, et le dit ; (b′) si « plus attendu si » est admis, sa paire est inscrite ensemble ou pas du tout, sans appui, signée de personne ; (b) écartée par un fait | non tranché |
+| [M8-7](modules/m8/bilan.md) | `Faute` : (a) terme premier ; (b) si elle est définie par `Doit`, qui nie tout devoir n’attribue aucune faute, et Ign lui coûte moins | non tranché |
+| [D-4 de M8](modules/m8/bilan.md) | sens de `Veut` : vouloir tout compte fait, ou désirer ; (b) si un sens est fixé, la prémisse qui employait l’autre perd son motif ; sans rapport avec D4 | non tranché |
+| [M8-8](modules/m8/bilan.md) | `KM` : (a) « sait que `y` existe », (b) terme à part « sait que `y` est mauvais » ; (a) seule inscrite tant que l’utilisateur n’a pas admis le terme | provisoire |
 
 ## Axiomes et principes
 
@@ -438,6 +474,22 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T94](modules/m7/resultats.md) | ce que devient le but pour chaque position | démontré, en partie sous hypothèses ; la table des positions est une lecture |
 | [T95](modules/m7/resultats.md) | le coût existentiel n'est pas une prémisse | démontré |
 | [T96](modules/m7/resultats.md) | les routes R-1 à R-18 et les routes par Fo ; quatre extensions non valides | démontré sous hypothèses, dans les bornes du vérificateur |
+| [L22](modules/m8/resultats.md) | les mots de M8 n’ajoutent aucun énoncé ancien | démontré |
+| [T97](modules/m8/resultats.md) | les constats seuls n’excluent ni `G`, ni `¬G` | démontré ; (b) sous la lecture de travail |
+| [T98](modules/m8/resultats.md) | la forme logique du mal : KM, PM, VM, Eff et un constat vers `¬G` ; sœur Exm, SG vers `G` | démontré sous hypothèses |
+| [T99](modules/m8/resultats.md) | le mal gratuit, et ce que requiert un bien ; vers `¬G` ; sœur Bpg, Grt_sans vers `G` | (a), (b) sous hypothèses ; (c) démontré |
+| [T100](modules/m8/resultats.md) | la liberté des créatures : Nat, KM, PM, Vl, Eff vers `¬G` ; sœur Exch, Nch vers `G` | démontré sous hypothèses |
+| [T101](modules/m8/resultats.md) | H3_C, Lim_C1c, PMM, Mm vers `¬G` ; sœur Mxr, Nmx vers `G` | démontré sous hypothèses |
+| [T102](modules/m8/resultats.md) | le tort sans réparation : Irr, Rpr vers `¬G` ; Exl, Rpa, Rpn vers `G` | démontré sous hypothèses |
+| [T103](modules/m8/resultats.md) | le silence : Ign, Mc vers `¬G` ; Savc, Nk vers `G` | démontré sous hypothèses |
+| [T104](modules/m8/resultats.md) | la puissance : Om_U équivaut à `¬G` ; unicité sous `G` et Om_A ; la pierre | (a) démontré ; (b), (d) sous hypothèses ; (c) modèle |
+| [T105](modules/m8/resultats.md) | immuabilité, science, choix : routes vers `¬G` ; sœur Exch, Nch pour (b), formelle seulement pour (a) | démontré sous hypothèses |
+| [T106](modules/m8/resultats.md) | Bn, Lo, Mér vers `¬G` ; sœur Exlo, Nlo vers `G` | démontré sous hypothèses |
+| [T107](modules/m8/resultats.md) | ce que le bien vise et choisit d’un mal ; « gratuit » et « sans but donné » indépendants | (a), (b) sous hypothèses ; (c), (d) modèle |
+| [Routes ajoutées de M8](modules/m8/resultats.md) | route sur l’état (si les termes sont admis), S1, route de Pont_BV, sans numéro neuf | démontré sous hypothèses, là où le vérificateur rapporte la validité |
+| [C-1 à C-4, Ne-2](modules/m8/resultats.md) | routes contre un être nécessaire qui est quelqu’un (C-1, Ne-2 : à la fois quelqu’un et bon dans `r`), qui connaît, choisit ou vise ; aucune ne conclut `¬G` ; homonymes des corrections C-1 à C-41 | démontré sous hypothèses |
+| [Conclusion bornée](modules/m8/resultats.md) | Exm et Bvm excluent un être nécessaire à la fois bon dans `r`, connaissant tout mal, capable d’empêcher chacun et tel que n’existe pas ce qu’il sait, peut et veut empêcher ; `G` y survit | démontré sous hypothèses |
+| [Lemme de M8](modules/m8/resultats.md) | un énoncé vrai dès que `¬G` n’est jamais nécessaire à une route vers `G` ; miroir pour `G` et `¬G`, à la main | démontré ; miroir à la main |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -618,6 +670,73 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Par_e, Par_n, Par_s, Par_d](modules/m7/hypotheses.md) | une chose dit à une chose ce en vue de quoi elle existe ; seul un être nécessaire le dit ; une chose contingente qui se propose un but n'a reçu cette parole d'aucun être nécessaire ; s'il en existe un, toutes celles qui se proposent un but l'ont reçue de lui | hypothèse, signalée (Par_n sert G ; Par_d sert ¬G ; Par_e, Par_s, les deux camps) |
 | [Cc, pont de l'agir](modules/m7/hypotheses.md) | ce qui cause une autre chose y concourt ; qui vise une fin la prend pour but | hypothèse, signalée (les deux camps) |
 | [Lim_A, Lim_Dit, Lim_Af](modules/m7/hypotheses.md) | qui prend un but, dit ou affirme, connaît, choisit ou vise | hypothèse (les deux camps) |
+| [Exs](modules/m8/hypotheses.md) | Une chose souffre. | hypothèse (Exs : **les deux**, avec : `¬G` : les ponts sur l'état, si les termes sont admis, ou Sm et les quatre ponts ; `G` : SG_S, ou Sm et SG) |
+| [Sm](modules/m8/hypotheses.md) | S'il existe une chose qui souffre, il existe une chose mauvaise. | hypothèse (Sm : **les deux**, avec : `G` : Exs et SG ; `¬G` : Exs et les quatre ponts ; la retirer (option (c) de M8-2) coûte T65 (a) à `G`) |
+| [Grt](modules/m8/hypotheses.md) | Une chose mauvaise est gratuite (D64). | hypothèse (Grt : **les deux**, avec : `¬G` : les ponts ; `G` : SG, ou Fnd et O_F) |
+| [Bpg](modules/m8/hypotheses.md) | Aucune chose mauvaise n'est gratuite. Négation de Grt. | hypothèse (Bpg : **les deux**, avec : `G` : Exv, Sans_V ; `¬G` : Exm, Avec_V) |
+| [Nat, Lib](modules/m8/hypotheses.md) | Une chose mauvaise n'est choisie par aucune chose contingente. | hypothèse (Nat : **les deux**, avec : `¬G` : les ponts ; `G` : SG, ou Fnd et O_F ; Lib : **les deux**, avec : `G` : Exm, Prov, Aut_n ; `¬G` : Exm, Cnst, H2_d) |
+| [Ign](modules/m8/hypotheses.md) | Une chose ignore sans faute (D65). | hypothèse (Ign : **les deux**, avec : `¬G` : Mc ; `G` : Nk, car Ign entraîne Savc (ou Prov et Aut_n)) |
+| [Savc](modules/m8/hypotheses.md) | Une chose contingente connaît quelque chose. | hypothèse (Savc : **les deux**, avec : `G` : Nk ; `¬G` : Cnst et H2_d) |
+| [Irr](modules/m8/hypotheses.md) | Une chose a subi un tort que rien ne répare, à aucun moment de `r`. | hypothèse (`¬G`, avec Rpr) |
+| [Exl](modules/m8/hypotheses.md) | Une chose a subi un tort. | hypothèse (Exl : `G`, avec : Rpa et Rpn ; ou SG_T) |
+| [KM](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire connaît chaque chose `Ma`. | hypothèse (KM, PM, VM, Eff : `¬G`, avec : Exm (ou un constat lu de même) ; KM : `¬G` aussi sans PM, VM ni Eff, avec : Exm, et K_dep ou non-H3_K) |
+| [PM](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire peut empêcher chaque chose `Ma`. Même provenance. | hypothèse (KM, PM, VM, Eff : `¬G`, avec : Exm (ou un constat lu de même)) |
+| [VM](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire veut que n'existe aucune chose `Ma`. Même provenance. | hypothèse (KM, PM, VM, Eff : `¬G`, avec : Exm (ou un constat lu de même)) |
+| [Vg](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire veut que n'existe aucun mal gratuit. Plus faible que VM. | hypothèse (Vg : `¬G`, avec : Grt, KM, PM, Eff) |
+| [Vl](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire veut que n'existe aucun mal qu'aucun contingent ne choisit. Plus faible que VM. | hypothèse (Vl : `¬G`, avec : Nat, KM, PM, Eff) |
+| [Eff](modules/m8/hypotheses.md) | Aucun être nécessaire n'a à la fois la connaissance d'une chose, le pouvoir de l'empêcher et la volonté qu'elle n'existe pas, quand cette chose existe. | hypothèse (KM, PM, VM, Eff : `¬G`, avec : Exm (ou un constat lu de même)) |
+| [Prn](modules/m8/hypotheses.md) | Aucune chose n'est mauvaise (le mal n'est aucune chose, il est un manque). | hypothèse (Prn : **les deux**, avec : `G` : Exv, Sans_V ; `¬G` : Uval, Bdep) |
+| [Mm](modules/m8/hypotheses.md) | (« rien ne l'emporte sur aucune chose qu'il choisit »). Si `N`, dans aucune situation une chose qui y existe ne l'emporte, là, sur ce qu'un être nécessaire choisit dans une situation quelconque. | hypothèse (Mm, PMM : `¬G`, avec : H3_C, Lim_C1c) |
+| [PMM](modules/m8/hypotheses.md) | (pas de meilleur). Pour toute chose qui existe dans une situation, une chose existant dans une situation l'emporte sur elle. | hypothèse (Mm, PMM : `¬G`, avec : H3_C, Lim_C1c) |
+| [Rpr](modules/m8/hypotheses.md) | Si `N`, tout tort est réparé. | hypothèse (Rpr : `¬G`, avec : Irr) |
+| [Mc](modules/m8/hypotheses.md) | Si `N`, tout contingent qui connaît quelque chose et n'est en faute envers aucun connaît un être nécessaire. | hypothèse (Mc : `¬G`, avec : Ign) |
+| [Nk](modules/m8/hypotheses.md) | S'il n'existe aucun être nécessaire, aucun contingent ne connaît rien. | hypothèse (Nk : `G`, avec : Savc) |
+| [Pier](modules/m8/hypotheses.md) | (la pierre). Une chose contingente peut exister qu'un être nécessaire cause et ne peut empêcher. | hypothèse (Pier : `G`, avec : rien : contenue) |
+| [Lj](modules/m8/hypotheses.md) | refus d’établir Grt : « nous ne voyons pas de bien » n’est pas « il n’y en a pas » ; pris largement il retire aussi Exb et Exm, pris étroitement il défend aussi d’affirmer Bpg | refus, non un énoncé (aucun camp ; même mesure sur Grt et Bpg) |
+| [Rpa, Rpn](modules/m8/hypotheses.md) | Rpa : tout tort est réparé. Rpn : seul un être nécessaire répare un tort | hypothèse (Rpn : `G`, avec : Exl, Rpa ; Rpa : `G`, avec : Exl et Rpn ; ou Irr_sans) |
+| [Om_U, Om_A, Om_C, Om_E](modules/m8/hypotheses.md) | Pour tout être nécessaire `x` : Om_U : pour toute chose `y` qui peut exister, `◇Cause(x, y)` ; Om_A : la même, pour `y ≠ x` ; Om_C : la même, pour `y` contingent ; Om_E : dans toute situation, `Peut(x, y)` pour tout contingent `y` qui y existe (D66) | hypothèse (Om_A, Om_C : `¬G`, avec : Cnst et un contingent ; ou Nht, Préc_f et un contingent ; Om_E : aucun trouvé ; Om_U : `¬G`, avec : rien : équivalente) |
+| [Kall, Imm_K](modules/m8/hypotheses.md) | Kall : si `N`, dans toute situation, il connaît tout ce qui y existe. Imm_K : ce qu’un être nécessaire connaît dans une situation, il le connaît dans toute situation (D67) | hypothèse (Kall, Imm_K : `¬G`, avec : Lim_K1o, un contingent ; Kall aussi sans Imm_K, avec K_dep ou non-H3_K) |
+| [Imm_C](modules/m8/hypotheses.md) | Ce qu’un être nécessaire choisit dans une situation, il le choisit dans toute situation (D67) | hypothèse (Imm_C : `¬G`, avec : H3_C, Lim_C1c, Lim_C2) |
+| [Bn, Lo, Mér](modules/m8/hypotheses.md) | Bn : si `N`, tout être nécessaire est bon dans toute situation. Lo : si `N`, il est louable. Mér : ce qui est louable d’être bon pouvait ne pas l’être, il y a une situation où il existe et n’est pas bon | hypothèse (Bn, Lo, Mér : `¬G`, avec : entre elles ; Bn aussi avec non-H4_V ou Bdep) |
+| [KM_e](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire sait, de chaque chose qui souffre, qu'elle souffre. | hypothèse (KM_e, PM_e, VM_e, Eff_e : `¬G`, si les termes sont admis, avec : Exs) ; branche, termes non admis |
+| [PM_e](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire peut empêcher que souffre chaque chose qui souffre. | hypothèse (KM_e, PM_e, VM_e, Eff_e : `¬G`, si les termes sont admis, avec : Exs) ; branche, termes non admis |
+| [VM_e](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire veut que ne souffre aucune des choses qui souffrent. | hypothèse (KM_e, PM_e, VM_e, Eff_e : `¬G`, si les termes sont admis, avec : Exs) ; branche, termes non admis ; signée de personne |
+| [Eff_e](modules/m8/hypotheses.md) | Aucun être nécessaire ne sait qu'une chose souffre, ne peut l'empêcher et ne veut qu'elle ne souffre pas, quand elle souffre. | hypothèse (KM_e, PM_e, VM_e, Eff_e : `¬G`, si les termes sont admis, avec : Exs) ; branche, termes non admis |
+| [SG_S (de même SG_T, SG_E)](modules/m8/hypotheses.md) | S'il n'existe aucun être nécessaire, rien ne souffre (n'est lésé ; n'erre). | hypothèse (SG_S : `G`, avec : Exs ; SG_T : `G`, avec : Exl ; SG_E : `G`, avec : une chose erre) ; branche, termes non admis ; signée de personne |
+| [Bvm (lue sur l'état : Bvm_e, « ce qui est bon veut que ne souffre rien de ce qu'il sait souffrir »)](modules/m8/hypotheses.md) | Ce qui est bon veut que n'existe aucun mal qu'il connaît. | hypothèse (Bvm, Pont_BV : `¬G`, avec : S1, route de Pont_BV ; Bvm aussi `G` par sa sœur) ; signée de personne |
+| [Bvm_p (forme « et peut » ; nom donné par le formalisateur)](modules/m8/hypotheses.md) | Ce qui est bon veut que n'existe aucun mal qu'il connaît et peut empêcher. | hypothèse (Bvm_p : `¬G`, avec : S1) ; signée de personne |
+| [Bcm](modules/m8/hypotheses.md) | Une chose bonne connaît une chose mauvaise. | hypothèse (Bcm, Vm_sans : `G`, avec : Bvm, l'une avec l'autre) ; signée de personne |
+| [Vm_sans (forme préférée ; « S'il n'existe aucun être nécessaire, rien ne veut qu'un mal n'existe pas. » n'en est qu'une variante)](modules/m8/hypotheses.md) | S'il n'existe aucun être nécessaire, rien de bon ne veut l'absence d'un mal. | hypothèse (Bcm, Vm_sans : `G`, avec : Bvm, l'une avec l'autre) ; signée de personne |
+| [Pont_BV](modules/m8/hypotheses.md) | Ce qui, dans `r`, est bon et y choisit quelque chose veut que n'y existe aucune chose mauvaise. Pendant : ce qui, dans `r`, est mauvais et y choisit quelque chose veut que n'y existe aucune chose bonne. | hypothèse (Bvm, Pont_BV : `¬G`, avec : S1, route de Pont_BV ; Bvm aussi `G` par sa sœur) ; signée de personne |
+| [VM_B](modules/m8/hypotheses.md) | Tout être nécessaire qui est quelqu'un et est bon dans `r` veut qu'aucune chose mauvaise de `r` n'existe. | hypothèse (VM_B : contre un être nécessaire qui est quelqu'un et bon dans `r`, avec : Ne-2) ; signée de personne |
+| [KM_P](modules/m8/hypotheses.md) | Tout être nécessaire qui est quelqu'un connaît chaque chose mauvaise de `r`. | hypothèse (KM_P : contre un être nécessaire qui est quelqu'un ; aussi `¬G`, avec : K_dep, H3_C, Exm) |
+| [PM_P](modules/m8/hypotheses.md) | Tout être nécessaire qui est quelqu'un peut empêcher chaque chose mauvaise de `r` qui est contingente. | hypothèse (PM_P, VM_P : contre un être nécessaire qui est quelqu'un, avec : C-1, Ne-2) |
+| [VM_P](modules/m8/hypotheses.md) | Tout être nécessaire qui est quelqu'un veut qu'aucune chose mauvaise de `r` n'existe. | hypothèse (PM_P, VM_P : contre un être nécessaire qui est quelqu'un, avec : C-1, Ne-2) ; signée de personne |
+| [Cm](modules/m8/hypotheses.md) | Une chose mauvaise de `r` est contingente. | hypothèse (Cm : `¬G` ; contre un être nécessaire qui est quelqu'un, avec : KM, Imm_K, Lim_K1o ; C-1) |
+| [SG_P](modules/m8/hypotheses.md) | Si aucun être nécessaire n'est quelqu'un, rien de ce qui existe dans `r` n'est mauvais. | hypothèse (SG_P : un être nécessaire qui est quelqu'un, avec : Exm, Grt, Nat ou Cm) ; signée de personne |
+| [Lim_Ve](modules/m8/hypotheses.md) | Dans toute situation, ce qui y existe et veut qu'une chose n'existe pas y connaît, y choisit ou y vise. | hypothèse (Lim_Ve, Lim_Ré : un être nécessaire personnel, avec : `G`, Exm, VM ; Exl, Rpa, Rpn) |
+| [Lim_Ré](modules/m8/hypotheses.md) | De même pour `Répare(z, w)`. | hypothèse (Lim_Ve, Lim_Ré : un être nécessaire personnel, avec : `G`, Exm, VM ; Exl, Rpa, Rpn) |
+| [Nat_s](modules/m8/hypotheses.md) | Une chose mauvaise n'est ni choisie par un contingent, ni issue, par une suite finie de causes, d'une chose qu'un contingent choisit. | hypothèse (Nat_s, Grt_K : `¬G` et `G`, avec : les ponts de même forme ; SG) ; signée de personne |
+| [Lib_s](modules/m8/hypotheses.md) | La négation de Nat_s. | hypothèse (Lib_s : **les deux**, avec : `G` : Exm et Nch, ou Exm, Prov et Aut_n ; `¬G` : Exm, Cnst, H2_d) ; signée de personne |
+| [Vl_s](modules/m8/hypotheses.md) | Si `N`, tout être nécessaire veut que n'existe aucun mal tel que Nat_s le décrit. | hypothèse (Vl_s, Vg_K, PMM_c, Mm_c : `¬G`, avec : les routes de même forme) ; signée de personne |
+| [Grt_K](modules/m8/hypotheses.md) | Grt avec Req_K à la place de Req. | hypothèse (Nat_s, Grt_K : `¬G` et `G`, avec : les ponts de même forme ; SG) ; signée de personne |
+| [Bpg_K](modules/m8/hypotheses.md) | Bpg avec Req_K. | hypothèse (Bpg_K : **les deux**, avec : `G` : Exm et Sans_V, ou « si `¬G`, Grt_K » ; `¬G` : Exm et Avec_V) ; signée de personne |
+| [Vg_K](modules/m8/hypotheses.md) | Vg avec Req_K. De même Vg_m avec Req_m. | hypothèse (Vl_s, Vg_K, PMM_c, Mm_c : `¬G`, avec : les routes de même forme) ; signée de personne |
+| [Grt, Bpg, Vg sous Req_m](modules/m8/hypotheses.md) | Les mêmes avec Req_m à la place de Req. | hypothèse (Grt sous Req_m : **les deux**, avec : `¬G` : les ponts ; `G` : SG ; Bpg sous Req_m : NON CONTRÔLÉ ; Vg_m : `¬G`, avec : les routes de même forme) |
+| [PMM_c](modules/m8/hypotheses.md) | Pour toute chose contingente qui existe dans une situation, une chose contingente existant dans une situation l'emporte sur elle. | hypothèse (Vl_s, Vg_K, PMM_c, Mm_c : `¬G`, avec : les routes de même forme) ; signée de personne |
+| [Mm_c](modules/m8/hypotheses.md) | Si `N`, aucune chose contingente qui peut exister ne l'emporte sur ce qu'un être nécessaire choisit. | hypothèse (Vl_s, Vg_K, PMM_c, Mm_c : `¬G`, avec : les routes de même forme) ; signée de personne |
+| [Exch ; Nch](modules/m8/hypotheses.md) | « Une chose contingente choisit. » ; « S'il n'existe aucun être nécessaire, aucune chose contingente ne choisit. » | hypothèse (Exch : `G` et `¬G`, avec : Nch ; Cnst avec Om_A ou Om_C ; Nch : `G`, avec : Exch ; ou Exm (ou Grt) et Lib) ; signée de personne |
+| [Mxr (la négation de PMM) ; Nmx](modules/m8/hypotheses.md) | « Dans une situation, une chose existe sur laquelle rien de ce qui peut exister ne l'emporte. » ; « S'il n'existe aucun être nécessaire, PMM. » | hypothèse (Mxr, Exlo, Exj, Irr_sans, Grt_sans : `G`, avec : la compagne (Nmx, Nlo, Njo, Rpa, Bpg)) ; signée de personne |
+| [Exlo ; Nlo](modules/m8/hypotheses.md) | « Une chose est louable d'être bonne. » ; « S'il n'existe aucun être nécessaire, rien n'est louable d'être bon. » | hypothèse (Mxr, Exlo, Exj, Irr_sans, Grt_sans : `G`, avec : la compagne (Nmx, Nlo, Njo, Rpa, Bpg) ; Nlo : `G`, avec : Exlo) ; signée de personne |
+| [Exj ; Njo](modules/m8/hypotheses.md) | « Une chose jouit. » ; « S'il n'existe aucun être nécessaire, rien ne jouit. » | hypothèse (Mxr, Exlo, Exj, Irr_sans, Grt_sans : `G`, avec : la compagne (Nmx, Nlo, Njo, Rpa, Bpg) ; Njo : `G`, avec : Exj) |
+| [Irr_sans ; Grt_sans](modules/m8/hypotheses.md) | « S'il n'existe aucun être nécessaire, un tort au moins reste sans réparation. » ; « S'il n'existe aucun être nécessaire, un mal au moins est gratuit. » | hypothèse (Mxr, Exlo, Exj, Irr_sans, Grt_sans : `G`, avec : la compagne (Nmx, Nlo, Njo, Rpa, Bpg)) ; signée de personne |
+| [Imm_F](modules/m8/hypotheses.md) | Ce qu'un être nécessaire vise dans une situation, et en produisant quoi, il le vise dans toute situation. | hypothèse (Imm_F, Lim_F2 : contre un être nécessaire qui vise ; aussi `¬G`, avec : C-4 ; Lim_F1c, H3_F et les compléments ci-dessus) ; signée de personne |
+| [Lim_F2](modules/m8/hypotheses.md) | Si `Vise(x, y, z)` dans `s`, `x` existe dans une situation où il n'est pas cause, directe ou par intermédiaires, de `y`. | hypothèse (Imm_F, Lim_F2 : contre un être nécessaire qui vise ; aussi `¬G`, avec : C-4 ; Lim_F1c, H3_F et les compléments ci-dessus) ; signée de personne |
+| [Kall_P](modules/m8/hypotheses.md) | Tout être nécessaire qui connaît quelque chose connaît, dans toute situation, tout ce qui y existe. | hypothèse (Kall_P : contre un être nécessaire qui connaît, avec : C-2) ; signée de personne |
+| [Lj_n](modules/m8/hypotheses.md) | Grt n'est pas établie ; ne pas voir de bien n'est pas voir qu'il n'y en a pas. | hypothèse (Lj_n, Lj_t : aucune route ; Lj_t retire un appui à VM, Vg, Vl, Mc, Rpr, Mm d'un côté, à Bpg, H4_F, H4_C de l'autre, avec : NON CONTRÔLÉ : le texte ne fixe pas de signature) |
+| [Lj_t](modules/m8/hypotheses.md) | Nous ne pouvons pas juger des raisons qu'aurait un être nécessaire. | hypothèse (Lj_n, Lj_t : aucune route ; Lj_t retire un appui à VM, Vg, Vl, Mc, Rpr, Mm d'un côté, à Bpg, H4_F, H4_C de l'autre, avec : NON CONTRÔLÉ : le texte ne fixe pas de signature) ; signée de personne |
+| [Sœur de motif, connaître (sans nom)](modules/m8/hypotheses.md) | Ce qu'un être nécessaire cause là et non partout, il le connaît là. | hypothèse (Sœur de motif, connaître : un être nécessaire qui connaît ; aussi `¬G`, avec : `G`, H2_d, un contingent ; vers `¬G` : H2_d, un contingent, et K_dep ou non-H3_K) ; signée de personne |
+| [Sœur de motif, viser (sans nom)](modules/m8/hypotheses.md) | Ce qu'un être nécessaire cause là et non partout, il vise quelque chose en le produisant. | hypothèse (Sœur de motif, viser : un être nécessaire qui vise ; aussi `¬G`, avec : `G`, H2_d, un contingent ; vers `¬G` : H2_d, un contingent, et non-H3_F ou Aut_0) ; signée de personne |
 | [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) ; examinée en M4, lue « tout être nécessaire l'est », en cinq sens nommés à part (D32, D33) | hypothèse |
 | [H4](socle/registre.md) | Dieu est bon ; examinée en M5, lue « tout être nécessaire l'est » (lecture de travail), en six sens nommés à part (D41, D42) | hypothèse |
 | [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? examinée en M4 sous des formes nommées à part ([D34](modules/m4/definitions.md)) ; ni « au plus un » ni « plusieurs » ne suit de `G` | |
@@ -661,7 +780,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M5](modules/m5/index.md) | le bien et le mal sont-ils objectifs ? clos à titre provisoire (2026-12-24), à ratifier |
 | [M6](modules/m6/index.md) | qu'est-ce qui garantit la fiabilité de la raison ? attaqué, contrôlé, corrigé, recontrôlé (2026-12-24), à ratifier |
 | [M7](modules/m7/index.md) | que devient le but de l'existence selon chaque option ? attaqué, contrôlé, corrigé, recontrôlé (2026-12-24), à ratifier |
-| [M8](sommaire.md) | les objections : souffrance, silence, cohérence des attributs |
+| [M8](modules/m8/index.md) | les objections : souffrance, silence, cohérence des attributs ; débattu, corrigé (report de R-1 à R-25 non recontrôlé), arbitrage provisoire à ratifier, aucune conclusion |
 | [M9](sommaire.md) | le tableau comparatif des coûts de chaque position cohérente |
 | [Q1](methode/journal.md) | décision de l'utilisateur sur l'identité entre situations |
 | [Q1 bis](methode/journal.md) | décision sur la situation vide |
