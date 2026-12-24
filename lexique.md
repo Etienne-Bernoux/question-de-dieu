@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Cette page aide à lire les symboles et les identifiants de l'examen : pour chacun, une lecture en mots courants, son statut quand il en a un, et un lien vers l'endroit où il est énoncé. C'est un index de lecture, non une source : chaque énoncé vit à l'endroit lié, qui seul fait foi ; une lecture courte n'en donne jamais les clauses. Les statuts sont repris du [registre](socle/registre.md). Point d'entrée : [sommaire](sommaire.md).
 
-Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T71 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, la série L1 à L18 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. En M5, `V`, `I`, `P`, `F`, `S` et `C` nomment les lectures de « bon » ; `O`, suivi d'un indice, une lecture d'« objectif » ; `g` y est un être nécessaire et `N` l'ensemble des nécessaires. Le contexte tranche.
+Plusieurs lettres servent à deux usages : `T` est un principe modal, la série des résultats T0 à T85 et, au débat, le verdict « transmise » ; `R` désigne les règles d'inférence, un énoncé quelconque, l'étiquette (R), les réparations R1 et R2 et, au débat, le verdict « retenue » ; `M` désigne une base d'intelligibilité et la série des modules M0 à M9 ; `N` est un principe modal et, dans T11, un ensemble de noms ; `L` est une vérité logique dans T5 et T8, la série L1 à L19 et, en M4, une lecture de « personnel » parmi C, K, F, KV, KC ; `Q` est un énoncé quelconque, la série des décisions Q1 à Q14 et, dans T30, la conjonction des parties d'une base employées par la démonstration ; `O` est l'étiquette (O), une observation dans les limites de D18 et, au débat, la série d'objections O1 à O10 ; `C` est une chaîne d'identités et, dans l'esquisse de H2, un énoncé ; `A` est un énoncé quelconque (« A et non-A »), une partie des bases de T12 et la série A1 à A4 ; (b) est une hypothèse et un corollaire de T12 ; `u` et `w` désignent tantôt des choses, tantôt des situations, et `r` une situation ; `p` désigne un énoncé au §3 et un lieu dans l'exemple du mirage. En M3, `d` est une durée, et ailleurs l'objet ajouté du lemme du modèle canonique ; `B` est une durée dans Réal_B, un principe logique ailleurs ; `ε` est un délai, et en M2 une construction de modèle ; `g1` à `g13` et `n1` à `n11` sont des routes, tandis que `g0`, `g1`, … sont en M2 des objets ; `i` vaut 1 ou 2 selon le sens de « commencer » ; (b) y est l'hypothèse ou une partie d'un résultat. En M4, `C`, `K` et `F` nomment les lectures « choisir », « connaître », « viser une fin » ; `Q` y est une propriété (« connaît une chose », « choisit », « vise ») ; `m` est un monde-chose et `k` le contingent pris comme une chose ; dans les noms des limites, `e` renvoie à l'existence de qui agit, `c` à la cause, `o` à l'objet connu. En M5, `V`, `I`, `P`, `F`, `S` et `C` nomment les lectures de « bon » ; `O`, suivi d'un indice, une lecture d'« objectif » ; `g` y est un être nécessaire et `N` l'ensemble des nécessaires. En M6, `K` désigne une sorte de choses (abstrait, énoncé, loi, valeur, nombre) ; `φ` et `ψ` sont des énoncés jugés, `Φ` et `Δ` des ensembles d'énoncés ; `l` est la logique prise comme une chose, `k` un seuil. Le contexte tranche.
 
 ## Symboles
 
@@ -93,6 +93,12 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Bon_L](modules/m5/definitions.md) | être bon au sens de la lecture `L` : V, I, P, F, S ou C (D41) |
 | [GB_L, GN_L, GM_V](modules/m5/definitions.md) | il existe un être nécessaire, et l'un au moins est Bon_L ; il en existe un, et aucun ne l'est (D42) ; un être nécessaire est mauvais |
 | [« L7 », « le lot »](modules/m5/hypotheses.md) | Pr_c, (b), choix successifs, Pc partout, Pn_i, et E1 si rien d'autre ne donne une chose de départ ; Pr_c et Pc partout, Pn_i |
+| [`Porte(x)`](modules/m6/definitions.md) | la validité de la logique tient à `x` (D45) |
+| [`Abstrait(x)`, `Énoncé(x)`, `Loi(x)`, `Valeur(x)`](modules/m6/definitions.md) | `x`, pris comme une chose, est un abstrait, un énoncé, une loi, une valeur (D46) |
+| [`Juge(x, φ)`](modules/m6/definitions.md) | `x` tient l'énoncé `φ` pour vrai (D47) |
+| [`Fiable(x)`, `Erre(x)`](modules/m6/definitions.md) | `x` est fiable au sens Fi_J ; `x` raisonne et ne l'est pas (D48) |
+| [`Garantit(y, x)`](modules/m6/definitions.md) | la fiabilité de `x` tient, en tout ou en partie, à `y` (D49) |
+| [`Assure(y, x)`](modules/m6/definitions.md) | `y` fait que la fiabilité de `x` ne puisse pas manquer ; n'entre dans aucune inférence (D49) |
 
 ## Définitions
 
@@ -220,6 +226,30 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [Priv, Priv_d](modules/m5/definitions.md) | mauvais : qui existe et n'est pas bon ; qui existe et manque d'un bien qui lui est dû | définition proposée, retenue à titre provisoire |
 | [Lecture de travail M5-4](modules/m5/definitions.md) | « Dieu est bon » se lit « tout être nécessaire l'est » | lecture de travail, non arbitrée |
 | [Lecture de travail M5-8](modules/m5/resultats.md) | les résultats de M5 sont écrits pour des bases et des observations sans `Bon`, `Mauvais` ni `Tient` | lecture de travail, non arbitrée |
+| [D44, valoir, exister](modules/m6/definitions.md) | la logique vaut dans une situation si toute vérité logique y est vraie ; une chose existe dans une situation si elle est parmi les choses de cette situation ; l'un ne donne pas l'autre | définition proposée, retenue à titre provisoire ; sous la lecture de travail M6-1 |
+| [D45, porter la validité](modules/m6/definitions.md) | la validité de la logique tient à une chose ; terme premier, qui n'est ni causer, ni dépendre pour exister, ni rendre intelligible | définition proposée, retenue à titre provisoire |
+| [D45, lectures de H1](modules/m6/definitions.md) | neuf sens de « Dieu fonde la logique », aucun élu : lecture matérielle, si la chose n'existait pas ici, la logique ne vaudrait pas ici ; lecture stricte, dans toute situation où elle manque, la logique ne vaut pas ; par l'intelligibilité ; H1_r, H1_p, H1_u, H1_c, H1_d, H1_F | définition proposée, retenue à titre provisoire ; H1_F, à contrôler par le vérificateur |
+| [D46, abstrait](modules/m6/definitions.md) | ce mot, comme énoncé, loi et valeur, se dit d'une chose prise comme telle ; qu'elle soit sans cause ou existe partout n'est pas posé ; le mot nu n'entre dans aucune inférence | définition proposée, retenue à titre provisoire |
+| [D47, juger](modules/m6/definitions.md) | tenir un énoncé pour vrai ; terme premier, qui n'est pas connaître ; l'énoncé ne contient aucun mot de M6 | définition proposée, retenue à titre provisoire |
+| [D47, jugement juste, raisonner](modules/m6/definitions.md) | un jugement est juste si l'énoncé jugé est vrai là où on le juge ; raisonne qui existe et juge au moins un énoncé | définition proposée, retenue à titre provisoire |
+| [D48, fiable](modules/m6/definitions.md) | sept lectures, aucune élue ; le mot nu n'entre dans aucune inférence | définition proposée, retenue à titre provisoire |
+| [Fi_R, les règles](modules/m6/definitions.md) | les règles de déduction gardent le vrai | définition proposée, retenue à titre provisoire |
+| [Fi_J, de fait](modules/m6/definitions.md) | la chose existe, juge au moins un énoncé, et plus de la moitié de ses jugements sont justes ; s'ils sont en nombre infini, tous sauf un nombre fini ; « plus de la moitié » est une convention | définition proposée, retenue à titre provisoire |
+| [Fi_P, de portée](modules/m6/definitions.md) | elle raisonne, et elle est Fi_J dans toute situation possible où elle raisonne | définition proposée, retenue à titre provisoire |
+| [Fi_D, Fi_H](modules/m6/definitions.md) | elle est Fi_J, et une chose qui existe la vise en la produisant ; elle est Fi_J, et rien de ce qui existe ne la vise en la produisant ; inscrites ensemble, ou aucune | définition proposée, retenue à titre provisoire |
+| [Fi_Φ, sur un domaine](modules/m6/definitions.md) | elle juge au moins un énoncé d'un ensemble `Φ`, et ses jugements dans `Φ` remplissent la condition de Fi_J | définition proposée, retenue à titre provisoire |
+| [Fi_E, établie](modules/m6/definitions.md) | « la chose est fiable » est établi, sans cercle de prémisse | définition proposée, retenue à titre provisoire |
+| [Fi_N, de droit](modules/m6/definitions.md) | juger comme il faut juger ; en remarque, hors de toute route | signalé, non formalisé |
+| [D48, errer](modules/m6/definitions.md) | raisonner sans être fiable au sens Fi_J | définition proposée, retenue à titre provisoire ; pour l'infini mêlé, sous la lecture de travail M6-6 |
+| [D49, garantir](modules/m6/definitions.md) | la fiabilité d'une chose tient, en tout ou en partie, à une chose, qui peut être elle-même ; terme premier, qui n'est ni une cause, ni un dessein, ni une preuve | définition proposée, retenue à titre provisoire |
+| [D49, assurer](modules/m6/definitions.md) | faire que la fiabilité ne puisse pas manquer ; plus que garantir ; n'entre dans aucune inférence | définition proposée, retenue à titre provisoire |
+| [D49, quatre cas](modules/m6/definitions.md) | pour une chose fiable, un seul vaut : garant nécessaire personnel, garant nécessaire impersonnel, garant non nécessaire, aucune garantie | définition proposée, retenue à titre provisoire |
+| [D50, établi par un raisonnement](modules/m6/definitions.md) | conclusion d'une démonstration dont les prémisses sont établies | définition proposée, retenue à titre provisoire |
+| [D50, trois cercles](modules/m6/definitions.md) | de prémisse : la conclusion est parmi les prémisses ; de règle : on emploie une règle dont on conclut qu'elle est fiable ; d'emploi : on exerce la capacité dont on conclut qu'elle est fiable | définition proposée, retenue à titre provisoire |
+| [D50, Suivi](modules/m6/definitions.md) | les pas que l'examen déclare valides le sont ; ce que l'examen suppose, sans l'établir ; ce n'est pas « une chose est fiable » | définition proposée, retenue à titre provisoire |
+| [Lecture de travail M6-1](modules/m6/definitions.md) | la logique vaut même dans une situation vide, s'il y en a une : N et Sv sont gardées ensemble | lecture de travail, non arbitrée |
+| [Lecture de travail M6-2](modules/m6/definitions.md) | les résultats de M6 sont écrits pour des bases et des observations sans aucun mot nouveau de M6 | lecture de travail, non arbitrée |
+| [Lecture de travail M6-6](modules/m6/definitions.md) | qui juge une infinité d'énoncés, dont une infinité de justes et une infinité de faux, est dit errer | lecture de travail, non arbitrée ; aucun membre ne la tient |
 
 ## Axiomes et principes
 
@@ -360,6 +390,21 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [T69](modules/m5/resultats.md) | ce qui ne tient pas ensemble, que G soit vraie ou non | démontré ; (e) sous la lecture de travail M5-8 |
 | [T70](modules/m5/resultats.md) | ce que rendent vrai les mots réduits | démontré ; les modèles sous la lecture de travail M5-8 |
 | [T71](modules/m5/resultats.md) | équivalences, si l'on admet aussi d'autres prémisses | démontré sous hypothèses ; (a) à (d′) et (f) sous la lecture de travail M5-8 |
+| [L19](modules/m6/resultats.md) | quelque sens qu'on donne aux mots de M6, un modèle du socle reste un modèle ; les routes de M5 se transportent à la fiabilité | démontré ; (a) sous la lecture de travail M6-2 |
+| [T72](modules/m6/resultats.md) | valoir n'est pas exister : la logique vaut dans une situation vide, s'il y en a une | démontré, sous la lecture de travail M6-1 ; (d) sous la lecture de travail M6-2 |
+| [T73](modules/m6/resultats.md) | comment les lectures de H1 se tiennent entre elles, et avec G et ¬G | démontré ; les modèles sous la lecture de travail M6-2 |
+| [T74](modules/m6/resultats.md) | de la validité de la logique vers G, et vers « aucun être nécessaire n'est possible » | démontré sous hypothèses ; (a), (b), et des modèles, sous la lecture de travail M6-2 ; H1_F, à contrôler par le vérificateur |
+| [T75](modules/m6/resultats.md) | des énoncés, nombres, lois ou valeurs pris comme des choses vers G, vers « aucun être nécessaire n'est possible », vers un être nécessaire non personnel ; et ce qui n'en suit pas | démontré, en partie sous hypothèses ou sous la lecture de travail M6-2 |
+| [T76](modules/m6/resultats.md) | les lectures de « fiable » sont séparées ; rien, sans les mots de M6, ne dit si une chose est fiable | démontré ; les modèles sous la lecture de travail M6-2 |
+| [T77](modules/m6/resultats.md) | les quatre cas de D49 sont possibles avec une raison fiable ; une raison qui erre l'est aussi, quel que soit l'être nécessaire, ou sans lui | démontré sous la lecture de travail M6-2 |
+| [T78](modules/m6/resultats.md) | routes vers « une chose est fiable » | démontré sous hypothèses ; des modèles sous la lecture de travail M6-2 |
+| [T79](modules/m6/resultats.md) | de la fiabilité, ou de l'erreur, vers G | démontré sous hypothèses ; (e), et des modèles, sous la lecture de travail M6-2 ; (f), (g) avec « erre » au sens de M6-6 |
+| [T80](modules/m6/resultats.md) | de la fiabilité, ou de l'erreur, vers « aucun être nécessaire n'est possible » | démontré sous hypothèses ; des modèles sous la lecture de travail M6-2 ; (d), (d′), (d″), (j) avec « erre » au sens de M6-6 |
+| [T81](modules/m6/resultats.md) | ni G ni ¬G, sans mot de M6, ne démontre que notre raison est fiable ; ni l'un ni l'autre ne se contredit en la tenant pour fiable | (a) à (c) démontré sous la lecture de travail M6-2 ; (d) non démontré, et non formulé pour la comparaison |
+| [T82](modules/m6/resultats.md) | quelles routes supposent déjà qu'une chose est fiable, et où est le cercle | (a) à (c) démontré, des modèles sous la lecture de travail M6-2 ; (d) démontré sous hypothèses |
+| [T83](modules/m6/resultats.md) | les résultats de l'examen n'ont pas « une chose est fiable » pour prémisse | démontré ; (a), et un modèle de (e), sous la lecture de travail M6-2 ; (c), remarque sans statut |
+| [T84](modules/m6/resultats.md) | routes vers « un être nécessaire est fiable » et « un être nécessaire erre » | démontré sous hypothèses, sous la lecture de travail M6-2 ; (b) avec « erre » au sens de M6-6 |
+| [T85](modules/m6/resultats.md) | jeux d'hypothèses de M6 qui n'ont aucun modèle | démontré |
 | [Modèles 1 et 2 de T6](modules/m0/resultats.md) | deux modèles du socle : dans le 1, G est vrai ; dans le 2, ¬G ; souvent cités comme témoins | |
 | [Modèle B](modules/m0/bilan.md) | modèle qui montre que P1 ne découlerait plus d'une lecture locale de D2 | |
 | [Matrices 0 à 4](annexes/verifications.md) | tables de valeurs qui testent les principes logiques : 0 pour B et S, 1 à 4 pour T0 et les refus de principes | |
@@ -480,6 +525,49 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [SG, AG](modules/m5/hypotheses.md) | dans la situation réelle, sans être nécessaire, avec lui : rien de ce qui existe n'est mauvais | hypothèse, signalée (SG sert G ; AG, ¬G) |
 | [H4_L, non-H4_L](modules/m5/hypotheses.md) | tout être nécessaire est bon au sens `L` ; aucun ne l'est | hypothèse ; aucune lecture élue |
 | [HM_V](modules/m5/hypotheses.md) | tout être nécessaire est mauvais, dans une situation au moins | hypothèse, signalée (sert ¬G) |
+| [H1_r](modules/m6/hypotheses.md) | dans la situation réelle, une chose porte la validité de la logique | hypothèse, signalée (sert G) |
+| [H1_p, H1_u](modules/m6/hypotheses.md) | dans toute situation, une chose qui y existe la porte ; la même partout | hypothèse, signalée (servent G) |
+| [H1_c, soit Pd ; Pd_F](modules/m6/hypotheses.md) | s'il existe un être nécessaire, un être nécessaire porte la validité de la logique ; s'il n'en existe aucun, une chose qui existe la porte | hypothèse, signalée (Pd sert ¬G ; Pd_F sert G) |
+| [H1_d](modules/m6/hypotheses.md) | la logique est une chose, et elle dépend d'une autre | hypothèse, signalée (les deux camps) |
+| [H1_F](modules/m6/hypotheses.md) | s'il n'existait aucun être nécessaire, la logique ne vaudrait pas | hypothèse, signalée (sert G) ; à contrôler par le vérificateur |
+| [Vid](modules/m6/hypotheses.md) | dans une situation vide, une vérité logique au moins ne serait pas vraie | hypothèse, signalée (sert G) |
+| [En](modules/m6/hypotheses.md) | là où un énoncé est vrai, un énoncé existe, comme une chose | hypothèse, signalée (sert G) |
+| [En_V](modules/m6/hypotheses.md) | là où une chose a une valeur, une valeur existe, comme une chose | hypothèse, signalée (sert G) ; son refus sert les deux camps |
+| [Mth](modules/m6/hypotheses.md) | toute vérité mathématique, même si elle n'est pas une vérité logique, est vraie dans toute situation | hypothèse ; aucun camp trouvé |
+| [Po_n, Po_c](modules/m6/hypotheses.md) | ce qui porte la validité de la logique est nécessaire ; est contingent | hypothèse, signalée (Po_n sert G ; Po_c sert ¬G) |
+| [K_e, K_F](modules/m6/hypotheses.md) | dans une situation possible, une chose de sorte `K` existe ; il en existe une s'il n'y a aucun être nécessaire | hypothèse, signalée (servent G) |
+| [K_i, K_c](modules/m6/hypotheses.md) | une chose de sorte `K` qui existe quelque part existe partout ; elle n'a de cause nulle part | hypothèse, signalée (servent G) |
+| [NecK, K_0](modules/m6/hypotheses.md) | tout être nécessaire est de sorte `K`, dans une situation au moins ; aucune chose de sorte `K` n'est inévitable | hypothèse, signalée (servent ¬G) |
+| [K_p, K_a](modules/m6/hypotheses.md) | aucune chose de sorte `K` n'est personnelle, au sens dit ; aucune n'est cause | hypothèse, signalée (servent ¬G) |
+| [K_t, K_s](modules/m6/hypotheses.md) | là où une chose de sorte `K` existe, une chose la connaît ; une chose de sorte `K` l'est partout où elle existe | hypothèse ; aucun camp trouvé |
+| [Exr](modules/m6/hypotheses.md) | dans la situation réelle, une chose raisonne | hypothèse ; aucun camp trouvé |
+| [Exf, Exe](modules/m6/hypotheses.md) | dans la situation réelle, une chose est fiable ; une chose raisonne et n'est pas fiable ; elles se traitent ensemble | hypothèse, signalée (les deux camps) |
+| [Exfc, Exec](modules/m6/hypotheses.md) | de même, d'une chose contingente | hypothèse, signalée (les deux camps) |
+| [Exfs](modules/m6/hypotheses.md) | une chose fiable n'a pas de cause | hypothèse, signalée (sert G) |
+| [Exh](modules/m6/hypotheses.md) | une chose contingente raisonne, et rien de ce qui existe ne la vise en la produisant | hypothèse, signalée (les deux camps) |
+| [V_R](modules/m6/hypotheses.md) | toute chose fiable est bonne | hypothèse, signalée (les deux camps) |
+| [Gar, Gar_n](modules/m6/hypotheses.md) | toute chose fiable a un garant qui existe ; seul un être nécessaire garantit une fiabilité | hypothèse, signalée (servent G) |
+| [Gar_N](modules/m6/hypotheses.md) | toute chose fiable a, entre autres garants possibles, un garant nécessaire | hypothèse, signalée (sert G) |
+| [Gar_F, Gar_d](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire, toute chose fiable a un garant ; s'il en existe un, toute chose fiable est garantie par l'un d'eux | hypothèse, signalée (Gar_F sert G ; Gar_d sert ¬G) |
+| [Gar_nF, Gar_0](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire, rien de ce qui existe ne garantit une fiabilité ; aucun être nécessaire n'en garantit une | hypothèse, signalée (Gar_nF sert G ; Gar_0 sert ¬G) |
+| [Cg](modules/m6/hypotheses.md) | ce qui est cause, directe ou non, d'une chose fiable garantit sa fiabilité | hypothèse, signalée (sert ¬G) |
+| [Sds](modules/m6/hypotheses.md) | toute chose fiable a un dessein : une chose qui existe la vise en la produisant | hypothèse, signalée (les deux camps) |
+| [Sds_c, Dv](modules/m6/hypotheses.md) | toute chose contingente et fiable a un dessein ; elle en a un s'il existe un être nécessaire | hypothèse, signalée (Sds_c sert G ; Dv sert ¬G) |
+| [Sh, Sh_0](modules/m6/hypotheses.md) | aucune chose fiable n'a de dessein ; aucun être nécessaire ne vise une chose fiable en la produisant | hypothèse, signalée (servent ¬G) |
+| [Sds_F, Dv_n](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire, toute chose fiable a un dessein ; s'il en existe un, toute chose fiable est visée par l'un d'eux, en étant produite | hypothèse, signalée (Sds_F sert G ; Dv_n sert ¬G) |
+| [Dn, Dn_r](modules/m6/hypotheses.md) | ce qui vise, en la produisant, une chose fiable est nécessaire ; de même pour une chose qui raisonne | hypothèse, signalée (Dn, les deux camps ; Dn_r sert G) |
+| [Min, Min′](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire, rien n'est fiable ; s'il en existe un, rien n'est fiable | hypothèse, signalée (Min sert G ; Min′ sert ¬G) |
+| [Min_P, Min′_P](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire qui connaît quelque chose, rien n'est fiable ; s'il en existe un, rien n'est fiable | hypothèse, signalée (Min_P sert G ; Min′_P sert ¬G) |
+| [Min_I, Min′_I](modules/m6/hypotheses.md) | de même, pour un être nécessaire qui ne connaît rien | hypothèse, signalée (Min_I sert G ; Min′_I sert ¬G) |
+| [Vrc, Ord](modules/m6/hypotheses.md) | tout ce qui raisonne est fiable, s'il existe un être nécessaire qui connaît quelque chose ; s'il existe un être nécessaire et qu'aucun ne connaît quoi que ce soit | hypothèse, signalée (servent ¬G) |
+| [Tri_0](modules/m6/hypotheses.md) | s'il n'existe aucun être nécessaire, rien de ce qui raisonne n'erre ; Ver_F, « tout ce qui raisonne est fiable », est le même énoncé | hypothèse, signalée (sert G) |
+| [Vrc_B](modules/m6/hypotheses.md) | s'il existe un être nécessaire bon, tout ce qui raisonne est fiable | hypothèse, signalée (sert ¬G) |
+| [Tri](modules/m6/hypotheses.md) | ce qui raisonne, est contingent et n'a pas de dessein est fiable | hypothèse, signalée (les deux camps) |
+| [NF, Lim_J](modules/m6/hypotheses.md) | tout être nécessaire est fiable ; qui juge un énoncé connaît, choisit ou vise | hypothèse, signalée (servent ¬G) |
+| [Fidep](modules/m6/hypotheses.md) | ce qui est fiable a une cause | hypothèse, signalée (sert ¬G) ; son refus, Exfs, sert G |
+| [Fsc, Uf](modules/m6/hypotheses.md) | ce qui existe sans cause est fiable ; toute chose qui existe l'est | hypothèse, signalée (servent ¬G) |
+| [Or_Fi, Or_Er](modules/m6/hypotheses.md) | ce qui est fiable, et causé, a une chose fiable parmi ses causes ; ce qui erre, et est causé, a une chose qui erre parmi ses causes | hypothèse ; aucun camp trouvé |
+| [Rj1, Rj2](modules/m6/hypotheses.md) | rien n'est établi par un raisonnement dont la fiabilité ne l'est pas déjà ; une fiabilité ne s'établit que par un raisonnement | hypothèse ; aucun camp trouvé |
 | [H3](socle/registre.md) | Dieu est personnel (intelligence, volonté) ; examinée en M4, lue « tout être nécessaire l'est », en cinq sens nommés à part (D32, D33) | hypothèse |
 | [H4](socle/registre.md) | Dieu est bon ; examinée en M5, lue « tout être nécessaire l'est » (lecture de travail), en six sens nommés à part (D41, D42) | hypothèse |
 | [Unicité](modules/m0/bilan.md) | n'y a-t-il qu'un être nécessaire ? examinée en M4 sous des formes nommées à part ([D34](modules/m4/definitions.md)) ; ni « au plus un » ni « plusieurs » ne suit de `G` | |
@@ -521,7 +609,7 @@ Plusieurs lettres servent à deux usages : `T` est un principe modal, la série 
 | [M3](modules/m3/index.md) | le monde a-t-il commencé ? un passé infini est-il cohérent ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M4](modules/m4/index.md) | le fondement est-il personnel, unique ? clos à titre provisoire (2026-12-23), à ratifier |
 | [M5](modules/m5/index.md) | le bien et le mal sont-ils objectifs ? clos à titre provisoire (2026-12-24), à ratifier |
-| [M6](sommaire.md) | qu'est-ce qui garantit la fiabilité de la raison ? |
+| [M6](modules/m6/index.md) | qu'est-ce qui garantit la fiabilité de la raison ? attaqué, contrôlé, corrigé, recontrôlé (2026-12-24), à ratifier |
 | [M7](sommaire.md) | que devient le but de l'existence selon chaque option ? |
 | [M8](sommaire.md) | les objections : souffrance, silence, cohérence des attributs |
 | [M9](sommaire.md) | le tableau comparatif des coûts de chaque position cohérente |
