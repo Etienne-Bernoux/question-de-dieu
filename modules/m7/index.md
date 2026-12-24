@@ -33,7 +33,7 @@ Point de départ : ce que les modules précédents transmettent.
 
 ## Ce que le module propose, si ses définitions sont admises
 
-Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et SOUS la lecture de travail M7-1, arbitrée à titre provisoire : les mots de M7 n'entrent ni dans les bases d'intelligibilité, ni dans les observations.
+Sauf mention, sous les hypothèses nommées au statut de chaque résultat, et SOUS la lecture de travail M7-1, qui n'est pas arbitrée : les mots de M7 n'entrent ni dans les bases d'intelligibilité, ni dans les observations.
 
 - Les mots de M7 ne donnent ni `G` ni `¬G` (L20).
 - « But » a les quatre lectures D, A, Fo, V, et l'obligation O, à part : ce en vue de quoi une chose a été produite, ce qu'elle se propose, ce à quoi elle contribue, ce qu'elle vaut ; être tenu. Aucune n'est élue. Elles sont séparées, et chacune peut être présente ou absente, qu'il existe un être nécessaire ou non (T86).
