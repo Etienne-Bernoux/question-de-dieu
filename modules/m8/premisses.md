@@ -36,7 +36,7 @@ Toutes les relations et prédicats sont évalués par situation. Les domaines pe
 | `Répare(z, w)`, `Peut(x, y)`, `Veut(x, y)`, `Faute(y, x)` | 2 | aucune |
 | `Empo(z, y)` | 2 | irréflexif |
 
-Abréviations : `E(x)` : `x` est dans le domaine. `N(x)` : `x` existe dans toute situation et n'y a aucune cause (D2, sous FE). `cont(x)` : `x` manque dans une situation. `G` : `∃x N(x)`. `□`, `◇` : toutes, une situation.
+Abréviations : `E(x)` : `x` est dans le domaine. `N(x)` : `x` existe dans toute situation et n'y a aucune cause (D2, sous FE). `cont(x)` : `x` existe dans la situation lue et manque dans une autre (D3). `∀y`, `∃y`, sauf mention, portent sur ce qui existe dans la situation lue ; dans `∃z Connaît(y, z)`, sur toute chose, absente comprise. `G` : `∃x N(x)`. `□`, `◇` : toutes, une situation. `Q(x)`, « `x` est quelqu'un » : `◇∃u∃v (Connaît(x,u) ∨ Choisit(x,u) ∨ Vise(x,u,v))`, « connaît, choisit ou vise dans une situation au moins » (D33 ; lecture de travail du vérificateur). « Quiconque » dans Bvm et Pem porte sur les choses de `r`, Nmq sur les maux de `r` (lecture de travail du vérificateur).
 
 | Énoncé | Encodage, dans `r` sauf mention |
 |---|---|
@@ -59,10 +59,37 @@ Abréviations : `E(x)` : `x` est dans le domaine. `N(x)` : `x` existe dans toute
 | Pier | `◇∃g ∃y (N g ∧ cont y ∧ Cause(g,y) ∧ ¬Peut(g,y))` |
 | Kall, Imm_K | `□∀y Connaît(g,y)` ; `◇Connaît(g,y) → □Connaît(g,y)` |
 | Imm_C | `◇Choisit(g,y) → □Choisit(g,y)` |
-| H3_C, Lim_C1c, Lim_C2, Lim_K1o, Lim_BM, H2_d, H2_s, Cnst | M2 à M5 |
+| Lim_K1o | `Connaît(x,y)` dans `s` entraîne `y` dans `D(s)` |
+| Lim_C1c | `Choisit(x,y)` entraîne `Cause(x,y)` |
+| Lim_BM | rien de ce qui existe dans `s` n'y est bon et mauvais |
+| H3_C, Lim_C2, H2_d, H2_s, Cnst | M2 à M5 |
 | Bn, Lo, Mér | `□Bon(g)` ; `Lou(g)` dans `r` ; `∀x (Lou x → ◇(E x ∧ ¬Bon x))` |
 | Bon_C, Bon_F | D41 |
 
+## Encodages des hypothèses ajoutées par le débat
+
+Écrits par le formalisateur à partir des textes de [hypotheses.md](hypotheses.md) ; le vérificateur a encodé les siens, qui n'ont pas été comparés à ceux-ci : NON CONTRÔLÉ. Les énoncés en attente d'un terme ne sont pas encodés ; les symboles sur l'état ne sont pas admis.
+
+| Énoncé | Encodage, dans `r` sauf mention |
+|---|---|
+| `Sait_e`, `Peut_e`, `Veut_e` (termes proposés) | 2 places, aucune contrainte ; KM_e, PM_e, VM_e, Eff_e : comme KM, PM, VM, Eff, sur `Souffre` |
+| SG_S, SG_T, SG_E | `¬G → ¬∃y Souffre(y)` ; de même `Lésé`, `Erre` |
+| Req_m, Req_K | les formes de D64 ([definitions.md](definitions.md)) ; Grt_K, Bpg_K, Vg_K comme Grt, Bpg, Vg avec Req_K |
+| Bvm, Bvm_p | `∀x∀y (Bon x ∧ Mauvais y ∧ Connaît(x,y) → Veut(x,y))` ; Bvm_p ajoute `Peut(x,y)` à l'antécédent |
+| Bcm ; Vm_sans | `∃x∃y (Bon x ∧ Mauvais y ∧ SaitMal(x,y))`, `SaitMal` non admis ; `¬G → ¬∃x∃y (Bon x ∧ Mauvais y ∧ Veut(x,y))` |
+| Pont_BV | `∀x (Bon x ∧ ∃u Choisit(x,u) → ∀y (Mauvais y → Veut(x,y)))` |
+| KM_P, PM_P, VM_P, VM_B | comme KM, PM, VM, l'antécédent `N g ∧ Q g` ; PM_P pour `y` contingent ; VM_B ajoute `Bon g` |
+| Cm ; SG_P | `∃y (Mauvais y ∧ cont y)` ; `¬∃g (N g ∧ Q g) → ¬∃y Mauvais y` |
+| Lim_Ve, Lim_Ré | dans toute situation : `∃y Veut(x,y)` (ou `∃w Répare(x,w)`), avec `x` existant, entraîne que `x` y connaît, choisit ou vise |
+| Nat_s ; Lib_s ; Vl_s | un mal que nul contingent ne choisit, et qui n'est issu par une suite finie de causes d'aucune chose qu'un contingent choisit ; sa négation ; VM pour ces maux |
+| PMM_c ; Mm_c | PMM, `y` et `z` contingents ; Mm, `z` contingent |
+| Exch, Nch ; Mxr, Nmx | `∃w∃u (cont w ∧ Choisit(w,u))`, `¬G → ¬Exch` ; non-PMM, `¬G → PMM` |
+| Exlo, Nlo ; Exj, Njo | `∃x Lou(x)`, `¬G → ¬∃x Lou(x)` ; `∃x Jouit(x)`, `¬G → ¬∃x Jouit(x)` |
+| Irr_sans, Grt_sans | `¬G → Irr` ; `¬G → Grt` |
+| Imm_F ; Kall_P | `∀g (N g → (◇Vise(g,y,z) → □Vise(g,y,z)))` ; `∀g (N g ∧ ◇∃u Connaît(g,u) → □∀y Connaît(g,y))` |
+| Lim_F2 | `Vise(x,y,z)` dans `s` entraîne une `t` où `x` existe et n'est cause, directe ou par intermédiaires, de `y` |
+| Lj_n, Lj_t | non encodées : elles parlent de l'examen, non des choses |
+
 ## Lectures suivies
 
-`Ma` = `Mauvais` dans les encodages et les témoins, sauf mention ; les routes T98 à T100 valent pour toute lecture, prémisses relues avec elle. H3 lu « tout être nécessaire » (M4-4).
+`Ma` = `Mauvais` dans les encodages et les témoins, sauf mention ; les routes T98 à T100 valent pour toute lecture, prémisses relues avec elle (sous S, T et E, les ponts portent sur l'existence de la victime). H3 lu « tout être nécessaire » (M4-4).

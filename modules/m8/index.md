@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 Question ([sommaire](../../sommaire.md)) : « objections : souffrance, silence, cohérence des attributs ».
 
-**État : brouillon du formalisateur.** Ni attaqué, ni contrôlé par le vérificateur, ni arbitré. Aucune conclusion sur `G` ni sur `¬G`.
+**État : débattu ; corrections C-1 à C-41 reportées, recontrôle à venir.** Arbitrage provisoire ([décisions](../../methode/decisions-provisoires.md)), à ratifier. Aucune conclusion sur `G` ni sur `¬G`.
 
 ## Point de départ
 
@@ -30,15 +30,16 @@ Ce que les modules précédents transmettent. Tout M2 à M7 est **provisoire**, 
 1. **La souffrance, forme logique.** Quelles prémisses faut-il pour que `G` et l'existence d'un mal n'aient aucun modèle commun ? Que coûte chaque réponse classique ?
 2. **La souffrance, forme d'évidence.** Le cadre permet-il d'écrire que le mal rend `G` moins crédible ?
 3. **Le silence.** Quelles prémisses font d'une ignorance non coupable un argument ?
-4. **La cohérence des attributs.** Lesquels sont portés par D2 ? Lesquels, ajoutés, sont compossibles ?
+4. **La cohérence des attributs.** Lesquels sont portés par D2 ? Lesquels, ajoutés, ont un modèle commun ?
 5. **La même mesure.** Que coûtent ces trois objets aux positions sans Dieu ?
 
 ## Ce que le module propose, si ses définitions sont admises
 
 - Aucune des trois objections n'atteint `G` seul, ni `G` avec H3 et H4_V : un modèle les vérifie avec un mal, une souffrance, un tort sans réparation et une ignorance sans faute ([T97](resultats.md)).
 - Chaque objection devient valide dès qu'on inscrit un **pont** : une prémisse « s'il existe un être nécessaire, alors... » (T98 à T103). Aucun pont n'a d'appui établi.
-- La forme d'évidence n'est **pas formulée** : le cadre n'a pas de mesure sur les situations.
-- Trois conjonctions sur les attributs excluent `G` ou un contingent (T104, T105, T106), dont l'une vaut aussi sans personne (T51 (c)).
+- La forme d'évidence n'est **pas formulée** : le cadre n'a pas de mesure sur les situations, et une telle mesure ne suffirait pas, car `G` a la même valeur dans toutes les situations d'un modèle. Elle est nommée et non jugée.
+- Un attribut seul (Om_U) et deux conjonctions (T105, T106) excluent `G` ou un contingent.
+- Sur l'état de la victime, une route et sa sœur sont écrites, sous des termes que l'utilisateur n'a pas admis.
 
 ## Plan
 
@@ -46,9 +47,10 @@ Ce que les modules précédents transmettent. Tout M2 à M7 est **provisoire**, 
 - [hypotheses.md](hypotheses.md) : constats, ponts, réponses.
 - [premisses.md](premisses.md) : statuts, signature à encoder.
 - [resultats.md](resultats.md) : L22, T97 à T107.
-- [bilan.md](bilan.md) : camps, points M8-1 à M8-8, questions, renvois.
+- [bilan.md](bilan.md) : camps, points M8-1 à M8-8, D-1, D-4, D-23, questions, renvois.
+- [debat.md](debat.md), [tour1](tour1/), [tour2](tour2/) : le débat et les contrôles.
 
-Le débat viendra après le premier passage de la population.
+Le débat est clos ; le recontrôle du vérificateur et la ratification restent à faire.
 
 ## Renvoyé à plus tard
 
