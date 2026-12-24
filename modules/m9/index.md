@@ -35,7 +35,7 @@ Ce que les modules renvoient à M9. Tout M2 à M8 est **provisoire**, non ratifi
 
 ## Ce que le module propose, si ses définitions sont admises
 
-- 77 bifurcations, et des lignes nouvelles hors de leurs comptes ; 30 positions ; 13 conjonctions incohérentes, liste incomplète.
+- 77 bifurcations, et des lignes nouvelles hors de leurs comptes ; 30 positions ; des conjonctions incohérentes, liste incomplète, sans compte.
 - Chaque position tenue a des coûts reconnus. Suspendre `G` en a aussi, presque tous épistémiques.
 - 12 coûts sont communs aux cinq. Aucune des cinq n'en domine une autre, classes réunies, sous les conventions essayées.
 - Les deux positions qui tiennent `G` ont le plus de coûts écrits sur les lignes du tableau des totaux, et elles répondent à plus de questions. Ce sont des comptes, non des poids. Aucun total n'est retenu, et les corrections qui les ont changés ne sont pas neutres.

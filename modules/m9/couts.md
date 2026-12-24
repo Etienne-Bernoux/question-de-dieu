@@ -174,7 +174,8 @@ Fiche : [ph-necessitariste](../../population/ph-necessitariste.md). 77 bifurcati
 | H3° | niée | existentiel, non probant | « […] Coût existentiel, non probant : rien de nécessaire ne le connaît ni ne le destine à quoi que ce soit » | l. 135 |  |
 | Ag | suspendue | métaphysique | « coût métaphysique, avec les autres prémisses : elles l'obligent à nier Or_K et Or_F (ligne suivante). Coût épistémique : aucune observation […] » | l. 139 | non compté : porté à Or_K et Or_F niées (C-14, A.2) |
 | Ag | suspendue | épistémique | « […] Coût épistémique : aucune observation ne les donne sous la clause M4-2 (a), et l'acte d'examiner établit qu'une chose existe, non qu'il […] » | l. 139 |  |
-| Or_KC | niée | métaphysique, sous condition | « coût métaphysique : dans `r`, une chose connaît, et aucune de ses causes, directe ou par intermédiaires, ne connaît ; de même pour viser. […] » | l. 140 | C-11, D-5 |
+| Or_KC | niée | métaphysique | « coût métaphysique : dans `r`, une chose connaît, et aucune de ses causes, directe ou par intermédiaires, ne connaît ; de même pour viser. […] » | l. 140 | C-11, D-5 ; Or_K et Or_F niées, métaphysique écrit sans condition, compté (R-3) |
+| Or_KC | niée | métaphysique, sous condition | « coût métaphysique, sous condition : le même que pour Or_K, au sens du choix. Coût épistémique : il ne dit pas si quoi que ce soit choisit » | l. 141 | Or_KC, niée si Chx ou Ag est établie (R-3) |
 | Kdep | tenue par conséquence | épistémique | « […] Coût épistémique : des universels sur tout ce qui connaît, choisit ou vise, possible compris, qu'aucune observation n'établit. Camp de […] » | l. 136 |  |
 | Conn | écartée sans nier | épistémique | « coût épistémique : aucune réponse sur le nombre. Coûts qu'il ne prend pas : Conn, au plus une chose sans cause par situation ; Uc, jamais […] » | l. 148 |  |
 | Cnst | écartée sans nier | métaphysique | « coût métaphysique, si un contingent existe, ce que Savc donne depuis M8 : un inévitable cause ici et non là ; coût épistémique : avec H2_s […] » | l. 143 | porte sur Cnst_i niée ; reste compté (C-14, A.2, R2-17) |
@@ -526,13 +527,15 @@ Ouvertes aux cinq à la fois. Cellule citée de la quatrième colonne, sans code
 | Membre | Coût, cité | Fiche, ligne |
 |---|---|---|
 | théiste | « épistémique : il ne répond pas sur quatre énoncés. Intérêt déclaré : Lim_Ré ouvrirait une route vers un être personnel ; il ne la prend pas » | [ph-theiste](../../population/ph-theiste.md) l. 243 |
-| nécessitariste | « métaphysique, si celui qui souffre est contingent : « ce que je place au premier rang a cette souffrance dans sa suite. Je ne peux pas l'en disculper, seulement dire qu'il n'en sait rien » ([premier tour […] » | [ph-necessitariste](../../population/ph-necessitariste.md) l. 214 |
+| nécessitariste | « […] il assume ce que chacun croit savoir de soi, faute de base qui l'enregistre […] » ; le métaphysique de la même ligne porte sur « celui qui souffre », donc sur Exs | [ph-necessitariste](../../population/ph-necessitariste.md) l. 214 |
 | nécessitariste | « épistémique : la joie ne lui sert pas plus que la souffrance ne le dessert ; il se l'interdit des deux côtés » | [ph-necessitariste](../../population/ph-necessitariste.md) l. 240 |
 | naturaliste | « épistémique, d'asymétrie : « Je n'ai pas de raison de cette différence. C'est un coût d'asymétrie, contre moi » » | [ph-naturaliste](../../population/ph-naturaliste.md) l. 243 |
 | sceptique | « épistémique : ne dit pas si une bonté qui ne pouvait manquer est louable. Exj est le pendant d'Exs : la même mesure lui interdit d'écrire qu'une chose jouit, et la paire Exj, Njo, qui donnerait `G`, reste sans appui » | [ph-sceptique](../../population/ph-sceptique.md) l. 201 |
 | moraliste | « métaphysique : deux existences affirmées ; épistémique : sans preuve, et sous (a) il ne peut dire établi que quelqu'un souffre » | [ph-moraliste](../../population/ph-moraliste.md) l. 202 |
 
-### VM_e et KM_e
+### VM_e
+
+Table commune à VM_e et à KM_e avant R-9 : les cellules sont répétées, sans répartition entre les deux.
 
 | Membre | Coût, cité | Fiche, ligne |
 |---|---|---|
@@ -542,7 +545,33 @@ Ouvertes aux cinq à la fois. Cellule citée de la quatrième colonne, sans code
 | sceptique | « épistémique : « je ne peux ni employer l'objection de la souffrance ni en être délivré » » | [ph-sceptique](../../population/ph-sceptique.md) l. 191 |
 | moraliste | « épistémique : l'un des cinq au moins est faux s'il y a de la souffrance, et « je ne sais pas laquelle tombe » ; épistémique, D-1 : « « faire cesser » reste non écrit » » | [ph-moraliste](../../population/ph-moraliste.md) l. 205 |
 
-### Mc et Ign
+### KM_e
+
+Table commune à VM_e et à KM_e avant R-9 : les cellules sont répétées, sans répartition entre les deux.
+
+| Membre | Coût, cité | Fiche, ligne |
+|---|---|---|
+| théiste | « métaphysique : un être nécessaire connaît la souffrance de chacun comme telle, et pouvait qu'elle ne soit pas. Épistémique : sans appui ; et, sous T et E, il ne dit pas si Dieu connaît nos torts et nos erreurs : ce silence compte […] » | [ph-theiste](../../population/ph-theiste.md) l. 231 |
+| nécessitariste | « métaphysique : un être nécessaire existe et ignore toute souffrance ; c'est, dans M8, l'endroit où sa position est le plus exposée (phrase ajoutée à la mise à jour de la fiche, non signée au tour). Épistémique : sans ce lien, il […] » | [ph-necessitariste](../../population/ph-necessitariste.md) l. 220 |
+| naturaliste | « aucun de plus que `¬G` : « m'en servir serait un cercle » » | [ph-naturaliste](../../population/ph-naturaliste.md) l. 232 |
+| sceptique | « épistémique : « je ne peux ni employer l'objection de la souffrance ni en être délivré » » | [ph-sceptique](../../population/ph-sceptique.md) l. 191 |
+| moraliste | « épistémique : l'un des cinq au moins est faux s'il y a de la souffrance, et « je ne sais pas laquelle tombe » ; épistémique, D-1 : « « faire cesser » reste non écrit » » | [ph-moraliste](../../population/ph-moraliste.md) l. 205 |
+
+### Mc
+
+Table commune à Mc et à Ign avant R-9 : les cellules sont répétées, sans répartition entre les deux.
+
+| Membre | Coût, cité | Fiche, ligne |
+|---|---|---|
+| théiste | « métaphysique : un être nécessaire est inconnu de quelqu'un sans que ce soit sa faute. Épistémique : Ign n'a pas d'appui, et « sans faute » ne coûte presque rien à qui n'affirme aucun devoir ; la suspendre allégerait sa charge, il […] » | [ph-theiste](../../population/ph-theiste.md) l. 236 |
+| nécessitariste | « épistémique : il ne sait pas si quelqu'un ignore sans faute, et c'est sa propre ignorance qui l'en empêche : « Je ne dis pas ce qu'est l'être nécessaire ; je ne peux donc pas dire que personne ne le connaît. » ([réplique […] » | [ph-necessitariste](../../population/ph-necessitariste.md) l. 231 |
+| naturaliste | « épistémique : « j'argumente sans dire que je connais », dit « lourd ». Excr et Ncr non prises : il ne dit pas si quelqu'un croit. Existentiel, à part : « pas de réponse, et pas non plus de promesse de réponse » » | [ph-naturaliste](../../population/ph-naturaliste.md) l. 238 |
+| sceptique | « épistémique, et performatif, laissé ouvert : « j'examine sans pouvoir écrire que je connais ce que j'examine » ; cela « demande que raisonner ne soit pas déjà connaître ; je ne l'établis pas ». Conséquence contre lui : « je ne […] » | [ph-sceptique](../../population/ph-sceptique.md) l. 198 |
+| moraliste | « épistémique : « je n'ai pas pris position sur `Connaît` ni sur ma propre contingence » ; épistémique, M8-7 (a) : « « faute » garde un air de devoir » ; existentiel, pertinent, non probant : « qui a cherché sans rien entendre ne […] » | [ph-moraliste](../../population/ph-moraliste.md) l. 212 |
+
+### Ign
+
+Table commune à Mc et à Ign avant R-9 : les cellules sont répétées, sans répartition entre les deux.
 
 | Membre | Coût, cité | Fiche, ligne |
 |---|---|---|
@@ -566,15 +595,24 @@ Ouvertes aux cinq à la fois. Cellule citée de la quatrième colonne, sans code
 
 | Membre | Coût, cité | Fiche, ligne |
 |---|---|---|
-| théiste | sans ligne trouvée | |
-| nécessitariste | sans ligne trouvée | |
-| naturaliste | sans ligne trouvée | |
-| sceptique | sans ligne trouvée | |
-| moraliste | sans ligne trouvée | |
+| théiste | « H4_I, AG : métaphysique, l'être nécessaire est cause, au moins de loin, d'une chose mauvaise ; existentiel, non probant ; AG à reprendre en M8 » ; « Existentiel, non probant : un mal issu, même de loin, de l'être qu'il dit bon » | [ph-theiste](../../population/ph-theiste.md) l. 169, 176 |
+| nécessitariste | « on peut m'opposer que je garde ainsi H4_I hors d'atteinte » (coût épistémique et existentiel, dans la même ligne de M8) | [ph-necessitariste](../../population/ph-necessitariste.md) l. 215 |
+| naturaliste | cherché par H4_I et AG : non trouvé ; la ligne qui nomme AG la compte vraie à vide sous `¬G`, sans coût de plus | [ph-naturaliste](../../population/ph-naturaliste.md) l. 172 |
+| sceptique | cherché par H4_I et AG : non trouvé sur cet énoncé ; la ligne de M5 qui nomme AG suspend toutes les hypothèses du module | [ph-sceptique](../../population/ph-sceptique.md) l. 138 |
+| moraliste | cherché par H4_I et AG : non trouvé sur cet énoncé ; la ligne de M5 qui nomme AG l'écarte avec H4_L et SG, coût épistémique, « nier l'une affirmerait `G` ou `¬G` » | [ph-moraliste](../../population/ph-moraliste.md) l. 149 |
 
 ### Conjonctions niées, une ligne chacune
 
-Pt et Nht (théiste, fiche l. 153) ; Irr et ses compagnes (théiste, l. 238 ; nécessitariste, l. 230) ; KM, VM, KM_e (nécessitariste, l. 216, 218, 220). Leurs unités restent dans les lignes ci-dessus marquées « porte sur une conjonction niée ». Les conjonctions du naturaliste (37 selon le débat) et celles du moraliste, dont le code « conjonction niée » tombe sur KM_e et SG_S (R2-15) : **NON CONTRÔLÉ**.
+| Conjonction niée | Membre | Fiche, ligne |
+|---|---|---|
+| Pt et Nht | théiste | l. 153 |
+| Irr et ses compagnes | théiste | l. 238 |
+| Irr et ses compagnes | nécessitariste | l. 230 |
+| KM | nécessitariste | l. 216 |
+| VM | nécessitariste | l. 218 |
+| KM_e | nécessitariste | l. 220 |
+
+Leurs unités restent dans les lignes ci-dessus marquées « porte sur une conjonction niée ». Les conjonctions du naturaliste (37 selon le débat) et celles du moraliste, dont le code « conjonction niée » tombe sur KM_e et SG_S (R2-15) : **NON CONTRÔLÉ**.
 
 ## Coûts d'ensemble (C-19), hors compte
 
@@ -614,4 +652,4 @@ Charges relevées **contre** une position par une autre voix. Trois précautions
 | qui pose que toute chose a une raison | naturaliste | « Le principe « toute chose a une raison » quand il est posé sans démonstration. » | [ph-naturaliste](../../population/ph-naturaliste.md) l. 35 | le théiste et le nécessitariste nient Pr et tiennent Pr_c |
 | les deux camps, à égalité | sceptique | « l'appel à l'ignorance : conclure P parce que non-P n'a pas été montré » | [ph-sceptique](../../population/ph-sceptique.md) l. 34 | règle d'examen, non coût d'une position |
 
-Le sceptique et le moraliste ne sont pas épargnés par ce tableau : trois et quatre charges leur sont opposées. Les nombres de charges imputées (cinq, cinq, trois, trois, quatre) suivent la forme que le moraliste a choisie, non un poids.
+Le sceptique et le moraliste ne sont pas épargnés par ce tableau : trois et cinq charges leur sont opposées. Les nombres de charges imputées (cinq, cinq, trois, trois, cinq) suivent la forme que le moraliste a choisie, non un poids.
