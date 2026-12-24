@@ -22,7 +22,7 @@ Une hypothèse énoncée « dans toute situation » est inscrite aussi dans sa f
 Pour les autres cibles, on écrit « **route démontrée vers** `X` », `X` parmi Uniq, Uniq_max, Plur, GP_L, GI_L, sans prémisse superflue (M4-7, option (c), provisoire). Quatre mentions sont obligatoires :
 
 - « **entraînée par `X`** », si la conclusion donne la prémisse ;
-- « **équivaut à `X` sous `Γ`** » : si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ` ;
+- « **équivaut à `X` sous `Γ`** » : si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ` ; le retour, de `X` à `P`, n'emploie pas `Γ`. S'il en a besoin, on écrit « équivaut à `X` **si l'on admet aussi** `Γ` » : c'est une équivalence démontrée, non cette mention (à contrôler, relecture du 2026-12-24) ;
 - « **`X` vraie si `¬G`** » ;
 - « **conclusion récrite** ».
 
@@ -92,7 +92,8 @@ La liste `L` de (r) se lit au commit a737f43 pour M4-1 à M4-9, l'énoncé propr
 - **« Entraînée par `G` »** : E1.
 - **« Équivaut à sa conclusion sous `Γ` »**, vers `G` : E1, sous les autres prémisses de L7, de la route par Prov ou de la route par Cnst_i.
 - **La même**, vers `¬G` : Cnst et H2_d ensemble, sous un contingent ; H2_s, sous Cnst_i et un contingent ; H3_K sous Kdep, H3_F sous Fdep, H3_C sous Cdep ; H3_L et Nht ensemble, sous Pt ; H3_C exercée partout, sous Pn_i, (c′_tot), Lim_C1c et Lim_C2 ; H2_u sous Sép ; H2_s sous Mo, Ptc, Mct ; Cnst sous Mo, TP, Mct, ou sous Mo, PdT et un contingent ; H3_F sous Has ; H3_C, ou H3_KC, sous Nec, Pn_i, Lim_C1c et Lim_C2 ; H3_L et Nht ensemble, sous Préc_f partout et Lim_C1c (C, KC), Lim_F1c (F), les deux (KV) ; H3_C, ou H3_KC, et Cnst ensemble, sous Lim_C1c et Lim_C2 ; H2_d sous PdT, Uc et `k` contingent avec un autre contingent (T57 (h)).
-- **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence, Lim_K1e, Lim_C1e ou Lim_F1e ; Or_K sous L7, Sav, Uniq ; Or_KC sous L7, Ag, Uniq (R5). **Vers « non personnel »** : Kdep, Cdep, Fdep. **Vers « au plus un »** : Conn dans `r`, sous L7.
+- **La même**, vers « personnel » : `¬`Kdep, `¬`Cdep, `¬`Fdep, sous Pr_c et Pc partout, Pn_i et la limite d'existence, Lim_K1e, Lim_C1e ou Lim_F1e.
+- **« Équivaut à sa conclusion si l'on admet aussi `Γ` »**, le retour employant `Γ` (à contrôler). Vers « personnel » : Or_K, avec L7, Sav, Uniq ; Or_KC, avec L7, Ag, Uniq (R5). Vers « non personnel » : Kdep, Cdep, Fdep, avec `G`, Pr_c et Pc partout, Pn_i et la limite d'existence ; sans elles, GI_K n'entraîne pas Kdep : `{g, c} / {g}`, sans cause, `Connaît(c, c)`. Vers « au plus un » : Conn dans `r`, avec L7.
 - **Sans cette mention, vers `¬G`** : T57 (e), Mo, PdT, Mct ; Conn, Cnst_i et un contingent ; Mo, PdT, TP et deux choses ; Perm, PI_d, Us et HT0 (T58 (d)).
 
 E1 a un appui propre : elle est établie avec observation. H3_L, H2, Nht et Cnst n'en ont pas dans M0 à M4 ; Or_K, Or_KC, Conn et Kdep non plus. L'écart entre `G` et `¬G` sur ce point est réel ; il ne supprime pas la charge de `G` : Pr_c et (b) restent sans appui.
@@ -105,7 +106,7 @@ Statut de chacune : DÉMONTRÉ SOUS HYPOTHÈSES celles de sa ligne ([résultats]
 
 | Cible | Prémisses | Résultat | Mention |
 |---|---|---|---|
-| Uniq | Conn dans `r` | T49 (a) | équivaut à Uniq sous L7 |
+| Uniq | Conn dans `r` | T49 (a) | équivaut à Uniq si l'on admet aussi L7 |
 | Uniq | H2_u, Uc dans `r`, un contingent | T49 (b) | H2_u entraînée par `¬G` |
 | Uniq | Idn, Mn | T49 (c) | entraînées par `¬G` |
 | Uniq | Mo, PdT dans `r` | T49 (d) | |
@@ -117,15 +118,15 @@ Statut de chacune : DÉMONTRÉ SOUS HYPOTHÈSES celles de sa ligne ([résultats]
 | GP_C | `G`, H2_d, un contingent, ChV dans `r` | T53 (a) | ChV vraie si `¬G` |
 | GP_C | `G`, H2_s, un contingent, ChT | T53 (a) | ChT vraie si `¬G` |
 | GP_C | Chx, Or_C, L7 | T53 (g) | |
-| GP_KC | Ag, Or_KC, L7 | T53 (g) | Or_KC équivaut, sous Uniq |
-| GP_K | Sav, Or_K, L7 | T53 (b) | Or_K équivaut, sous Uniq |
+| GP_KC | Ag, Or_KC, L7 | T53 (g) | Or_KC équivaut à « l'être nécessaire choisit dans `r` une chose qu'il y connaît », si l'on admet aussi L7, Ag et Uniq |
+| GP_K | Sav, Or_K, L7 | T53 (b) | Or_K équivaut à « l'être nécessaire connaît une chose dans `r` », si l'on admet aussi L7, Sav et Uniq |
 | GP_K | `G`, H2_s, Tr_K, un contingent connaît | T53 (h) | |
 | GP_K | `G`, Conn, Sav, Tr_K | T53 (h) | |
 | GP_F | Prov, un contingent, Or_F, Pc partout, (b), choix successifs, Pn_i, Lim_F1c | T53 (c) | |
 | GP_F | une chose vise dans `r`, Or_F, L7 | T53 (g) | |
 | GP_F | `G`, H2_s, Tr_F, un contingent vise | T53 (h) | |
 | GP_K, GP_C, GP_F | `¬`Kdep, `¬`Cdep, `¬`Fdep, Pr_c et Pc partout, Pn_i, et Lim_K1e, Lim_C1e, Lim_F1e dans l'ordre | T53 (f) | équivaut à la conclusion |
-| GI_K, GI_C, GI_F | `G`, et Kdep, Cdep, Fdep | T54 (a), (e), (f) | équivaut à la conclusion |
+| GI_K, GI_C, GI_F | `G`, et Kdep, Cdep, Fdep | T54 (a), (e), (f) | équivaut à la conclusion si l'on admet aussi `G`, Pr_c et Pc partout, Pn_i, et Lim_K1e, Lim_C1e, Lim_F1e dans l'ordre |
 | GI_C, GI_K, GI_F | `G`, Pt, Nht | T54 (b) | |
 | GI_C | `G`, Cnst, Lim_C1c, Lim_C2 | T54 (c) | |
 | GI_C | `G`, Nec, Pn_i, Lim_C1c, Lim_C2 | T54 (g) | cas de T54 (c) |
@@ -156,7 +157,7 @@ Provenance : brouillon des définitions, commit 693514f ; sorties par M4-10 (b),
 
 ## De « un » à « le même »
 
-**Conn.** Dans toute situation, de deux choses distinctes qui existent, l'une est reliée à l'autre par une suite finie de causes, ou une troisième chose est au terme de suites parties de chacune. Dans `r`, elle suffit à Uniq (T49 (a)). **Si tu la nies**, deux choses existent quelque part sans aucune origine commune. Aucune contradiction : modèle à deux objets sans cause. Coût métaphysique : ce qui existe se partage en lignées étrangères l'une à l'autre. **Accepter coûte aussi** : au plus une chose sans cause dans chaque situation, nécessaire ou non. Sous L7, Conn dans `r` équivaut à Uniq. Sa forme faible, « toutes choses se touchent par des causes prises dans un sens ou dans l'autre », ne donne pas Uniq (T48).
+**Conn.** Dans toute situation, de deux choses distinctes qui existent, l'une est reliée à l'autre par une suite finie de causes, ou une troisième chose est au terme de suites parties de chacune. Dans `r`, elle suffit à Uniq (T49 (a)). **Si tu la nies**, deux choses existent quelque part sans aucune origine commune. Aucune contradiction : modèle à deux objets sans cause. Coût métaphysique : ce qui existe se partage en lignées étrangères l'une à l'autre. **Accepter coûte aussi** : au plus une chose sans cause dans chaque situation, nécessaire ou non. Conn dans `r` équivaut à Uniq si l'on admet aussi L7. Sa forme faible, « toutes choses se touchent par des causes prises dans un sens ou dans l'autre », ne donne pas Uniq (T48).
 
 **Uc.** Dans toute situation, une chose qui existe a au plus une cause directe. **Si tu la nies**, une chose a deux causes, chacune la produisant. Aucune contradiction. **Accepter coûte aussi** : le concours de deux causes est exclu partout, non pour le seul fondement. Elle se réfute, sous réserve, par l'observation de deux causes directes d'une même chose et de ce qu'elles sont deux : `Cause(a, c)`, `Cause(b, c)`, `¬(a = b)`. Route vers Uniq avec H2_u, la lecture universelle de « il » ([m2-hypotheses](../m2/hypotheses.md), H2), et « un contingent existe » (T49 (b)).
 
@@ -204,9 +205,11 @@ Provenance. L'utilisateur dit (journal, l. 53) : « Un être nécessaire ne doit
 
 **Un contingent connaît, un contingent vise**, dans `r`. Plus fortes que Sav et que la précédente ; mêmes refus, restreints aux contingents.
 
-**Has**, hasard généralisé (thèse transmise par M1). Dans toute situation, rien n'a de dessein. **Si tu la nies**, une chose, quelque part, en vise une autre. **Accepter coûte aussi** : l'action de qui examine n'est en vue de rien, au sens de D31 : coût existentiel lourd. Compatible avec Pr_c : sans dessein n'est pas sans cause. **Has_c** : dans aucune situation un être nécessaire ne vise en produisant un contingent ; plus faible que Has, elle garde l'action de tout le reste. Elle ne donne pas GI_F : `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)`. Prov et Has ne s'opposent pas comme oui et non : entre elles, certains contingents ont un dessein et d'autres non.
+**Has**, hasard généralisé (thèse transmise par M1). Dans aucune situation, `Vise` n'est vrai de quoi que ce soit, même en produisant une chose absente : rien n'a de dessein, et rien ne vise. Has fait ainsi exception à la lecture commune, où « rien » ne porte que sur ce qui existe dans la situation. **Si tu la nies**, une chose, quelque part, vise une fin, elle-même ou une autre (sous Lim_F1e, elle existe là où elle vise). **Accepter coûte aussi** : l'action de qui examine n'est en vue de rien, au sens de D31 : coût existentiel lourd. Compatible avec Pr_c : sans dessein n'est pas sans cause. **Has_c** : dans aucune situation un être nécessaire ne vise en produisant un contingent ; plus faible que Has, elle garde l'action de tout le reste. Elle ne donne pas GI_F : `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)`. Prov et Has ne s'opposent pas comme oui et non : entre elles, certains contingents ont un dessein et d'autres non.
 
 **Fdep.** Dans toute situation, ce qui vise a une cause. **Si tu la nies**, une chose vise sans rien devoir à une autre ; sous Pr_c et Pc partout, Pn_i et Lim_F1e, c'est affirmer un être nécessaire qui vise. **Accepter coûte aussi** : comme Cdep. Has l'entraîne ; la réciproque est fausse : `{g, c, d} / {g}`, `g → c → d`, `Vise(c, d, d)`.
+
+**Kdep_e, Cdep_e, Fdep_e.** Dans toute situation, ce qui y existe et y connaît (y choisit, y vise) une chose a une cause. Plus faibles que Kdep, Cdep et Fdep, qui les entraînent ; inscrites à côté d'elles, sans les remplacer, d'après le débat de M5 (D-25). T54 (a), (e), (f) et T55 (b) tiennent avec elles : un être nécessaire existe dans toute situation. T55 (a) demande alors Pc partout, d'après le vérificateur. **Si tu les nies**, une chose qui existe quelque part y connaît, choisit ou vise, sans cause. **Accepter coûte aussi** : comme Kdep, Cdep et Fdep, pour les seules choses présentes. À contrôler.
 
 Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énoncés que rien n'appuie dans M0 à M3.
 
@@ -218,7 +221,7 @@ Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énonc�
 - **Tr∃_Q** : si une chose qui a `Q` a une cause, l'une au moins de ses causes a `Q`.
 - **Or_Q** : si une chose qui a `Q` a une cause, une suite finie de causes, d'un pas au moins, la relie à une chose qui a `Q`.
 
-Tr_Q entraîne Tr∃_Q, qui entraîne Or_Q ; aucune réciproque : `{g, p, c} / {g}`, `g` et `c` ayant `Q`, `p` non ; avec `g → p`, `g → c`, `p → c`, Tr∃ est vraie et Tr fausse ; avec `g → p → c`, Or est vraie et Tr∃ fausse. **Si tu nies Or_K**, une chose qui connaît a une cause, et aucune de celles dont elle descend ne connaît. Aucune contradiction : 𝔑, `c` seul connaissant. Coût métaphysique : la connaissance paraît dans une suite qui ne la contient pas. **Accepter coûte aussi** : avec Sav et Uniq, sous L7, Or_K équivaut à « l'être nécessaire connaît une chose dans `r` » (R5) : elle demande un appui propre. **Si tu nies Tr_K**, une chose qui connaît est produite par une chose qui ne connaît rien ; **l'accepter** fait connaître toute cause d'un être qui connaît, la plus proche comprise. De même pour C, F et KC : nier Or_C, Or_F ou Or_KC, c'est poser une chose qui choisit, vise, ou choisit ce qu'elle connaît, sans que rien de tel la précède ; les accepter, avec Uniq, sous L7 et « une chose le fait », équivaut à le dire de l'être nécessaire.
+Tr_Q entraîne Tr∃_Q, qui entraîne Or_Q ; aucune réciproque : `{g, p, c} / {g}`, `g` et `c` ayant `Q`, `p` non ; avec `g → p`, `g → c`, `p → c`, Tr∃ est vraie et Tr fausse ; avec `g → p → c`, Or est vraie et Tr∃ fausse. **Si tu nies Or_K**, une chose qui connaît a une cause, et aucune de celles dont elle descend ne connaît. Aucune contradiction : 𝔑, `c` seul connaissant. Coût métaphysique : la connaissance paraît dans une suite qui ne la contient pas. **Accepter coûte aussi** : Or_K équivaut à « l'être nécessaire connaît une chose dans `r` » si l'on admet aussi L7, Sav et Uniq (R5) : elle demande un appui propre. **Si tu nies Tr_K**, une chose qui connaît est produite par une chose qui ne connaît rien ; **l'accepter** fait connaître toute cause d'un être qui connaît, la plus proche comprise. De même pour C, F et KC : nier Or_C, Or_F ou Or_KC, c'est poser une chose qui choisit, vise, ou choisit ce qu'elle connaît, sans que rien de tel la précède ; les accepter équivaut à le dire de l'être nécessaire, si l'on admet aussi L7, Uniq et « une chose le fait ».
 
 ## Par le temps
 

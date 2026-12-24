@@ -102,7 +102,7 @@ Preuve. RC. Soient, pour (a) à (d) et (f), `g` et `h` deux êtres nécessaires 
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme. Niveau : RC.
 
-Mentions : [hypothèses](hypotheses.md), table D ; sous L7, Conn dans `r` équivaut à Uniq.
+Mentions : [hypothèses](hypotheses.md), table D ; Conn dans `r` équivaut à Uniq si l'on admet aussi L7.
 
 Modèle commun : 𝔑, sans partie, pour (a), (b), (c), (e), (f) et (g) ; pour (d), `{m, a} / {m}`, `a` partie de `m`, `m → a`.
 
@@ -210,7 +210,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme ; (b), (c), (
 
 **De GP_L à H3_L.** Les routes (a) à (d) ne donnent que GP_L ; Uniq y suffit pour passer à H3_L. Avec H2_u directe à la place de H2_d, (a) donne H3_C, sans Uniq : chaque être nécessaire cause directement `c`, donc le choisit (ChV). Modèle commun : 𝔑, `Choisit(g, c)` ; avec deux êtres nécessaires, `{g, h, c} / {g, h}`, `g → c`, `h → c`, tous deux choisissant `c`. Sans H2_u directe, le même sans `h → c` ni `Choisit(h, c)` ; sans ChV, 𝔑 ; sans contingent, modèle 1 ; `G` n'y sert pas.
 
-**Équivalences.** Si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ`. La mention ne réfute rien ; elle dit que `P` demande un appui propre. Sous L7, Conn dans `r` équivaut à Uniq ; avec Sav et Uniq, Or_K équivaut à « l'être nécessaire connaît une chose dans `r` » ; avec Ag et Uniq, Or_KC équivaut à « l'être nécessaire choisit dans `r` une chose qu'il y connaît » (R5). `¬`Kdep équivaut à GP_K sous Pr_c et Pc partout, Pn_i et Lim_K1e ; de même `¬`Cdep et GP_C sous Lim_C1e, `¬`Fdep et GP_F sous Lim_F1e. Celui qui connaît peut n'être cause de rien.
+**Équivalences.** Si `Γ` et `P` donnent `X` et si `X` entraîne `P`, alors `P` équivaut à `X` sous `Γ`. La mention ne réfute rien ; elle dit que `P` demande un appui propre. Elle ne vaut que si le retour, de `X` à `P`, n'emploie pas `Γ` ; sinon on écrit « si l'on admet aussi `Γ` » (à contrôler). Conn dans `r` équivaut à Uniq si l'on admet aussi L7 ; Or_K, à « l'être nécessaire connaît une chose dans `r` », si l'on admet aussi L7, Sav et Uniq ; Or_KC, à « l'être nécessaire choisit dans `r` une chose qu'il y connaît », si l'on admet aussi L7, Ag et Uniq (R5). `¬`Kdep équivaut à GP_K sous Pr_c et Pc partout, Pn_i et Lim_K1e ; de même `¬`Cdep et GP_C sous Lim_C1e, `¬`Fdep et GP_F sous Lim_F1e. Celui qui connaît peut n'être cause de rien.
 
 Conséquence. La prémisse qui porte la lecture est, à chaque ligne, un énoncé que rien n'appuie dans M0 à M3 : ChV, ChT, Or, Tr, Prov, Pht_i, `¬`Kdep et ses pareilles. Les autres prémisses mènent à un être nécessaire, non à ce qu'il est. Sous H2_s, ChV ne suffit pas ; ChT suffit. La route KC, (g), n'a aucun repli sur (b_fin) ; pour `G` seule, Ag et Or_KC sont superflues. GP_L et GI_L ne disent pas que l'être nécessaire fonde quoi que ce soit : modèle 1, avec ou sans `Connaît(a, a)` (R6). **Coûte à** qui refuse ces prémisses : les paragraphes de refus en [hypothèses](hypotheses.md) ; **et à** qui les prend, leur « accepter coûte aussi ».
 
@@ -220,7 +220,7 @@ Conséquence. La prémisse qui porte la lecture est, à chaque ligne, un énonc�
 
 **Ici la prémisse doit valoir dans toute situation**, pour Kdep, Cdep, Fdep, Has, Pt et Préc_f comme pour Cnst : dans `{g} / {g, c}`, `g → c` dans `s2`, où `g` se connaît, choisit et vise `c`, elles valent dans `r` et la conclusion est fausse.
 
-Preuve. RC. (a), (e), (f) L16 (b), `Q` étant « connaît », « choisit », « vise une chose ». (b) Un être nécessaire est hors du temps dans toute situation (Nht) ; par Pt, il n'y choisit, n'y connaît ni n'y vise rien. (c) Cnst dit d'un être nécessaire, qui existe partout, qu'il n'est pas cause variable ; T47. (d) Qui vise en produisant `y` donne à `y` un dessein (D31). (g) Si un être nécessaire cause `y` dans une situation, `y` est inévitable (Nec), donc dépend de lui dans toute situation (Pn_i) : Cnst ; (c). (h) Une cause précède son effet (Préc_f), donc est dans le temps ; un être nécessaire ne l'est pas (Nht) : il n'est cause de rien, directement ni par intermédiaires, donc ne choisit (Lim_C1c) ni ne vise (Lim_F1c).
+Preuve. RC. (a), (e), (f) L16 (b), `Q` étant « connaît », « choisit », « vise une chose ». (b) Un être nécessaire est hors du temps dans toute situation (Nht) ; par Pt, il n'y choisit, n'y connaît ni n'y vise rien. (c) Cnst dit d'un être nécessaire, qui existe partout, qu'il n'est pas cause variable ; T47. (d) Has dit que `Vise` n'est vrai de rien, dans aucune situation ; un être nécessaire ne vise donc pas. (g) Si un être nécessaire cause `y` dans une situation, `y` est inévitable (Nec), donc dépend de lui dans toute situation (Pn_i) : Cnst ; (c). (h) Une cause précède son effet (Préc_f), donc est dans le temps ; un être nécessaire ne l'est pas (Nht) : il n'est cause de rien, directement ni par intermédiaires, donc ne choisit (Lim_C1c) ni ne vise (Lim_F1c).
 
 Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme, `G` compris ; SOUS la clause M4-2 (a) de plus là où `G` est remplacé par les prémisses de L7, et pour les équivalences, qui passent par L16 (c) ; établi avec observation là où E1 figure. Niveau : RC.
 
@@ -234,7 +234,7 @@ Statut : DÉMONTRÉ SOUS HYPOTHÈSES celles que chaque ligne nomme, `G` compris 
 | (g) | modèle 1 | `G` : `{x0, x1, …}` dans deux situations, `x(n+1) → xn` partout. Nec : 𝔑, `Choisit(g, c)`. Pn_i : `{g, w} / {g, w}`, `g → w` et `Choisit(g, w)` dans `r` seul. Lim_C1c, Lim_C2 : ceux de (c) |
 | (h) | modèle 1, `a` hors du temps | `G` : modèle 2. Nht : `{g, c} / {g}`, `g` à `0`, `c` à `1`, `g → c`, `Choisit(g, c)`, `Vise(g, c, c)`, `Connaît(g, g)`, `Connaît(g, c)`. Préc_f : 𝔑⁺ daté. Lim_C1c : le modèle commun, `Choisit(a, a)` ; Lim_F1c : `Vise(a, a, a)` ; pour KV et KC, `Connaît(a, a)` de plus. Préc_f dans `r` seul ne suffit pas : `{g} / {g, c}`, `g` hors du temps, `g → c` et `c` à `1` dans `s2`, `Choisit(g, c)`, `Vise(g, c, c)` |
 
-**Équivalences.** Kdep équivaut à non-H3_K sous Pr_c et Pc dans toute situation, Pn_i et Lim_K1e ; à GI_K si l'on ajoute de quoi avoir `G`, par exemple E1, (b) et les choix successifs. De même Cdep et Fdep, sous Lim_C1e et Lim_F1e.
+**Équivalences.** Kdep équivaut à non-H3_K si l'on admet aussi Pr_c et Pc dans toute situation, Pn_i et Lim_K1e, dont seul le retour, de non-H3_K à Kdep, a besoin ; à GI_K si l'on ajoute de quoi avoir `G`, par exemple E1, (b) et les choix successifs. De même Cdep et Fdep, sous Lim_C1e et Lim_F1e.
 
 Conséquence. Kdep, Cdep, Fdep, Pt, Cnst et Has sont, comme les prémisses de T53, des énoncés que rien n'appuie dans M0 à M3. Avec H2_d, (c) exclut tout contingent (T51 (c)). Miroirs : (a) de T53 (b) ; (e), Cdep donnant GI_C, de T53 (a) ; (b) de T53 (d), Pt y tenant la place de Pht_i ; (d) et (f) de T53 (c). Has est plus forte que Fdep ; Has_c, plus faible, ne donne pas GI_F : `{g, w} / {g, w}`, `g → w`, `Vise(g, w, w)`. (g) et (h) excluent que l'être nécessaire soit un fondement ; (c) non : `{g, w, c} / {g, w}`, `g → w` partout, `w → c` (R6). **Coûte au** nécessitariste, qui doit l'une de ces prémisses, ou une autre, pour passer de « non démontré personnel » à « non personnel ».
 
@@ -340,7 +340,7 @@ Les routes, leurs dates et leurs mentions sont aux tables A à D des [hypothèse
 
 Positions, dans les termes demandés par chaque tenant :
 
-- **théiste** : `G`, Uniq, H2_s, H3_KC ; il doit les prémisses de L7, (b) et choix successifs compris, sans repli sur (b_fin) pour H3_KC, Conn dans `r`, Ag et Or_KC ; Or_KC équivaut à sa conclusion sous les autres, Conn à Uniq. 𝔑⁺ vérifie le tout ;
+- **théiste** : `G`, Uniq, H2_s, H3_KC ; il doit les prémisses de L7, (b) et choix successifs compris, sans repli sur (b_fin) pour H3_KC, Conn dans `r`, Ag et Or_KC ; Or_KC équivaut à sa conclusion, et Conn à Uniq, si l'on admet aussi les autres. 𝔑⁺ vérifie le tout ;
 - **nécessitariste** : `G` ; tout contingent est relié à un être nécessaire ; non-H3_C, non-H3_K, non-H3_F, **posées**. Il doit les prémisses de L7 et ces trois thèses ; Kdep, Cdep, Fdep en sont une autre écriture sous Pr_c et Pc partout et Pn_i. 𝔑⁻ vérifie le tout ;
 - **naturaliste** : tient `¬G` comme hypothèse, non comme un résultat. Par elle, H3_L et non-H3_L sont vraies à vide, GP_L et GI_L fausses. Sans elle, il ne pose ni l'une ni l'autre ;
 - **sceptique** : peut suspendre les deux.
