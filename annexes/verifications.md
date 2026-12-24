@@ -30084,3 +30084,964 @@ def main():
 
 main()
 ```
+
+## M7, recontrôle après corrections (2026-12-24)
+
+Verdicts et corrections demandées : [recontrôle](../modules/m7/tour2/verificateur-recontrole.md). Borne : trois choses nommables au plus, une hors de tout domaine, trois situations au plus. Python 3.14.5.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m7_rc.py`, premier lancement | 1 | 3639 contrôles, 7 échecs |
+| `python3 -I check_m7_rc.py`, dernier lancement | 0 | 3671 contrôles, 0 échec non expliqué, 6 contrôles démentis portant 4 attentes |
+| `python3 -I check_m7_rc.py --all-mutants`, premier passage | non rapporté | 48 tués sur 50 |
+| `python3 -I check_m7_rc.py --all-mutants`, texte final | 0 | 51 tués sur 51 |
+| `python3 -I check_m7_rc.py --table-b` | sans verdict | recherche de routes, liste ci-dessous |
+
+Le script charge `check_m7_t2.py`, tel qu'il est écrit dans la section « M7, contrôles du tour 2 » (sha256 `9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0`), placé dans le même dossier. `check_m7_rc.py` : sha256 `056ceff84d9087e64500fdaf14820cedba51baa57300d3d867de7c3cef5a4978`. Attentes : sha256 `e4e09f15ec40f181ce1675c952563dfe445ae2e015161d32425c145f003f0a12`, écrites avant tout lancement et non modifiées.
+
+Les six contrôles démentis sont affichés « DEMENTI » et ne comptent pas comme échecs : le script vérifie qu'ils restent démentis. Ils ne sont pas des attentes tenues. Les contrôles « POST » ont été écrits après lancement.
+
+### Attentes, écrites avant de lancer
+
+````text
+# Attentes du recontrôle de M7, fixées avant tout lancement (2026-12-24)
+
+V = valide. NV = non valide, contre-modèle attendu. S = sert (route valide, modèle commun, aucune prémisse superflue).
+FAUX = le texte écrit au module est attendu faux. Contrôlé sur les textes à 88ddf7f. Aucune ligne n'est modifiée après lancement : un démenti est noté à part.
+
+## 1. Routes telles qu'écrites en T96 (prémisses, conclusion, modèle commun, témoins mot pour mot)
+A1. R-1 à R-18, R-1 bis, R-2 bis, sœur de R-8, deux sœurs de R-18, deux routes par Fo : V, modèle commun exact, aucune prémisse superflue pour la conclusion écrite, sauf A3 et A4.
+A2. Témoins écrits : tous exacts, sauf quatre FAUX : R-4 (Fdm), R-6 (Eb_Ac ; la deuxième), R-7 (le constat), qui disent `{a}` (modèle 1, G vraie) au lieu de `{a} / vide`.
+A2b. Ces quatre témoins, avec `{a} / vide`, sont exacts.
+A3. R-17 : Lim_C1c superflue pour GP_F, requise pour non-Aut_0 ; le témoin écrit de Lim_C1c a GP_F vraie.
+A4. R-18 : Lim_Dit superflue pour G, requise pour « un être nécessaire connaît, choisit ou vise ».
+A5. R-13 et R-14 : V et minimales avec Np_f comme avec Np_fd.
+A6. Mesure (prémisses que la conclusion ne rend pas vraies) : même mesure pour R-4, R-5, R-7, R-11/R-12, R-13/R-14, Fo ; non pour R-1, R-2, R-3, R-6, R-8, R-15/R-16.
+A6b. Rendues vraies par la conclusion, sur total (débat 4.2) : R-1 2/3, R-2 2/3, R-3 2/4, R-4 1/2, R-5 1/2, R-6 1/3, R-7 1/2, R-8 0/2, R-9 1/4, R-10 3/4, R-11 1/2, R-12 1/2, R-13 2/3, R-14 2/3, Fo 1/4.
+A7. R-15 et R-16 : V pour les cinq lectures, témoins exacts (en lisant `b` comme `u` là où `b` n'existe pas).
+
+## 2. Sœurs de R-9 et R-10 (point 13)
+B1. Sœur de R-9 : « si non-G, une chose de r sans cause y vise une fin », le pont dans r, Ac_D, Lim_F1c dans r : G. S, 1 sur 4 rendue vraie, même mesure que R-9.
+B2. Sœur de R-10 : « si non-G, une chose de r choisit une chose dans r », « si non-G, ce qui choisit dans r vise ce qu'il choisit », Lim_C1c, Sans_D : G. S, 3 sur 4, même mesure que R-10.
+B3. Témoins : R-9 s. : modèle 2 ; C V(a,c,c) ; C V(a,c,c) Ad(a,c) ; modèle 2 V(a,a,a) Ad(a,a). R-10 s. : modèle 2 ; C Ch(a,c) ; modèle 2 Ch(a,u) V(a,u,u) ; C Ch(a,c) V(a,c,c).
+
+## 3. T86 à T95
+C1. T86 : 64 modèles ; Cc avec Lim_F1c : 8 choix sur 32 tombent par camp ; avec de plus « une chose causée » et Pc, 16 tombent, tous ceux sans Fo.
+C2. T87 : six modèles exacts ; (c) V sous Lim_F1c, Lim_F1e, Acyc ; chacune requise.
+C3. T88 (b), forme générale : V sous Lim_F1c seule ; Nd avec G. (e) V et minimale, avec Pc ou avec Lim_F1e. (f) V, les sept prémisses requises ; sans Pr_c, contre-modèle `{g,b,c}/{g}`, b->c, V(b,c,c).
+C4. T89, T90, T91, T92, T93, T94 : routes V, minimales, modèles communs et témoins écrits exacts. T90 (d) : `{a}/vide`, u->a, V(u,a,a) rend vraies Ch_D, Lim_F1c et Acyc.
+C5. T92 (c) à (f) : verdicts écrits exacts ; Np_fd avec Exa d'origine ne donne pas Eb_O.
+C6. T94 (a), (a'), (b), (f) : modèles exacts ; (f) : 32 choix dans chaque camp, non-H3_F vraie avec G.
+C7. T95 : témoins exacts.
+C8. GP_F suit de T90 (a), (e), R-8, R-15, R-17 ; non de T90 (a'), (c), T91 (a), T92 (a), T93 (a). « Ch_D, Aut_n, E1 » la donne aussi (non dit au module).
+C9. Quatre extensions NON VALIDES : contre-modèles écrits exacts.
+
+## 4. Énoncés du registre des hypothèses
+D1. Ch_D, Aut_n, E1 : G, S (E1 requise) (point 9). Sœurs : Ch_D, E1, Aut_d, Aut_0 : non-G, S.
+D2. Cc : Lim_Fo l'entraîne, non l'inverse.
+D3. Chv entraîne Chv_r, non l'inverse ; la forme affaiblie suit de Chv_r, non l'inverse ; ni G, ni H1_F, ni H3_F ne donnent Chv_r.
+D4. Ac_N entraîne Ac_D et Sans_A ; Ac_D et Aut_n entraînent Ac_N ; Ac_N et Inc_N donnent Rb_A.
+D5. Lim_A, Lim_Dit, Lim_Af : deux à deux indépendantes.
+D6. non-Ov_e entraîne IF et ID, non l'inverse.
+D7. Formes en _P : Sans_LP et Reste_LP strictement plus fortes que Sans_L et Reste_L ; Avec_LP et Don_LP strictement plus faibles.
+D8. Sans_LP niée par C avec l'atome : exact. Par « le modèle 1, avec l'atome » : exact pour A, Fo, V, O ; FAUX pour D si le donneur est `a`.
+D9. Table des « si » (dix lignes) et refus des prémisses catégoriques : modèles exacts.
+D10. Prémisse de R-5 telle qu'écrite aux hypothèses, l. 296 : FAUX. Forme universelle : NV, modèle 2. Forme de Par_s : NV, C, Ad(c,c), Dit(a,c,c).
+D11. premisses.md l. 58, `Fin(y,z)` « z sans But » : FAUX, ce n'est pas D57 (N, V(g,c,c) : Fde vraie selon D57, fausse selon l. 58).
+D12. Table B, ligne Lim_Dit (« G, avec Par_e et Par_n ») : FAUX au sens (r). Lim_Dit sert non-G avec « si G, un être nécessaire dit » et non-H3_K, C, F.
+D13. Lim_Af (point 5) : cohérente avec les thèses du nécessitariste ; avec non-H3_K, C, F, aucun être nécessaire n'affirme dans r ; avec « si G, un être nécessaire affirme » elle donne non-G, S ; Np et « aucun être nécessaire n'est tenu » deviennent superflues dans R-13. Sans effet sur R-14. La table B (« aucun trouvé ») : FAUX.
+D14. Sœur de D13 : « si non-G, une chose affirme », Lim_Af, « si non-G, rien dans r ne connaît, ne choisit, ni ne vise » : G, S, même mesure.
+D15. Table B, colonne « Sert » : une seule colonne écrite, les deux attendues, pour Fdm (R-4), Ac_N (non-G avec Don_A et Aut_0), Ov_e et Ov_F (non-G avec Don_O et Ov_0), Nob (G avec « si non-G, tout contingent a un but donné » et Aut_n). Lim_A : aucun camp avec au plus deux énoncés écrits de M7 et non-H3.
+D16. Autres lignes des tables A, B, C : exactes.
+D17. bilan : Aut_d et Aut_0 équivalent à Avec_D ; Ov_d et Ov_0 à Avec_O ; Aut_n strictement plus forte que Sans_D ; Ov_e avec Ov_F que Sans_O.
+
+## 5. Les treize points
+E1. Reste_D et Sans_D équivalent ensemble à G ; Avec_D et Don_D à non-G ; de même pour les cinq lectures. Récriture : toute route récrite reste V et minimale, avec un modèle commun, et ses prémisses équivalent ensemble à la conclusion.
+E2. Témoins de l'excès exacts : Fdn, Ac_D, Prov, Ch_D, Lim_F1c ; et Aut_n, Ov_e, Ov_F, Par_n. Liste du bilan : complète pour T90 à T93 hors constats et L4 ; incomplète pour T96 (vers G : Ac_N, Np, la deuxième de R-6 ; vers non-G : Ac_D, le pont, Lim_C1c, Np).
+E3. Choix dans r par un être nécessaire, Chv_r, pont dans r, Lim_F1c : non-Ac_D, donc non-Ac_N ; minimale ; la forme affaiblie suffit, et suffit à Eb_D avec Lim_F1c (ou Lim_C1c). non-Aut_0, choix, Lim_C1c ne donnent pas Chv_r.
+E4. Naturaliste : non-G, Eb_A donnent non-Ac_N. Nécessitariste : non-H3_F, Eb_A donnent non-Ac_N. G et Eb_A ne la donnent pas.
+E5. voir D13.
+E6. Eb_D, Lim_F1c, Cc : Eb_Fo avec Pc, ou avec Lim_F1e, sans Acyc ; ni l'une ni l'autre : NV.
+E7. Portée « dans r » : Sans_LPr et Reste_LPr plus fortes que Sans_LP et Reste_LP, Avec_LPr et Don_LPr plus faibles ; R-15 donne alors « un être nécessaire vise dans r », R-16 sa négation dans r ; V dans les deux portées.
+E8. Nécessitariste, G et non-H3_F : Don_N tombe seule (Aut_n, Aut_d, Avec_D restent) ; avec Eb_D : Don_N, Aut_n, Aut_d, Avec_D. C, V(a,c,c), Ad(c,c), Dit vide : Eb_D, Eb_A vraies, Par_e fausse, non-G.
+E9. voir D1.
+E10. Exa seule : aucun camp ; Exa et Np_f : Eb_O ; Exa et Np_fd : NV ; Exa ne donne pas « a affirme » pour un nom donné. T12 (e), L7, M6-2 : par les dépendances, NON CONTRÔLÉ par script.
+E11. `Tenu` à une place : Np en Tenu et Exa_d donnent « une chose est tenue » sans pont ; non Eb_O ; avec « Doit entraîne Tenu », Np_fd donne la forme en Tenu, non l'inverse. T92 (a), (b) ne partent pas de Tenu seul : NV.
+E12. Chaque conjonction niée contredit la position qui la nie. Lus à la lettre, « les constats de R-6 et R-14 avec leur si » ne contredisent pas non-G seuls : il y faut la deuxième prémisse de R-6, et les deux autres de R-14. Ch_D avec Aut_n et Ac_D avec Aut_n : par Eb_A.
+E13. voir B.
+
+## 6. Positions
+F1. Chaque position a un modèle : théiste 1 (et deux variantes), nécessitariste 1, naturaliste 2, sceptique 𝔑 et ℭ avec les 32 choix, moraliste 2.
+F2. Ce que chacun suspend reste ouvert dans les deux sens.
+F3. Routes complètes vers G ou non-G : théiste T89 (a) D, A, V ; nécessitariste T89 (a) D, A, Fo ; naturaliste T89 (b) A, T90 (b'), sœur de R-8 (trois) ; sceptique et moraliste aucune. Aucune sans la thèse sur G.
+F4. Vers GP_F ou non-H3_F, non dit au module : théiste R-15 D, A, V et R-17 ; nécessitariste R-16 D, A, Fo ; naturaliste R-16 A.
+F5. Ac_N est niée aussi par le nécessitariste : omise en T94.
+
+## 7. Mutants
+Tous tués.
+````
+
+### Script `check_m7_rc.py`
+
+````python
+"""M7, second round, formal verifier: recheck after corrections D-1 to D-30.
+
+Run: python3 -I check_m7_rc.py [--mutant NAME | --all-mutants | --table-b] [-v].
+Loads the text of check_m7_t2.py (same folder), last line removed, and adds statements, routes as written in T96, the thirteen points
+and the revised positions. Every verdict below was fixed in attentes.md before the first run; a verdict refuted by the first run
+stays written as expected and is listed in DEMENTIES with what was done about it.
+Exit code 0 when the refuted expectations are exactly those of DEMENTIES, 1 otherwise.
+"""
+import hashlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TEXT = open(os.path.join(HERE, "check_m7_t2.py"), encoding="utf-8").read()
+SHA = hashlib.sha256(TEXT.encode()).hexdigest()
+assert TEXT.rstrip().endswith("\nmain()")
+exec(compile(TEXT.rstrip()[:-len("main()")], "check_m7_t2.py", "exec"), globals())
+
+old_statement, old_second = statement, second
+SHOW["Tn"] = "Tenu(%s)"
+UN = UN + ("Tn",)
+DEMENTIES = {
+    "C1 T86 sous Cc et Lim_F1c a la lettre, sans Pc ni Lim_F1e, camp G : huit tombent": "aucun choix ne tombe : il faut Lim_F1e ou Pc ; texte incomplet",
+    "C1 T86 sous Cc et Lim_F1c a la lettre, sans Pc ni Lim_F1e, camp ~G : huit tombent": "le meme",
+    "D1 soeur, Aut_d et Aut_0 sans E1 : ChD, Autd, Aut0 => ~G (attendu : non)": "E1 superflue : attente fausse, la soeur a trois premisses",
+    "E2 premisses en exces vers G, attendues %s" % ["AcD", "AcN", "Autn", "Fdn2", "Inc", "Np", "NpD", "OvF3", "Ove3", "Parn", "Prov"]: "Cc manquait a l'attente comme au bilan",
+    "E2 premisses en exces vers ~G, attendues %s" % ["AcD", "ChD", "LimC1c", "LimF1c", "LimF1c@r", "Np", "NpD", "VAd@r"]: "Cc et Lim_Dit manquaient a l'attente comme au bilan",
+    "D16 table B, Fdn ne sert que G": "Fdn sert aussi non-G avec Nob, Fdt et le si de R-1 : ligne incomplete",
+}
+
+
+def statement(S, name):
+    if name[:2] in ("U:", "W:"):
+        c = S.st("GPr")
+        return S.any([S.no(c) if name[0] == "U" else c, S.st(name[2:])])
+    base, _, scope = name.partition("@")
+    A, O, no, at, X, r = S.all, S.any, S.no, S.atom, S.X, 0
+    imp = lambda a, b: O([no(a), b])
+    E = lambda s, x: at("E", s, x)
+    I = lambda x: A(E(s, x) for s in S.sits)
+    N = lambda x: A([I(x)] + [no(at("C", s, z, x)) for s in S.sits for z in X])
+    aims = lambda s, x: O(at("V", s, x, y, z) for y in X for z in X)
+    mind = lambda s, x: O([aims(s, x)] + ([] if "LimAf_vise_seul" in MUT else [at(k, s, x, z) for k in ("K", "Ch") for z in X]))
+    aff = lambda s, x: A([E(s, x), O([at("Af", s, x)] + ([] if "LimAf_sans_examen" in MUT else [at("Ex", s, x)]))])
+    asked = lambda x: A([E(r, x), at("Af", r, x), at("De", r, x)])
+    adC = lambda y: A([E(r, y), no(I(y)), O(at("Ad", r, y, z) for z in X)])
+    T = {
+        "LimAf": lambda: A(imp(aff(s, x), mind(s, x)) for s in ([r] if "LimAf_dans_r" in MUT or scope == "r" else S.sits) for x in X),
+        "ChvRw": lambda: A(imp(A([N(x), O(at("Ch", r, x, y) for y in X)]), O(A([at("Ch", r, x, y)] + [O(at("V", r, x, y, z) for z in X)]) for y in X)) for x in X),
+        "GPr": lambda: O(A([N(x), aims(r if "GPr_partout" not in MUT else s, x)]) for x in X for s in S.sits),
+        "NpT1": lambda: A(imp(asked(x), at("Tn", r, x)) for x in X),
+        "EbT1": lambda: O(A([E(r, x), at("Tn", r, x)]) for x in X),
+        "DoTn": lambda: A(imp(A([E(r, x), at("Do", r, x, y)]), at("Tn", r, x)) for x in X for y in X),
+        "TnDo": lambda: A(imp(A([E(r, x), at("Tn", r, x)]), O(at("Do", r, x, y) for y in X)) for x in X),
+        "NcV": lambda: O(A([E(r, x), aims(r, x)] + ([] if "NcV_cause_permise" in MUT else [no(at("C", r, z, x)) for z in X])) for x in X),
+        "ChE": lambda: O(A([E(r, x), at("Ch", r, x, y)]) for x in X for y in X),
+        "ChVa": lambda: A(imp(A([N(x) if "ChVa_necessaire" in MUT else E(r, x), at("Ch", r, x, y)]), O(at("V", r, x, y, z) for z in X)) for x in X for y in X),
+        "Mi": lambda: O(A([E(r, x), mind(r, x)]) for x in X),
+        "ParU": lambda: A(imp(adC(y), no(O(A([E(r, x), at("Di", r, x, y, z)]) for x in X for z in X))) for y in X),
+        "DiE": lambda: O(A([E(r, x), at("Di", r, x, y, z)]) for x in X for y in X for z in X),
+        "Afa": lambda: A([E(r, 0), at("Af", r, 0)]),
+        "OneN": lambda: O(A([N(x)] + [no(E(r, y)) for y in X if y != x]) for x in X),
+    }
+    return T[base]() if base in T else old_statement(S, name)
+
+
+def second(c):
+    v = old_second(c)
+    W = c.sits
+    D = [{x for x in c.X if ("E", s, x) in c.true} for s in W]
+    col = lambda k, s: {t[2] for t in c.true if t[0] == k and t[1] == s}
+    caused = [{t[3] for t in c.true if t[0] == "C" and t[1] == s} for s in W]
+    N = set.intersection(*D) - set().union(*caused)
+    mind = [col("V", s) | col("K", s) | col("Ch", s) for s in W]
+    d, ch = D[0], {t[2:] for t in c.true if t[0] == "Ch" and t[1] == 0}
+    vi = {t[2:4] for t in c.true if t[0] == "V" and t[1] == 0}
+    tn, q = col("Tn", 0), col("Af", 0) & col("De", 0) & d
+    v["LimAf"] = all((col("Af", s) | col("Ex", s)) & D[s] <= mind[s] for s in W)
+    v["ChvRw"] = {x for x, _ in ch} & N <= {x for x, y in ch & vi}
+    v["GPr"], v["NpT1"], v["EbT1"] = bool(N & {x for x, _ in vi}), q <= tn, bool(tn & d)
+    v["DoTn"], v["TnDo"] = col("Do", 0) & d <= tn, tn & d <= col("Do", 0)
+    v["NcV"], v["ChE"], v["ChVa"] = bool((d - caused[0]) & {x for x, _ in vi}), bool({x for x, _ in ch} & d), {p for p in ch if p[0] in d} <= vi
+    v["Mi"] = bool(d & mind[0])
+    part = {t[2:] for t in c.true if t[0] == "Pa" and t[1] == 0}
+    worlds = {m for m in d if all((x, m) in part for x in d if x != m)}
+    v["Monde"] = all((t[2], t[3]) in part for t in c.true if t[0] == "V" and t[1] == 0 and t[3] in worlds)
+    v["MondeBut"] = bool(worlds & {t[3] for t in c.true if t[0] == "V" and t[1] == 0})
+    heard = {t[3] for t in c.true if t[0] == "Di" and t[1] == 0 and t[2] in d}
+    v["ParU"] = not (col("Ad", 0) & d - set.intersection(*D)) & heard
+    v["DiE"] = any(t[0] == "Di" and t[1] == 0 and t[2] in d for t in c.true)
+    v["Afa"], v["OneN"] = 0 in d & col("Af", 0), len(d) == 1 and d <= N
+    for l in LECT:
+        for h in ("Eb_", "Rb_"):
+            v["U:" + h + l], v["W:" + h + l] = not v["GPr"] or v[h + l], v["GPr"] or v[h + l]
+    return v
+
+
+def say(ok, name, detail=""):
+    odd = bool(ok) == (name in DEMENTIES)
+    if odd:
+        BAD.append(name)
+        if MUT:
+            sys.exit("tue par : " + name)
+    kind = name.split(" ")[0]
+    LOG[kind] = LOG.get(kind, 0) + 1
+    SEENN.add(name)
+    if not MUT and (not ok or "-v" in sys.argv):
+        print("%-8s %s%s" % ("ok" if ok else "DEMENTI" if not odd else "FAIL", name, " | " + detail if detail else ""), flush=True)
+
+
+SEENN = set()
+seq = lambda tag, prem, goal, expect=True: entails("", prem, goal, expect, tag)
+none = lambda names: find(names) is None
+
+
+def model(tag, text, true=(), false=()):
+    holds("", text, list(true), list(false), tag)
+
+
+def both(tag, prem, goal, expect_sup=(), commun=None, wit=None, extra=("E1",)):
+    """Sense (r): valid, common model, nothing superfluous except what is expected so."""
+    lost = [k.split("/", 1)[1] for k in MUT if k.startswith("retire:" + tag + "/")]
+    seq(tag, [p for p in prem if p not in lost], goal)
+    if commun is None:
+        say(find(list(prem) + [goal]) is not None, "%s modele commun %s" % (tag, goal))
+    else:
+        model(tag + " commun", commun, list(prem) + [goal])
+    for p in prem:
+        rest = [q for q in prem if q != p]
+        entails("sans " + p, rest + ([] if p == "E1" else [q for q in extra if q not in rest]), goal, p in expect_sup, tag)
+        if wit and p in wit:
+            model("%s temoin %s" % (tag, p), wit[p], rest, [p, goal])
+
+
+U1 = "g/g ; V g u u"
+ONX = {"D": " ; V u c c", "A": AD, "Fo": " ; Co c u", "V": " ; B c", "O": " ; Do c c"}
+M2V = "a/ ; V a a a"
+BASE = {n: r for n, *r in NEW}
+T = {n: (p, g, m, w) for n, p, g, m, w in NEW}
+OLD = [("T90(a)", ["Eb_D", "Autn"], "G", NN + VG, {"Eb_D": M2, "Autn": CC + VA})]
+ROUTES = [(n, [up(q) for q in p], g, m, {up(k): t for k, t in w.items()}) for n, p, g, m, w in TOG + TONG if n not in ("T91(a)", "T91(b)", "T92(a)", "T92(b)")]
+KEEP = ["T91(a)", "T91(b)", "T92(a)", "T92(b)", "R-1", "R-1bis", "R-2", "R-2bis", "R-3", "R-4", "R-5", "R-6", "R-7", "R-8", "R-8 vers ~G", "R-9 dans r", "R-10", "R-11", "R-12", "R-13", "R-14",
+        "R-13 demande", "R-14 demande", "R-18 vers ~G", "Fo vers G", "Fo vers ~G"]
+ROUTES += [(n, *T[n]) for n in KEEP]
+WRITTEN = {("R-4", "Fdm2"): "a ; V a a a", ("R-6", "EbAc"): "a ; V a a a", ("R-6", "Inc"): "a ; V a a a ; Ad a a", ("R-7", "NodC"): "a ; V a a a"}
+SISTERS = [("SR-9", ["F:NcV", "VAd@r", "AcD", "LimF1c@r"], "G", M1, {"F:NcV": M2, "VAd@r": CC + VA, "AcD": CC + VA + " ; Ad a c", "LimF1c@r": M2V + " ; Ad a a"}),
+           ("SR-10", ["F:ChE", "F:ChVa", "LimC1c", "Sans_D"], "G", M1, {"F:ChE": M2, "F:ChVa": CC + " ; Ch a c", "LimC1c": M2 + " ; Ch a u ; V a u u", "Sans_D": CC + " ; Ch a c" + VA}),
+           ("LimAf vers ~G", ["G:NAf", "LimAf"] + NOPERS, "~G", M2, {"G:NAf": M1, "LimAf": M1 + " ; Af a", "nonH3_K": M1 + " ; Af a ; K a a", "nonH3_C": M1 + " ; Af a ; Ch a a", "nonH3_F": M1 + " ; Af a ; V a u u"}),
+           ("LimAf vers G", ["F:Exa", "LimAf", "F:~Mi"], "G", M1, {"F:Exa": M2, "LimAf": M2 + " ; Af a", "F:~Mi": M2 + " ; Af a ; K a a"})]
+
+
+def written():
+    """A1 to A7."""
+    for n, p, g, m, w in ROUTES:
+        both("A1 " + n, p, g, (), m, w)
+    for (n, p), t in WRITTEN.items():
+        prem = T[n][0]
+        c = parse(t)
+        say(not (all(c.st(q) for q in prem if q != p) and not c.st(p) and not c.st(T[n][1])), "A2 temoin ecrit %s sans %s attendu faux : %s" % (n, p, t))
+        model("A2b temoin corrige %s sans %s" % (n, p), t.replace("a ;", "a/ ;", 1), [q for q in prem if q != p], [p, T[n][1]])
+    r17 = ["NChR", "ChvR", "LimC1c"]
+    w = {"NChR": NN, "ChvR": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a u ; V a u u"}
+    both("A3 R-17 vers ~Aut0", r17, "~Aut0", (), NN + " ; Ch g c" + VG, w)
+    both("A3 R-17 vers GP_F", r17, "GP_F", ("LimC1c",), NN + " ; Ch g c" + VG)
+    model("A3 temoin ecrit de Lim_C1c", w["LimC1c"], ["GP_F"], ["~Aut0"])
+    seq("A3 choisie contingente", r17 + ["LimC2", "Pni"], "EbDNc")
+    seq("A3 premisse de choix", ["NChR"], "G")
+    w = {"Pare": M1, "Parn": SAY + " ; K a c", "LimDit": SAYN}
+    both("A4 R-18", ["Pare", "Parn", "LimDit"], "NPers", (), SAYN + " ; K g c", w)
+    both("A4 R-18 vers G", ["Pare", "Parn", "LimDit"], "G", ("LimDit",), SAYN + " ; K g c")
+    both("A4 R-18 soeur", T["R-18 soeur"][0], "~Parn", (), T["R-18 soeur"][2], T["R-18 soeur"][3])
+    for l in LECT:
+        aim = " ; V g b b"
+        both("A7 R-15 Eb " + l, ["Eb_" + l, "Q:Rb_" + l], "GP_F", (), SEEN + aim + ON[l], {"Eb_" + l: M1, "Q:Rb_" + l: SEEN + ON[l]})
+        both("A7 R-15 Rb " + l, ["Rb_" + l, "Q:Eb_" + l], "GP_F", (), U1, {"Rb_" + l: CC + ONX[l], "Q:Eb_" + l: M2})
+        both("A7 R-16 Eb " + l, ["Eb_" + l, "P:Rb_" + l], "nonH3_F", (), SEEN + ON[l], {"Eb_" + l: U1, "P:Rb_" + l: SEEN + aim + ON[l]})
+        both("A7 R-16 Rb " + l, ["Rb_" + l, "P:Eb_" + l], "nonH3_F", (), M1, {"Rb_" + l: NN + VG + ONX[l], "P:Eb_" + l: U1})
+
+
+def size(prem, goal):
+    return len([p for p in prem if none([goal, "~" + p])]), len(prem)
+
+
+SIZES = {"R-1": (2, 3), "R-2": (2, 3), "R-3": (2, 4), "R-4": (1, 2), "R-5": (1, 2), "R-6": (1, 3), "R-7": (1, 2), "R-8": (0, 2), "R-9 dans r": (1, 4), "R-10": (3, 4), "R-11": (1, 2), "R-12": (1, 2),
+         "R-13": (2, 3), "R-14": (2, 3), "R-13 demande": (2, 3), "R-14 demande": (2, 3), "Fo vers G": (1, 4), "Fo vers ~G": (1, 4), "SR-9": (1, 4), "SR-10": (3, 4)}
+SAME = [("R-1", "T91(a)", 0), ("R-2", "T93(a)", 0), ("R-3", "T90(e)", 0), ("R-4", "T91(b)", 1), ("R-5", "T93(b)", 1), ("R-6", "T90(f)", 0), ("R-7", "T90(b'')", 1), ("R-8", "R-8 vers ~G", 0),
+        ("R-11", "R-12", 1), ("R-13", "R-14", 1), ("R-13 demande", "R-14 demande", 1), ("Fo vers G", "Fo vers ~G", 1), ("SR-9", "R-9 dans r", 1), ("SR-10", "R-10", 1), ("LimAf vers ~G", "LimAf vers G", 1)]
+
+
+def measures():
+    got = {n: size(p, g) for n, p, g, _, _ in ROUTES + SISTERS}
+    for n, s in SIZES.items():
+        say(got[n] == s, "A6b mesure %s attendue %d/%d" % (n, *s), "trouve %d/%d" % got[n])
+    left = lambda n: got[n][1] - got[n][0]
+    for a, b, same in SAME:
+        say((left(a) == left(b)) == bool(same), "A6 %s et %s, meme mesure : %s" % (a, b, "oui" if same else "non"), "%d contre %d" % (left(a), left(b)))
+    MUT or print("premisses que la conclusion ne rend pas vraies : " + " ; ".join("%s %d" % (n, left(n)) for n in got if not n.startswith("T89")))
+
+
+def sisters():
+    """B1 to B3, D13, D14."""
+    for n, p, g, m, w in SISTERS:
+        both(("B " if n.startswith("SR") else "D13 ") + n, p, g, (), m, w)
+    both("D13 R-13 avec Lim_Af", ["G:NAf", "LimAf", "Np", "N0h"] + NOPERS, "~G", ("Np", "N0h", "LimAf") + tuple(NOPERS), M2)
+    seq("D13 sous non-H3 et Lim_Af, aucun necessaire n'affirme", ["LimAf"] + NOPERS, "~NAf")
+    both("D13 Lim_Af, le si inscrit de R-13", ["G:NAfD", "LimAf"] + NOPERS, "~G")
+    model("D13 texte de Lim_Af", M2 + " ; Ex a", [], ["LimAf"])
+    model("D13 texte de Lim_Af, connaitre suffit", M2 + " ; Af a ; K a a", ["LimAf"])
+    model("D13 texte de Lim_Af, partout", "a/a,c/ ; 2: Af c", [], ["LimAf"])
+    for g in ("G", "~G"):
+        seq("D13 Lim_Af seule", ["LimAf", "E1"], g, False)
+    seq("D13 R-14 avec Lim_Af, sans Np", ["F:Exa", "Sans_O", "LimAf", "E1"], "G", False)
+    seq("D13 R-14 avec Lim_Af, sans Sans_O", ["F:Exa", "Np", "LimAf", "E1"], "G", False)
+
+
+def modelsT():
+    """C1 to C9."""
+    ctx = L4 + ["H2s", "LimF1c", "LimF1e"]
+    for camp, base, i in (("G", FO["G"], 0), ("~G", FO["~G"], 1)):
+        lost, lost2, lost3 = [], [], []
+        for pick in itertools.product((0, 1), repeat=5):
+            on = [l for l, b in zip(LECT, pick) if b]
+            vals = ["Eb_" + l if l in on else "Rb_" + l for l in LECT]
+            model("C1 T86", base + "".join(" ; Co c d" if l == "Fo" else ATOM[l][i] for l in on), ctx + [camp] + vals)
+            none([camp, "Cc", "LimF1c", "LimF1e"] + vals) and lost.append(on)
+            none([camp, "Cc", "LimF1c", "LimF1e", "EffR", "Pc"] + vals) and lost2.append(on)
+            none([camp, "Cc", "LimF1c"] + vals) and lost3.append(on)
+        say(len(lost) == 8 and all("D" in o and "Fo" not in o for o in lost), "C1 T86 sous Cc, camp %s : huit tombent, D sans Fo" % camp, str(len(lost)))
+        say(len(lost2) == 16 and all("Fo" not in o for o in lost2), "C1 T86 sous Cc avec une chose causee, camp %s : seize tombent, tous ceux sans Fo" % camp, str(len(lost2)))
+        say(len(lost3) == 8, "C1 T86 sous Cc et Lim_F1c a la lettre, sans Pc ni Lim_F1e, camp %s : huit tombent" % camp, "trouve %d" % len(lost3))
+    t87()
+    seq("C3 T88(b) forme generale", ["LimF1c"], "ScD")
+    seq("C3 T88(b) Nd", ["LimF1c", "G"], "Nd")
+    model("C3 T88(b) temoin", M1 + " ; V a a a", [], ["ScD"])
+    e = {"E1": "/", "Pc": "a/ ; u>a ; V u a a", "b": LOOP, "LimF1c": M1 + " ; V a a a"}
+    both("C3 T88(e)", ["E1", "Pc", "b", "LimF1c"], "Nd", (), CC, e)
+    both("C3 T88(e) par Lim_F1e", ["E1", "LimF1e", "b", "LimF1c"], "Nd", (), CC)
+    f = ["nonH3_F", "LimF1c", "Prc", "Pni", "Pc", "b", "EffR"]
+    both("C3 T88(f)", f, "EffNoD")
+    model("C3 T88(f) sans Pr_c", "g,b,c/g ; b>c ; V b c c", [q for q in f if q != "Prc"], ["Prc", "EffNoD"])
+    both("C4 T94(b)", ["G", "H3Fp", "LimF1c"], "~Aut0", (), "g,c/g,d ; g>c ; 2: g>d" + VG + " ; 2: V g d d", {"G": M2, "H3Fp": NN, "LimF1c": M1 + " ; V a u u"})
+    both("C4 T94(c)", ["nonH3_F"], "Aut0", (), M1, {"nonH3_F": NN + VG})
+    both("C4 T94(d)", ["~G"], "Aut0", (), M2, {"~G": NN + VG})
+    both("C4 T94(e)", ["G", "H3_C", "Chv"], "GP_F", (), NN + " ; Ch g c" + VG, {"G": M2, "H3_C": M1, "Chv": NN + " ; Ch g c"})
+    model("C4 T90(d) avec Acyc", "a/ ; u>a ; V u a a", ["ChD", "LimF1c", "b"], ["G"])
+    both("C5 T92(c) Np_f", ["Np", "Exa"], "Eb_O", (), M2 + " ; Af a ; De a ; Do a a", {"Np": M2 + " ; Af a ; De a", "Exa": M2})
+    both("C5 T92(c) Np_fd", ["NpD", "AfD"], "Eb_O", (), M2 + " ; Af a ; De a ; Do a a", {"NpD": M2 + " ; Af a ; De a", "AfD": M2 + " ; Af a"})
+    both("C5 T92(d)", ["Npc", "Exac"], "Eb_O", (), M2 + " ; Af a ; Ex a ; De a ; Do a a", {"Npc": M2 + " ; Af a ; Ex a", "Exac": M2})
+    model("C5 T92(e)", M2 + " ; Af a ; De a", ["Npc"], ["Np", "NpD"])
+    for t, g in ((M1, "G"), (M2, "~G")):
+        model("C5 T92(f)", t + " ; Af a ; De a ; Do a a", ["Np", "NpD", "Exa", "AfD", "Eb_O", g])
+    seq("C5 Np_fd et Exa", ["NpD", "Exa"], "Eb_O", False)
+    both("C4 T93(c)", ["Eb_D", "ObD"], "Eb_O", (), CC + VA + " ; Do c c", {"Eb_D": M2, "ObD": CC + VA})
+    both("C4 T93(d)", ["Eb_A", "ObA"], "Eb_O", (), CC + AD + " ; Do c c", {"Eb_A": M2, "ObA": CC + AD})
+    model("C4 T93(e)", NN + VG + " ; B g", ["Eb_D", "G"], ["Bf"])
+    model("C4 T93(e)", CC + VA + " ; B a", ["Eb_D"], ["Bf", "G"])
+    th = "g,c,d/g ; g>c ; g>d ; Ch g c ; K g c ; *: B g ; B c ; M d ; F c"
+    model("C6 T94(a)", th, ["G", "H3_C", "H3_K", "H4V", "LimBM", "Eb_V", "Exf", "Has"], ["Eb_D"])
+    model("C6 T94(a')", "g/g,c ; 2: g>c ; 2: V g c c ; *: B g", ["G", "H3_F", "H4V", "LimF1c", "LimF1e"], ["Eb_D"])
+    model("C6 T94(b) non-consequences", "g,c,d/g,e ; g>c ; g>d ; 2: g>e ; V g c c ; 2: V g e e ; *: B g", ["G", "H3Fp", "LimF1c", "H4V", "Rb_O"], ["TbN"])
+    for pick in itertools.product((0, 1), repeat=5):
+        on = [l for l, b in zip(LECT, pick) if b]
+        vals = ["Eb_" + l if l in on else "Rb_" + l for l in LECT]
+        model("C6 T94(f)", SEEN + "".join(ON[l] for l in on), ["G", "nonH3_F", "LimF1c", "LimF1e", "Pc"] + vals)
+    for t, p, g in ((M1, "Rb_D", "G"), (M2, "Rb_D", "~G"), (NN + VG, "Eb_D", "G"), (CC + VA, "Eb_D", "~G")):
+        x = "a" if t in (M1, M2) else "c"
+        model("C7 T95", t + " ; Ps " + x, [p, g, "PsE"])
+        model("C7 T95", t, [p, g], ["PsE"])
+    for n, prem, yes in (("T90(a)", ["Eb_D", "Autn"], 1), ("T90(e)", ["Eb_A", "AcD", "Autn"], 1), ("R-8", ["Eb_A", "AcN"], 1), ("R-15", ["Eb_D", "Q:Rb_D"], 1), ("R-17", ["NChR", "ChvR", "LimC1c"], 1), ("Ch_D, Aut_n, E1", ["ChD", "Autn", "E1"], 1),
+                         ("T90(a')", ["Reste_D", "Autn"], 0), ("T90(c)", ["Nd", "Prov"] + L4, 0), ("T91(a)", ["Fde2", "Fdn2"], 0), ("T92(a)", ["Eb_O", "Ove3", "OvF3"], 0), ("T93(a)", ["Pare", "Parn"], 0)):
+        entails(n, prem, "GP_F", bool(yes), "C8")
+    model("C9 T88(f) contingente", "a,b,c/b,c ; *: b>c ; *: c>a ; V c a a", ["nonH3_F", "LimF1c", "Prc", "Pni", "Pc", "b", "ExCont"], ["NodC"])
+    model("C9 R-9 et H3_F", "g/g ; 2: V g g g", ["AcD", "VAd@r", "LimF1c@r", "H3_F", "G"], ["H3Fr"])
+    model("C9 Fdm dans C", CC + VA, ["Fdm2", "Fde2"], ["G"])
+    model("C9 interdit", M2 + " ; It a a", ["ItIf", "Rb_O"], ["NoIt"])
+
+
+def t87():
+    def give(c, y):
+        i = names.index(y)
+        return {t[4] for t in c.true if t[0] == "V" and t[1] == 0 and t[3] == i and ("E", 0, i) in c.true}
+    for g, x in (("G", "g"), ("~G", "a")):
+        d = "g" if g == "G" else ""
+        names = sorted([x, "c", "d"])
+        c = parse("{0},c,d/{1} ; {0}>c ; {0}>d ; V {0} c c ; V {0} d d".format(x, d))
+        say(c.st(g) and give(c, "c") and give(c, "d") and not give(c, "c") & give(c, "d"), "C2 T87(a) " + g)
+        names = sorted([x, "c", "m"])
+        c = parse("{0},c,m/{1} ; {0}>m ; V {0} m m ; Pa {0} m ; Pa c m".format(x, d))
+        say(c.st(g) and c.st("MondeBut") and give(c, "m") and not give(c, "c"), "C2 T87(b) le tout sans la partie " + g)
+        c = parse("{0},c,m/{1} ; {0}>c ; V {0} c c ; Pa {0} m ; Pa c m".format(x, d))
+        say(c.st(g) and not c.st("MondeBut") and not give(c, "m") and give(c, "c"), "C2 T87(b) la partie sans le tout " + g)
+    both("C2 T87(c)", ["LimF1c", "LimF1e", "b"], "Monde", extra=("MondeBut",))
+
+
+SI = [("G:Fdn2", E2 + " ; V b c b"), ("Fdcn2", E2 + " ; V b c b"), ("Parcn", E2 + " ; Di b c c"), ("FdF2", M2), ("ParF", M2 + " ; Ad a a"), ("TbF", M2 + " ; Ad a a"), ("TbF", M2), ("F:Ove3", M2 + " ; Do a a"), ("G:NAfD", M1), ("F:AfD", M2),
+      ("Fd02", NN + " ; V g c g"), ("Par0", NN + " ; Di g c c"), ("N0h", M1 + " ; Af a ; Do a a"), ("Cc", NN), ("VAd", CC + VA), ("ChvR", NN + " ; Ch g c"), ("AcN", M2 + " ; Ad a a"), ("LimA", M2 + " ; Ad a a"),
+      ("LimDit", NN + " ; Di g c c"), ("LimAf", M2 + " ; Af a")]
+
+
+def register():
+    """D1 to D17."""
+    both("D1 Ch_D, Aut_n, E1", ["ChD", "Autn", "E1"], "G", extra=())
+    both("D1 soeur, Aut_d et Aut_0", ["ChD", "E1", "Autd", "Aut0"], "~G", extra=())
+    link("D2", ["LimFo"], "Cc"), link("D2", ["Cc"], "LimFo", False)
+    for a, b in (("Chv", "ChvR"), ("ChvR", "ChvRw")):
+        seq("D3", [a], b), seq("D3", [b], a, False)
+    for q in ("G", "H3_F", "H3Fr"):
+        seq("D3", [q, "LimC1c", "NChR"], "ChvR", False)
+    seq("D4", ["AcN"], "AcD"), seq("D4", ["AcN"], "Sans_A"), seq("D4", ["AcD", "Autn"], "AcN"), seq("D4", ["AcN", "IncN"], "Rb_A")
+    for a, b in itertools.permutations(("LimA", "LimDit", "LimAf"), 2):
+        seq("D5", [a], b, False)
+    for q in ("IFo", "IDo"):
+        seq("D6", ["~Ove3"], q), seq("D6", [q], "~Ove3", False)
+    for l in LECT:
+        for a, b in (("Q:Rb_", "Sans_"), ("Q:Eb_", "Reste_"), ("W:Rb_", "Q:Rb_"), ("W:Eb_", "Q:Eb_")):
+            seq("D7" if b[0] != "Q" else "E7", [a + l], b + l), seq("D7" if b[0] != "Q" else "E7", [b + l], a + l, False)
+        for a, b in (("Avec_", "P:Rb_"), ("Don_", "P:Eb_"), ("P:Rb_", "U:Rb_"), ("P:Eb_", "U:Eb_")):
+            seq("D7" if a[0] != "P" else "E7", [a + l], b + l), seq("D7" if a[0] != "P" else "E7", [b + l], a + l, False)
+        both("E7 R-15 dans r, Eb " + l, ["Eb_" + l, "W:Rb_" + l], "GPr")
+        both("E7 R-15 dans r, Rb " + l, ["Rb_" + l, "W:Eb_" + l], "GPr")
+        both("E7 R-16 dans r, Eb " + l, ["Eb_" + l, "U:Rb_" + l], "~GPr")
+        both("E7 R-16 dans r, Rb " + l, ["Rb_" + l, "U:Eb_" + l], "~GPr")
+        model("D7 refus d'Avec_LP", NN + VG + ONX[l], [], ["P:Rb_" + l]), model("D7 refus de Reste_LP", M2, [], ["Q:Eb_" + l]), model("D8 refus de Sans_LP dans C", CC + ONX[l], [], ["Q:Rb_" + l])
+    for l, t in (("A", "Ad a a"), ("Fo", "Co a u"), ("V", "B a"), ("O", "Do a a"), ("D", "V u a a")):
+        model("D8 refus de Sans_LP au modele 1", M1 + " ; " + t, [], ["Q:Rb_" + l])
+    model("D8 donneur necessaire : non", M1 + " ; V a a a", ["Q:Rb_D"])
+    for q, t in SI:
+        model("D9 refus", t, [], [q])
+    for q in ("ParU", "Pars"):
+        seq("D10 premisse de R-5 telle qu'ecrite", [q, "ParF", "E1"], "G", False)
+    model("D10 forme universelle", M2, ["ParU", "ParF"], ["G"]), model("D10 forme de Par_s", SAY + AD, ["Pars", "ParF"], ["G"])
+    model("D11 Fin selon D57", NN + VG, ["Fde2"], ["Fde"])
+    seq("D12 Lim_Dit superflue", ["Pare", "Parn"], "G")
+    both("D15 Ac_N vers ~G", ["AcN", "Don_A", "Aut0"], "~G"), both("D15 Ov_e et Ov_F vers ~G", ["Ove3", "OvF3", "Don_O", "Ov03"], "~G"), both("D15 Nob vers G", ["Nob", "TbF", "Autn"], "G")
+    four = ["Fdn2", "Nob", "Fdt2", "Fd02"]
+    seq("D16", four, "~G")
+    say(not (none(four + ["G"]) and find(four) is not None and all(find([q for q in four if q != p] + ["G"]) for p in four)), "D16 table B, Fdn ne sert que G")
+    for a, b in ((["Autd", "Aut0"], "Avec_D"), (["Ovd3", "Ov03"], "Avec_O")):
+        seq("D17", a, b), [seq("D17", [b], x) for x in a]
+    seq("D17", ["Autn"], "Sans_D"), seq("D17", ["Sans_D"], "Autn", False), seq("D17", ["Ove3", "OvF3"], "Sans_O"), seq("D17", ["Sans_O"], "Ove3", False), seq("D17", ["Sans_O"], "OvF3", False)
+    seq("D17 T90(b')", ["~G"], "DonN"), seq("D17 T90(b')", ["~G"], "Aut0"), seq("D17 T90(a') recrite", ["G"], "Reste_D"), seq("D17 T90(a') recrite", ["G"], "F:Autn")
+    seq("D18 H3_F partout et Lim_F1c : jamais lui seul", ["OneN", "H3Fp", "LimF1c"], None)
+
+
+OBS2 = OBS | {"Parsp", "NodC", "~Ove3", "EffR", "NChA", "NChR", "G", "Rb_D", "Exa"} | {"Eb_" + l for l in LECT} | {"Rb_" + l for l in LECT}
+EXCESS = {"G": {"Autn", "AcD", "Prov", "Fdn2", "Ove3", "OvF3", "Parn", "AcN", "Np", "NpD", "Inc"}, "~G": {"ChD", "LimF1c", "AcD", "VAd@r", "LimF1c@r", "LimC1c", "Np", "NpD"}}
+
+
+def points():
+    """The thirteen points of part 9."""
+    for l in LECT:
+        for ps, x in ((("Reste_", "Sans_"), "G"), (("Avec_", "Don_"), "~G")):
+            both("E1 %s" % l, [p + l for p in ps], x, extra=())
+            [seq("E1 %s" % l, [x], p + l) for p in ps]
+    over = {"G": set(), "~G": set()}
+    for n, prem, g, _, _ in ROUTES:
+        k = "F:" if g == "G" else "G:"
+        new = [k + p for p in prem]
+        if not n.startswith("T89"):
+            seq("E1 recriture " + n, new, g)
+            say(find(new + [g]) is not None and all(none([g, "~" + p]) for p in new), "E1 recriture equivalente a la conclusion " + n)
+            for p in new:
+                entails("sans " + p, [q for q in new if q != p], g, False, "E1 recriture " + n)
+            over[g] |= {p for p in prem if p not in OBS2 | set(L4) and not none([g, "~" + p])}
+    for g in over:
+        say(over[g] == EXCESS[g], "E2 premisses en exces vers %s, attendues %s" % (g, sorted(EXCESS[g])), "trouvees %s" % sorted(over[g]))
+    for t, true, false in ((E2 + " ; V b c b", ["G"], ["Fdn2"]), (NN + AD, ["G"], ["AcD"]), (NN, ["G"], ["Prov"]), (M2, ["~G"], ["ChD"]), (M2 + " ; V a u u", ["~G"], ["LimF1c"]),
+                           (E2 + " ; V b c c", ["G"], ["Autn"]), (NN + " ; Do c c", ["G"], ["Ove3"]), (NN + " ; Do c c ; Ev3 c c c", ["G"], ["OvF3"]), (E2 + " ; Di b c c", ["G"], ["Parn"])):
+        model("E2 temoin", t, true, false)
+    ch = ["NChR", "ChvR", "VAd@r", "LimF1c@r"]
+    both("E3 non-Ac_D", ch, "~AcD"), both("E3 non-Ac_D, forme affaiblie", ["NChR", "ChvRw", "VAd@r", "LimF1c@r"], "~AcD")
+    seq("E3 non-Ac_N", ch, "~AcN")
+    for v in ("LimF1c@r", "LimC1c"):
+        both("E3 Eb_D par la forme affaiblie, " + v, ["NChR", "ChvRw", v], "Eb_D")
+    seq("E3 Th 6.2", ["~Aut0", "NChR", "LimC1c", "LimF1c"], "ChvR", False)
+    seq("E4 naturaliste", ["~G", "Eb_A"], "~AcN"), seq("E4 necessitariste", ["nonH3_F", "Eb_A"], "~AcN"), seq("E4", ["G", "Eb_A"], "~AcN", False), seq("E4", ["~G"], "~AcN", False)
+    for x in ("Pc", "LimF1e"):
+        both("E6 avec " + x, ["Eb_D", "LimF1c", "Cc", x], "Eb_Fo")
+    seq("E6 sans l'un ni l'autre", ["Eb_D", "LimF1c", "Cc"], "Eb_Fo", False)
+    for q in ("DonN", "Autn", "Autd", "Avec_D"):
+        seq("E8 sans Eb_D", ["G", "nonH3_F"], "~" + q, q == "DonN"), seq("E8 avec Eb_D", ["G", "nonH3_F", "Eb_D"], "~" + q)
+    model("E8 Th-12", CC + VA + AD, ["Eb_D", "Eb_A"], ["Pare", "G"])
+    for g in ("G", "~G"):
+        seq("E10 Exa seule", ["Exa"], g, False)
+    seq("E10", ["Exa", "Np"], "Eb_O"), seq("E10", ["Exa", "NpD"], "Eb_O", False), seq("E10 existentiel et nom", ["Exa"], "Afa", False), seq("E10 nom et existentiel", ["Afa"], "Exa")
+    seq("E11", ["NpT1", "AfD"], "EbT1"), seq("E11", ["NpT1", "AfD"], "Eb_O", False), seq("E11", ["NpD", "DoTn"], "NpT1"), seq("E11", ["NpD"], "NpT1", False), seq("E11", ["NpT1", "DoTn"], "NpD", False), seq("E11", ["NpT1", "TnDo"], "NpD")
+    seq("E11 T92(a) en Tenu", ["EbT1", "Ove3", "OvF3"], "G", False), seq("E11 T92(b) en Tenu", ["EbT1", "Ovd3", "Ov03"], "~G", False), seq("E11 T92(a) en Tenu, avec le pont inverse", ["EbT1", "TnDo", "Ove3", "OvF3"], "G")
+
+
+THEO = ["G", "ChvR", "NChR", "VAd@r", "LimF1c", "LimC1c", "Eb_D", "Eb_A", "EbAc", "Exa", "Eb_V", "Nd", "~AcD", "~AcN", "~ChD", "~Aut0", "~nonH3_F", "~Avec_D", "~Avec_A", "~Avec_V", "~P:Rb_D", "~P:Rb_A", "~P:Rb_V",
+        "~Has", "~Hasc", "~Fdep", "H3_C", "H3_K", "H4V", "LimBM", "H2s"] + L4
+NECE = ["G"] + NOPERS + ["LimA", "LimDit", "LimAf", "Eb_D", "Eb_A", "EbAc", "Eb_Fo", "Exa", "Exac", "Aut0", "Nob", "Pars", "~Avec_D", "~Avec_A", "~Avec_Fo", "~Q:Rb_D", "~Q:Rb_A", "~Q:Rb_Fo", "~Autn", "~Autd", "~AcN", "~DonN", "~TbN",
+        "~H3Fp", "~Pard", "H2s", "Prc"] + L4
+NATU = ["~G", "Eb_A", "~Sans_A", "~Q:Rb_A", "~AcN"]
+MORA = ["NptD", "AfD", "ExcD", "Eb_O", "Eb_A", "Don_O", "Reste_O", "Don_A", "Reste_A", "P:Eb_O", "Q:Eb_O", "P:Eb_A", "Q:Eb_A", "NpcT"]
+TM = "g,c,d/g ; g>c ; g>d ; Ch g c ; K g c ; V g c c ; Ad c c ; Ad g c ; Af c ; *: B g ; B c ; M d ; F c"
+NM = "g,c,d/g,c/g ; g>c ; 2: g>c ; c>d ; V c d d ; K c c ; Ad c d ; Co c d ; Af c ; Ex c"
+MS = " ; Af b ; Ex b ; De b ; Pr b ; Do b u ; Ad b b"
+MB = ("g,b,c/g ; g>b ; g>c" + MS, "a,b,c/ ; a>b ; a>c" + MS)
+PLACE = [
+    ("theiste", THEO, [(TM, [], ["LimFo", "LimA"]), (TM + " ; Co g c ; Co g d", ["LimFo"], ["LimA"]), (TM + " ; K c c", ["LimA"], [])],
+     ["Bf", "TbN", "Nob", "Fde2", "Fdm2", "Fdt2", "Eb_O", "Avec_O", "Don_O", "OvF3", "Ov03", "Npc", "Exac", "Pare", "Pars", "Pard", "Prov", "Eb_Fo"]),
+    ("necessitariste", NECE, [(NM, ["Fde2", "Fdm2"], ["Fdn2", "Fdt2", "AcN", "AcD"]), (NM + " ; Co g c", ["Cc"], [])], ["Eb_V", "Eb_O", "AcD", "Fde2", "Fdn2", "Fdm2", "Fdt2", "Ove3", "OvF3", "Ovd3", "Ov03", "Np", "Npc", "Bf", "ObD", "ObA", "Pare", "Parn"]),
+    ("naturaliste", NATU, [(M2 + " ; Ad a a", [], []), (CC + VA + AD + " ; Co c a ; B c ; Do c c", ["Eb_D", "Eb_Fo", "Eb_V", "Eb_O"], [])],
+     ["Eb_D", "Eb_Fo", "Eb_V", "Eb_O", "Nd", "Nob", "EbAc", "Fdm2", "Pars", "Fde2", "Pare", "Exa", "Exac", "b"]),
+    ("moraliste", MORA, [(MB[0], ["G"], ["Ove3"]), (MB[1], [], ["Ove3", "G"]), (MB[0] + " ; Ev3 b u g", ["G", "Ove3"], []), (MB[1] + " ; Ev3 b u a", ["Ove3"], ["G"])], ["G", "Eb_D", "Eb_Fo", "Eb_V", "Sans_O", "Avec_O", "Sans_A", "Avec_A", "Ove3", "OvF3", "Ovd3", "Ov03"]),
+    ("sceptique", ["E1", "Exa"], [], ["G", "Np", "NpD", "Exac", "AfD", "Autn", "Autd", "Aut0", "AcD", "AcN", "ChD", "Pare", "Parn"] + ["Eb_" + l for l in LECT]),
+]
+FULL = {"theiste": ["T89(a)D", "T89(a)A", "T89(a)V"], "necessitariste": ["T89(a)D", "T89(a)A", "T89(a)Fo"], "naturaliste": ["T89(b)A", "T90(b')", "R-8 vers ~G"], "sceptique": [], "moraliste": []}
+PERS = {"theiste": ["R-15 Eb D", "R-15 Eb A", "R-15 Eb V", "R-17"], "necessitariste": ["R-16 Eb D", "R-16 Eb A", "R-16 Eb Fo"], "naturaliste": ["R-16 Eb A"], "sceptique": [], "moraliste": []}
+DENIED = {
+    "naturaliste": [["Eb_D", "Autn"], ["ChD", "Autn"], ["AcD", "Autn"], ["Fde2", "Fdn2"], ["Eb_O", "Ove3", "OvF3"], ["Pare", "Parn"], ["Fdm2", "FdF2"], ["Parsp", "ParF"], ["NodC", "TbF"], ["~Ove3", "F:Ove3"], ["EbAc", "Inc", "TbF"],
+                    ["NpD", "F:AfD", "Sans_O"]] + [["Eb_" + l, "Sans_" + l] for l in LECT] + [["Rb_" + l, "Reste_" + l] for l in LECT],
+    "necessitariste": [["ChD", "LimF1c"], ["Fdm2", "Fdt2"], ["Eb_O", "Ovd3", "Ov03"], ["Pare", "Parn"], ["Eb_V", "Avec_V"], ["Rb_V", "Don_V"], ["Eb_O", "Avec_O"], ["Rb_O", "Don_O"], ["Fde2", "Fdcn2", "Fd02"], ["Pare", "Parcn", "Par0"], ["Pare", "Parcn"], ["~Ove3", "Ovd3"]],
+    "moraliste": [["Ove3", "OvF3", "Ovd3", "Ov03"], ["Sans_O", "Avec_O"], ["Sans_A", "Avec_A"]],
+    "theiste": [["TbN", "Nob"], ["Fdm2", "Fdt2"], ["Pars", "Pard"]],
+}
+
+
+def places():
+    """F1 to F5, E12, and what a position gives without its thesis on G."""
+    rows = [(n, p, g) for n, p, g, _, _ in ROUTES]
+    pers = [(n, p, g) for n, p, g, _, _ in NEW if n.startswith(("R-15", "R-16", "R-17"))and "contingente" not in n]
+    gives = lambda base, q: none(base + [neg(q)])
+    for name, base, models, open_ in PLACE:
+        for t, true, false in models:
+            model("F1 " + name, t, base + true, false)
+        if name == "sceptique":
+            for t in (NN + " ; Af c", CC + " ; Af c"):
+                for pick in itertools.product((0, 1), repeat=5):
+                    on = [l for l, b in zip(LECT, pick) if b]
+                    model("F1 sceptique", t + "".join(ATOM[l][0 if t[0] == "g" else 1] for l in on), base + ["Eb_" + l if l in on else "Rb_" + l for l in LECT])
+        for q in open_:
+            say(find(base + [q]) is not None and find(base + ["~" + q]) is not None, "F2 %s laisse ouvert %s" % (name, q))
+        full = [n for n, p, g in rows if all(gives(base, q) for q in p)]
+        say(full == FULL[name], "F3 %s, routes entieres vers un camp, attendues %s" % (name, FULL[name]), "trouvees %s" % full)
+        core = [q for q in base if q not in ("G", "~G") and find([q, "G"]) and find([q, "~G"])]
+        bare = [n for n, p, g in rows if all(gives(core, q) for q in p)]
+        say(not bare, "F3 %s, sans sa these sur G : aucune" % name, "trouvees %s" % bare)
+        got = [n for n, p, g in pers if all(gives(base, q) for q in p)]
+        say(set(got) == set(PERS[name]), "F4 %s, routes vers GP_F ou non-H3_F, attendues %s" % (name, PERS[name]), "trouvees %s" % got)
+        mine = [n for n, p, g, _, _ in SISTERS if all(gives(base, q) for q in p)]
+        MUT or print("%s, routes nouvelles du recontrole entieres : %s" % (name, mine or "aucune"))
+        for conj in DENIED.get(name, []):
+            say(none(base + conj), "E12 %s nie ensemble %s" % (name, ", ".join(conj)))
+    for conj in (["ChD", "Autn"], ["AcD", "Autn"], ["EbAc", "TbF"], ["F:AfD", "Sans_O"]):
+        say(find(["~G"] + conj) is not None, "E12 non-G seul ne contredit pas %s" % ", ".join(conj))
+    say(find(["G", "Pare", "Parn"]) is not None, "E12 G seul ne contredit pas Pare, Parn")
+    say(find(["~Rb_O"] + ["Ove3", "OvF3", "Ovd3"]) is not None, "E12 Eb_O avec trois des quatre Ov reste possible")
+    model("F5 Ac_N fausse chez le necessitariste", NM, [], ["AcN"])
+    seq("D19 theiste, Don_N", THEO, "DonN")
+    model("D19 Don_DP : refus ecrit", U1, ["Rb_D"], ["P:Eb_D"])
+    seq("D19 Don_DP nie, donc il vise ailleurs", ["~P:Eb_D"], "~GPr", False), seq("D19 le meme sous Lim_F1c", ["~P:Eb_D", "LimF1c"], "~GPr")
+    model("D19 Ac_D : un necessaire vise", "g/g,c ; 2: g>c ; 2: V g c c ; 2: Ad g c", ["AcD", "VAd", "LimF1c", "GP_F"])
+
+
+def after():
+    """POST: written after the first runs, for the corrections asked; not expectations."""
+    for t, g in (("a/ ; u>a ; V u a a ; Co u a", "~G"), ("g,a/g ; u>a ; V u a a ; Co u a", "G")):
+        model("POST Cc et Lim_F1c sans Lim_F1e ni Pc", t, ["Eb_D", "LimF1c", "Cc", g], ["Eb_Fo", "LimF1e", "Pc"])
+    both("POST Lim_Dit vers G", ["F:DiE", "LimDit", "F:~Mi"], "G", (), M1, {"F:DiE": M2, "LimDit": M2 + " ; Di a a a", "F:~Mi": M2 + " ; Di a a a ; K a a"})
+    seq("POST Ac_D, pont et Lim_F1c dans r", ["AcD", "VAd@r", "LimF1c@r"], "~GPr")
+    both("POST Fdn vers ~G", ["Fdn2", "Nob", "Fdt2", "Fd02"], "~G")
+    model("POST Sans_DP", M1 + " ; V u a a", ["G", "Eb_D"], ["GP_F", "Q:Rb_D"])
+    for x in ("G", "~G"):
+        p = ["ChD", "Autn", "E1"] if x == "G" else ["ChD", "Autd", "Aut0"]
+        MUT or print("Ch_D vers %s : rendues vraies par la conclusion %d sur %d" % (x, *size(p, x)))
+    for n in ("R-15 Eb_D", "R-15 Rb_D"):
+        p = ["Eb_D", "Q:Rb_D"] if "Eb" in n else ["Rb_D", "Q:Eb_D"]
+        MUT or print("%s vers GP_F : rendues vraies %d sur %d" % (n, *size(p, "GP_F")))
+
+
+INSCRITS = ["Eb_D", "Eb_A", "Eb_Fo", "Eb_V", "Eb_O", "Rb_D", "Rb_A", "Rb_Fo", "Rb_V", "Rb_O"] + [h + "_" + l for h in ("Sans", "Avec", "Don", "Reste") for l in LECT] + \
+    ["ChD", "Nd", "Autn", "Autd", "Aut0", "DonN", "TbN", "Nob", "H3Fp", "EbAc", "AcD", "AcN", "IncN", "Fde2", "Fdn2", "Fdm2", "Fdt2", "FdF2", "Fdcn2", "Fd02", "Ove3", "~Ove3", "OvF3", "Ovd3", "Ov03", "F:Ove3", "NpD", "AfD", "Np", "Exa",
+     "G:NAfD", "F:AfD", "N0h", "Pare", "Parn", "Pars", "Pard", "Parsp", "ParF", "Parcn", "Par0", "Inc", "NodC", "TbF", "Cc", "VAd@r", "ChvR", "NChA", "NChR", "LimA", "LimDit", "LimAf", "Bf", "ObD", "ObA",
+     "LimF1c", "LimC1c", "nonH3_F", "nonH3_K", "nonH3_C", "H3Fr", "EffR", "Pc"]
+ONESIDED = [("Fdm2", "G"), ("AcN", "~G"), ("Nob", "G"), ("Fdn2", "~G"), ("Parn", "~G"), ("LimDit", "G"), ("LimDit", "~G"), ("LimA", "G"), ("LimA", "~G"), ("LimAf", "G"), ("LimAf", "~G"), ("Bf", "G"), ("Bf", "~G"), ("VAd@r", "G"), ("Ove3", "~G"), ("OvF3", "~G"), ("Pars", "~G"), ("Pare", "~G")]
+
+
+def table_b():
+    """Second column of table B by search: up to three other inscribed statements."""
+    pool, mask, seen, rnd = [], {}, set(), random.Random(29)
+    names = sorted({q.lstrip("~") for q in INSCRITS} | {"G"})
+
+    def add(c):
+        key = frozenset(c.true)
+        if key not in seen and c.st("E1"):
+            seen.add(key)
+            for q in names:
+                if c.st(q):
+                    mask[q] = mask.get(q, 0) | 1 << len(pool)
+            pool.append(c)
+    for _ in range(6000):
+        add(rand(rnd, rnd.choice([1, 2, 2, 3]), rnd.choice([1, 2, 2])))
+    get = lambda q: ((1 << len(pool)) - 1) & ~mask.get(q[1:], 0) if q[0] == "~" else mask.get(q, 0)
+    for p, goal in ONESIDED:
+        found = []
+        for k in (1, 2, 3):
+            for us in itertools.combinations([q for q in INSCRITS if q != p], k):
+                if any(f <= set(us) for f in found):
+                    continue
+                m = get(p) & get(neg(goal))
+                for q in us:
+                    m &= get(q)
+                if m:
+                    continue
+                c = find([p, *us, "E1", neg(goal)])
+                if c:
+                    add(c)
+                    continue
+                found.append(set(us))
+                if find([p, *us, goal]) and find([*us, "E1", neg(goal)]) and all(find([p, "E1", neg(goal)] + [x for x in us if x != q]) for q in us):
+                    print("%-8s sert %-2s avec %s" % (p, goal, ", ".join(us)), flush=True)
+        print("%s vers %s : fin, %d modeles" % (p, goal, len(pool)), flush=True)
+
+
+MUTANTS = MUTANTS_T2 = [k for k in MUTANTS if not k.startswith("retire:") and not k.startswith(("Rep_", "arret_direct", "DemN_", "ItOnly_", "tenu_sans"))]
+MUTANTS = MUTANTS_T2 + ["LimAf_dans_r", "LimAf_vise_seul", "LimAf_sans_examen", "GPr_partout", "NcV_cause_permise", "ChVa_necessaire"] + \
+    ["retire:" + k for k in ("A1 T89(a)D/Sans_D", "A1 T90(e)/AcD", "A1 T91(a)/Fdn2", "A1 T92(b)/Ov03", "A1 T93(b)/Pard", "A1 R-1/Fd02", "A1 R-4/FdF2", "A1 R-6/Inc", "A1 R-9 dans r/VAd@r", "A1 R-10/LimC1c", "A1 R-13/N0h", "A1 Fo vers G/Pc",
+                             "A3 R-17 vers ~Aut0/LimC1c", "A7 R-15 Eb D/Q:Rb_D", "B SR-9/AcD", "B SR-10/LimC1c", "D13 LimAf vers ~G/nonH3_K", "D13 LimAf vers G/LimAf", "POST Lim_Dit vers G/LimDit", "C3 T88(f)/Prc", "C2 T87(c)/LimF1e", "D1 Ch_D, Aut_n, E1/E1",
+                             "E3 non-Ac_D/ChvR", "E6 avec Pc/Pc", "D15 Ac_N vers ~G/Aut0", "E1 D/Sans_D")]
+PARTS = (sisters, written, measures, modelsT, register, points, places, after)
+AGAIN = (functions, limits, purposes, duties, forms, refusals, camps, tables)
+
+
+def main():
+    args = sys.argv[1:]
+    if "--table-b" in args:
+        return table_b()
+    if "--all-mutants" in args:
+        def run(k):
+            return k, subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--mutant", k], capture_output=True, text=True)
+        alive = []
+        with concurrent.futures.ThreadPoolExecutor(6) as ex:
+            for k, p in ex.map(run, MUTANTS):
+                why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+                print("%-34s code %d  %s" % (k, p.returncode, why), flush=True)
+                if p.returncode != 1 or not why.startswith("tue par"):
+                    alive.append(k)
+        print("%d mutants, %d tues ; restent : %s" % (len(MUTANTS), len(MUTANTS) - len(alive), ", ".join(alive) or "aucun"))
+        return sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        k = args[args.index("--mutant") + 1]
+        assert k in MUTANTS, k
+        MUT.add(k)
+    MUT or print("base : check_m7_t2.py, sha256 %s ; borne : trois nommables au plus, une hors domaine, trois situations au plus" % SHA)
+    for part in PARTS + AGAIN:
+        t = time.time()
+        part is tables and UPON.append(1)
+        part()
+        UPON.clear()
+        MUT or print("[%s : %.0f s]" % (part.__name__, time.time() - t), flush=True)
+    if MUT:
+        return print("survit")
+    encoding()
+    lost = sorted(set(DEMENTIES) - SEENN)
+    print(" ".join("%s %d" % kv for kv in sorted(LOG.items())))
+    print("%d controles, %d echecs non expliques, %d attentes dementies et traitees%s" % (sum(LOG.values()), len(BAD), len(DEMENTIES), " ; noms perdus " + str(lost) if lost else ""))
+    sys.exit(1 if BAD or lost else 0)
+
+
+if __name__ == "__main__":
+    main()
+````
+
+### Sortie du premier lancement
+
+````text
+base : check_m7_t2.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; borne : trois nommables au plus, une hors domaine, trois situations au plus
+[sisters : 0 s]
+[written : 3 s]
+premisses que la conclusion ne rend pas vraies : T90(a) 2 ; T90(a') 1 ; T90(c) 5 ; T90(e) 3 ; T93(a) 2 ; T90(b) 1 ; T90(b') 0 ; T90(b'') 1 ; T90(d) 2 ; T90(f) 1 ; T93(b) 1 ; T91(a) 2 ; T91(b) 1 ; T92(a) 3 ; T92(b) 1 ; R-1 1 ; R-1bis 1 ; R-2 1 ; R-2bis 1 ; R-3 2 ; R-4 1 ; R-5 1 ; R-6 2 ; R-7 1 ; R-8 2 ; R-8 vers ~G 1 ; R-9 dans r 3 ; R-10 1 ; R-11 1 ; R-12 1 ; R-13 1 ; R-14 1 ; R-13 demande 1 ; R-14 demande 1 ; R-18 vers ~G 1 ; Fo vers G 3 ; Fo vers ~G 3 ; SR-9 3 ; SR-10 1 ; LimAf vers ~G 1 ; LimAf vers G 1
+[measures : 1 s]
+T86 sous Cc et Lim_F1c seules, sans Pc ni Lim_F1e, camp G : 0 tombent
+T86 sous Cc et Lim_F1c seules, sans Pc ni Lim_F1e, camp ~G : 0 tombent
+FAIL     C2 T87(a) G
+FAIL     C2 T87(b) la partie sans le tout G
+[modelsT : 2 s]
+FAIL     D1 soeur, Aut_d et Aut_0 sans E1 : ChD, Autd, Aut0 => ~G (attendu : non) | aucun contre-modele
+[register : 3 s]
+FAIL     E2 premisses en exces vers G, attendues ['AcD', 'AcN', 'Autn', 'Fdn2', 'Inc', 'Np', 'NpD', 'OvF3', 'Ove3', 'Parn', 'Prov'] | trouvees ['AcD', 'AcN', 'Autn', 'Cc', 'Fdn2', 'Inc', 'Np', 'NpD', 'OvF3', 'Ove3', 'Parn', 'Prov']
+FAIL     E2 premisses en exces vers ~G, attendues ['AcD', 'LimC1c', 'LimDit', 'LimF1c', 'LimF1c@r', 'Np', 'NpD', 'VAd@r'] | trouvees ['AcD', 'Cc', 'ChD', 'LimC1c', 'LimDit', 'LimF1c', 'LimF1c@r', 'Np', 'NpD', 'VAd@r']
+[points : 5 s]
+FAIL     F4 theiste, routes vers GP_F ou non-H3_F, attendues ['R-15 Eb D', 'R-15 Eb A', 'R-15 Eb V', 'R-17'] | trouvees ['R-17', 'R-15 Eb D', 'R-15 Eb A', 'R-15 Eb V']
+theiste, routes nouvelles du recontrole entieres : ['SR-10']
+necessitariste, routes nouvelles du recontrole entieres : ['LimAf vers G']
+naturaliste, routes nouvelles du recontrole entieres : aucune
+moraliste, routes nouvelles du recontrole entieres : aucune
+sceptique, routes nouvelles du recontrole entieres : aucune
+[places : 17 s]
+[functions : 2 s]
+[limits : 9 s]
+[purposes : 1 s]
+[duties : 2 s]
+[forms : 2 s]
+[refusals : 4 s]
+[camps : 27 s]
+[tables : 6 s]
+encodage : 406 enonces, 3000 structures au hasard ; une des deux valeurs vue moins de vingt fois : F:DonN, F:Fd02, F:Fdt2, F:TbN, G:FdA2, G:Fdt2, G:OvF3, G:TbN, J:Autn, J:Fd02, J:FdA2, J:Fdn2, J:Fdt2, J:OvF3, J:Parn, J:Prov, J:TbN, P:FdA2, P:Fdt2, P:OvF3, P:Prov, P:TbN, Q:Fd02, Q:Fdt2, Q:TbN, U:Eb_D
+FAIL     ENCODAGE tout enonce employe a un second encodage | Monde, MondeBut
+A1 404 A2 4 A2b 4 A3 16 A4 25 A6 15 A6b 20 A7 120 AJOUT 85 B 20 C1 68 C2 11 C3 29 C4 39 C5 22 C6 35 C7 8 C8 11 C9 4 CAMP 620 COMPTE 4 D1 11 D10 4 D11 1 D12 1 D13 34 D15 16 D17 15 D18 1 D19 5 D3 7 D4 4 D5 6 D6 4 D7 50 D8 11 D9 20 E-1 4 E-10 7 E-11 256 E1 239 E10 6 E11 9 E12 46 E2 11 E3 24 E4 4 E6 13 E7 120 E8 9 ENCODAGE 3 EQUIV 147 F1 75 F2 80 F3 10 F4 5 F5 1 LIEN 227 MODELE 114 PESE 112 RECRITE 45 REFUS 54 SEUL 144 TABLEB 112 TEMOIN 8
+3639 controles, 7 echecs non expliques, 0 attentes dementies et traitees
+````
+
+### Sortie du dernier lancement
+
+````text
+base : check_m7_t2.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; borne : trois nommables au plus, une hors domaine, trois situations au plus
+[sisters : 0 s]
+[written : 3 s]
+premisses que la conclusion ne rend pas vraies : T90(a) 2 ; T90(a') 1 ; T90(c) 5 ; T90(e) 3 ; T93(a) 2 ; T90(b) 1 ; T90(b') 0 ; T90(b'') 1 ; T90(d) 2 ; T90(f) 1 ; T93(b) 1 ; T91(a) 2 ; T91(b) 1 ; T92(a) 3 ; T92(b) 1 ; R-1 1 ; R-1bis 1 ; R-2 1 ; R-2bis 1 ; R-3 2 ; R-4 1 ; R-5 1 ; R-6 2 ; R-7 1 ; R-8 2 ; R-8 vers ~G 1 ; R-9 dans r 3 ; R-10 1 ; R-11 1 ; R-12 1 ; R-13 1 ; R-14 1 ; R-13 demande 1 ; R-14 demande 1 ; R-18 vers ~G 1 ; Fo vers G 3 ; Fo vers ~G 3 ; SR-9 3 ; SR-10 1 ; LimAf vers ~G 1 ; LimAf vers G 1
+[measures : 1 s]
+DEMENTI  C1 T86 sous Cc et Lim_F1c a la lettre, sans Pc ni Lim_F1e, camp G : huit tombent | trouve 0
+DEMENTI  C1 T86 sous Cc et Lim_F1c a la lettre, sans Pc ni Lim_F1e, camp ~G : huit tombent | trouve 0
+[modelsT : 3 s]
+DEMENTI  D1 soeur, Aut_d et Aut_0 sans E1 : ChD, Autd, Aut0 => ~G (attendu : non) | aucun contre-modele
+DEMENTI  D16 table B, Fdn ne sert que G
+[register : 3 s]
+DEMENTI  E2 premisses en exces vers G, attendues ['AcD', 'AcN', 'Autn', 'Fdn2', 'Inc', 'Np', 'NpD', 'OvF3', 'Ove3', 'Parn', 'Prov'] | trouvees ['AcD', 'AcN', 'Autn', 'Cc', 'Fdn2', 'Inc', 'Np', 'NpD', 'OvF3', 'Ove3', 'Parn', 'Prov']
+DEMENTI  E2 premisses en exces vers ~G, attendues ['AcD', 'ChD', 'LimC1c', 'LimF1c', 'LimF1c@r', 'Np', 'NpD', 'VAd@r'] | trouvees ['AcD', 'Cc', 'ChD', 'LimC1c', 'LimDit', 'LimF1c', 'LimF1c@r', 'Np', 'NpD', 'VAd@r']
+[points : 5 s]
+theiste, routes nouvelles du recontrole entieres : ['SR-10']
+necessitariste, routes nouvelles du recontrole entieres : ['LimAf vers G']
+naturaliste, routes nouvelles du recontrole entieres : aucune
+moraliste, routes nouvelles du recontrole entieres : aucune
+sceptique, routes nouvelles du recontrole entieres : aucune
+[places : 19 s]
+Ch_D vers G : rendues vraies par la conclusion 1 sur 3
+Ch_D vers ~G : rendues vraies par la conclusion 2 sur 3
+R-15 Eb_D vers GP_F : rendues vraies 1 sur 2
+R-15 Rb_D vers GP_F : rendues vraies 1 sur 2
+[after : 0 s]
+[functions : 2 s]
+[limits : 10 s]
+[purposes : 1 s]
+[duties : 3 s]
+[forms : 3 s]
+[refusals : 4 s]
+[camps : 30 s]
+[tables : 7 s]
+encodage : 409 enonces, 3000 structures au hasard ; une des deux valeurs vue moins de vingt fois : F:DonN, F:Fd02, F:Fdt2, F:TbN, G:FdA2, G:Fdt2, G:OvF3, G:TbN, J:Autn, J:Fd02, J:FdA2, J:Fdn2, J:Fdt2, J:OvF3, J:Parn, J:Prov, J:TbN, P:FdA2, P:Fdt2, P:OvF3, P:Prov, P:TbN, Q:Fd02, Q:Fdt2, Q:TbN, U:Eb_D
+A1 404 A2 4 A2b 4 A3 16 A4 25 A6 15 A6b 20 A7 120 AJOUT 85 B 20 C1 70 C2 11 C3 29 C4 39 C5 22 C6 35 C7 8 C8 11 C9 4 CAMP 620 COMPTE 4 D1 11 D10 4 D11 1 D12 1 D13 44 D15 16 D16 2 D17 15 D18 1 D19 5 D3 7 D4 4 D5 6 D6 4 D7 50 D8 11 D9 20 E-1 4 E-10 7 E-11 256 E1 239 E10 6 E11 9 E12 46 E2 11 E3 24 E4 4 E6 13 E7 120 E8 9 ENCODAGE 3 EQUIV 147 F1 75 F2 80 F3 10 F4 5 F5 1 LIEN 227 MODELE 114 PESE 112 POST 18 RECRITE 45 REFUS 54 SEUL 144 TABLEB 112 TEMOIN 8
+3671 controles, 0 echecs non expliques, 6 attentes dementies et traitees
+````
+
+### Mutants, premier passage
+
+````text
+arret_ancien                       code 1  tue par : A1 R-4 temoin Fdm2  : a/ ; V a a a
+arret_absent                       code 1  tue par : F2 theiste laisse ouvert Fde2
+LimFo_directe                      code 1  tue par : LIEN D2 : Cc => LimFo (attendu : non)
+ChvR_tout_choisissant              code 1  tue par : A6b mesure R-10 attendue 3/4
+LimC1c_transitive                  code 1  tue par : A3 choisie contingente  : NChR, ChvR, LimC1c, LimC2, Pni => EbDNc
+VAd_inverse                        code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+AcN_tout_donneur                   code 1  tue par : A1 R-8  : Eb_A, AcN => G
+AutnB_un_suffit                    code 0  survit
+Ove3_par_personne                  code 1  tue par : A1 T92(a)  : Eb_O, Ove3, OvF3 => G
+Ovd3_par_personne                  code 1  tue par : A1 T92(b)  : Eb_O, Ovd3, Ov03 => ~G
+IFo_toute_chose                    code 1  tue par : D6  : IFo => ~Ove3 (attendu : non)
+IDo_toute_chose                    code 1  tue par : D6  : IDo => ~Ove3 (attendu : non)
+demande_omise                      code 1  tue par : A1 R-13 demande temoin G:NAfD  : a ; Af a
+N0h_personne                       code 1  tue par : A6b mesure R-13 attendue 2/3
+P_lu_G                             code 1  tue par : A7 R-16 Eb D commun  : g,b,c/g ; g>b ; b>c ; V b c c
+F_inverse                          code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+LimA_vise_seul                     code 1  tue par : A1 R-18 vers ~G sans nonH3_K : G:NDi, LimDit, nonH3_C, nonH3_F, E1 => ~G (attendu : non)
+LimDit_dans_r                      code 0  survit
+NDi_quiconque                      code 1  tue par : A1 R-18 vers ~G  : G:NDi, LimDit, nonH3_K, nonH3_C, nonH3_F => ~G
+LimAf_dans_r                       code 1  tue par : D13 texte de Lim_Af, partout  : a/a,c/ ; 2: Af c
+LimAf_vise_seul                    code 1  tue par : D13 LimAf vers ~G sans nonH3_K : G:NAf, LimAf, nonH3_C, nonH3_F, E1 => ~G (attendu : non)
+LimAf_sans_examen                  code 1  tue par : D13 texte de Lim_Af  : a/ ; Ex a
+GPr_partout                        code 1  tue par : E7  : Q:Rb_D => W:Rb_D (attendu : non)
+NcV_cause_permise                  code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+ChVa_necessaire                    code 1  tue par : B SR-10  : F:ChE, F:ChVa, LimC1c, Sans_D => G
+retire:A1 T89(a)D/Sans_D           code 1  tue par : A1 T89(a)D  : Eb_D => G
+retire:A1 T90(e)/AcD               code 1  tue par : A1 T90(e)  : Eb_A, Autn => G
+retire:A1 T91(a)/Fdn2              code 1  tue par : A1 T91(a)  : Fde2 => G
+retire:A1 T92(b)/Ov03              code 1  tue par : A1 T92(b)  : Eb_O, Ovd3 => ~G
+retire:A1 T93(b)/Pard              code 1  tue par : A1 T93(b)  : Pars => ~G
+retire:A1 R-1/Fd02                 code 1  tue par : A1 R-1  : Fde2, Fdcn2 => ~G
+retire:A1 R-4/FdF2                 code 1  tue par : A1 R-4  : Fdm2 => G
+retire:A1 R-6/Inc                  code 1  tue par : A1 R-6  : EbAc, TbF => G
+retire:A1 R-9 dans r/VAd@r         code 1  tue par : A1 R-9 dans r  : AcD, LimF1c@r, H3Fr => ~G
+retire:A1 R-10/LimC1c              code 1  tue par : A1 R-10  : NChA, ChvR, Aut0 => ~G
+retire:A1 R-13/N0h                 code 1  tue par : A1 R-13  : Np, G:NAf => ~G
+retire:A1 Fo vers G/Pc             code 1  tue par : A1 Fo vers G  : Sans_Fo, Cc, EffR => G
+retire:A3 R-17 vers ~Aut0/LimC1c   code 1  tue par : A3 R-17 vers ~Aut0  : NChR, ChvR => ~Aut0
+retire:A7 R-15 Eb D/Q:Rb_D         code 1  tue par : A7 R-15 Eb D  : Eb_D => GP_F
+retire:B SR-9/AcD                  code 1  tue par : B SR-9  : F:NcV, VAd@r, LimF1c@r => G
+retire:B SR-10/LimC1c              code 1  tue par : B SR-10  : F:ChE, F:ChVa, Sans_D => G
+retire:D13 LimAf vers ~G/nonH3_K   code 1  tue par : D13 LimAf vers ~G  : G:NAf, LimAf, nonH3_C, nonH3_F => ~G
+retire:D13 LimAf vers G/LimAf      code 1  tue par : D13 LimAf vers G  : F:Exa, F:~Mi => G
+retire:C3 T88(f)/Prc               code 1  tue par : C3 T88(f)  : nonH3_F, LimF1c, Pni, Pc, b, EffR => EffNoD
+retire:C2 T87(c)/LimF1e            code 1  tue par : C2 T87(c)  : LimF1c, b => Monde
+retire:D1 Ch_D, Aut_n, E1/E1       code 1  tue par : D1 Ch_D, Aut_n, E1  : ChD, Autn => G
+retire:E3 non-Ac_D/ChvR            code 1  tue par : E3 non-Ac_D  : NChR, VAd@r, LimF1c@r => ~AcD
+retire:E6 avec Pc/Pc               code 1  tue par : E6 avec Pc  : Eb_D, LimF1c, Cc => Eb_Fo
+retire:D15 Ac_N vers ~G/Aut0       code 1  tue par : D15 Ac_N vers ~G  : AcN, Don_A => ~G
+retire:E1 D/Sans_D                 code 1  tue par : E1 D  : Reste_D => G
+50 mutants, 48 tues ; restent : AutnB_un_suffit, LimDit_dans_r
+````
+
+### Mutants, texte final
+
+````text
+arret_ancien                       code 1  tue par : A1 R-4 temoin Fdm2  : a/ ; V a a a
+arret_absent                       code 1  tue par : F2 theiste laisse ouvert Fde2
+LimFo_directe                      code 1  tue par : LIEN D2 : Cc => LimFo (attendu : non)
+ChvR_tout_choisissant              code 1  tue par : A6b mesure R-10 attendue 3/4
+LimC1c_transitive                  code 1  tue par : A3 choisie contingente  : NChR, ChvR, LimC1c, LimC2, Pni => EbDNc
+VAd_inverse                        code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+AcN_tout_donneur                   code 1  tue par : A1 R-8  : Eb_A, AcN => G
+AutnB_un_suffit                    code 1  tue par : LIEN E-18 reciproque : Autn => AutnB (attendu : non)
+Ove3_par_personne                  code 1  tue par : A1 T92(a)  : Eb_O, Ove3, OvF3 => G
+Ovd3_par_personne                  code 1  tue par : A1 T92(b)  : Eb_O, Ovd3, Ov03 => ~G
+IFo_toute_chose                    code 1  tue par : D6  : IFo => ~Ove3 (attendu : non)
+IDo_toute_chose                    code 1  tue par : D6  : IDo => ~Ove3 (attendu : non)
+demande_omise                      code 1  tue par : A1 R-13 demande temoin G:NAfD  : a ; Af a
+N0h_personne                       code 1  tue par : A6b mesure R-13 attendue 2/3
+P_lu_G                             code 1  tue par : A7 R-16 Eb D commun  : g,b,c/g ; g>b ; b>c ; V b c c
+F_inverse                          code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+LimA_vise_seul                     code 1  tue par : A1 R-18 vers ~G sans nonH3_K : G:NDi, LimDit, nonH3_C, nonH3_F, E1 => ~G (attendu : non)
+LimDit_dans_r                      code 1  tue par : MODELE E-11 Lim_Dit vaut hors de r : a/a ; 2: Di a a a
+NDi_quiconque                      code 1  tue par : A1 R-18 vers ~G  : G:NDi, LimDit, nonH3_K, nonH3_C, nonH3_F => ~G
+LimAf_dans_r                       code 1  tue par : D13 texte de Lim_Af, partout  : a/a,c/ ; 2: Af c
+LimAf_vise_seul                    code 1  tue par : D13 LimAf vers ~G sans nonH3_K : G:NAf, LimAf, nonH3_C, nonH3_F, E1 => ~G (attendu : non)
+LimAf_sans_examen                  code 1  tue par : D13 texte de Lim_Af  : a/ ; Ex a
+GPr_partout                        code 1  tue par : E7  : Q:Rb_D => W:Rb_D (attendu : non)
+NcV_cause_permise                  code 1  tue par : B SR-9  : F:NcV, VAd@r, AcD, LimF1c@r => G
+ChVa_necessaire                    code 1  tue par : B SR-10  : F:ChE, F:ChVa, LimC1c, Sans_D => G
+retire:A1 T89(a)D/Sans_D           code 1  tue par : A1 T89(a)D  : Eb_D => G
+retire:A1 T90(e)/AcD               code 1  tue par : A1 T90(e)  : Eb_A, Autn => G
+retire:A1 T91(a)/Fdn2              code 1  tue par : A1 T91(a)  : Fde2 => G
+retire:A1 T92(b)/Ov03              code 1  tue par : A1 T92(b)  : Eb_O, Ovd3 => ~G
+retire:A1 T93(b)/Pard              code 1  tue par : A1 T93(b)  : Pars => ~G
+retire:A1 R-1/Fd02                 code 1  tue par : A1 R-1  : Fde2, Fdcn2 => ~G
+retire:A1 R-4/FdF2                 code 1  tue par : A1 R-4  : Fdm2 => G
+retire:A1 R-6/Inc                  code 1  tue par : A1 R-6  : EbAc, TbF => G
+retire:A1 R-9 dans r/VAd@r         code 1  tue par : A1 R-9 dans r  : AcD, LimF1c@r, H3Fr => ~G
+retire:A1 R-10/LimC1c              code 1  tue par : A1 R-10  : NChA, ChvR, Aut0 => ~G
+retire:A1 R-13/N0h                 code 1  tue par : A1 R-13  : Np, G:NAf => ~G
+retire:A1 Fo vers G/Pc             code 1  tue par : A1 Fo vers G  : Sans_Fo, Cc, EffR => G
+retire:A3 R-17 vers ~Aut0/LimC1c   code 1  tue par : A3 R-17 vers ~Aut0  : NChR, ChvR => ~Aut0
+retire:A7 R-15 Eb D/Q:Rb_D         code 1  tue par : A7 R-15 Eb D  : Eb_D => GP_F
+retire:B SR-9/AcD                  code 1  tue par : B SR-9  : F:NcV, VAd@r, LimF1c@r => G
+retire:B SR-10/LimC1c              code 1  tue par : B SR-10  : F:ChE, F:ChVa, Sans_D => G
+retire:D13 LimAf vers ~G/nonH3_K   code 1  tue par : D13 LimAf vers ~G  : G:NAf, LimAf, nonH3_C, nonH3_F => ~G
+retire:D13 LimAf vers G/LimAf      code 1  tue par : D13 LimAf vers G  : F:Exa, F:~Mi => G
+retire:POST Lim_Dit vers G/LimDit  code 1  tue par : POST Lim_Dit vers G  : F:DiE, F:~Mi => G
+retire:C3 T88(f)/Prc               code 1  tue par : C3 T88(f)  : nonH3_F, LimF1c, Pni, Pc, b, EffR => EffNoD
+retire:C2 T87(c)/LimF1e            code 1  tue par : C2 T87(c)  : LimF1c, b => Monde
+retire:D1 Ch_D, Aut_n, E1/E1       code 1  tue par : D1 Ch_D, Aut_n, E1  : ChD, Autn => G
+retire:E3 non-Ac_D/ChvR            code 1  tue par : E3 non-Ac_D  : NChR, VAd@r, LimF1c@r => ~AcD
+retire:E6 avec Pc/Pc               code 1  tue par : E6 avec Pc  : Eb_D, LimF1c, Cc => Eb_Fo
+retire:D15 Ac_N vers ~G/Aut0       code 1  tue par : D15 Ac_N vers ~G  : AcN, Don_A => ~G
+retire:E1 D/Sans_D                 code 1  tue par : E1 D  : Reste_D => G
+51 mutants, 51 tues ; restent : aucun
+````
+
+### Recherche des camps de la table B
+
+````text
+Fdm2     sert G  avec FdF2
+Fdm2     sert G  avec Rb_D, TbF
+Fdm2     sert G  avec Sans_D, TbF
+Fdm2     sert G  avec Autn, TbF
+Fdm2     sert G  avec Rb_O, TbF, ObD
+Fdm2     sert G  avec Sans_O, TbF, ObD
+Fdm2     sert G  avec Nd, Fde2, TbF
+Fdm2 vers G : fin, 5421 modeles
+AcN      sert ~G avec Rb_D, Don_A
+AcN      sert ~G avec Avec_D, Don_A
+AcN      sert ~G avec Don_A, Aut0
+AcN      sert ~G avec Don_A, IncN
+AcN      sert ~G avec Don_A, Inc
+AcN      sert ~G avec Don_A, nonH3_F
+AcN      sert ~G avec Rb_D, H3Fp, VAd@r
+AcN      sert ~G avec Rb_D, VAd@r, H3Fr
+AcN      sert ~G avec Rb_O, Don_A, ObD
+AcN      sert ~G avec Avec_D, H3Fp, VAd@r
+AcN      sert ~G avec Avec_D, VAd@r, H3Fr
+AcN      sert ~G avec Avec_O, Don_A, ObD
+AcN      sert ~G avec Don_A, VAd@r, LimF1c
+AcN      sert ~G avec Aut0, H3Fp, VAd@r
+AcN      sert ~G avec Aut0, VAd@r, H3Fr
+AcN      sert ~G avec DonN, IncN, VAd@r
+AcN      sert ~G avec DonN, Inc, VAd@r
+AcN      sert ~G avec DonN, VAd@r, LimF1c
+AcN      sert ~G avec H3Fp, IncN, VAd@r
+AcN      sert ~G avec H3Fp, Inc, VAd@r
+AcN      sert ~G avec H3Fp, VAd@r, LimF1c
+AcN      sert ~G avec IncN, VAd@r, H3Fr
+AcN      sert ~G avec Inc, VAd@r, H3Fr
+AcN      sert ~G avec VAd@r, LimF1c, H3Fr
+AcN vers ~G : fin, 5565 modeles
+Nob      sert G  avec Rb_D, FdF2
+Nob      sert G  avec Rb_D, TbF
+Nob      sert G  avec Sans_D, FdF2
+Nob      sert G  avec Sans_D, TbF
+Nob      sert G  avec Autn, FdF2
+Nob      sert G  avec Autn, TbF
+Nob      sert G  avec Fdn2, FdF2
+Nob      sert G  avec Rb_O, FdF2, ObD
+Nob      sert G  avec Rb_O, TbF, ObD
+Nob      sert G  avec Sans_O, FdF2, ObD
+Nob      sert G  avec Sans_O, TbF, ObD
+Nob vers G : fin, 5572 modeles
+Fdn2     sert ~G avec Nob, Fdt2, Fd02
+Fdn2     sert ~G avec EbAc, Fdt2, Fd02
+Fdn2     sert ~G avec Fdt2, Fd02, Pars
+Fdn2     sert ~G avec Fdt2, Fd02, Parsp
+Fdn2 vers ~G : fin, 5605 modeles
+Parn vers ~G : fin, 5609 modeles
+LimDit vers G : fin, 5609 modeles
+LimDit vers ~G : fin, 5609 modeles
+LimA vers G : fin, 5615 modeles
+LimA vers ~G : fin, 5622 modeles
+LimAf vers G : fin, 5622 modeles
+LimAf vers ~G : fin, 5626 modeles
+Bf vers G : fin, 5626 modeles
+Bf vers ~G : fin, 5627 modeles
+VAd@r vers G : fin, 5639 modeles
+Ove3     sert ~G avec Don_O, OvF3, Ov03
+Ove3 vers ~G : fin, 5641 modeles
+OvF3     sert ~G avec Don_O, Ove3, Ov03
+OvF3 vers ~G : fin, 5658 modeles
+Pars     sert ~G avec Avec_A
+Pars     sert ~G avec Pard
+Pars     sert ~G avec Rb_D, TbN
+Pars     sert ~G avec Rb_D, Fdt2
+Pars     sert ~G avec Avec_D, TbN
+Pars     sert ~G avec Avec_D, AcD
+Pars     sert ~G avec Avec_D, Fdt2
+Pars     sert ~G avec Avec_O, ObA
+Pars     sert ~G avec Aut0, TbN
+Pars     sert ~G avec TbN, IncN
+Pars     sert ~G avec TbN, Inc
+Pars     sert ~G avec TbN, nonH3_F
+Pars     sert ~G avec Fdt2, Inc
+Pars     sert ~G avec Rb_O, TbN, ObD
+Pars     sert ~G avec Rb_O, Fdt2, ObD
+Pars     sert ~G avec Avec_O, TbN, ObD
+Pars     sert ~G avec Avec_O, AcD, ObD
+Pars     sert ~G avec Avec_O, Fdt2, ObD
+Pars     sert ~G avec ChD, Autd, IncN
+Pars     sert ~G avec Autn, Aut0, Fdt2
+Pars     sert ~G avec Autn, IncN, Fdt2
+Pars     sert ~G avec Autn, Fdt2, nonH3_F
+Pars     sert ~G avec Autd, Aut0, AcD
+Pars     sert ~G avec Autd, Aut0, Fdt2
+Pars     sert ~G avec Autd, AcD, IncN
+Pars     sert ~G avec Autd, AcD, nonH3_F
+Pars     sert ~G avec Autd, IncN, Fdt2
+Pars     sert ~G avec Autd, Fdt2, nonH3_F
+Pars     sert ~G avec Fdn2, Fdt2, Fd02
+Pars     sert ~G avec Fdt2, Fdcn2, Fd02
+Pars     sert ~G avec Ovd3, Ov03, ObA
+Pars vers ~G : fin, 5728 modeles
+Pare     sert ~G avec Parcn, Par0
+Pare vers ~G : fin, 5756 modeles
+python3 -I check_m7_rc.py --table-b  103.09s user 0.54s system 99% cpu 1:44.06 total
+````
