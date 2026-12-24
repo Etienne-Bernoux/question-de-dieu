@@ -21724,3 +21724,916 @@ def main(argv):
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
 ```
+
+## M6, premier tour (2026-12-24)
+
+Contrôles du vérificateur sur le brouillon de M6 (commit 64eed0c). Verdicts : [vérificateur, M6, premier tour](../modules/m6/tour1/verificateur.md). Python 3.14.5, `python3 -I`, bibliothèque standard seule. `check_m6_r1.py` se suffit à lui-même ; son solveur est celui de `m5_logic.py`.
+
+| Commande | Code | Résultat |
+|---|---|---|
+| `python3 -I check_m6_r1.py` | 0 | 1168 contrôles, 0 échec |
+| `python3 -I check_m6_r1.py --all-mutants` | 0 | 21 mutants d'encodage, tous tués |
+| `python3 -I check_m6_r1.py --camps` | 0 | recherche des camps de la table A, sans verdict attendu |
+
+Codes de sortie lus directement, sans pipe. Option `-v` : une ligne par contrôle.
+
+**Classes.** 2 choses et 2 situations, 3 et 2, 2 et 3, 3 et 3, avec chaque fois une chose de plus hors de tout domaine, qui peut être cause. Une chose n'y est pas sa propre cause ; les cycles y sont admis ; (b) se lit « aucun cycle ». Trois modèles écrits ont quatre choses.
+
+**Ce qui est contrôlé.** Pour chaque route : aucun contre-modèle ; un modèle commun ; chaque prémisse retirée, E1 tenue vraie, la route tombe ; chaque témoin fini du brouillon, évalué tel quel. Pour (b_L4) et Exfs, dont le témoin est la chaîne infinie, un cycle fini en tient lieu. De plus : T73, T75 (d), T76, T77, D49, T85, les refus des hypothèses, les tables A à D, les prémisses que la conclusion rend vraies, les miroirs T79 et T80.
+
+**Contrôle de l'encodage.** Un second encodage, par ensembles, de 69 énoncés, sur 20 000 structures au hasard : aucun écart. Le solveur, contre 119 195 structures énumérées à une chose et deux situations : aucune paire d'énoncés satisfiable manquée.
+
+**Mutants.** `necessaire_inevitable`, `necessaire_sans_cause_dans_r`, `personnel_dans_r`, `cause_directe`, `sans_FE`, `fiable_sans_juger`, `raison_absente`, `garant_absent`, `Garn_un_seul`, `Min_pas_tous`, `Ki_dans_r`, `Kc_sur_place`, `K0_dans_r`, `Dv_sans_contingent`, `Sh_necessaire`, `Vrc_une_raison`, `Ord_sans_G`, `Fidep_presente`, `H1u_renversee`, `Pd_non_necessaire`, `Exe_sans_raison`. Le contrôle de l'encodage ne compte pas contre eux : chacun est tué par une route, un modèle ou un retrait.
+
+**Échecs des lancements d'avant.**
+
+- Premier lancement : code 1, 900 contrôles, 2 échecs, tous deux dus au brouillon, non à l'encodage. T75 (d), première phrase : contre-modèle, la sorte `K` pouvant changer d'une situation à l'autre. `¬`Vid : elle donne `¬G` seule, ce que la table A omet. Les attentes du script ont été changées en conséquence, et la prémisse manquante ajoutée (`Kfixe`).
+- Premier passage des mutants : code 1, 19 tués sur 21. `personnel_dans_r` et `garant_absent` survivaient ; deux modèles, tirés de D32 et de D49, les tuent.
+- La recherche `--camps`, faite sur la version du deuxième lancement, a trouvé les énoncés que la table A omet ; ils sont depuis contrôlés un à un.
+
+**Non contrôlé ici** : L19, T72 (a) et (d), T75 (e) et (f), T81 (a) et (b), T82, T83 (a) à (d), Mth, Rj ; les choix successifs ; les chaînes infinies ; `Juge`, remplacé par `Fiable` et `Raisonne` ; les lectures de « personnel » autres que K.
+
+Noms : `Exfc`, `Gard`, `Minq`, `Garn`, `Gar0` pour Exfc, Gar_d, Min′, Gar_n, Gar_0 ; `H1r`, `H1p`, `H1u` ; `Q` pour la sorte `K`, `P` pour `Porte`, `F` et `R` pour `Fiable` et `Raisonne`, `J` pour `Garantit`, `V` pour `Vise`, `K` pour `Connaît`, `H` pour « hors du temps » ; `Hcause`, ce que Préc_f dit du temps de la cause et de l'effet ; `GarC`, « si `¬G`, toute fiabilité a un garant » ; `GI`, un être nécessaire non personnel ; suffixe `@r`, lu dans `r` seul.
+
+### `check_m6_r1.py` : routes, témoins, camps, mentions, miroirs, mutants (vérificateur)
+
+```python
+"""M6, first round, formal verifier: routes, witnesses, camps, mentions, mutants.
+
+Run: python3 -I check_m6_r1.py [--mutant NAME | --all-mutants | --camps].
+Standalone. A class n/m has n nameable things, one thing outside every domain, m situations.
+Each statement is written once over an abstract boolean algebra (solver literals or plain
+booleans); a second, set-based encoding checks the first. Exit code 0 when every expected
+verdict is met, 1 otherwise. "b" and "Acyc" are not imposed: b reads "no cycle".
+"""
+import itertools
+import os
+import random
+import subprocess
+import sys
+
+MUT = set()
+
+
+class Solver:
+    def __init__(self):
+        self.n = 0
+        self.clauses = []
+        self.watch = {}
+        self.units = []
+        self.ok = True
+        self.act = [0.0]
+        self.phase = [False]
+        self.inc = 1.0
+
+    def var(self):
+        self.n += 1
+        self.watch[self.n] = []
+        self.watch[-self.n] = []
+        self.act.append(0.0)
+        self.phase.append(False)
+        return self.n
+
+    def add(self, lits):
+        c = list(dict.fromkeys(lits))
+        if any(-l in c for l in c):
+            return
+        if not c:
+            self.ok = False
+        elif len(c) == 1:
+            self.units.append(c[0])
+        else:
+            self.clauses.append(c)
+            self.watch[c[0]].append(c)
+            self.watch[c[1]].append(c)
+
+    def solve(self, assume=()):
+        if not self.ok:
+            return None
+        val, level, why, trail, lim = {}, {}, {}, [], []
+
+        def put(l, c):
+            val[l] = True
+            val[-l] = False
+            level[abs(l)] = len(lim)
+            why[abs(l)] = c
+            trail.append(l)
+
+        def undo(k):
+            while len(lim) > k:
+                p = lim.pop()
+                while len(trail) > p:
+                    l = trail.pop()
+                    self.phase[abs(l)] = l > 0
+                    del val[l], val[-l]
+
+        head = 0
+        for l in self.units:
+            if val.get(l) is False:
+                return None
+            if l not in val:
+                put(l, None)
+        while True:
+            conflict = None
+            while head < len(trail) and conflict is None:
+                f = -trail[head]
+                head += 1
+                old, keep = self.watch[f], []
+                for i, c in enumerate(old):
+                    if c[0] == f:
+                        c[0], c[1] = c[1], c[0]
+                    if val.get(c[0]) is True:
+                        keep.append(c)
+                        continue
+                    for k in range(2, len(c)):
+                        if val.get(c[k]) is not False:
+                            c[1], c[k] = c[k], c[1]
+                            self.watch[c[1]].append(c)
+                            break
+                    else:
+                        keep.append(c)
+                        if val.get(c[0]) is False:
+                            conflict = c
+                            keep.extend(old[i + 1:])
+                            break
+                        put(c[0], c)
+                self.watch[f] = keep
+            if conflict is not None:
+                if not lim:
+                    return None
+                seen, learnt, count, l, idx = set(), [], 0, None, len(trail) - 1
+                c = conflict
+                while True:
+                    for q in c:
+                        v = abs(q)
+                        if q != l and v not in seen and level[v] > 0:
+                            seen.add(v)
+                            self.act[v] += self.inc
+                            if level[v] == len(lim):
+                                count += 1
+                            else:
+                                learnt.append(q)
+                    while abs(trail[idx]) not in seen:
+                        idx -= 1
+                    l = trail[idx]
+                    idx -= 1
+                    count -= 1
+                    if count == 0:
+                        break
+                    c = why[abs(l)]
+                self.inc *= 1.05
+                if self.inc > 1e80:
+                    self.act = [a * 1e-80 for a in self.act]
+                    self.inc *= 1e-80
+                back = max((level[abs(q)] for q in learnt), default=0)
+                undo(back)
+                head = len(trail)
+                if learnt:
+                    k = max(range(len(learnt)), key=lambda i: level[abs(learnt[i])])
+                    learnt[0], learnt[k] = learnt[k], learnt[0]
+                    c = [-l] + learnt
+                    self.clauses.append(c)
+                    self.watch[c[0]].append(c)
+                    self.watch[c[1]].append(c)
+                    put(-l, c)
+                else:
+                    self.units.append(-l)
+                    if val.get(-l) is False:
+                        return None
+                    put(-l, None)
+                continue
+            nxt = None
+            for a in assume:
+                if val.get(a) is False:
+                    return None
+                if a not in val:
+                    nxt = a
+                    break
+            if nxt is None:
+                free = [v for v in range(1, self.n + 1) if v not in val]
+                if not free:
+                    return {v: val[v] for v in range(1, self.n + 1)}
+                v = max(free, key=self.act.__getitem__)
+                nxt = v if self.phase[v] else -v
+            lim.append(len(trail))
+            put(nxt, None)
+
+
+class Sym:
+    """Structure whose atoms are solver literals, created when first read."""
+
+    def __init__(self, n, m):
+        self.n, self.m = n, m
+        self.X, self.sits = range(n + 1), range(m)
+        self.sat = Solver()
+        self.atoms, self.gates, self.memo = {}, {}, {}
+        for s in self.sits:
+            self.sat.add([-self.atom("E", s, n)])
+            for x in self.X:
+                self.sat.add([-self.atom("C", s, x, x)])
+                "fiable_sans_juger" in MUT or self.sat.add([-self.atom("F", s, x), self.atom("R", s, x)])
+                "raison_absente" in MUT or self.sat.add([-self.atom("R", s, x), self.atom("E", s, x)])
+                for y in self.X:
+                    "sans_FE" in MUT or self.sat.add([-self.atom("C", s, x, y), self.atom("E", s, y)])
+
+    def atom(self, *k):
+        if k not in self.atoms:
+            self.atoms[k] = self.sat.var()
+        return self.atoms[k]
+
+    def no(self, a):
+        return (not a) if isinstance(a, bool) else -a
+
+    def all(self, it):
+        ls = set()
+        for a in it:
+            if a is False:
+                return False
+            if a is not True:
+                ls.add(a)
+        if not ls:
+            return True
+        if any(-l in ls for l in ls):
+            return False
+        if len(ls) == 1:
+            return next(iter(ls))
+        key = frozenset(ls)
+        if key not in self.gates:
+            g = self.sat.var()
+            self.gates[key] = g
+            for l in ls:
+                self.sat.add([-g, l])
+            self.sat.add([g] + [-l for l in ls])
+        return self.gates[key]
+
+    def any(self, it):
+        return self.no(self.all(self.no(a) for a in it))
+
+    def st(self, name):
+        if name not in self.memo:
+            self.memo[name] = statement(self, name)
+        return self.memo[name]
+
+    def model(self, names):
+        ls = [self.st(q) for q in names]
+        if any(l is False for l in ls):
+            return None
+        v = self.sat.solve([l for l in ls if l is not True])
+        return v and Con(self.n, self.m, {k for k, i in self.atoms.items() if v[i]})
+
+
+class Con:
+    """Concrete structure: a set of true atoms."""
+
+    def __init__(self, n, m, true):
+        self.n, self.m, self.true = n, m, true
+        self.X, self.sits, self.memo = range(n + 1), range(m), {}
+
+    def atom(self, *k):
+        return k in self.true
+
+    no = staticmethod(lambda a: not a)
+    all = staticmethod(lambda it: all(list(it)))
+    any = staticmethod(lambda it: any(list(it)))
+    st = Sym.st
+
+    def show(self):
+        nm = lambda x: "u" if x == self.n else "abcdefgh"[x]
+        out = [" / ".join("{" + ",".join(nm(x) for x in self.X if ("E", s, x) in self.true) + "}" for s in self.sits)]
+        tag = {"C": "%s->%s", "P": "Porte(%s)", "Q": "K(%s)", "F": "Fiable(%s)", "R": "Raisonne(%s)",
+               "J": "Garantit(%s,%s)", "V": "vise(%s,%s)", "K": "Connait(%s,%s)", "H": "HorsTemps(%s)"}
+        for s in self.sits:
+            row = [tag[k[0]] % tuple(nm(i) for i in k[2:]) for k in sorted(self.true) if k[1] == s and k[0] in tag]
+            if row:
+                out.append("s%d: %s" % (s + 1, " ".join(row)))
+        return " ; ".join(out)
+
+
+def statement(S, name):
+    """'~X' negation; 'X@r' reads in r only what X reads everywhere; 'X@p' the reverse."""
+    if name.startswith("~"):
+        return S.no(S.st(name[1:]))
+    base, _, scope = name.partition("@")
+    A, O, no, at, X, W = S.all, S.any, S.no, S.atom, S.X, list(S.sits)
+    ss = [0] if scope == "r" else W
+    rr = W if scope == "p" else [0]
+    imp = lambda a, b: O([no(a), b])
+    E = lambda s, x: at("E", s, x)
+    unc = lambda s, x: A(no(at("C", s, z, x)) for z in X)
+    I = lambda x: A(E(s, x) for s in W)
+
+    def N(x):
+        if "necessaire_inevitable" in MUT:
+            return I(x)
+        if "necessaire_sans_cause_dans_r" in MUT:
+            return A([I(x), unc(0, x)])
+        return A([I(x)] + [unc(s, x) for s in W])
+
+    G = O(N(x) for x in X)
+    pers = lambda x: (O(A([E(s, x), at("K", s, x, z)]) for s in ([0] if "personnel_dans_r" in MUT else W) for z in X))
+    GP = O(A([N(x), pers(x)]) for x in X)
+    cont = lambda s, x: A([E(s, x), no(I(x))])
+    F, R = (lambda s, x: at("F", s, x)), (lambda s, x: at("R", s, x))
+    err = lambda s, x: A([R(s, x), no(F(s, x))])
+    K = lambda s, x: A([E(s, x), at("Q", s, x)])
+
+    def reach(s, y):
+        key = ("reach", s, y)
+        if key not in S.memo:
+            cur = {z: at("C", s, z, y) for z in X}
+            for _ in ([] if "cause_directe" in MUT else X):
+                cur = {z: O([cur[z]] + [A([at("C", s, z, w), cur[w]]) for w in X]) for z in X}
+            S.memo[key] = cur
+        return S.memo[key]
+
+    aimed = lambda s, x: O(A([E(s, y), at("V", s, y, x)]) for y in X)
+    gar = lambda s, y, x: at("J", s, y, x) if "garant_absent" in MUT else A([E(s, y), at("J", s, y, x)])
+    some = lambda sit, f: O(f(s, x) for s in sit for x in X)
+    every = lambda sit, g, f: A(imp(g(s, x), f(s, x)) for s in sit for x in X)
+    caused = lambda s, x: no(unc(s, x))
+    anc = lambda q: every(rr, lambda s, x: A([q(s, x), caused(s, x)]), lambda s, x: O(A([reach(s, x)[z], q(s, z)]) for z in X))
+    none = every(rr, F, lambda s, x: False)
+    allfi = every(rr, R, F)
+    fiP = lambda s, x: A([R(s, x)] + [imp(R(t, x), F(t, x)) for t in W])
+    fiD = lambda s, x: A([F(s, x), aimed(s, x)])
+    T = {
+        "G": lambda: G,
+        "GP": lambda: GP,
+        "GI": lambda: O(A([N(x), no(pers(x))]) for x in X),
+        "Inev": lambda: O(I(x) for x in X),
+        "E1": lambda: some([0], E),
+        "Sv": lambda: O(A(no(E(s, x)) for x in X) for s in W),
+        "Prc": lambda: every(ss, cont, caused),
+        "Pc": lambda: A(imp(at("C", s, x, y), E(s, x)) for s in ss for x in X for y in X),
+        "Pni": lambda: A(imp(A([I(x), O(E(t, y) for t in W), at("C", s, y, x)]), at("C", t, y, x))
+                         for x in X for y in X for s in W for t in W if s != t),
+        "b": lambda: A(no(reach(s, x)[x]) for s in ss for x in X),
+        "bL4": lambda: every(ss, lambda s, y: A([I(y), caused(s, y)]), lambda s, y: O(A([reach(s, y)[z], unc(s, z)]) for z in X)),
+        "ctot": lambda: O(A(no(cont(s, x)) for x in X) for s in W),
+        "Cont": lambda: A(no(I(x)) for x in X),
+        "Nec": lambda: every(W, E, lambda s, x: I(x)),
+        "ExCont": lambda: some([0], cont),
+        "H2s": lambda: imp(G, every(ss, cont, lambda s, y: O(A([N(z), reach(s, y)[z]]) for z in X))),
+        "H2d": lambda: imp(G, every(ss, cont, lambda s, y: O(A([N(z), at("C", s, z, y)]) for z in X))),
+        "H2u": lambda: every(ss, cont, lambda s, y: A(imp(N(z), reach(s, y)[z]) for z in X)),
+        "Cnst": lambda: A(imp(A([N(x), at("C", s, x, y)]), at("C", t, x, y)) for x in X for y in X for s in W for t in W if s != t),
+        "Cnsti": lambda: A(imp(A([I(x), at("C", s, x, y)]), at("C", t, x, y)) for x in X for y in X for s in W for t in W if s != t),
+        "Nht": lambda: A(imp(N(x), at("H", s, x)) for s in W for x in X),
+        "Hcause": lambda: A(imp(at("C", s, x, y), A([no(at("H", s, x)), no(at("H", s, y))])) for s in W for x in X for y in X),
+        "Kdep": lambda: A(imp(at("K", s, x, z), caused(s, x)) for s in W for x in X for z in X),
+        "Fdep": lambda: A(imp(at("V", s, x, y), caused(s, x)) for s in W for x in X for y in X),
+        "Has": lambda: A(no(at("V", s, x, y)) for s in W for x in X for y in X),
+        "Prov": lambda: every(W, cont, aimed),
+        "LimK1e": lambda: A(imp(at("K", s, x, z), E(s, x)) for s in W for x in X for z in X),
+        "LimF1e": lambda: A(imp(at("V", s, x, y), E(s, x)) for s in W for x in X for y in X),
+        "LimF1c": lambda: A(imp(at("V", s, x, y), reach(s, y)[x]) for s in W for x in X for y in X),
+        "H3K": lambda: A(imp(N(x), pers(x)) for x in X),
+        "nonH3K": lambda: A(no(A([N(x), pers(x)])) for x in X),
+        "Nb": lambda: A(no(K(s, x)) for s in W for x in X),
+        "H1r": lambda: O(A([E(0, x), at("P", 0, x)]) for x in X),
+        "H1p": lambda: A(O(A([E(s, x), at("P", s, x)]) for x in X) for s in W),
+        "H1u": lambda: (A(O(A([E(s, x), at("P", s, x)]) for x in X) for s in W) if "H1u_renversee" in MUT
+                        else O(A(A([E(s, x), at("P", s, x)]) for s in W) for x in X)),
+        "Vid": lambda: A(O(E(s, x) for x in X) for s in W),
+        "En": lambda: A(O(K(s, x) for x in X) for s in W),
+        "Pon": lambda: every(rr, lambda s, x: A([E(s, x), at("P", s, x)]), lambda s, x: N(x)),
+        "Poc": lambda: every(rr, lambda s, x: A([E(s, x), at("P", s, x)]), lambda s, x: no(I(x))),
+        "Pd": lambda: imp(G, O(A([E(0, x) if "Pd_non_necessaire" in MUT else N(x), at("P", 0, x)]) for x in X)),
+        "Ke": lambda: some(ss, K),
+        "Ki": lambda: every([0] if "Ki_dans_r" in MUT else ss, K, lambda s, x: I(x)),
+        "Kc": lambda: every(ss, K, lambda s, x: unc(s, x) if "Kc_sur_place" in MUT else A(unc(t, x) for t in W)),
+        "NecK": lambda: A(imp(N(x), O(at("Q", s, x) for s in W)) for x in X),
+        "K0": lambda: every([0] if "K0_dans_r" in MUT else ss, K, lambda s, x: no(I(x))),
+        "Kp": lambda: every(ss, K, lambda s, x: no(pers(x))),
+        "Kt": lambda: every(ss, K, lambda s, x: O(A([E(s, y), at("K", s, y, x)]) for y in X)),
+        "Kfixe": lambda: A(imp(A([K(s, x), E(t, x)]), at("Q", t, x)) for x in X for s in W for t in W if s != t),
+        "PenseeP": lambda: A(O(A([E(s, y), at("K", s, y, x)]) for x in X for y in X) for s in W),
+        "PenseeU": lambda: O(A(O(A([E(s, y), at("K", s, y, x)]) for x in X) for s in W) for y in X),
+        "Exr": lambda: some([0], R),
+        "Exf": lambda: some([0], F),
+        "Exfc": lambda: some([0], lambda s, x: A([F(s, x), no(I(x))])),
+        "Exfs": lambda: some([0], lambda s, x: A([F(s, x), unc(s, x)])),
+        "Exe": lambda: some([0], (lambda s, x: A([E(s, x), no(F(s, x))])) if "Exe_sans_raison" in MUT else err),
+        "Exh": lambda: some([0], lambda s, x: A([R(s, x), no(I(x)), no(aimed(s, x))])),
+        "ExfP": lambda: some([0], fiP),
+        "ExfD": lambda: some([0], fiD),
+        "PtoJ": lambda: every(W, fiP, F),
+        "DtoJ": lambda: every(W, fiD, F),
+        "JtoP": lambda: every(W, F, fiP),
+        "JtoD": lambda: every(W, F, fiD),
+        "PtoD": lambda: every(W, fiP, fiD),
+        "DtoP": lambda: every(W, fiD, fiP),
+        "Gar": lambda: every(rr, F, lambda s, x: O(gar(s, y, x) for y in X)),
+        "Garn": lambda: every(rr, F, lambda s, x: O(A([N(y), gar(s, y, x)]) for y in X) if "Garn_un_seul" in MUT
+                              else A(imp(gar(s, y, x), N(y)) for y in X)),
+        "Gard": lambda: imp(G, every(rr, F, lambda s, x: O(A([N(y), gar(s, y, x)]) for y in X))),
+        "GardU": lambda: every(rr, F, lambda s, x: O(A([N(y), gar(s, y, x)]) for y in X)),
+        "GarC": lambda: imp(no(G), S.st("Gar")),
+        "Gar0": lambda: every(rr, F, lambda s, x: A(no(A([N(y), gar(s, y, x)])) for y in X)),
+        "Gcause": lambda: every([0], F, lambda s, x: O(A([E(s, y), at("C", s, y, x)]) for y in X)),
+        "Sds": lambda: every(rr, F, aimed),
+        "SdsC": lambda: imp(no(G), S.st("Sds")),
+        "Dn": lambda: every(rr, F, lambda s, x: A(imp(A([E(s, y), at("V", s, y, x)]), N(y)) for y in X)),
+        "Sh": lambda: every(rr, F, lambda s, x: A(no(A([E(s, y), at("V", s, y, x), N(y)])) for y in X) if "Sh_necessaire" in MUT
+                            else no(aimed(s, x))),
+        "Dv": lambda: imp(G, every(rr, F if "Dv_sans_contingent" in MUT else (lambda s, x: A([F(s, x), no(I(x))])), aimed)),
+        "Min": lambda: imp(no(G), O(no(F(0, x)) for x in X) if "Min_pas_tous" in MUT else none),
+        "MinP": lambda: imp(no(GP), none),
+        "Minq": lambda: imp(G, none),
+        "Vrc": lambda: imp(GP, S.st("Exf") if "Vrc_une_raison" in MUT else allfi),
+        "Ord": lambda: imp(no(GP) if "Ord_sans_G" in MUT else A([G, no(GP)]), allfi),
+        "Tri": lambda: every(rr, lambda s, x: A([R(s, x), no(I(x)), no(aimed(s, x))]), F),
+        "NF": lambda: A(imp(N(x), F(s, x)) for s in rr for x in X),
+        "Fidep": lambda: every(rr, F, lambda s, x: O(A([E(s, y), at("C", s, y, x)]) for y in X) if "Fidep_presente" in MUT else caused(s, x)),
+        "OrFi": lambda: anc(F),
+        "OrEr": lambda: anc(err),
+        "NFex": lambda: O(A([N(x), F(0, x)]) for x in X),
+        "NEex": lambda: O(A([N(x), err(0, x)]) for x in X),
+        "Cas_lettre": lambda: S.st("cas:lettre"),
+        "Cas_repare": lambda: S.st("cas:repare"),
+    }
+    if base.startswith("cas:"):
+        def one(s, x):
+            nec_g = [A([N(y), gar(s, y, x)]) for y in X]
+            ex_g = [gar(s, y, x) for y in X]
+            pn = O(A([a, pers(y)]) for a, y in zip(nec_g, X))
+            pa = O(A([a, pers(y)]) for a, y in zip(ex_g, X))
+            c = [pn, A([O(nec_g), no(pa if base == "cas:lettre" else pn)]), A([O(ex_g), no(O(nec_g))]), no(O(ex_g))]
+            return A([O(c)] + [no(A([c[i], c[j]])) for i in range(4) for j in range(i)])
+        return every(W, F, one)
+    return T[base]()
+
+
+def parse(text):
+    """'a,b/a ; b>a ; F a ; R a ; P a ; Q a ; J y x ; V y x ; K x z ; 2: ... ; *: ...'; r unless prefixed."""
+    parts = [p.strip() for p in text.split(";")]
+    doms = [[t for t in d.replace(" ", "").split(",") if t] for d in parts[0].split("/")]
+    names = sorted({x for d in doms for x in d})
+    ix = {x: i for i, x in enumerate(names + ["u"])}
+    true = {("E", s, ix[x]) for s, d in enumerate(doms) for x in d}
+    for p in parts[1:]:
+        q, p = p.split(":") if ":" in p else ("1", p)
+        for s in range(len(doms)) if q == "*" else [int(q) - 1]:
+            t = ["C"] + [x.strip() for x in p.split(">")] if ">" in p else p.split()
+            true.add((t[0], s) + tuple(ix[x] for x in t[1:]))
+            if t[0] == "F":
+                true.add(("R", s, ix[t[1]]))
+    return Con(len(names), len(doms), true)
+
+
+def second(c):
+    """Second encoding, by sets, written apart from the first."""
+    D = [{x for x in c.X if ("E", s, x) in c.true} for s in c.sits]
+    rel = lambda k: [{t[2:] for t in c.true if t[0] == k and t[1] == s} for s in c.sits]
+    one = lambda k: [{t[2] for t in c.true if t[0] == k and t[1] == s} for s in c.sits]
+    C, J, V, Kn = rel("C"), rel("J"), rel("V"), rel("K")
+    P, Q, F, R = one("P"), one("Q"), one("F"), one("R")
+    W, r = c.sits, 0
+    I = set.intersection(*D)
+    eff = [{y for _, y in C[s]} for s in W]
+    N = I - set().union(*eff)
+    PK = {x for s in W for x in D[s] if any(a == x for a, _ in Kn[s])}
+    clo = []
+    for s in W:
+        t = set(C[s])
+        while True:
+            u = t | {(a, d) for a, b in t for b2, d in t if b == b2}
+            if u == t:
+                break
+            t = u
+        clo.append(t)
+    aim = {x for y, x in V[r] if y in D[r]}
+    g = {x: {y for y, z in J[r] if z == x and y in D[r]} for x in c.X}
+    fr, rr = F[r], R[r]
+    er = rr - fr
+    conts = D[r] - I
+    v = {}
+    v["G"], v["GP"], v["GI"], v["Inev"], v["E1"] = bool(N), bool(N & PK), bool(N - PK), bool(I), bool(D[r])
+    v["Sv"] = set() in D
+    v["Prc"] = all((D[s] - I) <= eff[s] for s in W)
+    v["Prc@r"] = conts <= eff[r]
+    v["Pc"] = all(a in D[s] for s in W for a, _ in C[s])
+    v["Pni"] = all((y, x) in C[t] for s in W for y, x in C[s] if x in I and any(y in d for d in D) for t in W)
+    v["b"] = all(a != b for s in W for a, b in clo[s])
+    v["bL4"] = all(any(z not in eff[s] for z, w in clo[s] if w == y) for s in W for y in I & eff[s])
+    v["ctot"] = any(d <= I for d in D)
+    v["Cont"], v["Nec"], v["ExCont"] = not I, all(d <= I for d in D), bool(conts)
+    v["H2s"] = not N or all({z for z, w in clo[s] if w == y} & N for s in W for y in D[s] - I)
+    v["H2d"] = not N or all({z for z, w in C[s] if w == y} & N for s in W for y in D[s] - I)
+    v["H2u"] = all((z, y) in clo[s] for s in W for y in D[s] - I for z in N)
+    v["Cnst"] = all(p in C[t] for s in W for p in C[s] if p[0] in N for t in W)
+    v["Cnsti"] = all(p in C[t] for s in W for p in C[s] if p[0] in I for t in W)
+    v["H3K"], v["nonH3K"] = N <= PK, not N & PK
+    v["Kdep"] = all(a in eff[s] for s in W for a, _ in Kn[s])
+    v["Fdep"] = all(a in eff[s] for s in W for a, _ in V[s])
+    v["Has"] = not any(V)
+    v["H1r"], v["H1p"], v["H1u"] = bool(P[r] & D[r]), all(P[s] & D[s] for s in W), bool(I.intersection(*P))
+    v["Vid"], v["En"] = all(D), all(Q[s] & D[s] for s in W)
+    v["Pon"], v["Poc"], v["Pd"] = P[r] & D[r] <= N, not P[r] & I, not N or bool(N & P[r])
+    ks = [Q[s] & D[s] for s in W]
+    ka = set().union(*ks)
+    v["Ke"], v["Ki"], v["Kc"], v["Nb"] = bool(ka), ka <= I, not ka & set().union(*eff), not ka
+    v["NecK"], v["K0"], v["Kp"] = N <= ka, not ka & I, not ka & PK
+    v["Kfixe"] = all(x in Q[t] for s in W for x in ks[s] for t in W if x in D[t])
+    v["Kt"] = all(any(y in D[s] for y, z in Kn[s] if z == x) for s in W for x in ks[s])
+    v["Exr"], v["Exf"], v["Exfc"], v["Exfs"], v["Exe"] = bool(rr), bool(fr), bool(fr - I), bool(fr - eff[r]), bool(er)
+    v["Exh"] = bool(rr - I - aim)
+    v["Gar"] = all(g[x] for x in fr)
+    v["Garn"] = all(g[x] <= N for x in fr)
+    v["Gard"] = not N or all(g[x] & N for x in fr)
+    v["Gar0"] = not any(g[x] & N for x in fr)
+    v["Sds"], v["Sh"] = fr <= aim, not fr & aim
+    v["Dn"] = all(y in N for y, x in V[r] if y in D[r] and x in fr)
+    v["Dv"] = not N or fr - I <= aim
+    v["Min"], v["MinP"], v["Minq"] = bool(N) or not fr, bool(N & PK) or not fr, not N or not fr
+    v["Vrc"] = not N & PK or not er
+    v["Ord"] = not N or bool(N & PK) or not er
+    v["Tri"] = not (er - I - aim)
+    v["NF"], v["Fidep"] = N <= fr, fr <= eff[r]
+    v["OrFi"] = all(any((z, x) in clo[r] for z in fr) for x in fr & eff[r])
+    v["OrEr"] = all(any((z, x) in clo[r] for z in er) for x in er & eff[r])
+    v["NFex"], v["NEex"] = bool(N & fr), bool(N & er)
+    return v
+
+
+CLASSES = [(2, 2), (3, 2), (2, 3), (3, 3)]
+BAD, SYMS, LOG = [], {}, {}
+
+
+def say(ok, name, detail=""):
+    if not ok:
+        BAD.append(name)
+        if MUT:
+            sys.exit("tue par : " + name)
+    kind = name.split(" ")[0]
+    LOG[kind] = LOG.get(kind, 0) + 1
+    if not MUT and (not ok or "-v" in sys.argv):
+        print("%-4s %s%s" % ("ok" if ok else "FAIL", name, " | " + detail if detail else ""))
+
+
+def neg(c):
+    return c[1:] if c.startswith("~") else "~" + c
+
+
+def find(names, classes=CLASSES):
+    for c in classes:
+        if c not in SYMS:
+            SYMS[c] = Sym(*c)
+        m = SYMS[c].model(names)
+        if m is not None:
+            assert all(m.st(q) for q in names), names
+            return m
+    return None
+
+
+def entails(name, prem, goal, expect=True, kind="DERIVE"):
+    m = find(list(prem) + ([neg(goal)] if goal else []))
+    say((m is None) == expect, "%s %s : %s => %s%s" % (kind, name, ", ".join(prem) or "rien", goal or "absurde", "" if expect else " (attendu : non)"),
+        m.show() if m else "aucun contre-modele")
+    return m
+
+
+def holds(name, text, true=(), false=(), kind="MODELE"):
+    c = parse(text)
+    bad = [q for q in true if not c.st(q)] + ["~" + q for q in false if c.st(q)]
+    say(not bad, "%s %s : %s" % (kind, name, text), "manque " + ", ".join(bad) if bad else "")
+
+
+M1, M2, NN = "a", "a/", "g,c/g ; g>c"
+CYC = "a,b ; a>b ; b>a"
+T73X = "a,b/a,c ; b>a ; 2: c>a"
+L4 = ["Pni", "Pc", "bL4"]
+LOT = ["Prc@r", "Pc", "Pni"]
+L7 = ["Prc@r", "b", "Pc", "Pni"]
+TOG = [
+    ("T74(a)", ["H1u"] + L4, "G", M1 + "; P a", {"H1u": M2, "Pni": T73X + "; *: P a", "Pc": "a ; u>a ; P a", "bL4": CYC + "; P a ; P b"}),
+    ("T74(b)", ["H1p", "ctot"] + L4, "G", M1 + "; P a", {"H1p": M2, "ctot": "a/b ; P a ; 2: P b", "Pni": "a,b/a ; b>a ; *: P a", "Pc": "a ; u>a ; P a", "bL4": CYC + "; P a ; P b"}),
+    ("T74(b)Vid", ["Vid", "ctot"] + L4, "G", M1, {"Vid": M2, "ctot": "a/b", "Pni": "a,b/a ; b>a", "Pc": "a ; u>a", "bL4": CYC}),
+    ("T74(b)En", ["En", "ctot"] + L4, "G", M1 + "; Q a", {"En": M2, "ctot": "a/b ; Q a ; 2: Q b", "Pni": "a,b/a ; b>a ; *: Q a", "Pc": "a ; u>a ; Q a", "bL4": CYC + "; Q a"}),
+    ("T74(c)", ["H1r", "Pon"], "G", M1 + "; P a", {"H1r": M2, "Pon": M2 + "; P a"}),
+    ("T75(a)", ["Ke", "Ki", "Kc"], "G", M1 + "; Q a", {"Ke": M2, "Ki": M2 + "; Q a", "Kc": "a,b/a ; b>a ; *: Q a"}),
+    ("T75(a')", ["Ke", "Ki"] + L4, "G", M1 + "; Q a", {"Ke": M2, "Ki": M2 + "; Q a", "Pni": T73X + "; *: Q a", "Pc": "a ; u>a ; Q a", "bL4": CYC + "; Q a ; Q b"}),
+    ("T79(a)", ["Exf", "Gar", "Garn"], "G", M1 + "; F a ; J a a", {"Exf": M2, "Gar": M2 + "; F a", "Garn": M2 + "; F a ; J a a"}),
+    ("T79(b)", ["Exf", "Sds", "Dn"], "G", NN + "; F c ; V g c", {"Exf": M2, "Sds": M2 + "; F a", "Dn": "a,c/ ; a>c ; F c ; V a c"}),
+    ("T79(c)", ["Exf", "Min"], "G", M1 + "; F a", {"Exf": M2, "Min": M2 + "; F a"}),
+    ("T79(d)", ["Exf", "MinP"], "GP", M1 + "; F a ; K a a", {"Exf": M2, "MinP": M2 + "; F a"}),
+    ("T79(e)", ["Exfs"] + LOT, "G", M1 + "; F a", {"Exfs": "a,b/ ; a>b ; b>a", "Prc@r": M2 + "; F a", "Pc": "a/a ; F a ; 2: u>a", "Pni": "a/a,b ; F a ; 2: b>a"}),
+]
+TONG = [
+    ("T74(d)", ["Pd", "Poc"], "~G", M2 + "; P a", {"Pd": M1, "Poc": M1 + "; P a"}),
+    ("T75(b)", ["NecK", "K0"], "~G", M2 + "; Q a", {"NecK": M1, "K0": M1 + "; Q a"}),
+    ("T75(b')", ["NecK", "Kp", "H3K"], "~G", M2 + "; Q a", {"NecK": M1 + "; K a a", "Kp": M1 + "; Q a ; K a a", "H3K": M1 + "; Q a"}),
+    ("T80(a)", ["Exf", "Gard", "Gar0"], "~G", M2 + "; F a", {"Exf": M1, "Gard": M1 + "; F a", "Gar0": M1 + "; F a ; J a a"}),
+    ("T80(b)", ["Exfc", "Dv", "Sh"], "~G", M2 + "; F a", {"Exfc": M1, "Dv": NN + "; F c", "Sh": NN + "; F c ; V g c"}),
+    ("T80(c)", ["Exf", "Minq"], "~G", M2 + "; F a", {"Exf": M1, "Minq": M1 + "; F a"}),
+    ("T80(d)", ["Exe", "Vrc", "H3K"], "~G", M2 + "; R a", {"Exe": M1 + "; K a a", "Vrc": M1 + "; K a a ; R a", "H3K": M1 + "; R a"}),
+    ("T80(d')", ["Exe", "Vrc", "Ord"], "~G", M2 + "; R a", {"Exe": M1, "Vrc": M1 + "; K a a ; R a", "Ord": M1 + "; R a"}),
+    ("T80(d'')", ["Exe", "Ord", "nonH3K"], "~G", M2 + "; R a", {"Exe": M1, "Ord": M1 + "; R a", "nonH3K": M1 + "; K a a ; R a"}),
+    ("T80(e)", ["NF", "Fidep"], "~G", M2, {"NF": M1, "Fidep": M1 + "; F a"}),
+]
+OTHER = [
+    ("T75(c)", ["Ke", "Ki", "Kc", "Kp"], "GI", M1 + "; Q a", {"Ke": M2, "Ki": M2 + "; Q a", "Kc": "a,b/a ; b>a ; *: Q a", "Kp": M1 + "; Q a ; K a a"}),
+    ("T75(d)", ["Ke", "Ki", "Kt", "Kfixe"], "PenseeP", M1 + "; Q a ; K a a", {"Ke": M1, "Ki": M2 + "; Q a ; K a a", "Kt": M1 + "; Q a", "Kfixe": "a/a ; 2: Q a ; 2: K a a"}),
+    ("T78(a)", ["G", "H3K", "Vrc", "Exr"], "Exf", NN + "; K g g ; F c", {"G": M2 + "; R a", "H3K": M1 + "; R a", "Vrc": M1 + "; K a a ; R a", "Exr": M1 + "; K a a"}),
+    ("T78(b)", ["G", "nonH3K", "Ord", "Exr"], "Exf", NN + "; F c", {"G": M2 + "; R a", "nonH3K": M1 + "; K a a ; R a", "Ord": M1 + "; R a", "Exr": M1}),
+    ("T78(c)", ["Exh", "Tri"], "Exf", M2 + "; F a", {"Exh": M2, "Tri": M2 + "; R a"}),
+    ("T84(a)", ["Exf", "OrFi"] + L7, "NFex", NN + "; F g ; F c", {"Exf": M1, "OrFi": NN + "; F c", "Prc@r": M2 + "; F a", "Pc": "a/a ; F a ; 2: u>a", "Pni": "a,b/a,b ; F a ; 2: b>a"}),
+    ("T84(b)", ["Exe", "OrEr"] + L7, "NEex", NN + "; R g ; R c", {"Exe": M1, "OrEr": NN + "; R c", "Prc@r": M2 + "; R a", "Pc": "a/a ; R a ; 2: u>a", "Pni": "a,b/a,b ; R a ; 2: b>a"}),
+]
+
+
+def routes():
+    """Each route: no counter-model, a common model, each premise needed (E1 held true), scopes."""
+    for name, prem, goal, model, wit in TOG + TONG + OTHER:
+        entails(name, prem, goal)
+        holds("commun " + name, model, prem + [goal])
+        for p in prem:
+            rest = [q for q in prem if q != p]
+            entails("%s sans %s" % (name, p), rest + ["E1"], goal, False, "RETRAIT")
+            if p in wit:
+                holds("%s sans %s" % (name, p), wit[p], rest, [p, goal], "TEMOIN")
+        for p in prem:
+            if p in ("Pc", "bL4", "Ki", "Kc", "K0", "Kp", "Ke", "Kt", "b"):
+                sub = [q + "@r" if q == p else q for q in prem]
+                m = find(sub + [neg(goal)])
+                SCOPE.append((name, p, m is None, m.show() if m else ""))
+
+
+SCOPE = []
+
+
+def absurd():
+    for name, prem in [("T85(a)", ["Exf", "Min", "Minq"]), ("T85(b)", ["Exf", "Gar", "Garn", "Gar0"]), ("T85(c)", ["H1r", "Pon", "Poc"]),
+                       ("T85(d)", ["Sv", "H1p"]), ("T85(d)", ["Sv", "Vid"]), ("T85(d)", ["Sv", "En"]), ("T85(e)", ["H1r", "Pon", "~G"]),
+                       ("T85(f)", ["~G", "Exf", "Gar", "Garn"]), ("T85(g)", ["G", "Exf", "Gard", "Gar0"]), ("T84(c)", ["Exf", "OrFi", "Fidep", "b"])]:
+        entails(name, prem, None)
+        for p in prem:
+            entails("%s sans %s" % (name, p), [q for q in prem if q != p], None, False, "RETRAIT")
+
+
+def lines():
+    """T72, T73, T75(d), T76, T77, D49, and the refusals of hypotheses.md."""
+    for a, b, e in [("H1u", "H1p", 1), ("H1p", "H1r", 1), ("H1r", "H1p", 0), ("H1p", "H1u", 0), ("H1p", "~Sv", 1), ("H1u", "Inev", 1),
+                    ("En", "~Sv", 1), ("Vid", "~Sv", 1), ("~Sv", "Vid", 1), ("~Sv", "En", 0), ("Min", "MinP", 0), ("MinP", "Min", 1),
+                    ("Exfc", "Exf", 1), ("Exfs", "Exf", 1), ("Exh", "Exr", 1), ("PtoJ", "E1", 0)]:
+        entails("T72-T73", [a], b, bool(e), "LIEN")
+    entails("Exfs, non Fidep", ["Exfs"], "~Fidep", kind="LIEN")
+    entails("non Fidep, Exfs", ["~Fidep"], "Exfs", kind="LIEN")
+    entails("Exe et Vrc", ["Exe", "Vrc"], "nonH3K", kind="LIEN")
+    entails("Exe et Vrc", ["Exe", "Vrc"], "~G", False, "LIEN")
+    for q in ("PtoJ", "DtoJ"):
+        entails("T76(a)", [], q, kind="LIEN")
+    for q in ("JtoP", "JtoD", "PtoD", "DtoP"):
+        entails("T76(b)", [], q, False, "LIEN")
+    entails("T75(d) lettre", ["Ke", "Ki", "Kt"], "PenseeP", False, "LIEN")
+    holds("T75(d) lettre", "a/a ; 2: Q a ; 2: K a a", ["Ke", "Ki", "Kt"], ["PenseeP", "Kfixe"])
+    entails("T75(d) meme chose", ["Ke", "Ki", "Kt", "Kfixe"], "PenseeU", False, "LIEN")
+    entails("T75(d) G", ["Ke", "Ki", "Kt", "Kfixe"], "G", False, "LIEN")
+    entails("D49 lettre", [], "Cas_lettre", False, "CAS")
+    entails("D49 repare", [], "Cas_repare", True, "CAS")
+    holds("D49, garant contingent personnel", NN + "; F c ; J g c ; J c c ; K c c", ["Exf", "G"], ["Cas_lettre"])
+    holds("T73 1", M2 + "; P a", ["H1r"], ["H1p", "G"])
+    holds("T73 2", "a/b ; P a ; 2: P b", ["H1p"], ["H1u", "G"])
+    holds("T73 3", T73X + "; *: P a", ["H1u", "Inev"], ["G"])
+    holds("T73 4", M1 + "; P a", ["H1u", "G"])
+    holds("T73 5", M1, ["G"], ["H1r"])
+    holds("T73 6", M2, [], ["H1r", "G"])
+    holds("D32, connaitre ailleurs que dans r", "a/a ; Q a ; 2: K a a", ["GP", "H3K"], ["nonH3K", "Kp"])
+    holds("D49, garant qui n'existe pas", M1 + "; F a ; J u a", ["Exf", "Garn", "Cas_repare"], ["Gar"])
+    holds("T72(b)", M1, ["~Sv"], ["En"])
+    holds("T75(d)", "k,a/k,b ; a>k ; 2: b>k ; *: Q k ; K a k ; 2: K b k", ["Ke", "Ki", "Kt", "Kfixe", "PenseeP"], ["PenseeU", "G"])
+    holds("T76 J sans P", "a/a ; F a ; 2: R a", ["Exf"], ["JtoP"])
+    holds("T76 D sans P", "a,g/a,g ; *: g>a ; V g a ; F a ; 2: R a", ["ExfD"], ["DtoP", "ExfP"])
+    holds("T76 P sans D", M1 + "; F a", ["ExfP"], ["PtoD", "ExfD"])
+    holds("T76(c)", M1 + "; R a", ["Exe"], ["Exf"])
+    for i, (t, on, off) in enumerate([
+            (NN + "; F c ; J g c ; K g c", ["GP", "Exf", "Gard"], []), (NN + "; R c ; K g c", ["GP", "Exe"], ["Exf"]),
+            (NN + "; F c ; J g c", ["G", "nonH3K", "Exf", "Gard"], []), (NN + "; R c", ["G", "nonH3K", "Exe"], ["Exf"]),
+            (NN + "; F c ; J c c", ["G", "Exf", "Gar", "Gar0"], []), ("a,c/ ; a>c ; F c ; J a c", ["Exf", "Gar", "Gar0"], ["G"]),
+            ("a,c/ ; a>c ; R c", ["Exe"], ["G", "Exf"]), (NN + "; F c", ["G", "Exf"], ["Gar"]), (M2 + "; F a", ["Exf"], ["G", "Gar"]),
+            (M2 + "; R a", ["Exe"], ["G", "Exf"]), (M1 + "; K a a ; R a", ["GP", "NEex"], [])]):
+        holds("T77 %d" % (i + 1), t, on, off)
+    ref = {"H1r": M1, "H1p": M2, "H1u": M2, "Vid": M2, "En": M2, "Pon": M2 + "; P a", "Poc": M1 + "; P a", "Pd": M1, "Ke": M1, "Ki": M2 + "; Q a",
+           "Kc": "a,b/a ; b>a ; Q a", "NecK": M1, "K0": M1 + "; Q a", "Kp": M1 + "; Q a ; K a a", "Kt": M1 + "; Q a", "Exr": M1, "Exf": M2 + "; R a",
+           "Exfc": M1 + "; F a", "Exfs": M2, "Exe": M1, "Exh": NN + "; V g c ; F c", "Gar": M2 + "; F a", "Garn": M2 + "; F a ; J a a", "Gard": M1 + "; F a",
+           "Gar0": M1 + "; F a ; J a a", "Sds": M2 + "; F a", "Dn": "a,c/ ; a>c ; F c ; V a c", "Dv": NN + "; F c", "Sh": NN + "; F c ; V g c",
+           "Min": M2 + "; F a", "MinP": M1 + "; F a", "Minq": M1 + "; F a", "Vrc": M1 + "; K a a ; R a", "Ord": M1 + "; R a", "Tri": M2 + "; R a",
+           "NF": M1, "Fidep": M1 + "; F a", "OrFi": NN + "; F c", "OrEr": NN + "; R c"}
+    for q, t in ref.items():
+        holds(q, t, [], [q], "REFUS")
+    for q in ref:
+        for g in ("G", "~G"):
+            seul = {("~" + q, g) for q in ("Pd", "NecK", "Gard", "Gar0", "Dv", "Minq", "Vrc", "Ord", "NF") for g in ["G"]} | {("~Min", "~G"), ("~Vid", "~G")}
+            for p in (q, "~" + q):
+                entails("seul", [p], g, (p, g) in seul, "SEUL")
+
+
+def serves(name, p, ctx, goal, kind="CAMP", by_hand=()):
+    """Sense (r), clauses 2 to 4; clause 1 is read by hand. With Hcause, models are kept acyclic, so that Prec_f can be dated."""
+    entails(name, [p] + ctx, goal, True, kind)
+    date = ["b"] if "Hcause" in ctx else []
+    m = find([p] + ctx + [goal] + date)
+    say(m is not None, "%s %s : modele commun de %s" % (kind, name, ", ".join([p] + ctx)))
+    for q in [q for q in [p] + ctx if q not in by_hand]:
+        entails("%s sans %s" % (name, q), [x for x in [p] + ctx if x != q] + ["E1"] + (date if q != "bL4" else []), goal, False, kind)
+
+
+def camps():
+    for p, ctx, goal in [("H1u", L4, "G"), ("H1p", ["ctot"] + L4, "G"), ("Vid", ["ctot"] + L4, "G"), ("En", ["ctot"] + L4, "G"), ("Exfs", LOT, "G"),
+                         ("~K0", L4, "G"), ("~Poc", L4, "G"), ("NecK", ["Nb"], "~G")]:
+        serves("table A", p, ctx, goal)
+    for p in ("~Pd", "~NecK", "~Gard", "~Gar0", "~Dv", "~Minq", "~Vrc", "~Ord", "~NF"):
+        entails("table A", [p], "G", kind="CAMP")
+    for p in ("~Min", "~Vid"):
+        entails("table A", [p], "~G", kind="CAMP")
+    for p in ("Exfc", "Exh", "~Tri", "~Ki"):
+        for ctx in (["Cnst", "H2d"], ["Cnsti", "H2s"], ["Cnsti", "H2d"], ["Cnsti", "H2u"], ["Nht", "Hcause", "H2s"], ["Nht", "Hcause", "H2d"], ["Nht", "Hcause", "H2u"]):
+            serves("table A, omise", p, ctx, "~G", "OMIS")
+    for h in ("H2s", "H2d", "H2u"):
+        for p, more in (("~Pon", []), ("~Kc", []), ("~Kp", ["Kdep"]), ("~Kp", ["nonH3K"]), ("~Garn", []), ("~Dn", []), ("~Sh", ["LimF1c"]), ("~OrFi", []), ("~OrEr", [])):
+            serves("table A, trouvee", p, ["Nht", "Hcause", h] + L4 + more, "~G", "OMIS", ("bL4",) if p in ("~Sh", "~OrFi", "~OrEr") else ())
+    ring = "x,b,c,g ; b>c ; c>b ; c>x ; *: H g ; "
+    for p, t in (("~OrFi", "F x"), ("~OrEr", "R x"), ("~Sh", "F x ; V c x")):
+        holds("%s sans (b_L4)" % p, ring + t, [p, "G", "Nht", "H2s", "H2d", "H2u", "Pni", "Pc", "Cnsti", "LimF1c"], ["bL4"], "OMIS")
+    serves("table A, trouvee", "~Sds", ["Prov"] + L4, "G", "OMIS")
+    serves("table A, trouvee", "~MinP", ["H3K"], "~G", "OMIS")
+    for p, ctx, goal in [("Exh", ["Tri", "Dv"], "~G"), ("~Gar", ["Gard"], "~G"), ("~Exf", ["NF"], "~G"), ("~H1r", ["Pd"], "~G"), ("~Ke", ["NecK"], "~G"),
+                         ("H1p", ["Pon"], "G"), ("Exh", ["Tri", "Sds", "Dn"], "G"), ("Exfc", ["Sds", "Dn"], "G"), ("~Sds", ["Dv", "Exfc"], None)]:
+        if goal:
+            entails("table B, essai", [p] + ctx, goal, kind="ESSAI")
+    for x, p, ctx in [("G", "Min", ["Exf"]), ("~G", "Minq", ["Exf"]), ("~G", "Gard", ["Exf", "Gar0"]), ("~G", "Gar0", ["Exf", "Gard"]), ("~G", "Dv", ["Exfc", "Sh"]),
+                      ("~G", "Pd", ["Poc"]), ("~G", "NecK", ["K0"]), ("~G", "NF", ["Fidep"]), ("~G", "Vrc", ["Exe", "H3K"]), ("~G", "Vrc", ["Exe", "Ord"]),
+                      ("~G", "Ord", ["Exe", "Vrc"]), ("~G", "Ord", ["Exe", "nonH3K"]), ("GP", "MinP", ["Exf"])]:
+        equiv("mention", x, p, ctx)
+    for x, p, ctx in [("G", "Vid", ["ctot"] + L4), ("~G", "NecK", ["Kp", "H3K"]), ("~G", "H3K", ["Exe", "Vrc"]), ("~G", "nonH3K", ["Exe", "Ord"]),
+                      ("~G", "H3K", ["NecK", "Kp"]), ("~G", "NecK", ["Nb"]), ("G", "GarC", ["Exf", "Garn"]), ("G", "SdsC", ["Exf", "Dn"])]:
+        equiv("omise", x, p, ctx)
+
+
+def equiv(name, x, p, ctx):
+    entails(name, [p] + ctx, x, kind="EQUIV")
+    entails(name, [x], p, kind="EQUIV")
+    entails(name + ", contexte seul", ctx, x, False, "EQUIV")
+
+
+def symmetry():
+    """Which premises does the conclusion make true; which affirm that a thing exists in some situation."""
+    for camp, rows in (("G", TOG), ("~G", TONG)):
+        for name, prem, goal, model, wit in rows:
+            by = [p for p in prem if find([goal, "~" + p]) is None]
+            ex = [p for p in prem if find([p, "G" if camp == "G" else "~G"], [(1, 1), (2, 2)]) and not parse("").st(p) and empty(p)]
+            COUNT.append((camp, name, by, ex, len(by) < len(prem)))
+    want = {"T74(b)Vid": ["Vid"], "T79(c)": ["Min"], "T79(d)": ["MinP"], "T74(d)": ["Pd"], "T75(b)": ["NecK"], "T75(b')": ["NecK", "H3K"], "T80(a)": ["Gard", "Gar0"],
+            "T80(b)": ["Dv"], "T80(c)": ["Minq"], "T80(d)": ["Vrc", "H3K"], "T80(d')": ["Vrc", "Ord"], "T80(d'')": ["Ord", "nonH3K"], "T80(e)": ["NF"]}
+    for camp, name, by, ex, info in COUNT:
+        say(sorted(by) == sorted(want.get(name, [])), "VIDE %s : rendues vraies par la conclusion : %s" % (name, ", ".join(by) or "aucune"))
+        say(info, "VIDE %s : route informative" % name)
+        say(len(ex) == (0 if name in ("T74(d)", "T75(b)", "T75(b')", "T80(e)") else 1), "VIDE %s : premisses d'existence : %s" % (name, ", ".join(ex) or "aucune"))
+
+
+COUNT = []
+
+
+def empty(p):
+    """False in every structure without any existing thing, one or two situations."""
+    return not any(parse(t).st(p) for t in ("", "/"))
+
+
+def mirrors():
+    for name, prem, goal, expect in [
+            ("T79(a) miroir exact", ["Exf", "Gar", "Gar0"], "~G", False), ("T79(a) miroir sans condition", ["Exf", "GardU", "Gar0"], "~G", True),
+            ("T79(a) conditionnelle", ["Exf", "GarC", "Garn"], "G", True), ("T79(b) miroir exact", ["Exf", "Sds", "Dn"], "~G", False),
+            ("T80(b) par Exf", ["Exf", "Dv", "Sh"], "~G", False), ("T79(b) conditionnelle", ["Exf", "SdsC", "Dn"], "G", True),
+            ("T79(e) contre T80(e)", ["Fidep"], "~G", False), ("T80(e) avec Exfs", ["Exfs", "NF"], "~G", False),
+            ("M6-7(b) cause presente", ["Gcause"], "Fidep", True), ("M6-7(b) Fidep seule", ["Fidep"], "Gcause", False), ("M6-7(b) avec Pc", ["Fidep", "Pc"], "Gcause", True)]:
+        entails(name, prem, goal, expect, "MIROIR")
+    holds("T79(a) miroir exact", NN + "; F c ; J c c", ["Exf", "Gar", "Gar0", "G"], kind="MIROIR")
+
+
+def encoding():
+    rnd = random.Random(6)
+    names, n = None, 0
+    for _ in range(20000):
+        c = rand(rnd, rnd.choice([1, 2, 3]), rnd.choice([1, 2, 3]))
+        v = second(c)
+        names = list(v)
+        bad = [q for q in v if bool(c.st(q)) != bool(v[q])]
+        if bad:
+            say(False, "ENCODAGE second encodage", c.show() + " " + ", ".join(bad))
+            return
+        n += 1
+    say(True, "ENCODAGE second encodage, %d enonces, %d structures" % (len(names), n))
+    print("encodage : %d enonces, %d structures au hasard" % (len(names), n))
+    S, seen, tot = Sym(1, 2), {}, 0
+    states = [()] + [tuple(k for k, on in zip([("C", 1, 0), ("P", 0), ("Q", 0), ("J", 0, 0), ("J", 1, 0), ("V", 0, 0), ("V", 1, 0), ("K", 0, 0)], bits) if on) + (("E", 0),) + rf
+                     for bits in itertools.product((0, 1), repeat=8) for rf in ((), (("R", 0),), (("R", 0), ("F", 0)))]
+    vec = set()
+    for a in states:
+        for b in states[:1] + states[1::5]:
+            c = Con(1, 2, {(k[0], s) + k[1:] for s, st in enumerate((a, b)) for k in st})
+            v = second(c)
+            vec.add(tuple(bool(v[q]) for q in names))
+            tot += 1
+    miss = 0
+    for i, j in itertools.combinations(range(len(names)), 2):
+        for x, y in itertools.product((True, False), repeat=2):
+            if any(t[i] == x and t[j] == y for t in vec):
+                if S.model([names[i] if x else "~" + names[i], names[j] if y else "~" + names[j]]) is None:
+                    miss += 1
+    say(miss == 0, "ENCODAGE solveur contre enumeration, %d structures, %d paires" % (tot, len(names) * (len(names) - 1) // 2))
+    print("encodage : %d structures enumerees, %d profils, %d paires satisfiables manquees" % (tot, len(vec), miss))
+
+
+def rand(rnd, n, m):
+    true = set()
+    for s in range(m):
+        d = [x for x in range(n) if rnd.random() < 0.75]
+        true |= {("E", s, x) for x in d}
+        for x in d:
+            if rnd.random() < 0.6:
+                true.add(("R", s, x))
+                if rnd.random() < 0.6:
+                    true.add(("F", s, x))
+        dens = rnd.choice([0.05, 0.2, 0.5])
+        for x in range(n + 1):
+            true |= {(k, s, x) for k in "PQH" if rnd.random() < 0.4}
+            for y in range(n + 1):
+                if x != y and y in d and rnd.random() < dens:
+                    true.add(("C", s, x, y))
+                true |= {(k, s, x, y) for k in "JVK" if rnd.random() < dens}
+    return Con(n, m, true)
+
+
+MUTANTS = ["necessaire_inevitable", "necessaire_sans_cause_dans_r", "personnel_dans_r", "cause_directe", "sans_FE", "fiable_sans_juger", "raison_absente",
+           "garant_absent", "Garn_un_seul", "Min_pas_tous", "Ki_dans_r", "Kc_sur_place", "K0_dans_r", "Dv_sans_contingent", "Sh_necessaire", "Vrc_une_raison",
+           "Ord_sans_G", "Fidep_presente", "H1u_renversee", "Pd_non_necessaire", "Exe_sans_raison"]
+
+
+def explore():
+    """Table A by search: which old hypotheses, joined to one M6 statement, give G or not G."""
+    old = ["Prc", "Pc", "Pni", "b", "bL4", "ctot", "H2s", "H2d", "H2u", "Cnst", "Cnsti", "Nht", "Hcause", "Kdep", "Fdep", "Has", "Prov", "LimK1e", "LimF1e", "LimF1c", "H3K", "nonH3K", "Nec", "Nb"]
+    new = ["H1r", "H1p", "H1u", "Vid", "En", "Pon", "Poc", "Pd", "Ke", "Ki", "Kc", "NecK", "K0", "Kp", "Kt", "Exr", "Exf", "Exfc", "Exfs", "Exe", "Exh", "Gar", "Garn", "Gard", "Gar0",
+           "Sds", "Dn", "Dv", "Sh", "Min", "MinP", "Minq", "Vrc", "Ord", "Tri", "NF", "Fidep", "OrFi", "OrEr"]
+    small = [(2, 2), (3, 2)]
+    for p in [q for x in new for q in (x, "~" + x)]:
+        for goal in ("G", "~G"):
+            found, todo, blocked = [], [frozenset(old)], set()
+            while todo and len(found) < 12:
+                ctx = todo.pop()
+                if ctx in blocked or any(ctx <= b for b in blocked):
+                    continue
+                m = find([p, "E1", neg(goal)] + sorted(ctx), small)
+                if m:
+                    blocked.add(ctx)
+                    continue
+                core = set(ctx)
+                for q in sorted(ctx):
+                    if not find([p, "E1", neg(goal)] + sorted(core - {q}), small):
+                        core.discard(q)
+                if core not in found:
+                    ok = find([p, "E1", goal] + sorted(core), small) and find(["E1", neg(goal)] + sorted(core), small)
+                    found.append(core)
+                    if ok and not find([p, "E1", neg(goal)] + sorted(core)):
+                        print("%-6s -> %-2s avec %s" % (p, goal, ", ".join(sorted(core)) or "rien"), flush=True)
+                todo += [ctx - {q} for q in core]
+
+
+def main():
+    args = sys.argv[1:]
+    if "--camps" in args:
+        return explore()
+    if "--all-mutants" in args:
+        alive = []
+        for k in MUTANTS:
+            p = subprocess.run([sys.executable, "-I", os.path.abspath(__file__), "--mutant", k], capture_output=True, text=True)
+            why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+            print("%-30s code %d  %s" % (k, p.returncode, why))
+            if p.returncode != 1 or not why.startswith("tue par"):
+                alive.append(k)
+        print("%d mutants, %d tues" % (len(MUTANTS), len(MUTANTS) - len(alive)))
+        return sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        k = args[args.index("--mutant") + 1]
+        assert k in MUTANTS, k
+        MUT.add(k)
+    routes()
+    absurd()
+    lines()
+    camps()
+    symmetry()
+    mirrors()
+    if MUT:
+        return print("survit")
+    encoding()
+    print("portees reduites a r : " + "; ".join("%s %s %s" % (a, b, "ENCORE VALIDE" if c else "tombe") for a, b, c, _ in SCOPE))
+    for camp in ("G", "~G"):
+        rows = [c for c in COUNT if c[0] == camp]
+        print("vers %s : %d lignes ; %d avec une premisse que la conclusion rend vraie ; %d avec une premisse d'existence ; %d informatives"
+              % (camp, len(rows), sum(bool(c[2]) for c in rows), sum(bool(c[3]) for c in rows), sum(c[4] for c in rows)))
+    print(" ".join("%s %d" % kv for kv in sorted(LOG.items())))
+    print("%d controles, %d echecs" % (sum(LOG.values()), len(BAD)))
+    sys.exit(1 if BAD else 0)
+
+
+main()
+```
