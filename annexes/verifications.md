@@ -34113,3 +34113,2935 @@ TOMBE ~Grt -> ~G avec H2u, Cnst, Cm | {a,b,c,d} / {a,b} ; s1: Bon(a) Bon(c) a->b
 [partie 9/10]
 42 lignes, 0 tombent
 ````
+
+## M8, contrôles du tour 2
+
+Contrôle du 2026-12-24, sur le brouillon de M8 au commit aaf0db1 et sur le débat ; verdicts dans [le texte du vérificateur](../modules/m8/tour2/verificateur-controles.md). Python 3.14.5, bibliothèque standard, `python3 -I`, lancé hors du dépôt. Les répliques du tour 2 n'ont pas été lues.
+
+`check_m8_t2.py` charge le texte de `check_m8.py`, qui charge `base_m7.py` ; ces deux scripts sont ceux du premier tour, sans changement, et leur texte est plus haut (section « M8, premier tour (2026-12-24) » et section « M7, contrôles du tour 2 (2026-12-24) »). Il ajoute les états (`Ka`, `Pa`, `Va`), `DoitE` (`Dm`), le vouloir de désir (`Ds`), `Croit` (`Cr`), et les énoncés proposés au tour 1 ; chacun est encodé deux fois.
+
+| Fichier | sha256 |
+|---|---|
+| `attentes.md` | `84ea0d1284b3d1436cc95df0bc383f89dd266ac3797b61242f65358c320acab0` |
+| `base_m7.py`, copie inchangée du premier tour | `9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0` |
+| `check_m8.py`, copie inchangée du premier tour | `de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852` |
+| `check_m8_t2.v1.py`, premier lancement | `fb6805a83e450a84e1a4ad053feb860d93614bc0cd8c4562e09b49eb0565202e` |
+| `check_m8_t2.v2.py` | `dff3d4974cd458e32a3aa01ebcd1d3d807d735f8bf765973240dae1e4bc39412` |
+| `check_m8_t2.v3.py` | `607992227e606230b9250b085de1b7929cef172561a76a50aeca130b7ef64df2` |
+| `check_m8_t2.py`, version finale | `5ee09768fb757c578b1b1526ac86b5612a5d26c55264c3c20dc1fd03a05207fe` |
+| `models.py` | `2f043e295ccd338ca46fd759c133a7abfa08c13e209ab808f73dcf7e7313c6f4` |
+| `summary.py` | `3c315005c583bc7535145136cf451578ea640532121e7bd17ea68e125fa8c2e8` |
+
+### Lancements du tour 2
+
+Dans l'ordre, codes de retour réels. `attentes.md` est écrit avant le premier et n'a pas changé depuis. Une coupure réseau est survenue après le lancement 16 ; aucun processus n'a été perdu.
+
+| N° | Commande | Code | Résultat |
+|---|---|---|---|
+| 1 | `check_m8_t2.py`, v1 | 1 | 967 contrôles, 4 échecs : E1 et L4 vers `G` (prémisses oubliées) ; refus de SG_P (liste du script) ; refus de Mm_c (fait vrai, non prévu) ; un énoncé sans second encodage |
+| 2 | `check_m8_t2.py`, v2 | 1 | 968 contrôles, 1 échec : même route, « aucun cycle » manquait encore |
+| 3 | `--all-mutants`, v2 | 0 | 196 affichés tués sur 196 ; base rouge, quatre tués par le seul échec de la base (quelqu_un_dans_r, PMMc_tout, Empo_reflexif, Mm_dans_r) : 192 en vérité |
+| 4 | `check_m8_t2.py`, v3 | 0 | 968 contrôles, 0 échec |
+| 5 | `--all-mutants`, v3 | 1 | 194 tués sur 196 ; restent Empo_reflexif et Mm_dans_r |
+| 6 | `--camps i/8`, huit parties | 0 partout | au plus trois énoncés antérieurs |
+| 7 | `--large` | 1 | `NameError: name 'LARGE' is not defined` ; aucun contrôle fait |
+| 8 | `check_m8_t2.py`, contrôles APRES et sœurs formelles ajoutés | 1 | 1009 contrôles, 1 échec : un témoin que j'avais mal écrit (route DEUX) |
+| 9 | `check_m8_t2.py`, version finale | 0 | 1009 contrôles, 0 échec |
+| 10 | `--all-mutants`, version finale | 0 | 206 tués sur 206 |
+| 11 | `--large`, version finale | 0 | 49 routes en 4/2, 4/3, 5/2 ; 0 échec |
+| 12 | `--intra i/8`, huit parties | 0 partout | recherche entre énoncés de M8 et du tour 2 |
+| 13 | `--recheck` | 0 | 710 camps relus en 4/2, 4/3, 5/2 ; 39 artefacts de la borne |
+| 14 | `check_m8.py`, copie du premier tour | 0 | 516 contrôles, 0 échec |
+| 15 | `models.py`, puis complété | 0, 0 | petits contre-modèles et ponts d'état dans 𝔑★ et ses variantes |
+| 16 | `summary.py` | 0 | camps par hypothèse, artefacts retirés |
+| 17 | `check_m8_t2.py`, version finale, après la coupure | 0 | 1009 contrôles, 0 échec |
+
+### Ce que dit la recherche du tour 2
+
+- Classes (2, 2), (3, 2), (2, 3), (3, 3), choses nommables puis situations, plus une chose hors de tout domaine ; exhaustif dans chacune. « Aucun contre-modèle » ne dit rien au-delà.
+- Second encodage : 6000 structures au hasard et 300 par le solveur, aucun désaccord. McIgn, NkSavc, OmUnG, Reqm2Req, Reqm2ReqK et T99cm n'y prennent qu'une valeur : ce sont des théorèmes.
+- Écrits après le premier lancement, à lire à part : les contrôles APRES ; les routes NATs, PMCs, GRKs, GRMs, DEUX ; `models.py` ; `summary.py`. `--camps`, `--intra` et `--recheck` n'ont pas d'attente par ligne.
+- Mutants : ceux de l'encodage, les retraits de prémisse et les modèles faussés ; la sortie les nomme.
+
+### Non contrôlé au tour 2
+
+Au-delà de la borne ; modèles infinis et choix successifs ; Lj_n, Lj_t, M8-7 (b), Simp_a, Simp_p, `Peut_◇`, Imm_T, H4_A ; L22 en général ; camps à quatre énoncés antérieurs ou plus ; plausibilité, motifs et coûts.
+
+### attentes.md du tour 2
+
+````markdown
+# M8, tour 2, vérificateur : attentes, écrites avant tout lancement
+
+Borne : classes 2/2, 3/2, 2/3, 3/3 (choses nommables / situations), plus une chose hors de tout domaine ; exhaustif par solveur dans chaque classe ; routes neuves reprises en 4/2, 4/3, 5/2. V = valide dans la borne ; NV = non valide, contre-modèle attendu ; C = modèle conforme tel qu'écrit ; NC = non conforme.
+« Dans r » : BNr = « tout être nécessaire est bon dans r » ; H4_V est lue comme en D33, « dans une situation ».
+
+## A. Point V-3 et 𝔑★
+- A1. Prn est fausse dans 𝔑★ : le synthétiseur a raison contre moi. Motif attendu : Prn n'était dans aucune des quatre listes de mon script.
+- A2. Liste jointe de D-3 (VM, Vg, Vl, Mc, Rpr, Rpa, Prn, PMM, Om_U, Pier, Cnst, Imm_C, Imm_K, Lo ; Lib, Bpg) : tous faux dans 𝔑★ (C). Complète parmi les ponts et attributs du module que le script encode : oui.
+- A3. 𝔑★ reste exact pour ce que T97 (b) affirme (C).
+- A4. Modèle à quatre choses de D-2 : C ; mêmes valeurs que 𝔑★ sur tous les énoncés du module. Modèle corrigé du théiste : C, de même.
+- A5. Dans les deux, victime distincte du mal ; dans celui de D-2 seulement, l'ignorant est distinct de la victime.
+
+## B. Lectures S, T, E
+- B1. T98 (b) sous M, S, T, E, ponts d'existence : V pour les quatre.
+- B2. Route sur l'état (Cst, KM_e, PM_e, VM_e, Eff_e) sous M, S, T, E : V, cinq témoins C, commun C.
+- B3. Cst et SG sous S, T, E : V vers G, témoins C.
+- B4. Pont d'existence et pont d'état indépendants : modèle de chaque sens avec G, pour K, P, V, sous S, T, E (six par lecture).
+- B5. T99 et T100 sous S, T, E : valides, ponts d'existence eux aussi. T101, T102, T103, T105, T106 n'emploient pas Ma.
+- B6. Priv comme lecture de Ma (« existe et n'est pas bon ») : T98, T99, T100 : V.
+- B7. M8-8 (b), KM « sait que y est mauvais », Eff changée de même : V.
+
+## C. Requis
+- C1. Req_m entraîne Req : V ; Req_m entraîne Req_K : V ; Req entraîne Req_m : NV ; Req entraîne Req_K : NV ; Req_K entraîne Req : NV.
+- C2. T99 sous Req_m et sous Req_K (Grt, KM, PM, Vg, Eff) : V, prémisses toutes nécessaires.
+- C3. Bpg_m entraîne Bpg : V ; Bpg_m entraîne Bpg_K : V ; Bpg_K contre Bpg : NV dans les deux sens.
+- C4. T99 (c) élargie : V. T99 (c) causale : NV seule, V avec Pn_i et Pc ; les deux nécessaires.
+- C5. Mo-2, modèle : C (Req vrai, non gratuit) ; sous Req_m, gratuit. La clause « Exclut » de D64 est contredite.
+- C6. Th-3, modèle : C (gratuit sous Req, non gratuit sous Req_K).
+
+## D. Naturel par la suite des causes
+- D1. Nat_s entraîne Nat : V ; Nat entraîne Nat_s : NV ; Vl entraîne Vl_s : V ; Vl_s entraîne Vl : NV.
+- D2. Nat_s, KM, PM, Vl_s, Eff vers ¬G : V, prémisses nécessaires. Modèle Th-2 : C.
+
+## E. Bonté
+- E1. BNr, « choisit dans r », Pont_BV, Exm, KM, PM, Eff vers ¬G : V, sept prémisses nécessaires.
+- E2. La même avec H4_V au sens de D33 : NV. S1 avec H4_V au sens de D33 : NV. S1 avec BNr : V, six prémisses nécessaires.
+- E3. Sans H4_V, S1 donne « aucun être nécessaire n'est bon dans r » : V.
+- E4. Ne-2 (Cm, KM_P, PM_P, VM_B, Eff) : V vers « aucun à la fois quelqu'un et bon dans r », NV vers ¬G ; prémisses nécessaires.
+- E5. Le pendant de Th-6 (mauvais) : V, avec « une chose est bonne » et les ponts sur le bon ; donne ¬G lui aussi, non G.
+- E6. KM_P et Bvm entraînent VM_B : V. Pont_BV, Bvm, VM_B : aucune autre implication deux à deux.
+
+## F. Obligation (DoitE)
+- F1. S2 : V ; sœur (Cpe, Pem, Sans_E) : V ; S3 : V ; sœur (Dme, Sans_E) : V ; toutes prémisses nécessaires, témoins du moraliste C.
+- F2. Bpg et Cmp : nul n'est tenu d'empêcher un mal de r : V.
+
+## G. Nécessitariste
+- G1. C-1, C-2, C-3, C-4 : V ; témoins C ; sœur (Exm, SG_P) : V.
+- G2. T105 (b) plus forte : C-3, puis ¬G avec H3_C : V.
+- G3. Modèle de Ne-4 : C. G, H2_s, Cnst vraies, H2_d fausse ; ExCont, Cnst, H2_d vers ¬G : V ; avec H2_s à la place de H2_d : NV.
+- G4. Miroir de Ne-13 (bon à la place de mauvais) : V vers ¬G ; forme bornée V.
+- G5. Lim_Ré avec Exl, Rpa, Rpn : V vers « un être nécessaire est quelqu'un », nécessaire. G, Exm, VM, Lim_Ve vers le même : V.
+
+## H. Contingent qui l'emporte
+- H1. H3_C, Lim_C1c, Lim_C2, Pn_i, PMM_c, Mm_c vers ¬G : V, six prémisses nécessaires.
+- H2. Sc-7 : deux choses suffisent, ordre strict par situation, PMM vraie : C, sous ¬G et avec G.
+
+## I. Laisse, ignorance
+- I1. G, Exm, KM, PM, Eff vers « tout être nécessaire laisse toute chose mauvaise de r » : V (G superflue).
+- I2. ¬Mc équivaut à G et Ign : V. ¬Nk équivaut à ¬G et Savc : V.
+- I3. Ign_c, Mc_c vers ¬G : V ; sœur (un contingent croit ; si ¬G personne ne croit) : V. Mc et Mc_c indépendantes.
+
+## J. Sœurs neuves
+- J1. Exch, Nch ; Mxr, Nmx ; Exlo, Nlo ; Exj, Njo ; Rpa, Irr_sans ; Bpg, Grt_sans ; Exl, SG_T ; Irr, « si ¬G, Rpa » : V vers G, deux prémisses nécessaires, témoins C.
+- J2. Exs, Sm, Fnd, O_F vers G : V. E1, L4 vers G : V. Grt, SG ; Nat, SG ; Ign, Nk ; Exl et Rpn entraînent Irr_sans : V pour les quatre.
+- J3. Même force : dans chaque route, une seule prémisse n'est pas rendue vraie par la conclusion pour T98, T99, T100, T102 (a), T103 (a) et pour leurs sœurs à deux prémisses.
+
+## K. Contre-modèles des membres (tous attendus C)
+Mo-2, Sc-7, Th-1 (séparation et corrigé), Th-2, Th-3, Th-5, Th-6, Th-9, Th-12, Th 3.3 et variantes, Na-1, Na-5, Na-6, Na-7, Na-8, Na-11, Na-13, Na-D, Ne-4 à Ne-8, Mo-4, Mo-11, Sc-1, Sc-2, Sc-8, Sc-11, Sc-13, Sc-14. Sc-3 : ◇G donne G, V par la forme.
+Na-5 : sous le constat, la conjonction des ponts équivaut à ¬G pour T98, T99, T100, T102 (a), T103 (a) : V.
+
+## L. Hypothèses : cohérence et camp
+- L1. Chacune et son refus ont un modèle, avec une chose dans r : oui pour toutes.
+- L2. Refus qui donnent G à lui seul : KM_e, PM_e, VM_e, Eff_e, Vl_s, Vg_K, Mm_c, Mc_c, KM_P, PM_P, VM_P, VM_B, Imm_F, Kall_P. Refus qui donnent ¬G à lui seul : SG_S, Nch, Nmx, Nlo, Njo, Irr_sans, Grt_sans.
+- L3. Lemme : un énoncé vrai sous ¬G n'est prémisse nécessaire d'aucune route vers G. Donc pas de sœur vers G pour Imm_F, Kall_P, Vl_s, Vg_K, Mm_c ; ni vers « un être nécessaire est quelqu'un » pour Imm_F et Kall_P, vraies aussi quand nul être nécessaire n'est quelqu'un.
+- L4. Bvm : une sœur existe, à écrire : « une chose bonne de r y connaît un mal », Bvm, « s'il n'existe aucun être nécessaire, rien de bon ne veut l'absence d'un mal » vers G : V, trois prémisses nécessaires.
+- L5. Recherche avec au plus trois énoncés antérieurs : aucun camp pour les ponts d'état, Pont_BV, Bvm, VM_B, KM_P, PM_P, VM_P, Lim_Ve, Lim_Ré, Imm_F, Lim_F2, Kall_P, Mm_c, Mc_c ; pour Nat_s, Grt_m, Grt_K, ¬Bvm : G, par Exm et SG ; pour les « si ¬G » : G avec leur constat.
+- L6. Lim_Ve : je n'attends pas de camp « nécessitarisme impersonnel » ; je l'attends au contraire pour un être nécessaire personnel (G5).
+- L7. Lj_n, Lj_t : pas de signature, non contrôlables. DoitE, Croit : signature donnée par les membres, une relation à deux places et un prédicat.
+
+## M. Divers
+- M1. Om_U équivaut à ¬G, D4 retirée : V.
+- M2. Deux sens de vouloir (D-4) : 𝔑 rend vraies G, Exm, KM, PM, VM au sens du désir, Eff au sens de la décision : C.
+- M3. Cm, KM, PM bornée, VM, Eff vers ¬G : V ; modèle du mal inévitable : C.
+- M4. Second encodage : aucun désaccord. Mutants : tous tués au premier passage, sauf surprise à rapporter.
+````
+
+### check_m8_t2.py
+
+````python
+"""M8, second round, formal verifier: twelve points, V-3, readings S T E, members' models, proposed hypotheses, sisters.
+
+Run: python3 -I check_m8_t2.py [--mutant NAME | --all-mutants | --large | --camps I/N | --intra I/N] [-v].
+Loads the text of check_m8.py (unchanged copy of round one, same folder), which loads base_m7.py.
+Expected verdicts were fixed in attentes.md before the first run. Exit code 0 when all are met, 1 otherwise.
+"""
+import hashlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = open(os.path.join(HERE, "check_m8.py"), encoding="utf-8").read()
+SHA8 = hashlib.sha256(SRC.encode()).hexdigest()
+__name__ = "m8"
+GOALLINE = 'for goal in ("G", "~G")][i::n]'
+assert SRC.count(GOALLINE) == 1
+exec(compile(SRC.replace(GOALLINE, "for goal in GOALS][i::n]"), "check_m8.py", "exec"), globals())
+GOALS = ("G", "~G", "GPers", "NonPers")
+statement8, second_t1 = statement, second
+
+STATE = [k + l for k in ("Ka", "Pa", "Va") for l in LEC]
+NEWBI, NEWUN = tuple(STATE) + ("Dm", "Ds"), ("Cr",)
+SHOW.update({k: k + "(%s,%s)" for k in STATE})
+SHOW.update({"Dm": "DoitEmpecher(%s,%s)", "Ds": "Desire(%s,%s)", "Cr": "Croit(%s)"})
+UN8, BI8 = UN8 + NEWUN, BI8 + NEWBI
+
+
+def statement(S, name):
+    f = table9(S).get(name)
+    return f() if f else statement8(S, name)
+
+
+def table9(S):
+    if "table9" in S.memo:
+        return S.memo["table9"]
+    A, O, no, at, X, W, r = S.all, S.any, S.no, S.atom, S.X, list(S.sits), 0
+    imp = lambda a, b: O([no(a), b])
+    iff = lambda a, b: A([imp(a, b), imp(b, a)])
+    E = lambda s, x: at("E", s, x)
+    I = lambda x: A(E(s, x) for s in W)
+    N = lambda x: A([I(x)] + [no(at("C", s, z, x)) for s in W for z in X])
+    G = lambda: O(N(x) for x in X)
+    cont = lambda s, x: A([E(s, x), no(I(x))])
+    nec = lambda f: A(imp(N(g), f(g)) for g in X)
+    bad = lambda y: A([E(r, y), at("M", r, y)])
+    good = lambda y: A([E(r, y), at("B", r, y)])
+    each = lambda rel, q: nec(lambda g: A(imp(q(y), rel(g, y)) for y in X))
+    R = lambda k: lambda g, y: at(k, r, g, y)
+    pers = {"M": lambda y: at("M", r, y), "S": lambda y: at("So", r, y), "T": lambda y: at("Le", r, y), "E": lambda y: A([at("R", r, y), no(at("F", r, y))])}
+
+    def reach(s, y):
+        key = ("reach9", s, y)
+        if key not in S.memo:
+            cur = {z: at("C", s, z, y) for z in X}
+            for _ in X:
+                cur = {z: O([cur[z]] + [A([at("C", s, z, w), cur[w]]) for w in X]) for z in X}
+            S.memo[key] = cur
+        return S.memo[key]
+
+    T = {}
+    for l in LEC:
+        ma = lambda y, l=l: A([E(r, y), pers[l](y)])
+        T.update({
+            "KMe_" + l: lambda l=l, ma=ma: each(R("Ka" + l), ma), "PMe_" + l: lambda l=l, ma=ma: each(R("Pa" + l), ma), "VMe_" + l: lambda l=l, ma=ma: each(R("Va" + l), ma),
+            "Effe_" + l: lambda l=l, ma=ma: nec(lambda g: A(imp(ma(y), no(A(at(k + l, r, g, y) for k in (("Ka", "Pa") if "Effe_sans_vouloir" in MUT else ("Ka", "Pa", "Va"))))) for y in X)),
+        })
+    T["EffB"] = lambda: nec(lambda g: A(imp(E(r, y), no(A([at("KaM", r, g, y), at("Pe", r, g, y), at("Ve", r, g, y)]))) for y in X))
+    neither = lambda y: A([E(r, y), no(at("B", r, y))])
+    noneabove = lambda ma, q: lambda y: A([ma(y), no(O(A([E(r, z), at("B", r, z), at("Em", r, z, y), q(y, z)]) for z in X))])
+    req = lambda y, z: A(imp(E(s, z), E(s, y)) for s in W)
+    reqm = lambda y, z: A(imp(E(s, z), A([E(s, y)] + ([] if "Reqm_sans_mal" in MUT else [at("M", s, y)]))) for s in W)
+    reqk = lambda y, z: A(imp(E(s, z), O(A([E(s, w), at("M", s, w)]) for w in X)) for s in ([r] if "ReqK_dans_r" in MUT else W))
+    unchosen = lambda ma: lambda y: A([ma(y), no(O(A([cont(r, w), at("Ch", r, w, y)]) for w in X))])
+    steps = lambda ma: lambda y: A([ma(y), no(O(A([cont(r, w), at("Ch", r, w, z), True if z == y else reach(r, y)[z]]) for w in X for z in X))])
+    for tag, q in (("m", noneabove(bad, reqm)), ("K", noneabove(bad, reqk))):
+        T.update({"Grt" + tag: lambda q=q: O(q(y) for y in X), "Bpg" + tag: lambda q=q: no(O(q(y) for y in X)), "Vg" + tag: lambda q=q: each(R("Ve"), q)})
+    T.update({
+        "Cst_V": lambda: O(neither(y) for y in X), "KM_V": lambda: each(R("K"), neither), "PM_V": lambda: each(R("Pe"), neither), "VM_V": lambda: each(R("Ve"), neither),
+        "Grt_V": lambda: O(noneabove(neither, req)(y) for y in X), "Vg_V": lambda: each(R("Ve"), noneabove(neither, req)),
+        "Nat_V": lambda: O(unchosen(neither)(y) for y in X), "Vl_V": lambda: each(R("Ve"), unchosen(neither)),
+        "Nats": lambda: O(steps(bad)(y) for y in X), "Libs": lambda: no(O(steps(bad)(y) for y in X)), "Vls": lambda: each(R("Ve"), steps(bad)),
+    })
+    some = lambda k, s, x: O([at(k, s, x, z) for z in X] if k != "V" else [at("V", s, x, y, z) for y in X for z in X])
+    acts = lambda s, x: O(some(k, s, x) for k in ("K", "Ch", "V"))
+    person = lambda x: O(acts(s, x) for s in ([r] if "quelqu_un_dans_r" in MUT else W))
+    necP = lambda f: nec(lambda g: imp(person(g), f(g)))
+    cg = lambda y: A([O(E(s, y) for s in W), no(I(y))])
+    over = lambda y: O(A([E(t, z), at("Em", t, z, y)] + ([] if "PMMc_tout" in MUT else [no(I(z))])) for t in W for z in X)
+    due = lambda x, y: at("Dm", r, x, y)
+    anyone = lambda f: O(A([E(r, x), f(x)]) for x in X)
+    fault = lambda y: O(A([N(x), at("Fa", r, y, x)]) for x in X)
+    knower = lambda y: A([cont(r, y), O(at("K", r, y, z) for z in X), no(fault(y))])
+    unlessG = lambda f: lambda: O([G(), f()])
+    louable, choosing, enjoys = lambda: O(A([E(r, x), at("Lo", r, x)]) for x in X), lambda: O(A([cont(r, x), some("Ch", r, x)]) for x in X), lambda: O(A([E(r, x), at("Jo", r, x)]) for x in X)
+    wants = lambda: O(A([good(x), bad(y), at("Ve", r, x, y)]) for x in X for y in X)
+    oblige = lambda: O(A([E(r, x), due(x, y)]) for x in X for y in X)
+    T.update({
+        "GPers": lambda: O(A([N(x), person(x)]) for x in X), "NonPers": lambda: nec(lambda g: no(person(g))),
+        "NBP": lambda: nec(lambda g: no(A([person(g), at("B", r, g)]))), "NBr": lambda: nec(lambda g: no(at("B", r, g))), "BNr": lambda: nec(lambda g: at("B", r, g)),
+        "MNr": lambda: nec(lambda g: at("M", r, g)), "ChNr": lambda: nec(lambda g: some("Ch", r, g)),
+        "PontBV": lambda: A(imp(A([good(x)] + ([] if "PontBV_sans_choix" in MUT else [some("Ch", r, x)]) + [bad(y)]), at("Ve", r, x, y)) for x in X for y in X),
+        "PontMV": lambda: A(imp(A([bad(x), some("Ch", r, x), good(y)]), at("Ve", r, x, y)) for x in X for y in X),
+        "Bvm": lambda: A(imp(A([good(x), bad(y)] + ([] if "Bvm_sans_savoir" in MUT else [at("K", r, x, y)])), at("Ve", r, x, y)) for x in X for y in X),
+        "KB": lambda: each(R("K"), good), "PB": lambda: each(R("Pe"), good), "VB": lambda: each(R("Ve"), good),
+        "KMp": lambda: necP(lambda g: A(imp(bad(y), at("K", r, g, y)) for y in X)),
+        "PMp": lambda: necP(lambda g: A(imp(A([bad(y), cont(r, y)]), at("Pe", r, g, y)) for y in X)),
+        "VMp": lambda: necP(lambda g: A(imp(bad(y), at("Ve", r, g, y)) for y in X)),
+        "VMb": lambda: necP(lambda g: A(imp(A([bad(y), at("B", r, g)]), at("Ve", r, g, y)) for y in X)),
+        "AllB": lambda: nec(lambda g: no(A([person(g)] + [imp(good(y), A([at("K", r, g, y), at("Pe", r, g, y), at("Ve", r, g, y)])) for y in X]))),
+        "SGp": lambda: O([O(A([N(x), person(x)]) for x in X), no(S.st("Exm"))]),
+        "Pem": lambda: A(imp(A([E(r, x), bad(y), at("K", r, x, y), at("Pe", r, x, y)]), due(x, y)) for x in X for y in X),
+        "Nmq": lambda: nec(lambda g: no(O(A([bad(y), due(g, y)]) for y in X))),
+        "Cpe": lambda: O(A([E(r, x), bad(y), at("K", r, x, y), at("Pe", r, x, y)]) for x in X for y in X),
+        "Dme": lambda: O(A([E(r, x), bad(y), due(x, y)]) for x in X for y in X), "NoDme": lambda: no(O(A([E(r, x), bad(y), due(x, y)]) for x in X for y in X)),
+        "Cmp": lambda: A(imp(A([E(r, x), bad(y), good(z), req(y, z), at("Em", r, z, y)]), no(due(x, y))) for x in X for y in X for z in X),
+        "SansE": unlessG(lambda: no(oblige())), "AvecE": lambda: imp(G(), no(oblige())),
+        "PMMc": lambda: A(imp(cont(s, y), over(y)) for s in W for y in X), "Mmc": lambda: nec(lambda g: A(imp(at("Ch", s, g, y), no(over(y))) for s in W for y in X)),
+        "Exch": choosing, "Nch": unlessG(lambda: no(choosing())), "Mxr": lambda: no(S.st("PMM")), "Nmx": unlessG(lambda: S.st("PMM")),
+        "Exlo": louable, "Nlo": unlessG(lambda: no(louable())), "Exj": enjoys, "Njo": unlessG(lambda: no(enjoys())),
+        "IrrSans": unlessG(lambda: S.st("Irr")), "GrtSans": unlessG(lambda: S.st("Grt")), "PMMcSans": unlessG(lambda: S.st("PMMc")), "LibsSans": unlessG(lambda: S.st("Libs")),
+        "ExBK": lambda: O(A([good(x), bad(y), at("K", r, x, y)]) for x in X for y in X), "NVs": unlessG(lambda: no(wants())),
+        "Ignc": lambda: O(A([knower(y), no(at("Cr", r, y))]) for y in X), "Mcc": lambda: imp(G(), A(imp(knower(y), at("Cr", r, y)) for y in X)),
+        "ExCr": lambda: O(A([cont(r, y), at("Cr", r, y)]) for y in X), "NCr": unlessG(lambda: no(O(A([E(r, y), at("Cr", r, y)]) for y in X))),
+        "LimVe": lambda: A(imp(A([E(s, x), at("Ve", s, x, y)]), acts(s, x)) for s in W for x in X for y in X),
+        "LimRe": lambda: A(imp(A([E(s, x), at("Re", s, x, y)]), acts(s, x)) for s in W for x in X for y in X),
+        "ImmF": lambda: nec(lambda g: A(imp(at("V", s, g, y, z), at("V", t, g, y, z)) for s in W for t in W for y in X for z in X if s != t)),
+        "LimF2": lambda: A(imp(at("V", s, x, y, z), O(A([E(t, x), no(at("C", t, x, y) if "LimF2_directe" in MUT else reach(t, y)[x])]) for t in W)) for s in W for x in X for y in X for z in X),
+        "KallP": lambda: nec(lambda g: imp(O(some("K", s, g) for s in W), A(imp(E(s, y), at("K", s, g, y)) for s in W for y in X))),
+        "Laisse": lambda: nec(lambda g: A(imp(bad(y), A([at("K", r, g, y), at("Pe", r, g, y), no(at("Ve", r, g, y))])) for y in X)),
+        "McIgn": lambda: iff(no(S.st("Mc")), A([G(), S.st("Ign")])), "NkSavc": lambda: iff(no(S.st("Nk")), A([no(G()), S.st("Savc")])),
+        "OmUnG": lambda: iff(S.st("Om_U"), no(G())),
+        "Reqm2Req": lambda: A(imp(reqm(y, z), req(y, z)) for y in X for z in X), "Reqm2ReqK": lambda: A(imp(reqm(y, z), reqk(y, z)) for y in X for z in X),
+        "Req2Reqm": lambda: A(imp(req(y, z), reqm(y, z)) for y in X for z in X), "Req2ReqK": lambda: A(imp(A([bad(y), req(y, z)]), reqk(y, z)) for y in X for z in X),
+        "ReqK2Req": lambda: A(imp(A([bad(y), reqk(y, z)]), req(y, z)) for y in X for z in X),
+        "T99cm": lambda: A(imp(A([I(z), no(A(A([E(s, y), at("M", s, y)]) for s in W))]), no(reqm(y, z))) for y in X for z in X),
+        "EffD": lambda: nec(lambda g: A(imp(E(r, y), no(A([at("K", r, g, y), at("Pe", r, g, y), at("Ve", r, g, y)]))) for y in X)), "VMd": lambda: each(R("Ds"), bad),
+        "OneVar": lambda: O(A([I(z), O(A([E(s, y), at("C", s, z, y), no(at("C", t, z, y))]) for s in W for t in W for y in X)]) for z in X),
+    })
+    for q, names in {"EqT98": ("KM", "PM", "VM", "Eff"), "EqT99": ("KM", "PM", "Vg", "Eff"), "EqT100": ("KM", "PM", "Vl", "Eff"), "EqT102": ("Rpr",), "EqT103": ("Mc",)}.items():
+        T[q] = lambda names=names: iff(A(S.st(n) for n in names), no(G()))
+    S.memo["table9"] = T
+    return T
+
+
+def second9(c):
+    """Second encoding of the words of round two, by sets, written apart from the first."""
+    W, X, r = list(c.sits), list(c.X), 0
+    D = [{x for x in X if ("E", s, x) in c.true} for s in W]
+    ext = lambda k: [{t[2:] if len(t) > 3 else t[2] for t in c.true if t[0] == k and t[1] == s} for s in W]
+    e = {k: ext(k) for k in ("C", "K", "Ch", "V", "B", "M", "Em", "Pe", "So", "Jo", "Le", "Lo", "Re", "Ve", "Fa", "R", "F", "Dm", "Ds", "Cr") + tuple(STATE)}
+    I = set.intersection(*D)
+    N = {x for x in I if all(b != x for s in W for _, b in e["C"][s])}
+    d, may, g = D[r], set().union(*D), bool(N)
+    con, bad, good = d - I, e["M"][r] & d, e["B"][r] & d
+    v = second8(c)
+    out = {}
+
+    def down(s, z):
+        got, todo = set(), [z]
+        while todo:
+            a = todo.pop()
+            for p, q in e["C"][s]:
+                if p == a and q not in got:
+                    got.add(q)
+                    todo.append(q)
+        return got
+    full = lambda ys, k: all((a, y) in e[k][r] for a in N for y in ys)
+    for l, ma in zip(LEC, (e["M"][r], e["So"][r], e["Le"][r], e["R"][r] - e["F"][r])):
+        ma = ma & d
+        out["KMe_" + l], out["PMe_" + l], out["VMe_" + l] = full(ma, "Ka" + l), full(ma, "Pa" + l), full(ma, "Va" + l)
+        out["Effe_" + l] = not {(a, y) for a in N for y in ma} & e["Ka" + l][r] & e["Pa" + l][r] & e["Va" + l][r]
+    out["EffB"] = not {(a, y) for a in N for y in d} & e["KaM"][r] & e["Pe"][r] & e["Ve"][r]
+    where = lambda z: [s for s in W if z in D[s]]
+    R0 = {(y, z) for y in X for z in X if all(y in D[s] for s in where(z))}
+    Rm = {(y, z) for y in X for z in X if all(y in D[s] & e["M"][s] for s in where(z))}
+    Rk = {z for z in X if all(D[s] & e["M"][s] for s in where(z))}
+    beaten = lambda ma, ok: {y for y in ma if not any((z, y) in e["Em"][r] and ok(y, z) for z in good)}
+    gm, gk = beaten(bad, lambda y, z: (y, z) in Rm), beaten(bad, lambda y, z: z in Rk)
+    out["Grtm"], out["Bpgm"], out["Vgm"], out["GrtK"], out["BpgK"], out["VgK"] = bool(gm), not gm, full(gm, "Ve"), bool(gk), not gk, full(gk, "Ve")
+    p = d - e["B"][r]
+    gp, chosen = beaten(p, lambda y, z: (y, z) in R0), {y for w, y in e["Ch"][r] if w in con}
+    out["Cst_V"], out["KM_V"], out["PM_V"], out["VM_V"] = bool(p), full(p, "K"), full(p, "Pe"), full(p, "Ve")
+    out["Grt_V"], out["Vg_V"], out["Nat_V"], out["Vl_V"] = bool(gp), full(gp, "Ve"), bool(p - chosen), full(p - chosen, "Ve")
+    issue = set(chosen).union(*[down(r, z) for z in chosen])
+    out["Nats"], out["Libs"], out["Vls"] = bool(bad - issue), bad <= issue, full(bad - issue, "Ve")
+    act = [{t[0] for k in ("K", "Ch", "V") for t in e[k][s]} for s in W]
+    who = set().union(*act)
+    P = N & who
+    out["GPers"], out["NonPers"], out["NBP"], out["NBr"], out["BNr"], out["MNr"] = bool(P), not P, not P & e["B"][r], not N & e["B"][r], N <= e["B"][r], N <= e["M"][r]
+    chooser = {a for a, _ in e["Ch"][r]}
+    out["ChNr"] = N <= chooser
+    out["PontBV"], out["PontMV"] = all((x, y) in e["Ve"][r] for x in good & chooser for y in bad), all((x, y) in e["Ve"][r] for x in bad & chooser for y in good)
+    out["Bvm"] = all((x, y) in e["Ve"][r] for x, y in e["K"][r] if x in good and y in bad)
+    out["KB"], out["PB"], out["VB"] = full(good, "K"), full(good, "Pe"), full(good, "Ve")
+    fullp = lambda A_, ys, k: all((a, y) in e[k][r] for a in A_ for y in ys)
+    out["KMp"], out["PMp"], out["VMp"], out["VMb"] = fullp(P, bad, "K"), fullp(P, bad - I, "Pe"), fullp(P, bad, "Ve"), fullp(P & e["B"][r], bad, "Ve")
+    out["AllB"] = not any(all((a, y) in e[k][r] for y in good for k in ("K", "Pe", "Ve")) for a in P)
+    out["SGp"] = bool(P) or not bad
+    able = {(x, y) for x, y in e["K"][r] & e["Pe"][r] if x in d and y in bad}
+    out["Pem"], out["Cpe"], out["Nmq"] = able <= e["Dm"][r], bool(able), not any(x in N and y in bad for x, y in e["Dm"][r])
+    held = {(x, y) for x, y in e["Dm"][r] if x in d}
+    out["Dme"], out["NoDme"] = any(y in bad for _, y in held), not any(y in bad for _, y in held)
+    grt = {y for y in bad if not any((z, y) in e["Em"][r] and (y, z) in R0 for z in good)}
+    out["Cmp"], out["SansE"], out["AvecE"] = all(y in grt for _, y in held if y in bad), g or not held, not g or not held
+    lost = {y for s in W for z, y in e["Em"][s] if z in D[s] - I}
+    out["PMMc"], out["Mmc"] = may - I <= lost, not any(a in N and y in lost for s in W for a, y in e["Ch"][s])
+    picks = bool(con & chooser)
+    out["Exch"], out["Nch"], out["Mxr"], out["Nmx"] = picks, g or not picks, not v["PMM"], g or v["PMM"]
+    lo, jo = bool(e["Lo"][r] & d), bool(e["Jo"][r] & d)
+    out["Exlo"], out["Nlo"], out["Exj"], out["Njo"] = lo, g or not lo, jo, g or not jo
+    out["IrrSans"], out["GrtSans"], out["PMMcSans"], out["LibsSans"] = g or v["Irr"], g or v["Grt"], g or out["PMMc"], g or out["Libs"]
+    out["ExBK"], out["NVs"] = any(x in good and y in bad for x, y in e["K"][r]), g or not any(x in good and y in bad for x, y in e["Ve"][r])
+    kn = {y for y, _ in e["K"][r] if y in con} - {y for y, x in e["Fa"][r] if x in N}
+    cr = e["Cr"][r]
+    out["Ignc"], out["Mcc"], out["ExCr"], out["NCr"] = bool(kn - cr), not g or kn <= cr, bool(cr & con), g or not cr & d
+    out["LimVe"], out["LimRe"] = (all(x in act[s] for s in W for x, _ in e[k][s] if x in D[s]) for k in ("Ve", "Re"))
+    aim = [{t for t in e["V"][s] if t[0] in N} for s in W]
+    out["ImmF"] = all(q == aim[r] for q in aim)
+    out["LimF2"] = all(any(x in D[t] and y not in down(t, x) for t in W) for s in W for x, y, _ in e["V"][s])
+    out["KallP"] = all((a, y) in e["K"][s] for a in N if any(q[0] == a for s in W for q in e["K"][s]) for s in W for y in D[s])
+    out["Laisse"] = {(a, y) for a in N for y in bad} <= (e["K"][r] & e["Pe"][r]) - e["Ve"][r]
+    out["McIgn"], out["NkSavc"], out["OmUnG"] = v["Mc"] != (g and v["Ign"]), v["Nk"] != (not g and v["Savc"]), v["Om_U"] != g
+    out["Reqm2Req"], out["Reqm2ReqK"], out["Req2Reqm"] = Rm <= R0, all(z in Rk for _, z in Rm), R0 <= Rm
+    out["Req2ReqK"], out["ReqK2Req"] = all(z in Rk for y, z in R0 if y in bad), all((y, z) in R0 for y in bad for z in Rk)
+    always = {y for y in X if all(y in D[s] & e["M"][s] for s in W)}
+    out["T99cm"] = all(y in always for y, z in Rm if z in I)
+    out["EffD"], out["VMd"] = v["Eff"], full(bad, "Ds")
+    out["OneVar"] = any(any({q for a, q in e["C"][s] if a == z} != {q for a, q in e["C"][r] if a == z} for s in W) for z in I)
+    for q, names in {"EqT98": ("KM", "PM", "VM", "Eff"), "EqT99": ("KM", "PM", "Vg", "Eff"), "EqT100": ("KM", "PM", "Vl", "Eff"), "EqT102": ("Rpr",), "EqT103": ("Mc",)}.items():
+        out[q] = all(v[n] for n in names) != g
+    return out
+
+
+def second(c):
+    v = second_t1(c)
+    v.update(second9(c))
+    return v
+
+
+ROUTES.clear(), SHARED.clear(), WITNESS.clear()
+less = lambda base, kv, gone=None: " ; ".join([base] + [t for k, t in kv.items() if k != gone])
+
+
+def full_route(tag, first, goal, common, w0, base, kv, eff):
+    """One constat, bridges kv, one closing premise eff true only when a bridge fails."""
+    route(tag, [first] + list(kv) + [eff], goal, common, {first: w0, **{k: less(base, kv, k) for k in kv}, eff: less(base, kv)})
+
+
+for l_ in LEC:
+    mk = " ; %s " % LMARK[l_]
+    st = {"KMe_" + l_: "Ka%s g c" % l_, "PMe_" + l_: "Pa%s g c" % l_, "VMe_" + l_: "Va%s g c" % l_}
+    cst = "Cst" if l_ == "M" else "Cst_" + l_
+    full_route("ETAT_" + l_, cst, "~G", M2 + mk + "a", M1, NN + mk + "c", st, "Effe_" + l_)
+    route("ETATs_" + l_, [cst, "SG_" + l_], "G", NN + mk + "c", {cst: M2, "SG_" + l_: M2 + mk + "a"})
+full_route("M88b", "Exm", "~G", M2 + " ; M a", M1, NM, {"KMe_M": "KaM g c", "PM": "Pe g c", "VM": "Ve g c"}, "EffB")
+KP = {"KM": "K g c", "PM": "Pe g c"}
+for t_ in "mK":
+    full_route("T99" + t_, "Grt" + t_, "~G", M2 + " ; M a", GRT, NM, {**KP, "Vg" + t_: "Ve g c"}, "Eff")
+full_route("T100s", "Nats", "~G", M2 + " ; M a", NAT, NM, {**KP, "Vls": "Ve g c"}, "Eff")
+PRIV = NN + " ; B g"
+for t_, c_, v_, w_ in (("T98V", "Cst_V", "VM_V", M1 + " ; B a"), ("T99V", "Grt_V", "Vg_V", "g,c,d/g ; g>c ; g>d ; B g ; B d ; Em d c ; K g c ; Pe g c"), ("T100V", "Nat_V", "Vl_V", "g,c,w/g ; g>w ; w>c ; Ch w c ; B g ; B w ; K g c ; Pe g c")):
+    full_route(t_, c_, "~G", M2, w_, PRIV, {"KM_V": "K g c", "PM_V": "Pe g c", v_: "Ve g c"}, "Eff")
+CH = NM + " ; B g ; Ch g c"
+route("PONT", ["BNr", "ChNr", "PontBV", "Exm", "KM", "PM", "Eff"], "~G", M2 + " ; M a",
+      {"BNr": NM + " ; Ch g c ; K g c ; Pe g c", "ChNr": NM + " ; B g ; K g c ; Pe g c", "PontBV": CH + " ; K g c ; Pe g c", "Exm": NN + " ; B g ; Ch g c", "KM": CH + " ; Pe g c ; Ve g c", "PM": CH + " ; K g c ; Ve g c", "Eff": CH + " ; K g c ; Pe g c ; Ve g c"})
+MCH = NN + " ; M g ; B c ; Ch g c"
+route("PONTm", ["MNr", "ChNr", "PontMV", "Exb", "KB", "PB", "Eff"], "~G", M2 + " ; B a",
+      {"MNr": NN + " ; B c ; Ch g c ; K g c ; Pe g c", "ChNr": NN + " ; M g ; B c ; K g c ; Pe g c", "PontMV": MCH + " ; K g c ; Pe g c", "Exb": NN + " ; M g ; Ch g c", "KB": MCH + " ; Pe g c ; Ve g c", "PB": MCH + " ; K g c ; Ve g c", "Eff": MCH + " ; K g c ; Pe g c ; Ve g c"})
+GB = NM + " ; B g"
+route("S1", ["Exm", "KM", "PM", "BNr", "Bvm", "Eff"], "~G", M2 + " ; M a",
+      {"Exm": M1 + " ; B a", "KM": GB + " ; Pe g c ; Ve g c", "PM": GB + " ; K g c ; Ve g c", "BNr": NM + " ; K g c ; Pe g c", "Bvm": GB + " ; K g c ; Pe g c", "Eff": GB + " ; K g c ; Pe g c ; Ve g c"})
+PG = GB + " ; K g g"
+full_route("NE2", "Cm", "NBP", NM, M1 + " ; B a ; K a a", PG, {"KMp": "K g c", "PMp": "Pe g c", "VMb": "Ve g c"}, "Eff")
+full_route("C1", "Cm", "NonPers", NM, M1 + " ; K a a", PG, {"KMp": "K g c", "PMp": "Pe g c", "VMp": "Ve g c"}, "Eff")
+route("C1s", ["Exm", "SGp"], "GPers", NM + " ; K g g", {"Exm": NN, "SGp": NM})
+route("C2", ["ExCont", "KallP", "Imm_K", "LimK1o"], "nonH3_K", NN, {"ExCont": M1 + " ; K a a", "KallP": NN + " ; *: K g g", "Imm_K": NN + " ; *: K g g ; K g c", "LimK1o": NN + " ; *: K g g ; *: K g c"})
+route("C3", ["Imm_C", "LimC1c", "LimC2"], "nonH3_C", NN, {"Imm_C": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a a", "LimC2": "g,c/g,c ; *: g>c ; *: Ch g c"})
+route("C4", ["ImmF", "LimF1c", "LimF2"], "nonH3_F", NN, {"ImmF": NN + VG, "LimF1c": M1 + " ; V a a a", "LimF2": "g,c/g,c ; *: g>c ; *: V g c c"})
+route("T105b", ["H3_C", "Imm_C", "LimC1c", "LimC2"], "~G", M2, {"H3_C": NN, "Imm_C": NN + " ; Ch g c", "LimC1c": M1 + " ; Ch a a", "LimC2": "g,c/g,c ; *: g>c ; *: Ch g c"})
+route("S2", ["Exm", "KM", "PM", "Pem", "Nmq"], "~G", M2 + " ; M a", {"Exm": M1, "KM": NM + " ; Pe g c", "PM": NM + " ; K g c", "Pem": NM + " ; K g c ; Pe g c", "Nmq": NM + " ; K g c ; Pe g c ; Dm g c"})
+route("S2s", ["Cpe", "Pem", "SansE"], "G", "g,c,v/g ; g>c ; g>v ; M v ; K c v ; Pe c v ; Dm c v",
+      {"Cpe": "c/", "Pem": "c,v/ ; M v ; K c v ; Pe c v", "SansE": "c,v/ ; M v ; K c v ; Pe c v ; Dm c v"})
+DU = "g,c,v/g ; g>c ; g>v ; M v ; Dm c v"
+route("S3", ["Dme", "KM", "PM", "Vg", "Eff", "Cmp"], "~G", "c,v/ ; M v ; Dm c v",
+      {"Dme": NN, "KM": DU + " ; Pe g v ; Ve g v", "PM": DU + " ; K g v ; Ve g v", "Vg": DU + " ; K g v ; Pe g v", "Eff": DU + " ; K g v ; Pe g v ; Ve g v",
+       "Cmp": "g,c,v,d/g ; g>c ; g>v ; g>d ; M v ; Dm c v ; B d ; Em d v ; K g v ; Pe g v"})
+route("S3s", ["Dme", "SansE"], "G", DU, {"Dme": M2, "SansE": "c,v/ ; M v ; Dm c v"})
+CY2 = "g,c,d/g ; g>c ; g>d ; Em c d ; Em d c"
+route("CONT", ["H3_C", "LimC1c", "LimC2", "Pni", "PMMc", "Mmc"], "~G", "a,b/ ; Em a b ; Em b a",
+      {"H3_C": CY2, "LimC1c": M1 + " ; Ch a u", "LimC2": "g,w/g,w ; *: g>w ; Ch g w", "Pni": "g,w/g,w ; g>w ; Ch g w", "PMMc": NN + " ; Ch g c", "Mmc": CY2 + " ; Ch g c"})
+route("IGNc", ["Ignc", "Mcc"], "~G", M2 + " ; K a a", {"Ignc": M1, "Mcc": NN + " ; K c c"})
+full_route("NE13", "Exb", "~G", M2 + " ; B a", M1, NN + " ; B c", {"KB": "K g c", "PB": "Pe g c", "VB": "Ve g c"}, "Eff")
+route("NE8", ["Cm", "KM", "PMc", "VM", "Eff"], "~G", M2 + " ; M a", {"Cm": M1 + " ; M a ; K a a ; Ve a a", "KM": drop(NM, "KM"), "PMc": drop(NM, "PM"), "VM": drop(NM, "VM"), "Eff": drop(NM, None)})
+route("LVE", ["G", "Exm", "VM", "LimVe"], "GPers", NM + " ; Ve g c ; K g g", {"G": M2 + " ; M a", "Exm": NN, "VM": NM, "LimVe": NM + " ; Ve g c"})
+HL = NN + " ; Le c"
+route("LRE", ["Exl", "Rpa", "Rpn", "LimRe"], "GPers", HL + " ; Re g c ; K g g", {"Exl": NN, "Rpa": HL, "Rpn": HL + " ; Re c c ; K c c", "LimRe": HL + " ; Re g c"})
+for tag_, p_, q_, com_, wp_, wq_ in (
+        ("CHX", "Exch", "Nch", "g,w,c/g ; g>w ; w>c ; Ch w c", M2, CC + " ; Ch a c"), ("MAX", "Mxr", "Nmx", M1, "a,b/ ; Em a b ; Em b a", M2),
+        ("LOU", "Exlo", "Nlo", M1 + " ; Lo a", M2, M2 + " ; Lo a"), ("JOU", "Exj", "Njo", M1 + " ; Jo a", M2, M2 + " ; Jo a"),
+        ("RPA", "Rpa", "IrrSans", M1, M2 + " ; Le a", M2), ("BPG", "Bpg", "GrtSans", M1, M2 + " ; M a", M2), ("IRR", "Irr", "F:Rpa", HL, M2, M2 + " ; Le a"),
+        ("CRO", "ExCr", "NCr", NN + " ; Cr c", M2, M2 + " ; Cr a")):
+    route(tag_, [p_, q_], "G", com_, {p_: wp_, q_: wq_})
+for tag_, p_, q_, com_, wp_, wq_ in (("NATs", "Nats", "F:Libs", NM, M2, M2 + " ; M a"), ("PMCs", "~PMMc", "PMMcSans", NN, "a,b/ ; Em a b ; Em b a", M2),
+                                     ("GRKs", "GrtK", "F:BpgK", NM, M2, M2 + " ; M a"), ("GRMs", "Grtm", "F:Bpgm", NM, M2, M2 + " ; M a"),
+                                     ("DEUX", "IrrSans", "SG_T", NN, M2, M2 + " ; Le a")):
+    route(tag_, [p_, q_], "G", com_, {p_: wp_, q_: wq_})
+AB = "a,b/ ; B a ; M b ; K a b"
+route("BVMs", ["ExBK", "Bvm", "NVs"], "G", NM + " ; B g ; K g c ; Ve g c", {"ExBK": M2, "Bvm": AB, "NVs": AB + " ; Ve a b"})
+
+D2M = ("g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ; Pe g e ; B g ; B d ; B i ; 2: K g g ; 2: B g ; "
+       "3: g>d ; 3: g>i ; 3: g>e ; 3: M e ; 3: K g g ; 3: K g d ; 3: K g i ; 3: K g e ; 3: Pe g d ; 3: Pe g i ; 3: Pe g e ; 3: B g ; 3: B d ; 3: B i")
+TH1 = ("g,d,e/g/g,d,e ; g>d ; d>e ; Ch g d ; V g d d ; Pe g d ; Pe g e ; B g ; B d ; M e ; So d ; Le d ; K d d ; K g g ; K g d ; K g e ; 2: K g g ; 2: B g ; "
+       "3: g>d ; 3: g>e ; 3: Pe g d ; 3: Pe g e ; 3: K g g ; 3: K g d ; 3: K g e ; 3: B g ; 3: B d ; 3: M e")
+D3F = ["VM", "Vg", "Vl", "Mc", "Rpr", "Rpa", "Prn", "PMM", "Om_U", "Pier", "Cnst", "Imm_C", "Imm_K", "Lou", "Lib", "Bpg"]
+PONTS = ["KM", "PM", "VM", "Eff", "Vg", "Vl", "Prn", "Mm", "PMM", "Rpr", "Rpa", "Rpn", "Mc", "Nk", "Om_U", "Om_A", "Om_C", "Om_E", "Pier", "Kall", "Imm_K", "Imm_C", "Cnst", "Bn", "Lou", "Mer", "Lib", "Bpg"]
+
+
+def star2():
+    say("Prn" not in STAR_TRUE + STAR_FALSE + STAR_ALSO + STAR_REST, "V3 Prn absente des quatre listes du premier tour")
+    holds("N* D-3", STAR, STAR_TRUE, D3F, "V3")
+    s = parse(STAR)
+    mine = sorted(q for q in PONTS if not s.st(q))
+    say(mine == sorted(D3F), "V3 liste jointe de D-3 complete parmi %d enonces" % len(PONTS), ", ".join(mine))
+    for tag, text in (("D-2", D2M), ("theiste", TH1)):
+        holds("quatre roles " + tag, text, STAR_TRUE, D3F, "ETOILE")
+        c = parse(text)
+        names = sorted(set(second8(c)) | set(PONTS) | set(STAR_TRUE))
+        diff = [q for q in names if bool(c.st(q)) != bool(s.st(q))]
+        say(not diff, "ETOILE %s memes valeurs que N* sur %d enonces" % (tag, len(names)), ", ".join(diff))
+        diff9 = [q for q in second9(c) if bool(c.st(q)) != bool(s.st(q))]
+        MUT or print("%s, enonces du tour 2 de valeur differente de N* : %s" % (tag, ", ".join(diff9) or "aucun"))
+        has = lambda k: {t[2] for t in c.true if t[0] == k and t[1] == 0}
+        say(not has("So") & has("M"), "ETOILE %s victime distincte du mal" % tag)
+        same = {t[2] for t in c.true if t[0] == "K" and t[1] == 0} - {parse(text).n, sorted("gde" if tag != "D-2" else "gdei").index("g")} == has("So")
+        say(same == (tag == "theiste"), "ETOILE %s ignorant distinct de la victime : %s" % (tag, not same))
+
+
+def readings():
+    for l in "STE":
+        k = "_" + l
+        entails("T98 existence" + k, ["Cst" + k, "KM" + k, "PM" + k, "VM" + k, "Eff"], "~G", True, "LECTURE")
+        entails("T99 existence" + k, ["Grt" + k, "KM" + k, "PM" + k, "Vg" + k, "Eff"], "~G", True, "LECTURE")
+        entails("T100 existence" + k, ["Nat" + k, "KM" + k, "PM" + k, "Vl" + k, "Eff"], "~G", True, "LECTURE")
+        for a, b in (("KM", "KMe"), ("PM", "PMe"), ("VM", "VMe")):
+            for x, y in ((a + k, b + k), (b + k, a + k)):
+                say(find(["G", "Cst" + k, x, "~" + y]) is not None, "LECTURE %s sans %s, avec G" % (x, y))
+
+
+def links():
+    for name, p, g, ok in (
+            ("Req_m donne Req", [], "Reqm2Req", True), ("Req_m donne Req_K", [], "Reqm2ReqK", True), ("Req donne Req_m", [], "Req2Reqm", False), ("Req donne Req_K", [], "Req2ReqK", False), ("Req_K donne Req", [], "ReqK2Req", False),
+            ("Bpg_m donne Bpg", ["Bpgm"], "Bpg", True), ("Bpg_m donne Bpg_K", ["Bpgm"], "BpgK", True), ("Bpg_K donne Bpg", ["BpgK"], "Bpg", False), ("Bpg donne Bpg_K", ["Bpg"], "BpgK", False), ("Bpg donne Bpg_m", ["Bpg"], "Bpgm", False),
+            ("T99 (c) elargie", [], "T99cm", True), ("T99 (c) causale", ["Pni", "Pc"], "T99cC", True), ("T99 (c) causale sans Pn_i", ["Pc"], "T99cC", False), ("T99 (c) causale sans Pc", ["Pni"], "T99cC", False),
+            ("Nat_s donne Nat", ["Nats"], "Nat", True), ("Nat donne Nat_s", ["Nat"], "Nats", False), ("Vl donne Vl_s", ["Vl"], "Vls", True), ("Vl_s donne Vl", ["Vls"], "Vl", False),
+            ("PONT avec H4_V de D33", ["H4V", "ChNr", "PontBV", "Exm", "KM", "PM", "Eff"], "~G", False), ("S1 avec H4_V de D33", ["Exm", "KM", "PM", "H4V", "Bvm", "Eff"], "~G", False),
+            ("PONT avec H4_V partout", ["Bn", "ChNr", "PontBV", "Exm", "KM", "PM", "Eff"], "~G", True), ("S1 avec H4_V partout", ["Exm", "KM", "PM", "Bn", "Bvm", "Eff"], "~G", True),
+            ("S1 sans H4_V", ["Exm", "KM", "PM", "Bvm", "Eff"], "NBr", True), ("Ne-2 vers non G", ["Cm", "KMp", "PMp", "VMb", "Eff"], "~G", False),
+            ("KM_P et Bvm donnent VM_B", ["KMp", "Bvm"], "VMb", True), ("Bvm seule vers VM_B", ["Bvm"], "VMb", False),
+            ("Bpg et Cmp", ["Bpg", "Cmp"], "NoDme", True), ("Cmp seule", ["Cmp"], "NoDme", False),
+            ("T51 (c)", ["ExCont", "Cnst", "H2d"], "~G", True), ("T51 (c) avec H2_s", ["ExCont", "Cnst", "H2s"], "~G", False), ("T51 (b)", ["G", "ExCont", "H2s", "Pc", "b"], "OneVar", True), ("T51 (b) sans H2_s", ["G", "ExCont", "Pc", "b"], "OneVar", False),
+            ("Ne-13 borne", ["Exb", "Eff"], "AllB", True), ("C-3 puis H3_C", ["H3_C", "nonH3_C"], "~G", True),
+            ("Laisse", ["KM", "PM", "Eff"], "Laisse", True), ("Laisse avec G", ["G", "Exm", "KM", "PM", "Eff"], "Laisse", True), ("Laisse sans Eff", ["G", "Exm", "KM", "PM"], "Laisse", False),
+            ("non Mc", [], "McIgn", True), ("non Nk", [], "NkSavc", True), ("Mc vers Mc_c", ["Mc"], "Mcc", False), ("Mc_c vers Mc", ["Mcc"], "Mc", False),
+            ("Sc-8", ["Exs", "Sm", "Fnd", "OF"], "G", True), ("L7", ["E1", "Prc", "Pc", "b", "Pni"], "G", True), ("L7 sans Pr_c (APRES)", ["E1"] + L4, "G", False), ("Grt et SG", ["Grt", "SG"], "G", True), ("Nat et SG", ["Nat", "SG"], "G", True), ("Ign et Nk", ["Ign", "Nk"], "G", True),
+            ("Exl et Rpn donnent Irr_sans", ["Exl", "Rpn"], "IrrSans", True), ("Irr_sans est si non G, Irr", ["IrrSans"], "F:Irr", True),
+            ("Eq T98", ["Exm"], "EqT98", True), ("Eq T99", ["Grt"], "EqT99", True), ("Eq T100", ["Nat"], "EqT100", True), ("Eq T102", ["Irr"], "EqT102", True), ("Eq T103", ["Ign"], "EqT103", True),
+            ("SG et constat, inverse", ["Exm", "G"], "SG", True)):
+        entails(name, p, g, ok, "LIEN")
+    trio = ("PontBV", "Bvm", "VMb")
+    for a in trio:
+        for b in trio:
+            a == b or entails("%s vers %s" % (a, b), [a], b, False, "LIEN")
+
+
+def members():
+    T33 = "g,c,d/g ; g>c ; g>d ; Ch g c ; V g c c ; K g c ; K g d ; K c c ; Pe g d ; B g ; B c ; M d ; 2: B g"
+    MO2 = "g,c,d/g,c,d/g ; g>c ; g>d ; 2: g>c ; 2: g>d ; M c ; B d ; Em d c"
+    for name, text, yes, no_ in (
+            ("Mo-2", MO2, ["G", "Exm", "Bpg", "Grtm"], ["Grt"]), ("Sc-7", "a,b/a,b/ ; Em a b ; 2: Em b a", ["PMM", "Ordre"], ["G", "Fixe"]), ("Sc-7 avec G", "g,c/g,c/g ; g>c ; 2: g>c ; Em g c ; 2: Em c g", ["G", "PMM", "Ordre"], []),
+            ("Th-1 separation", "g,c,e/g,c/g ; g>c ; 2: g>c ; c>e ; B g ; B c ; So c ; M e ; K g c ; K g e ; Ve g e", ["G", "VM"], ["VM_S"]),
+            ("Th-2", "g,w,a,c/g ; g>w ; w>a ; a>c ; Ch w a ; M c ; K g c ; Pe g c", ["G", "Nat", "KM", "PM", "Eff", "Libs"], ["Lib", "Nats", "Vl"]),
+            ("Th-3", "g,z,c/g,z,e/g ; g>z ; g>c ; 2: g>z ; 2: g>e ; B z ; M c ; 2: M e ; Em z c ; 2: Em z e ; K g c ; Pe g c", ["G", "Grt", "PM", "BpgK"], ["Vg"]),
+            ("Th-5", NN + " ; Ch g c ; Em g c", ["G", "Mmc"], ["Mm"]), ("Th-9", NN + " ; K c c ; K c g", ["G", "Mc"], ["Ign"]),
+            ("Th-12", "g,d,c/g ; g>d ; g>c ; V g c d ; V g d d ; B g ; B d ; M c", ["G", "H4_F", "H3_F", "Exm"], []),
+            ("Th 3.3", T33, ["G", "Exm", "Cm", "KM", "PM", "Eff", "H4V", "Bn", "Ign", "H2s", "LimC1c", "LimC2", "LimBM", "Pni"], ["VM", "Vg", "Vl", "Mc", "PontBV", "Imm_C"]),
+            ("Th 3.3 Empo", T33 + " ; Em c d", ["G", "Bpg"], ["Grt"]), ("Th 3.3 Lib", "g,c,d/g/g,c ; g>c ; c>d ; Ch c d ; M d ; 3: g>c ; B g ; B c ; K g c ; K g d ; Pe g d", ["G", "Exm", "Lib"], ["Nat"]),
+            ("Na-1", NN + " ; So c ; K g c ; Pe g c", ["G", "Exs", "KM_S", "PM_S", "Eff"], ["VM_S"]), ("Na-5 Rpa", HL, ["G"], ["Rpa"]), ("Na-5 Rpn", HL + " ; Re c c", ["G"], ["Rpn"]),
+            ("Na-5 Fnd", NN + " ; B c", ["G"], ["Fnd"]), ("Na-5 O_F", NN + " ; B c ; T c c", ["G"], ["OF"]), ("Na-6 Ign", NN + " ; K c c", ["G", "Ign", "Nk"], []),
+            ("Na-6 refus nu", M2, [], ["GrtSans", "IrrSans", "G"]), ("Na-6 refus Chx", M2 + " ; Ch a a", [], ["Nch"]), ("Na-6 refus Souf", M2 + " ; So a", [], ["SG_S"]),
+            ("Na-7", NN + " ; K c g", ["G", "Mc"], ["Ign"]), ("Na-8", "g,d,e/g ; g>d ; g>e ; Ch g d ; Ch g e ; Em e d", ["G"], ["Mm"]), ("Na-13", "a,b/ ; So a ; M b", ["Sm", "Exs"], ["G"]),
+            ("Na-D", M2 + " ; So a ; Ad a a", ["Exs"], ["G"]), ("Ne-4", "g,w,c/g,w ; *: g>w ; w>c", ["G", "H2s", "Cnst", "ExCont", "OneVar", "Pni", "Pc", "b"], ["H2d"]),
+            ("Ne-5", "y,z/z ; y>z", [], ["T99cC"]), ("Ne-7 Veut", NN + " ; Ve g c", ["G", "NonPers"], ["LimVe"]), ("Ne-7 VM", NM + " ; Ve g c", ["G", "VM", "NonPers"], []),
+            ("Ne-7 Repare", HL + " ; Re g c", ["Exl", "Rpa", "Rpn", "G", "NonPers"], ["LimRe"]), ("Ne-8 Peut", M1 + " ; M a ; Pe a a", ["PM", "Exm", "G"], []),
+            ("Ne-8 inevitable", M1 + " ; M a ; K a a ; Ve a a", ["G", "Exm", "KM", "PMc", "VM", "Eff"], ["Cm", "PM"]),
+            ("Ne coherence", "g,w,c,d/g,w ; *: g>w ; w>c ; c>d ; So c ; M c ; Le c ; K c c ; K c d ; V c d d", ["G", "NonPers", "Exs", "Cm", "Ign"], []),
+            ("Mo-4 g", NM + " ; B g ; K g c ; Pe g c", ["G", "Nmq"], ["Pem"]), ("Mo-4 c", "c,v/ ; B c ; M v ; K c v ; Pe c v", [], ["Pem", "G"]), ("Mo-11", NM + " ; B g", ["G", "H2s", "BNr"], ["MNr"]),
+            ("Sc-1 Grt", "g,c,z/g,c,z/g ; g>c ; g>z ; 2: g>c ; 2: g>z ; So c ; B z ; Em z c", ["G", "Exs"], ["Grt_S"]), ("Sc-1 Nat", "g,w,c/g ; g>w ; w>c ; Ch w c ; So c", ["G", "Exs"], ["Nat_S"]),
+            ("Sc-2 a", NN + " ; K c g", ["G"], ["Ign"]), ("Sc-2 b", NN + " ; K c c ; Di g c c", ["G", "Ign"], []), ("Sc-8", M2 + " ; So a", ["Exs", "Fnd", "OF"], ["G"]),
+            ("Sc-11", "y,z/z ; y>z ; M y ; B z ; Em z y", ["Grt"], ["GrtC"]), ("Sc-13 a", NN, ["G", "Om_C"], ["Om_E"]), ("Sc-13 b", "g,c/g ; Pe g c", ["G", "Om_E"], ["Om_C"]),
+            ("Sc-14", "g,w,d,c/g ; g>w ; w>d ; d>c ; Ch w d ; M c", ["G", "Nat", "Libs"], ["Lib"]), ("D-4 deux sens", NM + " ; K g c ; Pe g c ; Ds g c", ["G", "Exm", "KM", "PM", "VMd", "EffD"], ["VM"]),
+            ("D-27", NM + " ; B c ; Ch g c", ["G", "H4_C", "Exm"], ["LimBM"]), ("PONT sans choix", GB + " ; K g c ; Pe g c", ["PontBV"], ["Bvm", "ChNr"]), ("Bvm sans savoir", GB + " ; Ch g c", ["Bvm"], ["PontBV", "KM"]),
+            ("quelqu'un ailleurs qu'en r", NM + " ; 2: K g g", ["GPers"], ["KMp"]), ("Lim_F2 par intermediaire", "g,w,c/g,w,c ; *: g>w ; *: w>c ; *: V g c c", ["ImmF", "LimF1c", "H3_F"], ["LimF2"]),
+            ("Mm_c, inevitable dominant", NN + " ; Ch g c ; Em g c", ["Mmc"], ["PMMc"]), ("Req_K hors de r", "g,z,c/g,z ; *: g>z ; g>c ; B z ; M c ; Em z c", ["GrtK", "Grt"], ["BpgK"]),
+            ("Eff d'etat, deux sur trois", NN + " ; So c ; KaS g c ; PaS g c", ["Effe_S", "KMe_S", "PMe_S"], ["VMe_S"])):
+        holds(name, text, yes, no_, "MEMBRE")
+    c = parse(MO2)
+    say(any(("E", s, 1) in c.true and ("M", s, 0) not in c.true for s in c.sits), "MEMBRE Mo-2 : le bien d existe dans s2 sans que c y soit un mal")
+    c = parse("g,c,d/g ; g>c ; g>d")
+    need = lambda y, z: all(("E", s, y) in c.true for s in c.sits if ("E", s, z) in c.true)
+    say(need(0, 1) and need(1, 0), "MEMBRE Na-11 : Req(c, d) et Req(d, c)")
+
+
+NEWH = ["%s_%s" % (h, l) for l in "STE" for h in ("KMe", "PMe", "VMe", "Effe")] + ["SG_S", "SG_T", "SG_E", "Nch", "PontBV", "Bvm", "VMb", "Pem", "KMp", "PMp", "VMp", "SGp", "Nats", "Vls", "Grtm", "Vgm", "GrtK", "VgK", "PMMc", "Mmc",
+        "Mxr", "Nmx", "Exch", "Exlo", "Nlo", "Exj", "Njo", "IrrSans", "GrtSans", "LimVe", "LimRe", "ImmF", "LimF2", "KallP", "Ignc", "Mcc", "Nmq", "Cpe", "Dme", "Cmp", "SansE", "AvecE", "NVs", "ExBK"]
+VOID = [h for h in NEWH if h.partition("_")[0] in ("KMe", "PMe", "VMe", "Effe")] + ["VMb", "KMp", "PMp", "VMp", "Vls", "Vgm", "VgK", "Mmc", "Mcc", "ImmF", "KallP", "Nmq", "AvecE"]
+ALONG = ["SG_S", "SG_T", "SG_E", "Nch", "Nmx", "Nlo", "Njo", "IrrSans", "GrtSans", "SansE", "NVs"]
+VOIDP = ["ImmF", "KallP", "KMp", "PMp", "VMp", "VMb", "Mmc"]
+
+
+def hyps():
+    for h in NEWH:
+        for p in (h, "~" + h):
+            say(find([p, "E1"]) is not None, "COHERENT %s" % p)
+        say((find(["~" + h, "~G", "E1"]) is None) == (h in VOID), "REFUS non %s donne G seul : %s" % (h, h in VOID))
+        say((find(["~" + h, "G", "E1"]) is None) == (h in ALONG), "REFUS non %s donne non G seul : %s" % (h, h in ALONG))
+        say((find([h, "~G", "E1"]) is None) == False and (find([h, "G", "E1"]) is None) == False, "REFUS %s ne tranche pas G seul" % h)
+        say((find(["~" + h, "NonPers", "E1"]) is None) == (h in VOIDP), "REFUS non %s donne un etre necessaire quelqu'un : %s" % (h, h in VOIDP))
+
+
+def without_D4():
+    if MUT:
+        return
+    kept = dict(SYMS)
+    SYMS.clear()
+    MUT.add("sans_D4")
+    try:
+        gone = find(["~OmUnG"])
+        loop = find(["Self"])
+    finally:
+        MUT.discard("sans_D4")
+        SYMS.clear()
+        SYMS.update(kept)
+    say(gone is None, "D4 Om_U equivaut a non G sans D4")
+    entails("Om_U avec D4", [], "OmUnG", True, "D4")
+
+
+def measure2():
+    if MUT:
+        return
+    for tag, (prem, goal) in ROUTES.items():
+        live = [p for p in prem if find([neg(p), goal, "E1"]) is not None]
+        print("mesure %-8s vers %-8s : %d premisses, %d que la conclusion ne rend pas vraies (%s)" % (tag, goal, len(prem), len(live), ", ".join(live) or "aucune"))
+
+
+def afterwards():
+    """Written after the first run."""
+    entails("Sc-7 non Mm (APRES)", ["H3_C", "LimC1c", "G", "PMM"], "~Mm", True, "APRES")
+    for x, y, goal in (("GrtSans", "SG", "G"), ("G:Irr", "Rpr", "~G"), ("G:Grt", "AG_M", "~G")):
+        entails("deux conditionnelles (APRES)", [x, y], goal, True, "APRES")
+    entails("KM_P, science dependante (APRES)", ["KMp", "Kdep", "H3_C", "Exm"], "~G", True, "APRES")
+    say(find(["PMM", "E1"], [(1, 1)]) is None, "APRES une seule chose nommable, dans r : PMM fausse par l'irreflexivite")
+
+
+def encoding9():
+    rnd, count, n = random.Random(82), {}, 6000
+    for _ in range(n):
+        c = rand8(rnd, rnd.choice([1, 2, 3]), rnd.choice([1, 2, 3]))
+        v = second9(c)
+        wrong = [q for q in v if bool(c.st(q)) != bool(v[q])]
+        if wrong:
+            return say(False, "ENCODAGE second encodage du tour 2", c.show() + " " + ", ".join(wrong))
+        for q in v:
+            count.setdefault(q, [0, 0])[bool(v[q])] += 1
+    say(True, "ENCODAGE second encodage du tour 2, %d enonces, %d structures" % (len(count), n))
+    print("encodage : une des deux valeurs vue moins de vingt fois : %s" % (", ".join("%s %d/%d" % (q, a, b) for q, (a, b) in sorted(count.items()) if min(a, b) < 20) or "aucun"))
+    S, names = Sym(2, 2), sorted(count)
+    lits = {q: S.st(q) for q in names}
+    for _ in range(300):
+        c = rand8(rnd, 2, 2)
+        val = S.sat.solve([i if k in c.true else -i for k, i in S.atoms.items()])
+        wrong = [q for q, l in lits.items() if (l if isinstance(l, bool) else val[abs(l)] == (l > 0)) != bool(c.st(q))]
+        if wrong:
+            return say(False, "ENCODAGE solveur contre calcul direct", c.show() + " " + ", ".join(wrong))
+    say(True, "ENCODAGE solveur contre calcul direct, 300 structures 2/2")
+    lack = sorted({q.lstrip("~").rpartition(":")[2].lstrip("~") for q in ASKED} - set(second(rand8(rnd, 2, 2))))
+    say(not lack, "ENCODAGE tout enonce employe a un second encodage", ", ".join(lack))
+
+
+def large():
+    fails = 0
+    for tag, (prem, goal) in ROUTES.items():
+        t = time.time()
+        m = find(prem + [neg(goal)], LARGE)
+        fails += m is not None
+        print("%-8s %s en %s : %s (%.0f s)" % (tag, "valide" if m is None else "NON VALIDE", LARGE, m.show() if m else "aucun contre-modele", time.time() - t), flush=True)
+    print("%d routes, %d echecs" % (len(ROUTES), fails))
+    sys.exit(1 if fails else 0)
+
+
+def recheck():
+    """Every camp printed by the searches, again with four and five nameable things."""
+    seen, gone = {}, []
+    for f in sorted(os.listdir(HERE)):
+        if f.startswith(("camps_", "intra_")):
+            for line in open(os.path.join(HERE, f), encoding="utf-8"):
+                if " avec " in line:
+                    left, _, right = line.partition(" avec ")
+                    p, _, goal = left.split()
+                    seen[(p, goal, frozenset(right.strip().split(", ")))] = f
+    unit = {"L4": L4, "Temps": ["Nht", "Hcause"]}
+    for (p, goal, us), f in sorted(seen.items(), key=lambda kv: (kv[0][0], kv[0][1], sorted(kv[0][2]))):
+        m = find([p, "E1", neg(goal)] + [q for u in sorted(us) for q in unit.get(u, [u])], [(4, 2), (4, 3), (5, 2)])
+        if m is not None:
+            gone.append((p, goal, us))
+            print("ARTEFACT %-8s -> %-7s avec %s" % (p, goal, ", ".join(sorted(us))), flush=True)
+    print("%d camps relus en 4/2, 4/3, 5/2 ; %d artefacts de la borne" % (len(seen), len(gone)))
+    sys.exit(0)
+
+
+SI = ["SG_S", "SG_T", "SG_E", "Nk", "Nch", "Nmx", "Nlo", "Njo", "IrrSans", "GrtSans", "F:Rpa", "F:Bpg", "F:Lib", "F:PMM"]
+OLD2 = OLD + SI
+INTRA2 = [q for q in INTRA if q not in ("Vl",)] + ["BNr", "ChNr", "H3_F", "nonH3_F", "nonH3_K", "nonH3_C", "LimF1c", "Exj", "Exlo", "Exch", "Mxr"] + SI
+ENC9 = ["Effe_sans_vouloir", "Reqm_sans_mal", "ReqK_dans_r", "quelqu_un_dans_r", "PMMc_tout", "PontBV_sans_choix", "Bvm_sans_savoir", "LimF2_directe",
+        "necessaire_inevitable", "necessaire_sans_cause_dans_r", "Req_inverse", "Empo_reflexif", "Grat_sans_Req", "Nat_tout_choix", "Mm_dans_r"]
+MODELS9 = {"D-2 sans g>e en s3": ("D2M", "3: g>e ; ", ""), "D-2 e bon": ("D2M", "M e ; K g g", "M e ; B e ; K g g"), "D-2 d repare": ("D2M", "Le d ;", "Le d ; Re g d ;"), "D-2 i connait g": ("D2M", "K i i ;", "K i i ; K i g ;"),
+           "D-2 veut": ("D2M", "Pe g d ; Pe g i ; Pe g e ; B g ; B d ; B i ; 2", "Pe g d ; Pe g i ; Pe g e ; Ve g e ; B g ; B d ; B i ; 2"), "D-2 i souffre": ("D2M", "So d ;", "So i ; So e ;"), "D-2 e sans mal": ("D2M", " ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ; Pe g e ; B g ; B d ; B i ; 2", " ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ; Pe g e ; B g ; B d ; B i ; 2"),
+           "theiste sans Vise": ("TH1", "V g d d ;", ""), "theiste d souffre et est mauvais": ("TH1", "So d ;", "So d ; M d ;"), "theiste ignorant e": ("TH1", "K d d ;", "K e e ;"), "N* sans mal": ("STAR", "B d ; M c ;", "B d ;")}
+LARGE = [(4, 2), (4, 3), (5, 2)]
+MUTANTS9 = ENC9 + ["retire:%s/%s" % (t, p) for t, (prem, _) in ROUTES.items() for p in prem] + list(MODELS9)
+PARTS9 = (star2, readings, routes8, links, members, hyps, without_D4, afterwards)
+
+
+def main_t2():
+    args = sys.argv[1:]
+    for flag, units in (("--camps", OLD2), ("--intra", INTRA2)):
+        if flag in args:
+            news = [h for h in NEWH if h not in VOID or h in VOIDP]
+            return hunt(units, news, args[args.index(flag) + 1])
+    if "--recheck" in args:
+        return recheck()
+    if "--large" in args:
+        return large()
+    if "--all-mutants" in args:
+        def run(k):
+            return k, subprocess.run([sys.executable, "-I", os.path.join(HERE, "check_m8_t2.py"), "--mutant", k], capture_output=True, text=True)
+        alive = []
+        with concurrent.futures.ThreadPoolExecutor(8) as ex:
+            for k, p in ex.map(run, MUTANTS9):
+                why = p.stderr.strip().splitlines()[-1] if p.stderr.strip() else "survit"
+                print("%-34s code %d  %s" % (k, p.returncode, why[:170]), flush=True)
+                if p.returncode != 1 or not why.startswith("tue par"):
+                    alive.append(k)
+        print("%d mutants, %d tues ; restent : %s" % (len(MUTANTS9), len(MUTANTS9) - len(alive), ", ".join(alive) or "aucun"))
+        return sys.exit(1 if alive else 0)
+    if "--mutant" in args:
+        k = args[args.index("--mutant") + 1]
+        assert k in MUTANTS9, k
+        MUT.add(k)
+        if k in MODELS9:
+            name, a, b = MODELS9[k]
+            assert globals()[name].count(a) == 1, (k, globals()[name].count(a))
+            globals()[name] = globals()[name].replace(a, b)
+    MUT or print("check_m8.py, sha256 %s ; base_m7.py, sha256 %s ; classes %s, une chose hors domaine en plus" % (SHA8, SHA, CLASSES))
+    for part in PARTS9:
+        t = time.time()
+        part()
+        MUT or print("[%s : %.0f s]" % (part.__name__, time.time() - t), flush=True)
+    if MUT:
+        return print("survit")
+    measure2()
+    encoding9()
+    print(" ".join("%s %d" % kv for kv in sorted(LOG.items())))
+    print("%d controles, %d echecs%s" % (sum(LOG.values()), len(BAD), " : " + " | ".join(BAD) if BAD else ""))
+    sys.exit(1 if BAD else 0)
+
+
+if sys.argv[0].endswith("check_m8_t2.py"):
+    main_t2()
+````
+
+### check_m8_t2.py, de v1 à v2
+
+````diff
+--- check_m8_t2.v1.py
++++ check_m8_t2.v2.py
+@@ -357,7 +357,7 @@
+             ("Ne-13 borne", ["Exb", "Eff"], "AllB", True), ("C-3 puis H3_C", ["H3_C", "nonH3_C"], "~G", True),
+             ("Laisse", ["KM", "PM", "Eff"], "Laisse", True), ("Laisse avec G", ["G", "Exm", "KM", "PM", "Eff"], "Laisse", True), ("Laisse sans Eff", ["G", "Exm", "KM", "PM"], "Laisse", False),
+             ("non Mc", [], "McIgn", True), ("non Nk", [], "NkSavc", True), ("Mc vers Mc_c", ["Mc"], "Mcc", False), ("Mc_c vers Mc", ["Mcc"], "Mc", False),
+-            ("Sc-8", ["Exs", "Sm", "Fnd", "OF"], "G", True), ("L7", ["E1"] + L4, "G", True), ("Grt et SG", ["Grt", "SG"], "G", True), ("Nat et SG", ["Nat", "SG"], "G", True), ("Ign et Nk", ["Ign", "Nk"], "G", True),
++            ("Sc-8", ["Exs", "Sm", "Fnd", "OF"], "G", True), ("L7", ["E1", "Prc"] + L4, "G", True), ("L7 sans Pr_c (APRES)", ["E1"] + L4, "G", False), ("Grt et SG", ["Grt", "SG"], "G", True), ("Nat et SG", ["Nat", "SG"], "G", True), ("Ign et Nk", ["Ign", "Nk"], "G", True),
+             ("Exl et Rpn donnent Irr_sans", ["Exl", "Rpn"], "IrrSans", True), ("Irr_sans est si non G, Irr", ["IrrSans"], "F:Irr", True),
+             ("Eq T98", ["Exm"], "EqT98", True), ("Eq T99", ["Grt"], "EqT99", True), ("Eq T100", ["Nat"], "EqT100", True), ("Eq T102", ["Irr"], "EqT102", True), ("Eq T103", ["Ign"], "EqT103", True),
+             ("SG et constat, inverse", ["Exm", "G"], "SG", True)):
+@@ -409,8 +409,8 @@
+ NEWH = ["%s_%s" % (h, l) for l in "STE" for h in ("KMe", "PMe", "VMe", "Effe")] + ["SG_S", "SG_T", "SG_E", "Nch", "PontBV", "Bvm", "VMb", "Pem", "KMp", "PMp", "VMp", "SGp", "Nats", "Vls", "Grtm", "Vgm", "GrtK", "VgK", "PMMc", "Mmc",
+         "Mxr", "Nmx", "Exch", "Exlo", "Nlo", "Exj", "Njo", "IrrSans", "GrtSans", "LimVe", "LimRe", "ImmF", "LimF2", "KallP", "Ignc", "Mcc", "Nmq", "Cpe", "Dme", "Cmp", "SansE", "AvecE", "NVs", "ExBK"]
+ VOID = [h for h in NEWH if h.partition("_")[0] in ("KMe", "PMe", "VMe", "Effe")] + ["VMb", "KMp", "PMp", "VMp", "Vls", "Vgm", "VgK", "Mmc", "Mcc", "ImmF", "KallP", "Nmq", "AvecE"]
+-ALONG = ["SG_S", "SG_T", "SG_E", "Nch", "Nmx", "Nlo", "Njo", "IrrSans", "GrtSans", "SGp", "SansE", "NVs"]
+-VOIDP = ["ImmF", "KallP", "KMp", "PMp", "VMp", "VMb"]
++ALONG = ["SG_S", "SG_T", "SG_E", "Nch", "Nmx", "Nlo", "Njo", "IrrSans", "GrtSans", "SansE", "NVs"]
++VOIDP = ["ImmF", "KallP", "KMp", "PMp", "VMp", "VMb", "Mmc"]
+ 
+ 
+ def hyps():
+@@ -469,7 +469,7 @@
+         if wrong:
+             return say(False, "ENCODAGE solveur contre calcul direct", c.show() + " " + ", ".join(wrong))
+     say(True, "ENCODAGE solveur contre calcul direct, 300 structures 2/2")
+-    lack = sorted({q.lstrip("~") for q in ASKED} - set(second(rand8(rnd, 2, 2))) - {q for q in ASKED if ":" in q})
++    lack = sorted({q.lstrip("~").rpartition(":")[2].lstrip("~") for q in ASKED} - set(second(rand8(rnd, 2, 2))))
+     say(not lack, "ENCODAGE tout enonce employe a un second encodage", ", ".join(lack))
+ 
+ 
+````
+
+### check_m8_t2.py, de v2 à v3
+
+````diff
+--- check_m8_t2.v2.py
++++ check_m8_t2.v3.py
+@@ -357,7 +357,7 @@
+             ("Ne-13 borne", ["Exb", "Eff"], "AllB", True), ("C-3 puis H3_C", ["H3_C", "nonH3_C"], "~G", True),
+             ("Laisse", ["KM", "PM", "Eff"], "Laisse", True), ("Laisse avec G", ["G", "Exm", "KM", "PM", "Eff"], "Laisse", True), ("Laisse sans Eff", ["G", "Exm", "KM", "PM"], "Laisse", False),
+             ("non Mc", [], "McIgn", True), ("non Nk", [], "NkSavc", True), ("Mc vers Mc_c", ["Mc"], "Mcc", False), ("Mc_c vers Mc", ["Mcc"], "Mc", False),
+-            ("Sc-8", ["Exs", "Sm", "Fnd", "OF"], "G", True), ("L7", ["E1", "Prc"] + L4, "G", True), ("L7 sans Pr_c (APRES)", ["E1"] + L4, "G", False), ("Grt et SG", ["Grt", "SG"], "G", True), ("Nat et SG", ["Nat", "SG"], "G", True), ("Ign et Nk", ["Ign", "Nk"], "G", True),
++            ("Sc-8", ["Exs", "Sm", "Fnd", "OF"], "G", True), ("L7", ["E1", "Prc", "Pc", "b", "Pni"], "G", True), ("L7 sans Pr_c (APRES)", ["E1"] + L4, "G", False), ("Grt et SG", ["Grt", "SG"], "G", True), ("Nat et SG", ["Nat", "SG"], "G", True), ("Ign et Nk", ["Ign", "Nk"], "G", True),
+             ("Exl et Rpn donnent Irr_sans", ["Exl", "Rpn"], "IrrSans", True), ("Irr_sans est si non G, Irr", ["IrrSans"], "F:Irr", True),
+             ("Eq T98", ["Exm"], "EqT98", True), ("Eq T99", ["Grt"], "EqT99", True), ("Eq T100", ["Nat"], "EqT100", True), ("Eq T102", ["Irr"], "EqT102", True), ("Eq T103", ["Ign"], "EqT103", True),
+             ("SG et constat, inverse", ["Exm", "G"], "SG", True)):
+````
+
+### models.py
+
+````python
+import sys
+sys.argv = ["x"]
+exec(open("check_m8_t2.py").read().replace("HERE = os.path.dirname(os.path.abspath(__file__))", "HERE = os.getcwd()"), globals())
+for n in (["Exm", "KM", "PM", "H4V", "Bvm", "Eff", "G"], ["BpgK", "Grt"], ["Bpg", "GrtK"], ["H4V", "ChNr", "PontBV", "Exm", "KM", "PM", "Eff", "G"]):
+    m = find(n)
+    true = set(m.true)
+    for a in sorted(true, key=str):
+        if a[0] == "E":
+            continue
+        t = Con(m.n, m.m, true - {a})
+        if all(t.st(q) for q in n):
+            true = true - {a}
+    print(n, "|", Con(m.n, m.m, true).show())
+MO2 = parse("g,c,d/g,c,d/g ; g>c ; g>d ; 2: g>c ; 2: g>d ; M c ; B d ; Em d c")
+print("Mo-2 : Bpg", MO2.st("Bpg"), "GrtK", MO2.st("GrtK"), "Grtm", MO2.st("Grtm"))
+c = parse("g,c/g ; g>c ; So c ; K g c ; Pe g c ; VaS g c ; KaS g c")
+print("N, lecture S :", {q: bool(c.st(q)) for q in ("G", "Cst_S", "KM_S", "PM_S", "VM_S", "Eff", "KMe_S", "PMe_S", "VMe_S", "Effe_S")})
+c = parse(D2M + " ; KaS g d ; PaS g d ; KaM g e ; PaM g e")
+print("D-2 etendu :", {q: bool(c.st(q)) for q in ("KM", "KM_S", "VM", "VM_S", "KMe_S", "PMe_S", "VMe_S", "Effe_S", "KMe_M", "PMe_M", "VMe_M", "Effe_M")})
+for tag, text in (("N*", STAR), ("D-2", D2M), ("theiste", TH1)):
+    c = parse(text)
+    print(tag, "etats :", {q: bool(c.st(q)) for q in ("KMe_S", "PMe_S", "VMe_S", "Effe_S", "KMe_M")}, "Bvm", bool(c.st("Bvm")), "PontBV", bool(c.st("PontBV")), "Vise(g,d,g)", ("V", 0, sorted("gde" if tag == "theiste" else "gdei" if tag == "D-2" else "gdc").index("g"), 1, 2) in c.true)
+````
+
+### summary.py
+
+````python
+import re, glob
+art = set()
+for l in open("recheck.txt"):
+    m = re.match(r"ARTEFACT (\S+)\s+-> (\S+)\s+avec (.*)", l)
+    if m:
+        art.add((m[1], m[2], frozenset(m[3].split(", "))))
+seen = {}
+for f in sorted(glob.glob("camps_*.txt") + glob.glob("intra_*.txt")):
+    for l in open(f):
+        m = re.match(r"(\S+)\s+-> (\S+)\s+(?:avec (.*)|SEUL)", l)
+        if m:
+            s = frozenset(m[3].split(", ")) if m[3] else frozenset()
+            if (m[1], m[2], s) not in art:
+                seen.setdefault(m[1], {}).setdefault(m[2], set()).add(s)
+for h in sorted(seen, key=lambda q: (q.lstrip("~"), q)):
+    print(h.ljust(9), " ; ".join(t + " " + str(len(v)) + " (" + "+".join(sorted(min(v, key=lambda s: (len(s), sorted(s))))) + ")" for t, v in sorted(seen[h].items())))
+````
+
+### Sortie du lancement 1 du tour 2
+
+````
+check_m8.py, sha256 de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852 ; base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+D-2, enonces du tour 2 de valeur differente de N* : aucun
+theiste, enonces du tour 2 de valeur differente de N* : aucun
+[star2 : 0 s]
+[readings : 0 s]
+[routes8 : 5 s]
+FAIL LIEN L7 : E1, Pni, Pc, bL4 => G | {a} / {b} ; s1: Bon(b) DoitEmpecher(a,u) Empo(a,b) Empo(b,a) Connait(b,a) Connait(b,b) KaE(a,a) KaE(a,b) KaE(b,a) KaE(b,b) KaM(a,a) KaM(a,b) KaM(b,a) KaM(b,b) KaS(a,a) KaS(a,b) KaS(b,a) KaS(b,b) KaT(a,a) KaT(a,b) KaT(b,a) KaT(b,b) Lese(b) Mauvais(a) Mauvais(b) PaE(a,a) PaE(a,b) PaE(b,a) PaE(b,b) PaM(a,a) PaM(a,b) PaM(b,a) PaM(b,b) PaS(a,a) PaS(a,b) PaS(b,a) PaS(b,b) PaT(a,a) PaT(a,b) PaT(b,a) PaT(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Repare(b,b) Souffre(a) Souffre(b) Tient(a,a) Tient(b,b) Vise(a,u,u) VaE(a,a) VaE(a,b) VaE(b,a) VaE(b,b) VaM(a,a) VaM(a,b) VaM(b,a) VaM(b,b) VaS(a,a) VaS(a,b) VaS(b,a) VaS(b,b) VaT(a,a) VaT(a,b) VaT(b,a) VaT(b,b) Veut(a,a) ; s2: Bon(a) Empo(b,a)
+[links : 2 s]
+[members : 0 s]
+FAIL REFUS non SGp donne non G seul : True
+FAIL REFUS non Mmc donne un etre necessaire quelqu'un : False
+[hyps : 11 s]
+[without_D4 : 0 s]
+mesure ETAT_M   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETATs_M  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETAT_S   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETATs_S  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETAT_T   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETATs_T  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETAT_E   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure ETATs_E  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure M88b     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure T99m     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure T99K     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure T100s    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure T98V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_V)
+mesure T99V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grt_V)
+mesure T100V    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nat_V)
+mesure PONT     vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontBV, Exm)
+mesure PONTm    vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontMV, Exb)
+mesure S1       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Exm, Bvm)
+mesure NE2      vers NBP      : 5 premisses, 4 que la conclusion ne rend pas vraies (Cm, KMp, PMp, Eff)
+mesure C1       vers NonPers  : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure C1s      vers GPers    : 2 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure C2       vers nonH3_K  : 4 premisses, 2 que la conclusion ne rend pas vraies (ExCont, LimK1o)
+mesure C3       vers nonH3_C  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure C4       vers nonH3_F  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimF1c, LimF2)
+mesure T105b    vers ~G       : 4 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure S2       vers ~G       : 5 premisses, 2 que la conclusion ne rend pas vraies (Exm, Pem)
+mesure S2s      vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (Cpe, Pem)
+mesure S3       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Dme, Cmp)
+mesure S3s      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Dme)
+mesure CONT     vers ~G       : 6 premisses, 4 que la conclusion ne rend pas vraies (LimC1c, LimC2, Pni, PMMc)
+mesure IGNc     vers ~G       : 2 premisses, 1 que la conclusion ne rend pas vraies (Ignc)
+mesure NE13     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exb)
+mesure NE8      vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure LVE      vers GPers    : 4 premisses, 3 que la conclusion ne rend pas vraies (Exm, VM, LimVe)
+mesure LRE      vers GPers    : 4 premisses, 4 que la conclusion ne rend pas vraies (Exl, Rpa, Rpn, LimRe)
+mesure CHX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exch)
+mesure MAX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Mxr)
+mesure LOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exlo)
+mesure JOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exj)
+mesure RPA      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Rpa)
+mesure BPG      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Bpg)
+mesure IRR      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Irr)
+mesure CRO      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (ExCr)
+mesure BVMs     vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (ExBK, Bvm)
+encodage : une des deux valeurs vue moins de vingt fois : McIgn 0/6000, NkSavc 0/6000, OmUnG 0/6000, Reqm2Req 0/6000, Reqm2ReqK 0/6000, T99cm 0/6000
+FAIL ENCODAGE tout enonce employe a un second encodage | F:Irr
+COHERENCE 44 COHERENT 112 COMMUN 44 D4 2 ENCODAGE 3 ETOILE 8 LECTURE 27 LIEN 60 MEMBRE 56 REFUS 224 RETRAIT 170 ROUTE 44 TEMOIN 170 V3 3
+967 controles, 4 echecs : LIEN L7 : E1, Pni, Pc, bL4 => G | REFUS non SGp donne non G seul : True | REFUS non Mmc donne un etre necessaire quelqu'un : False | ENCODAGE tout enonce employe a un second encodage
+````
+
+### Sortie du lancement 2 du tour 2
+
+````
+check_m8.py, sha256 de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852 ; base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+D-2, enonces du tour 2 de valeur differente de N* : aucun
+theiste, enonces du tour 2 de valeur differente de N* : aucun
+[star2 : 0 s]
+[readings : 0 s]
+[routes8 : 5 s]
+FAIL LIEN L7 : E1, Prc, Pni, Pc, bL4 => G | {a,b} / {} ; s1: a->b b->a DoitEmpecher(b,u) Empo(a,b) Empo(b,a) KaE(a,a) KaE(a,b) KaE(b,a) KaE(b,b) KaM(a,a) KaM(a,b) KaM(b,a) KaM(b,b) KaS(a,a) KaS(a,b) KaS(b,a) KaS(b,b) KaT(a,a) KaT(a,b) KaT(b,a) KaT(b,b) Mauvais(a) PaE(a,a) PaE(a,b) PaE(b,a) PaE(b,b) PaM(a,a) PaM(a,b) PaM(b,a) PaM(b,b) PaS(a,a) PaS(a,b) PaS(b,a) PaS(b,b) PaT(a,a) PaT(a,b) PaT(b,a) PaT(b,b) Peut(a,a) Peut(a,b) Peut(b,a) Peut(b,b) Souffre(a) Tient(a,b) VaE(a,a) VaE(a,b) VaE(b,a) VaE(b,b) VaM(a,a) VaM(a,b) VaM(b,a) VaM(b,b) VaS(a,a) VaS(a,b) VaS(b,a) VaS(b,b) VaT(a,a) VaT(a,b) VaT(b,a) VaT(b,b) Veut(a,a) Veut(b,a) ; s2: Bon(a) Bon(b) Mauvais(b)
+[links : 2 s]
+[members : 0 s]
+[hyps : 11 s]
+[without_D4 : 0 s]
+mesure ETAT_M   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETATs_M  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETAT_S   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETATs_S  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETAT_T   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETATs_T  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETAT_E   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure ETATs_E  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure M88b     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure T99m     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure T99K     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure T100s    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure T98V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_V)
+mesure T99V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grt_V)
+mesure T100V    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nat_V)
+mesure PONT     vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontBV, Exm)
+mesure PONTm    vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontMV, Exb)
+mesure S1       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Exm, Bvm)
+mesure NE2      vers NBP      : 5 premisses, 4 que la conclusion ne rend pas vraies (Cm, KMp, PMp, Eff)
+mesure C1       vers NonPers  : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure C1s      vers GPers    : 2 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure C2       vers nonH3_K  : 4 premisses, 2 que la conclusion ne rend pas vraies (ExCont, LimK1o)
+mesure C3       vers nonH3_C  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure C4       vers nonH3_F  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimF1c, LimF2)
+mesure T105b    vers ~G       : 4 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure S2       vers ~G       : 5 premisses, 2 que la conclusion ne rend pas vraies (Exm, Pem)
+mesure S2s      vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (Cpe, Pem)
+mesure S3       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Dme, Cmp)
+mesure S3s      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Dme)
+mesure CONT     vers ~G       : 6 premisses, 4 que la conclusion ne rend pas vraies (LimC1c, LimC2, Pni, PMMc)
+mesure IGNc     vers ~G       : 2 premisses, 1 que la conclusion ne rend pas vraies (Ignc)
+mesure NE13     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exb)
+mesure NE8      vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure LVE      vers GPers    : 4 premisses, 3 que la conclusion ne rend pas vraies (Exm, VM, LimVe)
+mesure LRE      vers GPers    : 4 premisses, 4 que la conclusion ne rend pas vraies (Exl, Rpa, Rpn, LimRe)
+mesure CHX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exch)
+mesure MAX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Mxr)
+mesure LOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exlo)
+mesure JOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exj)
+mesure RPA      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Rpa)
+mesure BPG      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Bpg)
+mesure IRR      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Irr)
+mesure CRO      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (ExCr)
+mesure BVMs     vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (ExBK, Bvm)
+encodage : une des deux valeurs vue moins de vingt fois : McIgn 0/6000, NkSavc 0/6000, OmUnG 0/6000, Reqm2Req 0/6000, Reqm2ReqK 0/6000, T99cm 0/6000
+COHERENCE 44 COHERENT 112 COMMUN 44 D4 2 ENCODAGE 3 ETOILE 8 LECTURE 27 LIEN 61 MEMBRE 56 REFUS 224 RETRAIT 170 ROUTE 44 TEMOIN 170 V3 3
+968 controles, 1 echecs : LIEN L7 : E1, Prc, Pni, Pc, bL4 => G
+````
+
+### Sortie du lancement 4 du tour 2
+
+````
+check_m8.py, sha256 de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852 ; base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+D-2, enonces du tour 2 de valeur differente de N* : aucun
+theiste, enonces du tour 2 de valeur differente de N* : aucun
+[star2 : 0 s]
+[readings : 0 s]
+[routes8 : 5 s]
+[links : 2 s]
+[members : 0 s]
+[hyps : 11 s]
+[without_D4 : 0 s]
+mesure ETAT_M   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETATs_M  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETAT_S   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETATs_S  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETAT_T   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETATs_T  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETAT_E   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure ETATs_E  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure M88b     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure T99m     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure T99K     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure T100s    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure T98V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_V)
+mesure T99V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grt_V)
+mesure T100V    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nat_V)
+mesure PONT     vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontBV, Exm)
+mesure PONTm    vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontMV, Exb)
+mesure S1       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Exm, Bvm)
+mesure NE2      vers NBP      : 5 premisses, 4 que la conclusion ne rend pas vraies (Cm, KMp, PMp, Eff)
+mesure C1       vers NonPers  : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure C1s      vers GPers    : 2 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure C2       vers nonH3_K  : 4 premisses, 2 que la conclusion ne rend pas vraies (ExCont, LimK1o)
+mesure C3       vers nonH3_C  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure C4       vers nonH3_F  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimF1c, LimF2)
+mesure T105b    vers ~G       : 4 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure S2       vers ~G       : 5 premisses, 2 que la conclusion ne rend pas vraies (Exm, Pem)
+mesure S2s      vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (Cpe, Pem)
+mesure S3       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Dme, Cmp)
+mesure S3s      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Dme)
+mesure CONT     vers ~G       : 6 premisses, 4 que la conclusion ne rend pas vraies (LimC1c, LimC2, Pni, PMMc)
+mesure IGNc     vers ~G       : 2 premisses, 1 que la conclusion ne rend pas vraies (Ignc)
+mesure NE13     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exb)
+mesure NE8      vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure LVE      vers GPers    : 4 premisses, 3 que la conclusion ne rend pas vraies (Exm, VM, LimVe)
+mesure LRE      vers GPers    : 4 premisses, 4 que la conclusion ne rend pas vraies (Exl, Rpa, Rpn, LimRe)
+mesure CHX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exch)
+mesure MAX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Mxr)
+mesure LOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exlo)
+mesure JOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exj)
+mesure RPA      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Rpa)
+mesure BPG      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Bpg)
+mesure IRR      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Irr)
+mesure CRO      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (ExCr)
+mesure BVMs     vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (ExBK, Bvm)
+encodage : une des deux valeurs vue moins de vingt fois : McIgn 0/6000, NkSavc 0/6000, OmUnG 0/6000, Reqm2Req 0/6000, Reqm2ReqK 0/6000, T99cm 0/6000
+COHERENCE 44 COHERENT 112 COMMUN 44 D4 2 ENCODAGE 3 ETOILE 8 LECTURE 27 LIEN 61 MEMBRE 56 REFUS 224 RETRAIT 170 ROUTE 44 TEMOIN 170 V3 3
+968 controles, 0 echecs
+````
+
+### Sortie du lancement 7 du tour 2
+
+````
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/s/492900520090/scratchpad/verif_m8_t2/check_m8_t2.py", line 570, in <module>
+    main_t2()
+    ~~~~~~~^^
+  File "/private/tmp/claude-501/s/492900520090/scratchpad/verif_m8_t2/check_m8_t2.py", line 534, in main_t2
+    return large()
+  File "/private/tmp/claude-501/s/492900520090/scratchpad/verif_m8_t2/check_m8_t2.py", line 486, in large
+    m = find(prem + [neg(goal)], LARGE)
+                                 ^^^^^
+NameError: name 'LARGE' is not defined
+````
+
+### Sortie du lancement 8 du tour 2
+
+````
+check_m8.py, sha256 de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852 ; base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+D-2, enonces du tour 2 de valeur differente de N* : aucun
+theiste, enonces du tour 2 de valeur differente de N* : aucun
+[star2 : 0 s]
+[readings : 0 s]
+FAIL TEMOIN DEUX, IrrSans : a/ ; Le a ; Re a a | manque SG_T
+[routes8 : 5 s]
+[links : 3 s]
+[members : 0 s]
+[hyps : 11 s]
+[without_D4 : 0 s]
+[afterwards : 0 s]
+mesure ETAT_M   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETATs_M  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETAT_S   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETATs_S  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETAT_T   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETATs_T  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETAT_E   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure ETATs_E  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure M88b     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure T99m     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure T99K     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure T100s    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure T98V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_V)
+mesure T99V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grt_V)
+mesure T100V    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nat_V)
+mesure PONT     vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontBV, Exm)
+mesure PONTm    vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontMV, Exb)
+mesure S1       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Exm, Bvm)
+mesure NE2      vers NBP      : 5 premisses, 4 que la conclusion ne rend pas vraies (Cm, KMp, PMp, Eff)
+mesure C1       vers NonPers  : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure C1s      vers GPers    : 2 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure C2       vers nonH3_K  : 4 premisses, 2 que la conclusion ne rend pas vraies (ExCont, LimK1o)
+mesure C3       vers nonH3_C  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure C4       vers nonH3_F  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimF1c, LimF2)
+mesure T105b    vers ~G       : 4 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure S2       vers ~G       : 5 premisses, 2 que la conclusion ne rend pas vraies (Exm, Pem)
+mesure S2s      vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (Cpe, Pem)
+mesure S3       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Dme, Cmp)
+mesure S3s      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Dme)
+mesure CONT     vers ~G       : 6 premisses, 4 que la conclusion ne rend pas vraies (LimC1c, LimC2, Pni, PMMc)
+mesure IGNc     vers ~G       : 2 premisses, 1 que la conclusion ne rend pas vraies (Ignc)
+mesure NE13     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exb)
+mesure NE8      vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure LVE      vers GPers    : 4 premisses, 3 que la conclusion ne rend pas vraies (Exm, VM, LimVe)
+mesure LRE      vers GPers    : 4 premisses, 4 que la conclusion ne rend pas vraies (Exl, Rpa, Rpn, LimRe)
+mesure CHX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exch)
+mesure MAX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Mxr)
+mesure LOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exlo)
+mesure JOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exj)
+mesure RPA      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Rpa)
+mesure BPG      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Bpg)
+mesure IRR      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Irr)
+mesure CRO      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (ExCr)
+mesure NATs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure PMCs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (~PMMc)
+mesure GRKs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure GRMs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure DEUX     vers G        : 2 premisses, 0 que la conclusion ne rend pas vraies (aucune)
+mesure BVMs     vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (ExBK, Bvm)
+encodage : une des deux valeurs vue moins de vingt fois : McIgn 0/6000, NkSavc 0/6000, OmUnG 0/6000, Reqm2Req 0/6000, Reqm2ReqK 0/6000, T99cm 0/6000
+APRES 6 COHERENCE 49 COHERENT 112 COMMUN 49 D4 2 ENCODAGE 3 ETOILE 8 LECTURE 27 LIEN 61 MEMBRE 56 REFUS 224 RETRAIT 180 ROUTE 49 TEMOIN 180 V3 3
+1009 controles, 1 echecs : TEMOIN DEUX, IrrSans : a/ ; Le a ; Re a a
+````
+
+### Sortie du lancement 3 du tour 2, dernière ligne
+
+````
+196 mutants, 196 tues ; restent : aucun
+````
+
+### Sortie du lancement 5 du tour 2, dernière ligne
+
+````
+196 mutants, 194 tues ; restent : Empo_reflexif, Mm_dans_r
+````
+
+### Sortie du lancement 10 du tour 2
+
+````
+Effe_sans_vouloir                  code 1  tue par : RETRAIT ETAT_M sans VMe_M : Cst, KMe_M, PMe_M, Effe_M, E1 => ~G (attendu : non)
+Reqm_sans_mal                      code 1  tue par : LIEN Req_m donne Req_K : rien => Reqm2ReqK
+ReqK_dans_r                        code 1  tue par : LIEN Req donne Req_K : rien => Req2ReqK (attendu : non)
+quelqu_un_dans_r                   code 1  tue par : MEMBRE quelqu'un ailleurs qu'en r : g,c/g ; g>c ; M c ; 2: K g g
+PMMc_tout                          code 1  tue par : MEMBRE Th-5 : g,c/g ; g>c ; Ch g c ; Em g c
+PontBV_sans_choix                  code 1  tue par : RETRAIT PONT sans ChNr : BNr, PontBV, Exm, KM, PM, Eff, E1 => ~G (attendu : non)
+Bvm_sans_savoir                    code 1  tue par : LIEN Bvm seule vers VM_B : Bvm => VMb (attendu : non)
+LimF2_directe                      code 1  tue par : ROUTE C4 : ImmF, LimF1c, LimF2 => nonH3_F
+necessaire_inevitable              code 1  tue par : ROUTE ETAT_M : Cst, KMe_M, PMe_M, VMe_M, Effe_M => ~G
+necessaire_sans_cause_dans_r       code 1  tue par : ROUTE ETAT_M : Cst, KMe_M, PMe_M, VMe_M, Effe_M => ~G
+Req_inverse                        code 1  tue par : ROUTE S3 : Dme, KM, PM, Vg, Eff, Cmp => ~G
+Empo_reflexif                      code 1  tue par : APRES une seule chose nommable, dans r : PMM fausse par l'irreflexivite
+Grat_sans_Req                      code 1  tue par : ROUTE S3 : Dme, KM, PM, Vg, Eff, Cmp => ~G
+Nat_tout_choix                     code 1  tue par : ETOILE D-2 memes valeurs que N* sur 117 enonces
+Mm_dans_r                          code 1  tue par : APRES Sc-7 non Mm (APRES) : H3_C, LimC1c, G, PMM => ~Mm
+retire:ETAT_M/Cst                  code 1  tue par : ROUTE ETAT_M : KMe_M, PMe_M, VMe_M, Effe_M => ~G
+retire:ETAT_M/KMe_M                code 1  tue par : ROUTE ETAT_M : Cst, PMe_M, VMe_M, Effe_M => ~G
+retire:ETAT_M/PMe_M                code 1  tue par : ROUTE ETAT_M : Cst, KMe_M, VMe_M, Effe_M => ~G
+retire:ETAT_M/VMe_M                code 1  tue par : ROUTE ETAT_M : Cst, KMe_M, PMe_M, Effe_M => ~G
+retire:ETAT_M/Effe_M               code 1  tue par : ROUTE ETAT_M : Cst, KMe_M, PMe_M, VMe_M => ~G
+retire:ETATs_M/Cst                 code 1  tue par : ROUTE ETATs_M : SG_M => G
+retire:ETATs_M/SG_M                code 1  tue par : ROUTE ETATs_M : Cst => G
+retire:ETAT_S/Cst_S                code 1  tue par : ROUTE ETAT_S : KMe_S, PMe_S, VMe_S, Effe_S => ~G
+retire:ETAT_S/KMe_S                code 1  tue par : ROUTE ETAT_S : Cst_S, PMe_S, VMe_S, Effe_S => ~G
+retire:ETAT_S/PMe_S                code 1  tue par : ROUTE ETAT_S : Cst_S, KMe_S, VMe_S, Effe_S => ~G
+retire:ETAT_S/VMe_S                code 1  tue par : ROUTE ETAT_S : Cst_S, KMe_S, PMe_S, Effe_S => ~G
+retire:ETAT_S/Effe_S               code 1  tue par : ROUTE ETAT_S : Cst_S, KMe_S, PMe_S, VMe_S => ~G
+retire:ETATs_S/Cst_S               code 1  tue par : ROUTE ETATs_S : SG_S => G
+retire:ETATs_S/SG_S                code 1  tue par : ROUTE ETATs_S : Cst_S => G
+retire:ETAT_T/Cst_T                code 1  tue par : ROUTE ETAT_T : KMe_T, PMe_T, VMe_T, Effe_T => ~G
+retire:ETAT_T/KMe_T                code 1  tue par : ROUTE ETAT_T : Cst_T, PMe_T, VMe_T, Effe_T => ~G
+retire:ETAT_T/PMe_T                code 1  tue par : ROUTE ETAT_T : Cst_T, KMe_T, VMe_T, Effe_T => ~G
+retire:ETAT_T/VMe_T                code 1  tue par : ROUTE ETAT_T : Cst_T, KMe_T, PMe_T, Effe_T => ~G
+retire:ETAT_T/Effe_T               code 1  tue par : ROUTE ETAT_T : Cst_T, KMe_T, PMe_T, VMe_T => ~G
+retire:ETATs_T/Cst_T               code 1  tue par : ROUTE ETATs_T : SG_T => G
+retire:ETATs_T/SG_T                code 1  tue par : ROUTE ETATs_T : Cst_T => G
+retire:ETAT_E/Cst_E                code 1  tue par : ROUTE ETAT_E : KMe_E, PMe_E, VMe_E, Effe_E => ~G
+retire:ETAT_E/KMe_E                code 1  tue par : ROUTE ETAT_E : Cst_E, PMe_E, VMe_E, Effe_E => ~G
+retire:ETAT_E/PMe_E                code 1  tue par : ROUTE ETAT_E : Cst_E, KMe_E, VMe_E, Effe_E => ~G
+retire:ETAT_E/VMe_E                code 1  tue par : ROUTE ETAT_E : Cst_E, KMe_E, PMe_E, Effe_E => ~G
+retire:ETAT_E/Effe_E               code 1  tue par : ROUTE ETAT_E : Cst_E, KMe_E, PMe_E, VMe_E => ~G
+retire:ETATs_E/Cst_E               code 1  tue par : ROUTE ETATs_E : SG_E => G
+retire:ETATs_E/SG_E                code 1  tue par : ROUTE ETATs_E : Cst_E => G
+retire:M88b/Exm                    code 1  tue par : ROUTE M88b : KMe_M, PM, VM, EffB => ~G
+retire:M88b/KMe_M                  code 1  tue par : ROUTE M88b : Exm, PM, VM, EffB => ~G
+retire:M88b/PM                     code 1  tue par : ROUTE M88b : Exm, KMe_M, VM, EffB => ~G
+retire:M88b/VM                     code 1  tue par : ROUTE M88b : Exm, KMe_M, PM, EffB => ~G
+retire:M88b/EffB                   code 1  tue par : ROUTE M88b : Exm, KMe_M, PM, VM => ~G
+retire:T99m/Grtm                   code 1  tue par : ROUTE T99m : KM, PM, Vgm, Eff => ~G
+retire:T99m/KM                     code 1  tue par : ROUTE T99m : Grtm, PM, Vgm, Eff => ~G
+retire:T99m/PM                     code 1  tue par : ROUTE T99m : Grtm, KM, Vgm, Eff => ~G
+retire:T99m/Vgm                    code 1  tue par : ROUTE T99m : Grtm, KM, PM, Eff => ~G
+retire:T99m/Eff                    code 1  tue par : ROUTE T99m : Grtm, KM, PM, Vgm => ~G
+retire:T99K/GrtK                   code 1  tue par : ROUTE T99K : KM, PM, VgK, Eff => ~G
+retire:T99K/KM                     code 1  tue par : ROUTE T99K : GrtK, PM, VgK, Eff => ~G
+retire:T99K/PM                     code 1  tue par : ROUTE T99K : GrtK, KM, VgK, Eff => ~G
+retire:T99K/VgK                    code 1  tue par : ROUTE T99K : GrtK, KM, PM, Eff => ~G
+retire:T99K/Eff                    code 1  tue par : ROUTE T99K : GrtK, KM, PM, VgK => ~G
+retire:T100s/Nats                  code 1  tue par : ROUTE T100s : KM, PM, Vls, Eff => ~G
+retire:T100s/KM                    code 1  tue par : ROUTE T100s : Nats, PM, Vls, Eff => ~G
+retire:T100s/PM                    code 1  tue par : ROUTE T100s : Nats, KM, Vls, Eff => ~G
+retire:T100s/Vls                   code 1  tue par : ROUTE T100s : Nats, KM, PM, Eff => ~G
+retire:T100s/Eff                   code 1  tue par : ROUTE T100s : Nats, KM, PM, Vls => ~G
+retire:T98V/Cst_V                  code 1  tue par : ROUTE T98V : KM_V, PM_V, VM_V, Eff => ~G
+retire:T98V/KM_V                   code 1  tue par : ROUTE T98V : Cst_V, PM_V, VM_V, Eff => ~G
+retire:T98V/PM_V                   code 1  tue par : ROUTE T98V : Cst_V, KM_V, VM_V, Eff => ~G
+retire:T98V/VM_V                   code 1  tue par : ROUTE T98V : Cst_V, KM_V, PM_V, Eff => ~G
+retire:T98V/Eff                    code 1  tue par : ROUTE T98V : Cst_V, KM_V, PM_V, VM_V => ~G
+retire:T99V/Grt_V                  code 1  tue par : ROUTE T99V : KM_V, PM_V, Vg_V, Eff => ~G
+retire:T99V/KM_V                   code 1  tue par : ROUTE T99V : Grt_V, PM_V, Vg_V, Eff => ~G
+retire:T99V/PM_V                   code 1  tue par : ROUTE T99V : Grt_V, KM_V, Vg_V, Eff => ~G
+retire:T99V/Vg_V                   code 1  tue par : ROUTE T99V : Grt_V, KM_V, PM_V, Eff => ~G
+retire:T99V/Eff                    code 1  tue par : ROUTE T99V : Grt_V, KM_V, PM_V, Vg_V => ~G
+retire:T100V/Nat_V                 code 1  tue par : ROUTE T100V : KM_V, PM_V, Vl_V, Eff => ~G
+retire:T100V/KM_V                  code 1  tue par : ROUTE T100V : Nat_V, PM_V, Vl_V, Eff => ~G
+retire:T100V/PM_V                  code 1  tue par : ROUTE T100V : Nat_V, KM_V, Vl_V, Eff => ~G
+retire:T100V/Vl_V                  code 1  tue par : ROUTE T100V : Nat_V, KM_V, PM_V, Eff => ~G
+retire:T100V/Eff                   code 1  tue par : ROUTE T100V : Nat_V, KM_V, PM_V, Vl_V => ~G
+retire:PONT/BNr                    code 1  tue par : ROUTE PONT : ChNr, PontBV, Exm, KM, PM, Eff => ~G
+retire:PONT/ChNr                   code 1  tue par : ROUTE PONT : BNr, PontBV, Exm, KM, PM, Eff => ~G
+retire:PONT/PontBV                 code 1  tue par : ROUTE PONT : BNr, ChNr, Exm, KM, PM, Eff => ~G
+retire:PONT/Exm                    code 1  tue par : ROUTE PONT : BNr, ChNr, PontBV, KM, PM, Eff => ~G
+retire:PONT/KM                     code 1  tue par : ROUTE PONT : BNr, ChNr, PontBV, Exm, PM, Eff => ~G
+retire:PONT/PM                     code 1  tue par : ROUTE PONT : BNr, ChNr, PontBV, Exm, KM, Eff => ~G
+retire:PONT/Eff                    code 1  tue par : ROUTE PONT : BNr, ChNr, PontBV, Exm, KM, PM => ~G
+retire:PONTm/MNr                   code 1  tue par : ROUTE PONTm : ChNr, PontMV, Exb, KB, PB, Eff => ~G
+retire:PONTm/ChNr                  code 1  tue par : ROUTE PONTm : MNr, PontMV, Exb, KB, PB, Eff => ~G
+retire:PONTm/PontMV                code 1  tue par : ROUTE PONTm : MNr, ChNr, Exb, KB, PB, Eff => ~G
+retire:PONTm/Exb                   code 1  tue par : ROUTE PONTm : MNr, ChNr, PontMV, KB, PB, Eff => ~G
+retire:PONTm/KB                    code 1  tue par : ROUTE PONTm : MNr, ChNr, PontMV, Exb, PB, Eff => ~G
+retire:PONTm/PB                    code 1  tue par : ROUTE PONTm : MNr, ChNr, PontMV, Exb, KB, Eff => ~G
+retire:PONTm/Eff                   code 1  tue par : ROUTE PONTm : MNr, ChNr, PontMV, Exb, KB, PB => ~G
+retire:S1/Exm                      code 1  tue par : ROUTE S1 : KM, PM, BNr, Bvm, Eff => ~G
+retire:S1/KM                       code 1  tue par : ROUTE S1 : Exm, PM, BNr, Bvm, Eff => ~G
+retire:S1/PM                       code 1  tue par : ROUTE S1 : Exm, KM, BNr, Bvm, Eff => ~G
+retire:S1/BNr                      code 1  tue par : ROUTE S1 : Exm, KM, PM, Bvm, Eff => ~G
+retire:S1/Bvm                      code 1  tue par : ROUTE S1 : Exm, KM, PM, BNr, Eff => ~G
+retire:S1/Eff                      code 1  tue par : ROUTE S1 : Exm, KM, PM, BNr, Bvm => ~G
+retire:NE2/Cm                      code 1  tue par : ROUTE NE2 : KMp, PMp, VMb, Eff => NBP
+retire:NE2/KMp                     code 1  tue par : ROUTE NE2 : Cm, PMp, VMb, Eff => NBP
+retire:NE2/PMp                     code 1  tue par : ROUTE NE2 : Cm, KMp, VMb, Eff => NBP
+retire:NE2/VMb                     code 1  tue par : ROUTE NE2 : Cm, KMp, PMp, Eff => NBP
+retire:NE2/Eff                     code 1  tue par : ROUTE NE2 : Cm, KMp, PMp, VMb => NBP
+retire:C1/Cm                       code 1  tue par : ROUTE C1 : KMp, PMp, VMp, Eff => NonPers
+retire:C1/KMp                      code 1  tue par : ROUTE C1 : Cm, PMp, VMp, Eff => NonPers
+retire:C1/PMp                      code 1  tue par : ROUTE C1 : Cm, KMp, VMp, Eff => NonPers
+retire:C1/VMp                      code 1  tue par : ROUTE C1 : Cm, KMp, PMp, Eff => NonPers
+retire:C1/Eff                      code 1  tue par : ROUTE C1 : Cm, KMp, PMp, VMp => NonPers
+retire:C1s/Exm                     code 1  tue par : ROUTE C1s : SGp => GPers
+retire:C1s/SGp                     code 1  tue par : ROUTE C1s : Exm => GPers
+retire:C2/ExCont                   code 1  tue par : ROUTE C2 : KallP, Imm_K, LimK1o => nonH3_K
+retire:C2/KallP                    code 1  tue par : ROUTE C2 : ExCont, Imm_K, LimK1o => nonH3_K
+retire:C2/Imm_K                    code 1  tue par : ROUTE C2 : ExCont, KallP, LimK1o => nonH3_K
+retire:C2/LimK1o                   code 1  tue par : ROUTE C2 : ExCont, KallP, Imm_K => nonH3_K
+retire:C3/Imm_C                    code 1  tue par : ROUTE C3 : LimC1c, LimC2 => nonH3_C
+retire:C3/LimC1c                   code 1  tue par : ROUTE C3 : Imm_C, LimC2 => nonH3_C
+retire:C3/LimC2                    code 1  tue par : ROUTE C3 : Imm_C, LimC1c => nonH3_C
+retire:C4/ImmF                     code 1  tue par : ROUTE C4 : LimF1c, LimF2 => nonH3_F
+retire:C4/LimF1c                   code 1  tue par : ROUTE C4 : ImmF, LimF2 => nonH3_F
+retire:C4/LimF2                    code 1  tue par : ROUTE C4 : ImmF, LimF1c => nonH3_F
+retire:T105b/H3_C                  code 1  tue par : ROUTE T105b : Imm_C, LimC1c, LimC2 => ~G
+retire:T105b/Imm_C                 code 1  tue par : ROUTE T105b : H3_C, LimC1c, LimC2 => ~G
+retire:T105b/LimC1c                code 1  tue par : ROUTE T105b : H3_C, Imm_C, LimC2 => ~G
+retire:T105b/LimC2                 code 1  tue par : ROUTE T105b : H3_C, Imm_C, LimC1c => ~G
+retire:S2/Exm                      code 1  tue par : ROUTE S2 : KM, PM, Pem, Nmq => ~G
+retire:S2/KM                       code 1  tue par : ROUTE S2 : Exm, PM, Pem, Nmq => ~G
+retire:S2/PM                       code 1  tue par : ROUTE S2 : Exm, KM, Pem, Nmq => ~G
+retire:S2/Pem                      code 1  tue par : ROUTE S2 : Exm, KM, PM, Nmq => ~G
+retire:S2/Nmq                      code 1  tue par : ROUTE S2 : Exm, KM, PM, Pem => ~G
+retire:S2s/Cpe                     code 1  tue par : ROUTE S2s : Pem, SansE => G
+retire:S2s/Pem                     code 1  tue par : ROUTE S2s : Cpe, SansE => G
+retire:S2s/SansE                   code 1  tue par : ROUTE S2s : Cpe, Pem => G
+retire:S3/Dme                      code 1  tue par : ROUTE S3 : KM, PM, Vg, Eff, Cmp => ~G
+retire:S3/KM                       code 1  tue par : ROUTE S3 : Dme, PM, Vg, Eff, Cmp => ~G
+retire:S3/PM                       code 1  tue par : ROUTE S3 : Dme, KM, Vg, Eff, Cmp => ~G
+retire:S3/Vg                       code 1  tue par : ROUTE S3 : Dme, KM, PM, Eff, Cmp => ~G
+retire:S3/Eff                      code 1  tue par : ROUTE S3 : Dme, KM, PM, Vg, Cmp => ~G
+retire:S3/Cmp                      code 1  tue par : ROUTE S3 : Dme, KM, PM, Vg, Eff => ~G
+retire:S3s/Dme                     code 1  tue par : ROUTE S3s : SansE => G
+retire:S3s/SansE                   code 1  tue par : ROUTE S3s : Dme => G
+retire:CONT/H3_C                   code 1  tue par : ROUTE CONT : LimC1c, LimC2, Pni, PMMc, Mmc => ~G
+retire:CONT/LimC1c                 code 1  tue par : ROUTE CONT : H3_C, LimC2, Pni, PMMc, Mmc => ~G
+retire:CONT/LimC2                  code 1  tue par : ROUTE CONT : H3_C, LimC1c, Pni, PMMc, Mmc => ~G
+retire:CONT/Pni                    code 1  tue par : ROUTE CONT : H3_C, LimC1c, LimC2, PMMc, Mmc => ~G
+retire:CONT/PMMc                   code 1  tue par : ROUTE CONT : H3_C, LimC1c, LimC2, Pni, Mmc => ~G
+retire:CONT/Mmc                    code 1  tue par : ROUTE CONT : H3_C, LimC1c, LimC2, Pni, PMMc => ~G
+retire:IGNc/Ignc                   code 1  tue par : ROUTE IGNc : Mcc => ~G
+retire:IGNc/Mcc                    code 1  tue par : ROUTE IGNc : Ignc => ~G
+retire:NE13/Exb                    code 1  tue par : ROUTE NE13 : KB, PB, VB, Eff => ~G
+retire:NE13/KB                     code 1  tue par : ROUTE NE13 : Exb, PB, VB, Eff => ~G
+retire:NE13/PB                     code 1  tue par : ROUTE NE13 : Exb, KB, VB, Eff => ~G
+retire:NE13/VB                     code 1  tue par : ROUTE NE13 : Exb, KB, PB, Eff => ~G
+retire:NE13/Eff                    code 1  tue par : ROUTE NE13 : Exb, KB, PB, VB => ~G
+retire:NE8/Cm                      code 1  tue par : ROUTE NE8 : KM, PMc, VM, Eff => ~G
+retire:NE8/KM                      code 1  tue par : ROUTE NE8 : Cm, PMc, VM, Eff => ~G
+retire:NE8/PMc                     code 1  tue par : ROUTE NE8 : Cm, KM, VM, Eff => ~G
+retire:NE8/VM                      code 1  tue par : ROUTE NE8 : Cm, KM, PMc, Eff => ~G
+retire:NE8/Eff                     code 1  tue par : ROUTE NE8 : Cm, KM, PMc, VM => ~G
+retire:LVE/G                       code 1  tue par : ROUTE LVE : Exm, VM, LimVe => GPers
+retire:LVE/Exm                     code 1  tue par : ROUTE LVE : G, VM, LimVe => GPers
+retire:LVE/VM                      code 1  tue par : ROUTE LVE : G, Exm, LimVe => GPers
+retire:LVE/LimVe                   code 1  tue par : ROUTE LVE : G, Exm, VM => GPers
+retire:LRE/Exl                     code 1  tue par : ROUTE LRE : Rpa, Rpn, LimRe => GPers
+retire:LRE/Rpa                     code 1  tue par : ROUTE LRE : Exl, Rpn, LimRe => GPers
+retire:LRE/Rpn                     code 1  tue par : ROUTE LRE : Exl, Rpa, LimRe => GPers
+retire:LRE/LimRe                   code 1  tue par : ROUTE LRE : Exl, Rpa, Rpn => GPers
+retire:CHX/Exch                    code 1  tue par : ROUTE CHX : Nch => G
+retire:CHX/Nch                     code 1  tue par : ROUTE CHX : Exch => G
+retire:MAX/Mxr                     code 1  tue par : ROUTE MAX : Nmx => G
+retire:MAX/Nmx                     code 1  tue par : ROUTE MAX : Mxr => G
+retire:LOU/Exlo                    code 1  tue par : ROUTE LOU : Nlo => G
+retire:LOU/Nlo                     code 1  tue par : ROUTE LOU : Exlo => G
+retire:JOU/Exj                     code 1  tue par : ROUTE JOU : Njo => G
+retire:JOU/Njo                     code 1  tue par : ROUTE JOU : Exj => G
+retire:RPA/Rpa                     code 1  tue par : ROUTE RPA : IrrSans => G
+retire:RPA/IrrSans                 code 1  tue par : ROUTE RPA : Rpa => G
+retire:BPG/Bpg                     code 1  tue par : ROUTE BPG : GrtSans => G
+retire:BPG/GrtSans                 code 1  tue par : ROUTE BPG : Bpg => G
+retire:IRR/Irr                     code 1  tue par : ROUTE IRR : F:Rpa => G
+retire:IRR/F:Rpa                   code 1  tue par : ROUTE IRR : Irr => G
+retire:CRO/ExCr                    code 1  tue par : ROUTE CRO : NCr => G
+retire:CRO/NCr                     code 1  tue par : ROUTE CRO : ExCr => G
+retire:NATs/Nats                   code 1  tue par : ROUTE NATs : F:Libs => G
+retire:NATs/F:Libs                 code 1  tue par : ROUTE NATs : Nats => G
+retire:PMCs/~PMMc                  code 1  tue par : ROUTE PMCs : PMMcSans => G
+retire:PMCs/PMMcSans               code 1  tue par : ROUTE PMCs : ~PMMc => G
+retire:GRKs/GrtK                   code 1  tue par : ROUTE GRKs : F:BpgK => G
+retire:GRKs/F:BpgK                 code 1  tue par : ROUTE GRKs : GrtK => G
+retire:GRMs/Grtm                   code 1  tue par : ROUTE GRMs : F:Bpgm => G
+retire:GRMs/F:Bpgm                 code 1  tue par : ROUTE GRMs : Grtm => G
+retire:DEUX/IrrSans                code 1  tue par : ROUTE DEUX : SG_T => G
+retire:DEUX/SG_T                   code 1  tue par : ROUTE DEUX : IrrSans => G
+retire:BVMs/ExBK                   code 1  tue par : ROUTE BVMs : Bvm, NVs => G
+retire:BVMs/Bvm                    code 1  tue par : ROUTE BVMs : ExBK, NVs => G
+retire:BVMs/NVs                    code 1  tue par : ROUTE BVMs : ExBK, Bvm => G
+D-2 sans g>e en s3                 code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ;
+D-2 e bon                          code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; M e ; B e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe
+D-2 d repare                       code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; Re g d ; K i i ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ;
+D-2 i connait g                    code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; K i g ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; 
+D-2 veut                           code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; M e ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ;
+D-2 i souffre                      code 1  tue par : ETOILE D-2 victime distincte du mal
+D-2 e sans mal                     code 1  tue par : ETOILE quatre roles D-2 : g,d,e,i/g/g,d,e,i ; g>d ; g>i ; d>e ; Ch g d ; V g d d ; So d ; Le d ; K i i ; K g g ; K g d ; K g i ; K g e ; Pe g d ; Pe g i ; Pe g 
+theiste sans Vise                  code 1  tue par : ETOILE quatre roles theiste : g,d,e/g/g,d,e ; g>d ; d>e ; Ch g d ;  Pe g d ; Pe g e ; B g ; B d ; M e ; So d ; Le d ; K d d ; K g g ; K g d ; K g e ; 2: K g g ;
+theiste d souffre et est mauvais   code 1  tue par : ETOILE quatre roles theiste : g,d,e/g/g,d,e ; g>d ; d>e ; Ch g d ; V g d d ; Pe g d ; Pe g e ; B g ; B d ; M e ; So d ; M d ; Le d ; K d d ; K g g ; K g d ; K g
+theiste ignorant e                 code 1  tue par : ETOILE theiste ignorant distinct de la victime : True
+N* sans mal                        code 1  tue par : V3 N* D-3 : g,d,c/g/g,c ; g>d ; d>c ; Ch g d ; V g d g ; K g g ; K g d ; K g c ; K c c ; Pe g c ; Pe g d ; B g ; B d ; So c ; Le c ; 2: K g g ; 2: B g ; 3: g>c 
+206 mutants, 206 tues ; restent : aucun
+code 0
+````
+
+### Sortie du lancement 11 du tour 2
+
+````
+ETAT_M   valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETATs_M  valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETAT_S   valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETATs_S  valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETAT_T   valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETATs_T  valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETAT_E   valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+ETATs_E  valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+M88b     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T99m     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T99K     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T100s    valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T98V     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T99V     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+T100V    valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+PONT     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+PONTm    valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+S1       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+NE2      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+C1       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+C1s      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+C2       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+C3       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+C4       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (6 s)
+T105b    valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+S2       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (2 s)
+S2s      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+S3       valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (8 s)
+S3s      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+CONT     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (4 s)
+IGNc     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+NE13     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (2 s)
+NE8      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (1 s)
+LVE      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+LRE      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (2 s)
+CHX      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+MAX      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+LOU      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+JOU      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+RPA      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+BPG      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+IRR      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+CRO      valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+NATs     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+PMCs     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+GRKs     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+GRMs     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+DEUX     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (0 s)
+BVMs     valide en [(4, 2), (4, 3), (5, 2)] : aucun contre-modele (1 s)
+49 routes, 0 echecs
+````
+
+### Sortie du lancement 13 du tour 2
+
+````
+ARTEFACT PMMc     -> ~G      avec Cb, Cnst, Depc
+ARTEFACT PMMc     -> ~G      avec Cb, Cnst, H2s
+ARTEFACT PMMc     -> ~G      avec Cb, Cnst, H2u
+ARTEFACT PMMc     -> ~G      avec Cm, Cnst, Depc
+ARTEFACT PMMc     -> ~G      avec Cm, Cnst, H2s
+ARTEFACT PMMc     -> ~G      avec Cm, Cnst, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, EbAc, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, EbAc, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, ExCont, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, ExCont, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, Exch, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, Exec, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, Exec, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, Exfc, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, Exfc, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, Exh, H2s
+ARTEFACT PMMc     -> ~G      avec Cnst, Exh, H2u
+ARTEFACT PMMc     -> ~G      avec Cnst, H2s, Ign
+ARTEFACT PMMc     -> ~G      avec Cnst, H2s, Nob
+ARTEFACT PMMc     -> ~G      avec Cnst, H2s, Pars
+ARTEFACT PMMc     -> ~G      avec Cnst, H2s, Savc
+ARTEFACT PMMc     -> ~G      avec Cnst, H2u, Nob
+ARTEFACT PMMc     -> ~G      avec Cnst, H2u, Pars
+ARTEFACT ~Cmp     -> NonPers avec Cnsti, Depc, Exec
+ARTEFACT ~Cmp     -> NonPers avec Cnsti, Depc, Exh
+ARTEFACT ~Cmp     -> NonPers avec Fndc, H4_I, b
+ARTEFACT ~Cmp     -> NonPers avec Fndc, ODc, b
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, EbAc
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, ExCont
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, Exec
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, Exfc
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, Exh
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, Nob
+ARTEFACT ~Cmp     -> ~G      avec Cnsti, Depc, Pars
+ARTEFACT ~Cmp     -> ~G      avec Fndc, H4_I, b
+ARTEFACT ~Cmp     -> ~G      avec Fndc, ODc, b
+ARTEFACT ~Grtm    -> ~G      avec Cm, Cnst, Depc
+ARTEFACT ~Grtm    -> ~G      avec Cm, Cnst, H2s
+ARTEFACT ~Grtm    -> ~G      avec Cm, Cnst, H2u
+710 camps relus en 4/2, 4/3, 5/2 ; 39 artefacts de la borne
+````
+
+### Sortie du lancement 14 du tour 2
+
+````
+base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+[constats : 0 s]
+[routes8 : 1 s]
+[others : 10 s]
+[scopes : 0 s]
+[refusals8 : 1 s]
+[camps8 : 1 s]
+[after : 0 s]
+encodage : une des deux valeurs vue moins de vingt fois : D4, ReqI, Self, T99c, T99cN
+atomes de N etoile dont le retrait ne change aucune des affirmations de T97 (b) : d>c, 2: B g, 3: B g, 3: M c (sur 23)
+APRES 34 CAMP 68 COHERENCE 18 COMMUN 16 ENCODAGE 3 EXTENSION 9 FORCE 11 LEMME 1 MESURE 7 MODELE 15 PORTEE 25 REFUS 89 RETRAIT 70 ROUTE 32 SOEUR 20 TEMOIN 59 VIDE 39
+516 controles, 0 echecs
+````
+
+### Sortie du lancement 15 du tour 2
+
+````
+['Exm', 'KM', 'PM', 'H4V', 'Bvm', 'Eff', 'G'] | {b} / {b} ; s1: Connait(b,b) Mauvais(b) Peut(b,b) ; s2: Bon(b)
+['BpgK', 'Grt'] | {a,b} / {a} ; s1: Bon(a) Empo(a,b) Mauvais(b) ; s2: Mauvais(a)
+['Bpg', 'GrtK'] | {a,b} / {a,b} ; s1: Bon(a) Empo(a,b) Mauvais(b)
+['H4V', 'ChNr', 'PontBV', 'Exm', 'KM', 'PM', 'Eff', 'G'] | {b} / {b} ; s1: Choisit(b,u) Connait(b,b) Mauvais(b) Peut(b,b) ; s2: Bon(b)
+Mo-2 : Bpg True GrtK True Grtm True
+N, lecture S : {'G': True, 'Cst_S': True, 'KM_S': True, 'PM_S': True, 'VM_S': False, 'Eff': True, 'KMe_S': True, 'PMe_S': False, 'VMe_S': True, 'Effe_S': True}
+D-2 etendu : {'KM': True, 'KM_S': True, 'VM': False, 'VM_S': False, 'KMe_S': True, 'PMe_S': True, 'VMe_S': False, 'Effe_S': True, 'KMe_M': True, 'PMe_M': True, 'VMe_M': False, 'Effe_M': True}
+N* etats : {'KMe_S': False, 'PMe_S': False, 'VMe_S': False, 'Effe_S': True, 'KMe_M': False} Bvm False PontBV False Vise(g,d,g) True
+D-2 etats : {'KMe_S': False, 'PMe_S': False, 'VMe_S': False, 'Effe_S': True, 'KMe_M': False} Bvm False PontBV False Vise(g,d,g) False
+theiste etats : {'KMe_S': False, 'PMe_S': False, 'VMe_S': False, 'Effe_S': True, 'KMe_M': False} Bvm False PontBV False Vise(g,d,g) False
+````
+
+### Sortie du lancement 16 du tour 2
+
+````
+~Bvm      G 15 (SG) ; GPers 6 (Fnd+H4_C+OF) ; ~G 9 (AG)
+~Cmp      G 13 (SG) ; GPers 13 (ChNr+Lib+Nch) ; ~G 9 (AG)
+Cpe       G 14 (SG) ; GPers 5 (Fnd+H4_C+OF) ; ~G 8 (AG)
+~Cpe      ~G 10 (Cm+KM+Om_E)
+Dme       G 13 (SG) ; GPers 1 (Kall+Lib+Nch) ; ~G 8 (AG)
+ExBK      G 15 (SG) ; GPers 6 (Fnd+H4_C+OF) ; ~G 9 (AG)
+~ExBK     ~G 16 (BNr+Cm+KM)
+Exch      G 4 (Nch) ; NonPers 1 (Autd+Fdep+Prov) ; ~G 32 (Aut0+TbN)
+~Exch     G 10 (Cm+F:Lib) ; GPers 1 (Cm+F:Lib+Kall)
+Exj       G 1 (Njo)
+Exlo      G 1 (Nlo)
+~Exlo     ~G 1 (Lou)
+GrtK      G 13 (SG) ; GPers 1 (Kall+Lib+Nch) ; ~G 8 (AG)
+~GrtK     G 11 (Cm+Sans_V) ; GPers 3 (Cm+H4_C+Sans_V) ; ~G 7 (Avec_V+Cm)
+GrtSans   G 14 (Bpg) ; GPers 1 (Bpg+Cm+KM)
+~GrtSans  NonPers 1 () ; ~G 1 ()
+Grtm      G 13 (SG) ; GPers 1 (Kall+Lib+Nch) ; ~G 8 (AG)
+~Grtm     G 5 (GrtSans) ; GPers 9 (Cm+DonN+Sans_V) ; ~G 4 (Avec_V+Cm)
+Ignc      G 4 (Nk) ; GPers 1 (Kall+Nk) ; ~G 32 (Aut0+TbN)
+ImmF      ~G 14 (Aut0+H3_F+LimF1c)
+~ImmF     G 1 () ; GPers 1 ()
+IrrSans   G 3 (F:Rpa)
+~IrrSans  NonPers 1 () ; ~G 1 ()
+KMp       ~G 32 (ChNr+Cm+nonH3_K)
+~KMp      G 1 () ; GPers 1 ()
+~KallP    G 1 () ; GPers 1 ()
+LimF2     ~G 3 (Cnsti+DonN+LimF1c)
+~Mmc      G 1 () ; GPers 1 ()
+Mxr       G 2 (F:PMM)
+~Mxr      ~G 3 (ChNr+LimC1c+Mm)
+~NVs      NonPers 1 () ; ~G 1 ()
+Nats      G 6 (F:Lib) ; ~G 6 (AG)
+~Nats     G 20 (Cm+Nch) ; GPers 6 (Cm+Kall+Nch) ; NonPers 1 (LimC1c+Rb_V+Uval) ; ~G 29 (Aut0+Exm+TbN)
+Nch       G 15 (Exch) ; GPers 4 (Cm+F:Lib+Kall)
+~Nch      NonPers 1 () ; ~G 1 ()
+Njo       G 1 (Exj)
+~Njo      NonPers 1 () ; ~G 1 ()
+Nlo       G 1 (Exlo)
+~Nlo      NonPers 1 () ; ~G 1 ()
+Nmx       G 1 (Mxr)
+~Nmx      NonPers 1 () ; ~G 1 ()
+~PMMc     G 2 (F:PMM+L4) ; ~G 10 (Cnst+H2d)
+~PMp      G 1 () ; GPers 1 ()
+~Pem      G 14 (SG) ; GPers 8 (Cb+SG+TbN) ; ~G 8 (AG)
+~PontBV   G 16 (SG) ; GPers 3 (DonN+Fndc+OFc) ; ~G 9 (AG)
+SG_E      G 19 (Exe)
+~SG_E     NonPers 1 () ; ~G 1 ()
+SG_S      G 1 (Exs)
+~SG_S     NonPers 1 () ; ~G 1 ()
+SG_T      G 3 (Exl)
+~SG_T     NonPers 1 () ; ~G 1 ()
+SGp       G 10 (Cm)
+~SGp      G 13 (SG) ; NonPers 1 () ; ~G 52 (AG)
+~SansE    NonPers 1 () ; ~G 1 ()
+~VMb      G 1 () ; GPers 1 ()
+~VMp      G 1 () ; GPers 1 ()
+````
+
+### Sortie du lancement 17 du tour 2
+
+````
+check_m8.py, sha256 de7442f7cb3a827b3c11e74cd64e906deb8b867102f893fcf5cdfb8db462d852 ; base_m7.py, sha256 9557b46e0e031292728ce902c8e79fffee2c8b842977fb1042336bd9f83a08c0 ; classes [(2, 2), (3, 2), (2, 3), (3, 3)], une chose hors domaine en plus
+D-2, enonces du tour 2 de valeur differente de N* : aucun
+theiste, enonces du tour 2 de valeur differente de N* : aucun
+[star2 : 0 s]
+[readings : 0 s]
+[routes8 : 5 s]
+[links : 2 s]
+[members : 0 s]
+[hyps : 11 s]
+[without_D4 : 0 s]
+[afterwards : 0 s]
+mesure ETAT_M   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETATs_M  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst)
+mesure ETAT_S   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETATs_S  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_S)
+mesure ETAT_T   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETATs_T  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_T)
+mesure ETAT_E   vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure ETATs_E  vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Cst_E)
+mesure M88b     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure T99m     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure T99K     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure T100s    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure T98V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cst_V)
+mesure T99V     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Grt_V)
+mesure T100V    vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Nat_V)
+mesure PONT     vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontBV, Exm)
+mesure PONTm    vers ~G       : 7 premisses, 2 que la conclusion ne rend pas vraies (PontMV, Exb)
+mesure S1       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Exm, Bvm)
+mesure NE2      vers NBP      : 5 premisses, 4 que la conclusion ne rend pas vraies (Cm, KMp, PMp, Eff)
+mesure C1       vers NonPers  : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure C1s      vers GPers    : 2 premisses, 1 que la conclusion ne rend pas vraies (Exm)
+mesure C2       vers nonH3_K  : 4 premisses, 2 que la conclusion ne rend pas vraies (ExCont, LimK1o)
+mesure C3       vers nonH3_C  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure C4       vers nonH3_F  : 3 premisses, 2 que la conclusion ne rend pas vraies (LimF1c, LimF2)
+mesure T105b    vers ~G       : 4 premisses, 2 que la conclusion ne rend pas vraies (LimC1c, LimC2)
+mesure S2       vers ~G       : 5 premisses, 2 que la conclusion ne rend pas vraies (Exm, Pem)
+mesure S2s      vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (Cpe, Pem)
+mesure S3       vers ~G       : 6 premisses, 2 que la conclusion ne rend pas vraies (Dme, Cmp)
+mesure S3s      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Dme)
+mesure CONT     vers ~G       : 6 premisses, 4 que la conclusion ne rend pas vraies (LimC1c, LimC2, Pni, PMMc)
+mesure IGNc     vers ~G       : 2 premisses, 1 que la conclusion ne rend pas vraies (Ignc)
+mesure NE13     vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Exb)
+mesure NE8      vers ~G       : 5 premisses, 1 que la conclusion ne rend pas vraies (Cm)
+mesure LVE      vers GPers    : 4 premisses, 3 que la conclusion ne rend pas vraies (Exm, VM, LimVe)
+mesure LRE      vers GPers    : 4 premisses, 4 que la conclusion ne rend pas vraies (Exl, Rpa, Rpn, LimRe)
+mesure CHX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exch)
+mesure MAX      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Mxr)
+mesure LOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exlo)
+mesure JOU      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Exj)
+mesure RPA      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Rpa)
+mesure BPG      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Bpg)
+mesure IRR      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Irr)
+mesure CRO      vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (ExCr)
+mesure NATs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Nats)
+mesure PMCs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (~PMMc)
+mesure GRKs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (GrtK)
+mesure GRMs     vers G        : 2 premisses, 1 que la conclusion ne rend pas vraies (Grtm)
+mesure DEUX     vers G        : 2 premisses, 0 que la conclusion ne rend pas vraies (aucune)
+mesure BVMs     vers G        : 3 premisses, 2 que la conclusion ne rend pas vraies (ExBK, Bvm)
+encodage : une des deux valeurs vue moins de vingt fois : McIgn 0/6000, NkSavc 0/6000, OmUnG 0/6000, Reqm2Req 0/6000, Reqm2ReqK 0/6000, T99cm 0/6000
+APRES 6 COHERENCE 49 COHERENT 112 COMMUN 49 D4 2 ENCODAGE 3 ETOILE 8 LECTURE 27 LIEN 61 MEMBRE 56 REFUS 224 RETRAIT 180 ROUTE 49 TEMOIN 180 V3 3
+1009 controles, 0 echecs
+````
+
+### Sorties de `--camps`, tour 2
+
+````
+[partie 0/8]
+fin SG_S      G  ; 237 appels au solveur, 8423 modeles
+SG_T      -> G  avec IrrSans
+fin SG_T      G  ; 235 appels au solveur, 8448 modeles
+SG_E      -> G  avec Exe
+SG_E      -> G  avec Exec
+SG_E      -> G  avec Exr, Min
+SG_E      -> G  avec Exh, Sds
+SG_E      -> G  avec Exh, Sdsc
+SG_E      -> G  avec Exh, SdsF
+SG_E      -> G  avec Exh, Min
+SG_E      -> G  avec Has, Exr, Sds
+SG_E      -> G  avec Has, Exr, SdsF
+SG_E      -> G  avec Exr, Sds, Dn
+SG_E      -> G  avec Exr, Sds, Sh
+SG_E      -> G  avec Exr, Sds, Autn
+SG_E      -> G  avec Exr, Sds, Rb_D
+SG_E      -> G  avec Exr, Sds, Sans_D
+SG_E      -> G  avec Exr, SdsF, Dn
+SG_E      -> G  avec Exr, SdsF, Sh
+SG_E      -> G  avec Exr, SdsF, Autn
+SG_E      -> G  avec Exr, SdsF, Rb_D
+SG_E      -> G  avec Exr, SdsF, Sans_D
+fin SG_E      G  ; 212 appels au solveur, 8450 modeles
+Nch       -> G  avec Exm, F:Lib
+Nch       -> G  avec Cm, F:Lib
+Nch       -> G  avec GrtSans, F:Lib
+Nch       -> G  avec Exv, Rb_V, F:Lib
+Nch       -> G  avec Exv, Sans_V, F:Lib
+Nch       -> G  avec Uval, Rb_V, F:Lib
+Nch       -> G  avec Uval, Sans_V, F:Lib
+fin Nch       G  ; 217 appels au solveur, 8454 modeles
+fin PontBV    G  ; 211 appels au solveur, 8454 modeles
+fin Bvm       G  ; 211 appels au solveur, 8454 modeles
+fin VMb       G  ; 211 appels au solveur, 8454 modeles
+fin Pem       G  ; 211 appels au solveur, 8454 modeles
+fin KMp       G  ; 211 appels au solveur, 8454 modeles
+fin PMp       G  ; 211 appels au solveur, 8454 modeles
+fin VMp       G  ; 211 appels au solveur, 8454 modeles
+SGp       -> G  avec Exm
+SGp       -> G  avec Cm
+SGp       -> G  avec GrtSans
+SGp       -> G  avec Exv, Rb_V
+SGp       -> G  avec Exv, Sans_V
+SGp       -> G  avec Uval, Rb_V
+SGp       -> G  avec Uval, Sans_V
+fin SGp       G  ; 189 appels au solveur, 8457 modeles
+Nats      -> G  avec SG
+Nats      -> G  avec F:Lib
+Nats      -> G  avec Fnd, OF
+Nats      -> G  avec Fndc, OFc
+Nats      -> G  avec Rb_V, F:Bpg
+Nats      -> G  avec Sans_V, F:Bpg
+fin Nats      G  ; 199 appels au solveur, 8476 modeles
+Grtm      -> G  avec SG
+Grtm      -> G  avec Nec, F:Lib
+Grtm      -> G  avec Fnd, OF
+Grtm      -> G  avec Fndc, OFc
+Grtm      -> G  avec Rb_V, F:Bpg
+Grtm      -> G  avec Sans_V, F:Bpg
+Grtm      -> G  avec Nch, F:Lib
+Grtm      -> G  avec Has, Prov, F:Lib
+Grtm      -> G  avec Prov, Autn, F:Lib
+Grtm      -> G  avec Prov, Rb_D, F:Lib
+Grtm      -> G  avec Prov, Sans_D, F:Lib
+Grtm      -> G  avec LimC1c, OFc, F:Lib
+fin Grtm      G  ; 244 appels au solveur, 8534 modeles
+GrtK      -> G  avec SG
+GrtK      -> G  avec Nec, F:Lib
+GrtK      -> G  avec Fnd, OF
+GrtK      -> G  avec Fndc, OFc
+GrtK      -> G  avec Rb_V, F:Bpg
+GrtK      -> G  avec Sans_V, F:Bpg
+GrtK      -> G  avec Nch, F:Lib
+GrtK      -> G  avec Has, Prov, F:Lib
+GrtK      -> G  avec Prov, Autn, F:Lib
+GrtK      -> G  avec Prov, Rb_D, F:Lib
+GrtK      -> G  avec Prov, Sans_D, F:Lib
+GrtK      -> G  avec LimC1c, OFc, F:Lib
+fin GrtK      G  ; 230 appels au solveur, 8578 modeles
+fin PMMc      G  ; 249 appels au solveur, 8616 modeles
+fin Mmc       G  ; 211 appels au solveur, 8616 modeles
+Mxr       -> G  avec Nmx
+Mxr       -> G  avec F:PMM
+fin Mxr       G  ; 213 appels au solveur, 8616 modeles
+fin Nmx       G  ; 218 appels au solveur, 8623 modeles
+Exch      -> G  avec Nch
+Exch      -> G  avec Prov, Autn
+Exch      -> G  avec Prov, Sans_D
+Exch      -> G  avec Prov, ObD, Sans_O
+fin Exch      G  ; 213 appels au solveur, 8671 modeles
+Exlo      -> G  avec Nlo
+fin Exlo      G  ; 244 appels au solveur, 8703 modeles
+fin Nlo       G  ; 211 appels au solveur, 8703 modeles
+Exj       -> G  avec Njo
+fin Exj       G  ; 236 appels au solveur, 8727 modeles
+fin Njo       G  ; 211 appels au solveur, 8727 modeles
+IrrSans   -> G  avec SG_T
+IrrSans   -> G  avec F:Rpa
+fin IrrSans   G  ; 211 appels au solveur, 8727 modeles
+GrtSans   -> G  avec SG
+GrtSans   -> G  avec F:Bpg
+GrtSans   -> G  avec Nec, F:Lib
+GrtSans   -> G  avec Fnd, OF
+GrtSans   -> G  avec Fndc, OFc
+GrtSans   -> G  avec Nch, F:Lib
+GrtSans   -> G  avec Has, Prov, F:Lib
+GrtSans   -> G  avec Prov, Autn, F:Lib
+GrtSans   -> G  avec Prov, Rb_D, F:Lib
+GrtSans   -> G  avec Prov, Sans_D, F:Lib
+GrtSans   -> G  avec LimC1c, OFc, F:Lib
+fin GrtSans   G  ; 187 appels au solveur, 8730 modeles
+fin LimVe     G  ; 211 appels au solveur, 8730 modeles
+fin LimRe     G  ; 211 appels au solveur, 8730 modeles
+fin ImmF      G  ; 211 appels au solveur, 8730 modeles
+fin LimF2     G  ; 221 appels au solveur, 8740 modeles
+fin KallP     G  ; 211 appels au solveur, 8740 modeles
+Ignc      -> G  avec Nk
+Ignc      -> G  avec Prov, Autn
+Ignc      -> G  avec Prov, Sans_D
+Ignc      -> G  avec Prov, ObD, Sans_O
+fin Ignc      G  ; 245 appels au solveur, 8818 modeles
+Cpe       -> G  avec SG
+Cpe       -> G  avec L4, Nk
+Cpe       -> G  avec Nec, F:Lib
+Cpe       -> G  avec Fnd, OF
+Cpe       -> G  avec Fndc, OFc
+Cpe       -> G  avec Rb_V, F:Bpg
+Cpe       -> G  avec Sans_V, F:Bpg
+Cpe       -> G  avec Nch, F:Lib
+Cpe       -> G  avec Has, Prov, F:Lib
+Cpe       -> G  avec Prov, Autn, F:Lib
+Cpe       -> G  avec Prov, Rb_D, F:Lib
+Cpe       -> G  avec Prov, Sans_D, F:Lib
+Cpe       -> G  avec LimC1c, OFc, F:Lib
+fin Cpe       G  ; 405 appels au solveur, 9036 modeles
+Dme       -> G  avec SG
+Dme       -> G  avec Nec, F:Lib
+Dme       -> G  avec Fnd, OF
+Dme       -> G  avec Fndc, OFc
+Dme       -> G  avec Rb_V, F:Bpg
+Dme       -> G  avec Sans_V, F:Bpg
+Dme       -> G  avec Nch, F:Lib
+Dme       -> G  avec Has, Prov, F:Lib
+Dme       -> G  avec Prov, Autn, F:Lib
+Dme       -> G  avec Prov, Rb_D, F:Lib
+Dme       -> G  avec Prov, Sans_D, F:Lib
+Dme       -> G  avec LimC1c, OFc, F:Lib
+fin Dme       G  ; 266 appels au solveur, 9116 modeles
+fin Cmp       G  ; 211 appels au solveur, 9116 modeles
+fin SansE     G  ; 211 appels au solveur, 9116 modeles
+fin NVs       G  ; 211 appels au solveur, 9116 modeles
+ExBK      -> G  avec SG
+ExBK      -> G  avec Sans_V
+ExBK      -> G  avec L4, Nk
+ExBK      -> G  avec Nec, F:Lib
+ExBK      -> G  avec Fnd, OF
+ExBK      -> G  avec Fndc, OFc
+ExBK      -> G  avec Nch, F:Lib
+ExBK      -> G  avec Pc, Kdep, OFc
+ExBK      -> G  avec Pc, Bdep, OFc
+ExBK      -> G  avec Has, Prov, F:Lib
+ExBK      -> G  avec Prov, Autn, F:Lib
+ExBK      -> G  avec Prov, Rb_D, F:Lib
+ExBK      -> G  avec Prov, Sans_D, F:Lib
+ExBK      -> G  avec LimC1c, OFc, F:Lib
+fin ExBK      G  ; 302 appels au solveur, 9235 modeles
+code 0
+[partie 1/8]
+fin SG_S      ~G ; 493 appels au solveur, 8497 modeles
+fin SG_T      ~G ; 393 appels au solveur, 8497 modeles
+fin SG_E      ~G ; 393 appels au solveur, 8497 modeles
+fin Nch       ~G ; 393 appels au solveur, 8497 modeles
+fin PontBV    ~G ; 408 appels au solveur, 8512 modeles
+fin Bvm       ~G ; 399 appels au solveur, 8518 modeles
+fin VMb       ~G ; 403 appels au solveur, 8528 modeles
+fin Pem       ~G ; 395 appels au solveur, 8530 modeles
+KMp       -> ~G avec Kdep, H3_C, Exm
+KMp       -> ~G avec Kdep, H3_C, Cm
+KMp       -> ~G avec Kdep, H3_F, Exm
+KMp       -> ~G avec Kdep, H3_F, Cm
+KMp       -> ~G avec Kdep, Exm, H4_C
+KMp       -> ~G avec Kdep, Exm, H4_F
+KMp       -> ~G avec Kdep, Exm, DonN
+KMp       -> ~G avec Kdep, Cm, H4_C
+KMp       -> ~G avec Kdep, Cm, H4_F
+KMp       -> ~G avec Kdep, Cm, DonN
+KMp       -> ~G avec Kdep, Cm, TbN
+KMp       -> ~G avec H3_C, nonH3_K, Exm
+KMp       -> ~G avec H3_C, nonH3_K, Cm
+KMp       -> ~G avec H3_F, nonH3_K, Exm
+KMp       -> ~G avec H3_F, nonH3_K, Cm
+KMp       -> ~G avec nonH3_K, Exm, H4_C
+KMp       -> ~G avec nonH3_K, Exm, H4_F
+KMp       -> ~G avec nonH3_K, Exm, DonN
+KMp       -> ~G avec nonH3_K, Cm, H4_C
+KMp       -> ~G avec nonH3_K, Cm, H4_F
+KMp       -> ~G avec nonH3_K, Cm, DonN
+KMp       -> ~G avec nonH3_K, Cm, TbN
+fin KMp       ~G ; 474 appels au solveur, 8589 modeles
+fin PMp       ~G ; 433 appels au solveur, 8629 modeles
+fin VMp       ~G ; 422 appels au solveur, 8658 modeles
+fin SGp       ~G ; 403 appels au solveur, 8664 modeles
+Nats      -> ~G avec AG
+Nats      -> ~G avec Temps, Depc
+Nats      -> ~G avec H4_I, Depc
+Nats      -> ~G avec Dep, OD
+Nats      -> ~G avec Depc, ODc
+fin Nats      ~G ; 465 appels au solveur, 8761 modeles
+Grtm      -> ~G avec AG
+Grtm      -> ~G avec Temps, Depc
+Grtm      -> ~G avec H4_I, Depc
+Grtm      -> ~G avec Dep, OD
+Grtm      -> ~G avec Depc, ODc
+fin Grtm      ~G ; 369 appels au solveur, 8762 modeles
+GrtK      -> ~G avec AG
+GrtK      -> ~G avec Temps, Depc
+GrtK      -> ~G avec H4_I, Depc
+GrtK      -> ~G avec Dep, OD
+GrtK      -> ~G avec Depc, ODc
+fin GrtK      ~G ; 369 appels au solveur, 8763 modeles
+PMMc      -> ~G avec ExCont, H2s, Cnst
+PMMc      -> ~G avec ExCont, H2u, Cnst
+PMMc      -> ~G avec H2s, Cnst, Cb
+PMMc      -> ~G avec H2s, Cnst, Cm
+PMMc      -> ~G avec H2s, Cnst, Exfc
+PMMc      -> ~G avec H2s, Cnst, Exec
+PMMc      -> ~G avec H2s, Cnst, Exh
+PMMc      -> ~G avec H2s, Cnst, Nob
+PMMc      -> ~G avec H2s, Cnst, Pars
+PMMc      -> ~G avec H2s, Cnst, EbAc
+PMMc      -> ~G avec H2u, Cnst, Cb
+PMMc      -> ~G avec H2u, Cnst, Cm
+PMMc      -> ~G avec H2u, Cnst, Exfc
+PMMc      -> ~G avec H2u, Cnst, Exec
+PMMc      -> ~G avec H2u, Cnst, Exh
+PMMc      -> ~G avec H2u, Cnst, Nob
+PMMc      -> ~G avec H2u, Cnst, Pars
+PMMc      -> ~G avec H2u, Cnst, EbAc
+PMMc      -> ~G avec Cnst, Cb, Depc
+PMMc      -> ~G avec Cnst, Cm, Depc
+fin PMMc      ~G ; 1350 appels au solveur, 9700 modeles
+fin Mmc       ~G ; 393 appels au solveur, 9700 modeles
+fin Mxr       ~G ; 393 appels au solveur, 9700 modeles
+fin Nmx       ~G ; 393 appels au solveur, 9700 modeles
+Exch      -> ~G avec Temps, H2s
+Exch      -> ~G avec Temps, H2d
+Exch      -> ~G avec Temps, H2u
+Exch      -> ~G avec H2s, Cnsti
+Exch      -> ~G avec H2d, Cnst
+Exch      -> ~G avec H2d, Cnsti
+Exch      -> ~G avec H2u, Cnsti
+Exch      -> ~G avec Fdep, TbN
+Exch      -> ~G avec Has, TbN
+Exch      -> ~G avec Hasc, TbN
+Exch      -> ~G avec Prov, Avec_D
+Exch      -> ~G avec nonH3_F, TbN
+Exch      -> ~G avec Aut0, TbN
+Exch      -> ~G avec TbN, Rb_D
+Exch      -> ~G avec TbN, Avec_D
+Exch      -> ~G avec Temps, LimF1c, TbN
+Exch      -> ~G avec H2s, Uval, ODc
+Exch      -> ~G avec H2d, Uval, ODc
+Exch      -> ~G avec H2u, Uval, ODc
+Exch      -> ~G avec Cnsti, LimF1c, TbN
+Exch      -> ~G avec Nht, Pt, TbN
+Exch      -> ~G avec Fdep, Prov, Autd
+Exch      -> ~G avec Hasc, Prov, Autd
+Exch      -> ~G avec Hasc, ChD, Autd
+Exch      -> ~G avec Prov, nonH3_F, Autd
+Exch      -> ~G avec Prov, Autd, Aut0
+Exch      -> ~G avec Prov, ObD, Avec_O
+Exch      -> ~G avec TbN, ObD, Rb_O
+Exch      -> ~G avec TbN, ObD, Avec_O
+fin Exch      ~G ; 532 appels au solveur, 9947 modeles
+fin Exlo      ~G ; 531 appels au solveur, 10085 modeles
+fin Nlo       ~G ; 393 appels au solveur, 10085 modeles
+fin Exj       ~G ; 580 appels au solveur, 10272 modeles
+fin Njo       ~G ; 393 appels au solveur, 10272 modeles
+fin IrrSans   ~G ; 393 appels au solveur, 10272 modeles
+fin GrtSans   ~G ; 393 appels au solveur, 10272 modeles
+fin LimVe     ~G ; 393 appels au solveur, 10272 modeles
+fin LimRe     ~G ; 393 appels au solveur, 10272 modeles
+ImmF      -> ~G avec ExCont, LimF1c, TbN
+ImmF      -> ~G avec LimF1c, H3_F, Aut0
+ImmF      -> ~G avec LimF1c, H3_F, Rb_D
+ImmF      -> ~G avec LimF1c, H3_F, Avec_D
+ImmF      -> ~G avec LimF1c, Cb, TbN
+ImmF      -> ~G avec LimF1c, Cm, TbN
+ImmF      -> ~G avec LimF1c, H4_F, Aut0
+ImmF      -> ~G avec LimF1c, H4_F, Rb_D
+ImmF      -> ~G avec LimF1c, H4_F, Avec_D
+ImmF      -> ~G avec LimF1c, Exfc, Dvn
+ImmF      -> ~G avec LimF1c, Exfc, TbN
+ImmF      -> ~G avec LimF1c, Exec, TbN
+ImmF      -> ~G avec LimF1c, TbN, Pars
+ImmF      -> ~G avec LimF1c, TbN, EbAc
+fin ImmF      ~G ; 521 appels au solveur, 10386 modeles
+LimF2     -> ~G avec Cnsti, LimF1c, H3_F
+LimF2     -> ~G avec Cnsti, LimF1c, H4_F
+LimF2     -> ~G avec Cnsti, LimF1c, DonN
+fin LimF2     ~G ; 440 appels au solveur, 10430 modeles
+fin KallP     ~G ; 461 appels au solveur, 10498 modeles
+Ignc      -> ~G avec Temps, H2s
+Ignc      -> ~G avec Temps, H2d
+Ignc      -> ~G avec Temps, H2u
+Ignc      -> ~G avec H2s, Cnsti
+Ignc      -> ~G avec H2d, Cnst
+Ignc      -> ~G avec H2d, Cnsti
+Ignc      -> ~G avec H2u, Cnsti
+Ignc      -> ~G avec Fdep, TbN
+Ignc      -> ~G avec Has, TbN
+Ignc      -> ~G avec Hasc, TbN
+Ignc      -> ~G avec Prov, Avec_D
+Ignc      -> ~G avec nonH3_F, TbN
+Ignc      -> ~G avec Aut0, TbN
+Ignc      -> ~G avec TbN, Rb_D
+Ignc      -> ~G avec TbN, Avec_D
+Ignc      -> ~G avec Temps, LimF1c, TbN
+Ignc      -> ~G avec H2s, Uval, ODc
+Ignc      -> ~G avec H2d, Uval, ODc
+Ignc      -> ~G avec H2u, Uval, ODc
+Ignc      -> ~G avec Cnsti, LimF1c, TbN
+Ignc      -> ~G avec Nht, Pt, TbN
+Ignc      -> ~G avec Fdep, Prov, Autd
+Ignc      -> ~G avec Hasc, Prov, Autd
+Ignc      -> ~G avec Hasc, ChD, Autd
+Ignc      -> ~G avec Prov, nonH3_F, Autd
+Ignc      -> ~G avec Prov, Autd, Aut0
+Ignc      -> ~G avec Prov, ObD, Avec_O
+Ignc      -> ~G avec TbN, ObD, Rb_O
+Ignc      -> ~G avec TbN, ObD, Avec_O
+fin Ignc      ~G ; 482 appels au solveur, 10696 modeles
+Cpe       -> ~G avec AG
+Cpe       -> ~G avec Temps, Depc
+Cpe       -> ~G avec H4_I, Depc
+Cpe       -> ~G avec Dep, OD
+Cpe       -> ~G avec Depc, ODc
+fin Cpe       ~G ; 882 appels au solveur, 11210 modeles
+Dme       -> ~G avec AG
+Dme       -> ~G avec Temps, Depc
+Dme       -> ~G avec H4_I, Depc
+Dme       -> ~G avec Dep, OD
+Dme       -> ~G avec Depc, ODc
+fin Dme       ~G ; 602 appels au solveur, 11444 modeles
+fin Cmp       ~G ; 393 appels au solveur, 11444 modeles
+fin SansE     ~G ; 393 appels au solveur, 11444 modeles
+fin NVs       ~G ; 393 appels au solveur, 11444 modeles
+ExBK      -> ~G avec AG
+ExBK      -> ~G avec Avec_V
+ExBK      -> ~G avec Temps, Depc
+ExBK      -> ~G avec H4_I, Depc
+ExBK      -> ~G avec Dep, OD
+ExBK      -> ~G avec Depc, ODc
+fin ExBK      ~G ; 683 appels au solveur, 11767 modeles
+code 0
+[partie 2/8]
+fin SG_S      GPers ; 116 appels au solveur, 8406 modeles
+fin SG_T      GPers ; 164 appels au solveur, 8406 modeles
+fin SG_E      GPers ; 269 appels au solveur, 8422 modeles
+fin Nch       GPers ; 109 appels au solveur, 8422 modeles
+fin PontBV    GPers ; 107 appels au solveur, 8422 modeles
+fin Bvm       GPers ; 107 appels au solveur, 8422 modeles
+fin VMb       GPers ; 107 appels au solveur, 8422 modeles
+fin Pem       GPers ; 107 appels au solveur, 8422 modeles
+fin KMp       GPers ; 108 appels au solveur, 8423 modeles
+fin PMp       GPers ; 107 appels au solveur, 8423 modeles
+fin VMp       GPers ; 107 appels au solveur, 8423 modeles
+fin SGp       GPers ; 401 appels au solveur, 8429 modeles
+fin Nats      GPers ; 279 appels au solveur, 8442 modeles
+fin Grtm      GPers ; 213 appels au solveur, 8447 modeles
+fin GrtK      GPers ; 211 appels au solveur, 8450 modeles
+fin PMMc      GPers ; 275 appels au solveur, 8566 modeles
+fin Mmc       GPers ; 107 appels au solveur, 8566 modeles
+fin Mxr       GPers ; 221 appels au solveur, 8566 modeles
+fin Nmx       GPers ; 109 appels au solveur, 8568 modeles
+fin Exch      GPers ; 274 appels au solveur, 8652 modeles
+fin Exlo      GPers ; 179 appels au solveur, 8667 modeles
+fin Nlo       GPers ; 107 appels au solveur, 8667 modeles
+fin Exj       GPers ; 181 appels au solveur, 8684 modeles
+fin Njo       GPers ; 107 appels au solveur, 8684 modeles
+fin IrrSans   GPers ; 221 appels au solveur, 8684 modeles
+fin GrtSans   GPers ; 220 appels au solveur, 8684 modeles
+fin LimVe     GPers ; 107 appels au solveur, 8684 modeles
+fin LimRe     GPers ; 107 appels au solveur, 8684 modeles
+fin ImmF      GPers ; 159 appels au solveur, 8684 modeles
+fin LimF2     GPers ; 129 appels au solveur, 8706 modeles
+fin KallP     GPers ; 108 appels au solveur, 8706 modeles
+fin Ignc      GPers ; 218 appels au solveur, 8733 modeles
+Cpe       -> GPers avec H4_C, Fnd, OF
+Cpe       -> GPers avec H4_C, Fndc, OFc
+Cpe       -> GPers avec H4_F, Fndc, OFc
+fin Cpe       GPers ; 363 appels au solveur, 8851 modeles
+fin Dme       GPers ; 253 appels au solveur, 8893 modeles
+fin Cmp       GPers ; 107 appels au solveur, 8893 modeles
+fin SansE     GPers ; 107 appels au solveur, 8893 modeles
+fin NVs       GPers ; 107 appels au solveur, 8893 modeles
+ExBK      -> GPers avec H3_K, Fndc, OFc
+ExBK      -> GPers avec H4_C, Fnd, OF
+ExBK      -> GPers avec H4_C, Fndc, OFc
+ExBK      -> GPers avec H4_F, Fnd, OF
+ExBK      -> GPers avec H4_F, Fndc, OFc
+fin ExBK      GPers ; 395 appels au solveur, 8967 modeles
+code 0
+[partie 3/8]
+fin SG_S      NonPers ; 130 appels au solveur, 8403 modeles
+fin SG_T      NonPers ; 180 appels au solveur, 8405 modeles
+fin SG_E      NonPers ; 271 appels au solveur, 8425 modeles
+fin Nch       NonPers ; 125 appels au solveur, 8425 modeles
+fin PontBV    NonPers ; 124 appels au solveur, 8425 modeles
+fin Bvm       NonPers ; 121 appels au solveur, 8426 modeles
+fin VMb       NonPers ; 123 appels au solveur, 8429 modeles
+fin Pem       NonPers ; 120 appels au solveur, 8429 modeles
+fin KMp       NonPers ; 127 appels au solveur, 8436 modeles
+fin PMp       NonPers ; 124 appels au solveur, 8440 modeles
+fin VMp       NonPers ; 127 appels au solveur, 8447 modeles
+fin SGp       NonPers ; 352 appels au solveur, 8459 modeles
+fin Nats      NonPers ; 295 appels au solveur, 8470 modeles
+fin Grtm      NonPers ; 237 appels au solveur, 8470 modeles
+fin GrtK      NonPers ; 248 appels au solveur, 8470 modeles
+fin PMMc      NonPers ; 447 appels au solveur, 8777 modeles
+fin Mmc       NonPers ; 120 appels au solveur, 8777 modeles
+fin Mxr       NonPers ; 232 appels au solveur, 8777 modeles
+fin Nmx       NonPers ; 159 appels au solveur, 8780 modeles
+Exch      -> NonPers avec Fdep, Prov, Autd
+fin Exch      NonPers ; 315 appels au solveur, 8906 modeles
+fin Exlo      NonPers ; 192 appels au solveur, 8919 modeles
+fin Nlo       NonPers ; 125 appels au solveur, 8919 modeles
+fin Exj       NonPers ; 190 appels au solveur, 8932 modeles
+fin Njo       NonPers ; 124 appels au solveur, 8932 modeles
+fin IrrSans   NonPers ; 245 appels au solveur, 8932 modeles
+fin GrtSans   NonPers ; 236 appels au solveur, 8932 modeles
+fin LimVe     NonPers ; 120 appels au solveur, 8932 modeles
+fin LimRe     NonPers ; 121 appels au solveur, 8932 modeles
+fin ImmF      NonPers ; 132 appels au solveur, 8944 modeles
+fin LimF2     NonPers ; 139 appels au solveur, 8963 modeles
+fin KallP     NonPers ; 121 appels au solveur, 8964 modeles
+fin Ignc      NonPers ; 297 appels au solveur, 9050 modeles
+fin Cpe       NonPers ; 511 appels au solveur, 9205 modeles
+fin Dme       NonPers ; 287 appels au solveur, 9253 modeles
+fin Cmp       NonPers ; 120 appels au solveur, 9253 modeles
+fin SansE     NonPers ; 126 appels au solveur, 9253 modeles
+fin NVs       NonPers ; 120 appels au solveur, 9253 modeles
+fin ExBK      NonPers ; 521 appels au solveur, 9347 modeles
+code 0
+[partie 4/8]
+~PontBV   -> G  avec SG
+~PontBV   -> G  avec Sans_V
+~PontBV   -> G  avec L4, Nch
+~PontBV   -> G  avec Nec, F:Lib
+~PontBV   -> G  avec Fnd, OF
+~PontBV   -> G  avec Fndc, OFc
+~PontBV   -> G  avec Nch, F:Lib
+~PontBV   -> G  avec Pc, Cdep, OFc
+~PontBV   -> G  avec Pc, Bdep, OFc
+~PontBV   -> G  avec Has, Prov, F:Lib
+~PontBV   -> G  avec Prov, Autn, F:Lib
+~PontBV   -> G  avec Prov, Rb_D, F:Lib
+~PontBV   -> G  avec Prov, Sans_D, F:Lib
+~PontBV   -> G  avec LimC1c, Uval, OFc
+~PontBV   -> G  avec LimC1c, OFc, F:Lib
+fin ~PontBV   G  ; 385 appels au solveur, 8598 modeles
+~Bvm      -> G  avec SG
+~Bvm      -> G  avec Sans_V
+~Bvm      -> G  avec L4, Nk
+~Bvm      -> G  avec Nec, F:Lib
+~Bvm      -> G  avec Fnd, OF
+~Bvm      -> G  avec Fndc, OFc
+~Bvm      -> G  avec Nch, F:Lib
+~Bvm      -> G  avec Pc, Kdep, OFc
+~Bvm      -> G  avec Pc, Bdep, OFc
+~Bvm      -> G  avec Has, Prov, F:Lib
+~Bvm      -> G  avec Prov, Autn, F:Lib
+~Bvm      -> G  avec Prov, Rb_D, F:Lib
+~Bvm      -> G  avec Prov, Sans_D, F:Lib
+~Bvm      -> G  avec LimC1c, OFc, F:Lib
+fin ~Bvm      G  ; 525 appels au solveur, 8940 modeles
+~VMb      -> G  SEUL
+~Pem      -> G  avec SG
+~Pem      -> G  avec L4, Nk
+~Pem      -> G  avec Nec, F:Lib
+~Pem      -> G  avec Fnd, OF
+~Pem      -> G  avec Fndc, OFc
+~Pem      -> G  avec Rb_V, F:Bpg
+~Pem      -> G  avec Sans_V, F:Bpg
+~Pem      -> G  avec Nch, F:Lib
+~Pem      -> G  avec Has, Prov, F:Lib
+~Pem      -> G  avec Prov, Autn, F:Lib
+~Pem      -> G  avec Prov, Rb_D, F:Lib
+~Pem      -> G  avec Prov, Sans_D, F:Lib
+~Pem      -> G  avec LimC1c, OFc, F:Lib
+fin ~Pem      G  ; 575 appels au solveur, 9328 modeles
+~KMp      -> G  SEUL
+~PMp      -> G  SEUL
+~VMp      -> G  SEUL
+~SGp      -> G  avec SG
+~SGp      -> G  avec Nec, F:Lib
+~SGp      -> G  avec Fnd, OF
+~SGp      -> G  avec Fndc, OFc
+~SGp      -> G  avec Rb_V, F:Bpg
+~SGp      -> G  avec Sans_V, F:Bpg
+~SGp      -> G  avec Nch, F:Lib
+~SGp      -> G  avec Has, Prov, F:Lib
+~SGp      -> G  avec Prov, Autn, F:Lib
+~SGp      -> G  avec Prov, Rb_D, F:Lib
+~SGp      -> G  avec Prov, Sans_D, F:Lib
+~SGp      -> G  avec LimC1c, OFc, F:Lib
+fin ~SGp      G  ; 186 appels au solveur, 9328 modeles
+~Nats     -> G  avec Nec, GrtSans
+~Nats     -> G  avec Exm, Nch
+~Nats     -> G  avec Cm, Nch
+~Nats     -> G  avec Nch, GrtSans
+~Nats     -> G  avec Nec, Exv, Sans_V
+~Nats     -> G  avec Nec, Uval, Sans_V
+~Nats     -> G  avec Has, Prov, GrtSans
+~Nats     -> G  avec Prov, Exm, Autn
+~Nats     -> G  avec Prov, Exm, Sans_D
+~Nats     -> G  avec Prov, Autn, GrtSans
+~Nats     -> G  avec Prov, Rb_D, GrtSans
+~Nats     -> G  avec Prov, Sans_D, GrtSans
+~Nats     -> G  avec LimC1c, OFc, GrtSans
+~Nats     -> G  avec Exv, Rb_V, Nch
+~Nats     -> G  avec Exv, Sans_V, Nch
+~Nats     -> G  avec Uval, Rb_V, Nch
+~Nats     -> G  avec Uval, Sans_V, Nch
+fin ~Nats     G  ; 234 appels au solveur, 9332 modeles
+~Grtm     -> G  avec GrtSans
+~Grtm     -> G  avec Exv, Sans_V
+~Grtm     -> G  avec Exm, Sans_V
+~Grtm     -> G  avec Cm, Sans_V
+~Grtm     -> G  avec Uval, Sans_V
+fin ~Grtm     G  ; 208 appels au solveur, 9338 modeles
+~GrtK     -> G  avec Nec, GrtSans
+~GrtK     -> G  avec Exv, Sans_V
+~GrtK     -> G  avec Exm, Sans_V
+~GrtK     -> G  avec Cm, Sans_V
+~GrtK     -> G  avec Uval, Sans_V
+~GrtK     -> G  avec Rb_V, GrtSans
+~GrtK     -> G  avec Sans_V, GrtSans
+~GrtK     -> G  avec Has, Prov, GrtSans
+~GrtK     -> G  avec Prov, Autn, GrtSans
+~GrtK     -> G  avec Prov, Rb_D, GrtSans
+~GrtK     -> G  avec Prov, Sans_D, GrtSans
+fin ~GrtK     G  ; 318 appels au solveur, 9443 modeles
+~PMMc     -> G  avec L4, Nmx
+~PMMc     -> G  avec L4, F:PMM
+fin ~PMMc     G  ; 196 appels au solveur, 9446 modeles
+~Mmc      -> G  SEUL
+fin ~Mxr      G  ; 236 appels au solveur, 9471 modeles
+~Exch     -> G  avec Exm, F:Lib
+~Exch     -> G  avec Cm, F:Lib
+~Exch     -> G  avec GrtSans, F:Lib
+~Exch     -> G  avec Exv, Rb_V, F:Lib
+~Exch     -> G  avec Exv, Sans_V, F:Lib
+~Exch     -> G  avec Uval, Rb_V, F:Lib
+~Exch     -> G  avec Uval, Sans_V, F:Lib
+fin ~Exch     G  ; 213 appels au solveur, 9471 modeles
+fin ~Exlo     G  ; 211 appels au solveur, 9471 modeles
+fin ~Exj      G  ; 211 appels au solveur, 9471 modeles
+fin ~LimVe    G  ; 233 appels au solveur, 9493 modeles
+fin ~LimRe    G  ; 261 appels au solveur, 9543 modeles
+~ImmF     -> G  SEUL
+fin ~LimF2    G  ; 212 appels au solveur, 9566 modeles
+~KallP    -> G  SEUL
+fin ~Ignc     G  ; 211 appels au solveur, 9566 modeles
+fin ~Cpe      G  ; 211 appels au solveur, 9566 modeles
+fin ~Dme      G  ; 211 appels au solveur, 9566 modeles
+~Cmp      -> G  avec SG
+~Cmp      -> G  avec Sans_V
+~Cmp      -> G  avec Nec, F:Lib
+~Cmp      -> G  avec Fnd, OF
+~Cmp      -> G  avec Fndc, OFc
+~Cmp      -> G  avec Nch, F:Lib
+~Cmp      -> G  avec Pc, Bdep, OFc
+~Cmp      -> G  avec Has, Prov, F:Lib
+~Cmp      -> G  avec Prov, Autn, F:Lib
+~Cmp      -> G  avec Prov, Rb_D, F:Lib
+~Cmp      -> G  avec Prov, Sans_D, F:Lib
+~Cmp      -> G  avec LimC1c, OFc, F:Lib
+fin ~Cmp      G  ; 733 appels au solveur, 10119 modeles
+fin ~ExBK     G  ; 211 appels au solveur, 10119 modeles
+code 0
+[partie 5/8]
+~SG_S     -> ~G SEUL
+~SG_T     -> ~G SEUL
+~SG_E     -> ~G SEUL
+~Nch      -> ~G SEUL
+~PontBV   -> ~G avec AG
+~PontBV   -> ~G avec Avec_V
+~PontBV   -> ~G avec Temps, Depc
+~PontBV   -> ~G avec H4_I, Depc
+~PontBV   -> ~G avec Dep, OD
+~PontBV   -> ~G avec Depc, ODc
+fin ~PontBV   ~G ; 768 appels au solveur, 8805 modeles
+~Bvm      -> ~G avec AG
+~Bvm      -> ~G avec Avec_V
+~Bvm      -> ~G avec Temps, Depc
+~Bvm      -> ~G avec H4_I, Depc
+~Bvm      -> ~G avec Dep, OD
+~Bvm      -> ~G avec Depc, ODc
+fin ~Bvm      ~G ; 942 appels au solveur, 9387 modeles
+~Pem      -> ~G avec AG
+~Pem      -> ~G avec Temps, Depc
+~Pem      -> ~G avec H4_I, Depc
+~Pem      -> ~G avec Dep, OD
+~Pem      -> ~G avec Depc, ODc
+fin ~Pem      ~G ; 951 appels au solveur, 9970 modeles
+~SGp      -> ~G avec H3_C
+~SGp      -> ~G avec H3_K
+~SGp      -> ~G avec H3_F
+~SGp      -> ~G avec H4_C
+~SGp      -> ~G avec H4_F
+~SGp      -> ~G avec AG
+~SGp      -> ~G avec DonN
+~SGp      -> ~G avec Temps, Depc
+~SGp      -> ~G avec ExCont, TbN
+~SGp      -> ~G avec Cb, TbN
+~SGp      -> ~G avec Cm, TbN
+~SGp      -> ~G avec H4_I, Depc
+~SGp      -> ~G avec Dep, OD
+~SGp      -> ~G avec Depc, ODc
+~SGp      -> ~G avec Exf, Dvn
+~SGp      -> ~G avec Exfc, Dvn
+~SGp      -> ~G avec Exfc, TbN
+~SGp      -> ~G avec Exec, TbN
+~SGp      -> ~G avec Dvn, NF
+~SGp      -> ~G avec ChD, Autd
+~SGp      -> ~G avec Autn, Don_D
+~SGp      -> ~G avec Autd, Eb_D
+~SGp      -> ~G avec Autd, Don_D
+~SGp      -> ~G avec TbN, Pars
+~SGp      -> ~G avec TbN, EbAc
+~SGp      -> ~G avec ExCont, Prov, Autd
+~SGp      -> ~G avec Prov, Cb, Autd
+~SGp      -> ~G avec Prov, Cm, Autd
+~SGp      -> ~G avec Prov, Exfc, Autd
+~SGp      -> ~G avec Prov, Exec, Autd
+~SGp      -> ~G avec Prov, Autd, Pars
+~SGp      -> ~G avec Prov, Autd, EbAc
+~SGp      -> ~G avec Exf, Sds, Autd
+~SGp      -> ~G avec Exfc, Sds, Autd
+~SGp      -> ~G avec Exfc, Sdsc, Autd
+~SGp      -> ~G avec Exfc, Dn, Dv
+~SGp      -> ~G avec Exfc, Dv, Autn
+~SGp      -> ~G avec Exfc, Dv, Autd
+~SGp      -> ~G avec Exec, Tri, Autd
+~SGp      -> ~G avec Sds, Dn, NF
+~SGp      -> ~G avec Sds, NF, Autn
+~SGp      -> ~G avec Sds, NF, Autd
+~SGp      -> ~G avec Autn, AcD, Don_A
+~SGp      -> ~G avec Autd, Pars, AcD
+~SGp      -> ~G avec Autd, EbAc, AcD
+~SGp      -> ~G avec Autd, AcD, Eb_A
+~SGp      -> ~G avec Autd, AcD, Don_A
+fin ~SGp      ~G ; 518 appels au solveur, 10195 modeles
+~Nats     -> ~G avec Temps, H2s, Exm
+~Nats     -> ~G avec Temps, H2d, Exm
+~Nats     -> ~G avec Temps, H2u, Exm
+~Nats     -> ~G avec Nec, Exv, Avec_V
+~Nats     -> ~G avec Nec, nonH4V, Uval
+~Nats     -> ~G avec Nec, Bdep, Uval
+~Nats     -> ~G avec Nec, Uval, Avec_V
+~Nats     -> ~G avec H2s, Cnsti, Exm
+~Nats     -> ~G avec H2d, Cnst, Exm
+~Nats     -> ~G avec H2d, Cnsti, Exm
+~Nats     -> ~G avec H2u, Cnsti, Exm
+~Nats     -> ~G avec Fdep, Exm, TbN
+~Nats     -> ~G avec Has, Exm, TbN
+~Nats     -> ~G avec Hasc, Exm, TbN
+~Nats     -> ~G avec Prov, Exm, Avec_D
+~Nats     -> ~G avec LimC1c, nonH4V, Uval
+~Nats     -> ~G avec LimC1c, Bdep, Uval
+~Nats     -> ~G avec LimC1c, Uval, Rb_V
+~Nats     -> ~G avec LimC1c, Uval, Avec_V
+~Nats     -> ~G avec nonH3_F, Exm, TbN
+~Nats     -> ~G avec Exm, Aut0, TbN
+~Nats     -> ~G avec Exm, TbN, Rb_D
+~Nats     -> ~G avec Exm, TbN, Avec_D
+fin ~Nats     ~G ; 533 appels au solveur, 10305 modeles
+~Grtm     -> ~G avec Exv, Avec_V
+~Grtm     -> ~G avec Exm, Avec_V
+~Grtm     -> ~G avec Cm, Avec_V
+~Grtm     -> ~G avec Uval, Avec_V
+~Grtm     -> ~G avec H2s, Cnst, Cm
+~Grtm     -> ~G avec H2u, Cnst, Cm
+~Grtm     -> ~G avec Cnst, Cm, Depc
+fin ~Grtm     ~G ; 742 appels au solveur, 10647 modeles
+~GrtK     -> ~G avec Exv, Avec_V
+~GrtK     -> ~G avec Exm, Avec_V
+~GrtK     -> ~G avec Cm, Avec_V
+~GrtK     -> ~G avec Uval, Avec_V
+fin ~GrtK     ~G ; 399 appels au solveur, 10649 modeles
+~PMMc     -> ~G avec Temps, H2s
+~PMMc     -> ~G avec Temps, H2d
+~PMMc     -> ~G avec Temps, H2u
+~PMMc     -> ~G avec H2s, Cnsti
+~PMMc     -> ~G avec H2d, Cnst
+~PMMc     -> ~G avec H2d, Cnsti
+~PMMc     -> ~G avec H2u, Cnsti
+fin ~PMMc     ~G ; 325 appels au solveur, 10653 modeles
+fin ~Mxr      ~G ; 518 appels au solveur, 10778 modeles
+~Nmx      -> ~G SEUL
+fin ~Exch     ~G ; 393 appels au solveur, 10778 modeles
+fin ~Exlo     ~G ; 393 appels au solveur, 10778 modeles
+~Nlo      -> ~G SEUL
+fin ~Exj      ~G ; 393 appels au solveur, 10778 modeles
+~Njo      -> ~G SEUL
+~IrrSans  -> ~G SEUL
+~GrtSans  -> ~G SEUL
+fin ~LimVe    ~G ; 425 appels au solveur, 10810 modeles
+fin ~LimRe    ~G ; 623 appels au solveur, 11040 modeles
+fin ~LimF2    ~G ; 492 appels au solveur, 11173 modeles
+fin ~Ignc     ~G ; 393 appels au solveur, 11173 modeles
+fin ~Cpe      ~G ; 393 appels au solveur, 11173 modeles
+fin ~Dme      ~G ; 393 appels au solveur, 11173 modeles
+~Cmp      -> ~G avec AG
+~Cmp      -> ~G avec Avec_V
+~Cmp      -> ~G avec Temps, Depc
+~Cmp      -> ~G avec H4_I, Depc
+~Cmp      -> ~G avec Dep, OD
+~Cmp      -> ~G avec Depc, ODc
+~Cmp      -> ~G avec b, H4_I, Fndc
+~Cmp      -> ~G avec b, Fndc, ODc
+~Cmp      -> ~G avec ExCont, Cnsti, Depc
+~Cmp      -> ~G avec Cnsti, Depc, Exfc
+~Cmp      -> ~G avec Cnsti, Depc, Exec
+~Cmp      -> ~G avec Cnsti, Depc, Exh
+~Cmp      -> ~G avec Cnsti, Depc, Nob
+~Cmp      -> ~G avec Cnsti, Depc, Pars
+~Cmp      -> ~G avec Cnsti, Depc, EbAc
+fin ~Cmp      ~G ; 1121 appels au solveur, 11924 modeles
+~SansE    -> ~G SEUL
+~NVs      -> ~G SEUL
+fin ~ExBK     ~G ; 393 appels au solveur, 11924 modeles
+code 0
+[partie 6/8]
+~PontBV   -> GPers avec H4_C, Fndc, OFc
+~PontBV   -> GPers avec Fndc, OFc, DonN
+fin ~PontBV   GPers ; 429 appels au solveur, 8524 modeles
+~Bvm      -> GPers avec H3_K, Fndc, OFc
+~Bvm      -> GPers avec H4_C, Fnd, OF
+~Bvm      -> GPers avec H4_C, Fndc, OFc
+~Bvm      -> GPers avec H4_F, Fnd, OF
+~Bvm      -> GPers avec H4_F, Fndc, OFc
+fin ~Bvm      GPers ; 470 appels au solveur, 8663 modeles
+~VMb      -> GPers SEUL
+~Pem      -> GPers avec Cb, SG, TbN
+~Pem      -> GPers avec H4_C, Fnd, OF
+~Pem      -> GPers avec H4_C, Fndc, OFc
+~Pem      -> GPers avec H4_F, Fndc, OFc
+~Pem      -> GPers avec SG, Exfc, Dvn
+~Pem      -> GPers avec SG, Exfc, TbN
+fin ~Pem      GPers ; 419 appels au solveur, 8801 modeles
+~KMp      -> GPers SEUL
+~PMp      -> GPers SEUL
+~VMp      -> GPers SEUL
+fin ~Nats     GPers ; 121 appels au solveur, 8806 modeles
+~Grtm     -> GPers avec H3_C, Cm, Sans_V
+~Grtm     -> GPers avec H3_K, Cm, Sans_V
+~Grtm     -> GPers avec H3_F, Cm, Sans_V
+~Grtm     -> GPers avec Cm, H4_C, Sans_V
+~Grtm     -> GPers avec Cm, H4_F, Sans_V
+~Grtm     -> GPers avec Cm, DonN, Sans_V
+~Grtm     -> GPers avec Cm, TbN, Sans_V
+~Grtm     -> GPers avec Cm, TbN, GrtSans
+fin ~Grtm     GPers ; 242 appels au solveur, 8842 modeles
+~GrtK     -> GPers avec Cm, H4_C, Sans_V
+~GrtK     -> GPers avec Cm, H4_F, Sans_V
+~GrtK     -> GPers avec Cm, TbN, Sans_V
+fin ~GrtK     GPers ; 141 appels au solveur, 8851 modeles
+fin ~PMMc     GPers ; 92 appels au solveur, 8852 modeles
+~Mmc      -> GPers SEUL
+fin ~Mxr      GPers ; 137 appels au solveur, 8882 modeles
+fin ~Exch     GPers ; 110 appels au solveur, 8883 modeles
+fin ~Exlo     GPers ; 108 appels au solveur, 8883 modeles
+fin ~Exj      GPers ; 107 appels au solveur, 8883 modeles
+fin ~LimVe    GPers ; 109 appels au solveur, 8885 modeles
+fin ~LimRe    GPers ; 152 appels au solveur, 8929 modeles
+~ImmF     -> GPers SEUL
+fin ~LimF2    GPers ; 114 appels au solveur, 8957 modeles
+~KallP    -> GPers SEUL
+fin ~Ignc     GPers ; 107 appels au solveur, 8957 modeles
+fin ~Cpe      GPers ; 107 appels au solveur, 8957 modeles
+fin ~Dme      GPers ; 107 appels au solveur, 8957 modeles
+~Cmp      -> GPers avec H3_C, Fndc, OFc
+~Cmp      -> GPers avec H3_K, Fndc, OFc
+~Cmp      -> GPers avec H3_F, Fndc, OFc
+~Cmp      -> GPers avec H4_C, Fndc, OFc
+~Cmp      -> GPers avec H4_F, Fndc, OFc
+~Cmp      -> GPers avec Fndc, OFc, DonN
+fin ~Cmp      GPers ; 491 appels au solveur, 9092 modeles
+fin ~ExBK     GPers ; 107 appels au solveur, 9092 modeles
+code 0
+[partie 7/8]
+~SG_S     -> NonPers SEUL
+~SG_T     -> NonPers SEUL
+~SG_E     -> NonPers SEUL
+~Nch      -> NonPers SEUL
+fin ~PontBV   NonPers ; 572 appels au solveur, 8594 modeles
+fin ~Bvm      NonPers ; 762 appels au solveur, 8871 modeles
+fin ~Pem      NonPers ; 597 appels au solveur, 9076 modeles
+~SGp      -> NonPers SEUL
+~Nats     -> NonPers avec LimC1c, Uval, Rb_V
+fin ~Nats     NonPers ; 143 appels au solveur, 9084 modeles
+fin ~Grtm     NonPers ; 258 appels au solveur, 9140 modeles
+fin ~GrtK     NonPers ; 162 appels au solveur, 9140 modeles
+fin ~PMMc     NonPers ; 141 appels au solveur, 9140 modeles
+fin ~Mxr      NonPers ; 197 appels au solveur, 9181 modeles
+~Nmx      -> NonPers SEUL
+fin ~Exch     NonPers ; 125 appels au solveur, 9181 modeles
+fin ~Exlo     NonPers ; 125 appels au solveur, 9181 modeles
+~Nlo      -> NonPers SEUL
+fin ~Exj      NonPers ; 124 appels au solveur, 9181 modeles
+~Njo      -> NonPers SEUL
+~IrrSans  -> NonPers SEUL
+~GrtSans  -> NonPers SEUL
+fin ~LimVe    NonPers ; 156 appels au solveur, 9195 modeles
+fin ~LimRe    NonPers ; 200 appels au solveur, 9243 modeles
+fin ~LimF2    NonPers ; 234 appels au solveur, 9343 modeles
+fin ~Ignc     NonPers ; 120 appels au solveur, 9343 modeles
+fin ~Cpe      NonPers ; 120 appels au solveur, 9343 modeles
+fin ~Dme      NonPers ; 123 appels au solveur, 9343 modeles
+~Cmp      -> NonPers avec b, H4_I, Fndc
+~Cmp      -> NonPers avec b, Fndc, ODc
+~Cmp      -> NonPers avec Cnsti, Depc, Exec
+~Cmp      -> NonPers avec Cnsti, Depc, Exh
+fin ~Cmp      NonPers ; 1546 appels au solveur, 9663 modeles
+~SansE    -> NonPers SEUL
+~NVs      -> NonPers SEUL
+fin ~ExBK     NonPers ; 120 appels au solveur, 9663 modeles
+code 0
+````
+
+### Sorties de `--intra`, tour 2
+
+````
+[partie 0/8]
+SG_S      -> G  avec Exs
+fin SG_S      G  ; 48 appels au solveur, 8403 modeles
+SG_T      -> G  avec Irr
+SG_T      -> G  avec Exl
+SG_T      -> G  avec IrrSans
+fin SG_T      G  ; 43 appels au solveur, 8408 modeles
+fin SG_E      G  ; 45 appels au solveur, 8409 modeles
+Nch       -> G  avec Exch
+Nch       -> G  avec Grt, Lib
+Nch       -> G  avec Grt, F:Lib
+Nch       -> G  avec Lib, Exm
+Nch       -> G  avec Lib, Cm
+Nch       -> G  avec Lib, GrtSans
+Nch       -> G  avec Exm, F:Lib
+Nch       -> G  avec Cm, F:Lib
+Nch       -> G  avec GrtSans, F:Lib
+Nch       -> G  avec Exs, Sm, Lib
+Nch       -> G  avec Exs, Sm, F:Lib
+fin Nch       G  ; 48 appels au solveur, 8411 modeles
+fin PontBV    G  ; 44 appels au solveur, 8411 modeles
+fin Bvm       G  ; 44 appels au solveur, 8411 modeles
+fin VMb       G  ; 44 appels au solveur, 8411 modeles
+fin Pem       G  ; 44 appels au solveur, 8411 modeles
+fin KMp       G  ; 44 appels au solveur, 8411 modeles
+fin PMp       G  ; 44 appels au solveur, 8411 modeles
+fin VMp       G  ; 44 appels au solveur, 8411 modeles
+SGp       -> G  avec Grt
+SGp       -> G  avec Nat
+SGp       -> G  avec Exm
+SGp       -> G  avec Cm
+SGp       -> G  avec GrtSans
+SGp       -> G  avec Exs, Sm
+fin SGp       G  ; 24 appels au solveur, 8411 modeles
+Nats      -> G  avec SG
+Nats      -> G  avec F:Lib
+fin Nats      G  ; 35 appels au solveur, 8420 modeles
+Grtm      -> G  avec SG
+Grtm      -> G  avec Lib, Nch
+Grtm      -> G  avec Nch, F:Lib
+fin Grtm      G  ; 48 appels au solveur, 8440 modeles
+GrtK      -> G  avec SG
+GrtK      -> G  avec Lib, Nch
+GrtK      -> G  avec Nch, F:Lib
+fin GrtK      G  ; 38 appels au solveur, 8450 modeles
+fin PMMc      G  ; 63 appels au solveur, 8469 modeles
+fin Mmc       G  ; 44 appels au solveur, 8469 modeles
+Mxr       -> G  avec Nmx
+Mxr       -> G  avec F:PMM
+fin Mxr       G  ; 44 appels au solveur, 8469 modeles
+Nmx       -> G  avec Mxr
+fin Nmx       G  ; 42 appels au solveur, 8469 modeles
+Exch      -> G  avec Nch
+fin Exch      G  ; 45 appels au solveur, 8478 modeles
+Exlo      -> G  avec Nlo
+fin Exlo      G  ; 44 appels au solveur, 8478 modeles
+Nlo       -> G  avec Exlo
+fin Nlo       G  ; 44 appels au solveur, 8478 modeles
+Exj       -> G  avec Njo
+fin Exj       G  ; 44 appels au solveur, 8478 modeles
+Njo       -> G  avec Exj
+fin Njo       G  ; 44 appels au solveur, 8478 modeles
+IrrSans   -> G  avec Rpa
+IrrSans   -> G  avec SG_T
+IrrSans   -> G  avec F:Rpa
+fin IrrSans   G  ; 39 appels au solveur, 8479 modeles
+GrtSans   -> G  avec Bpg
+GrtSans   -> G  avec Prn
+GrtSans   -> G  avec SG
+GrtSans   -> G  avec F:Bpg
+GrtSans   -> G  avec Lib, Nch
+GrtSans   -> G  avec Nch, F:Lib
+fin GrtSans   G  ; 27 appels au solveur, 8480 modeles
+fin LimVe     G  ; 44 appels au solveur, 8480 modeles
+fin LimRe     G  ; 44 appels au solveur, 8480 modeles
+fin ImmF      G  ; 44 appels au solveur, 8480 modeles
+fin LimF2     G  ; 44 appels au solveur, 8480 modeles
+fin KallP     G  ; 44 appels au solveur, 8480 modeles
+Ignc      -> G  avec Nk
+fin Ignc      G  ; 44 appels au solveur, 8481 modeles
+Cpe       -> G  avec SG
+Cpe       -> G  avec Lib, Nch
+Cpe       -> G  avec Nch, F:Lib
+fin Cpe       G  ; 76 appels au solveur, 8529 modeles
+Dme       -> G  avec SG
+Dme       -> G  avec Lib, Nch
+Dme       -> G  avec Nch, F:Lib
+fin Dme       G  ; 44 appels au solveur, 8545 modeles
+fin Cmp       G  ; 44 appels au solveur, 8545 modeles
+fin SansE     G  ; 44 appels au solveur, 8545 modeles
+fin NVs       G  ; 44 appels au solveur, 8545 modeles
+ExBK      -> G  avec SG
+ExBK      -> G  avec Lib, Nch
+ExBK      -> G  avec Nch, F:Lib
+fin ExBK      G  ; 35 appels au solveur, 8552 modeles
+code 0
+[partie 1/8]
+fin SG_S      ~G ; 121 appels au solveur, 8485 modeles
+fin SG_T      ~G ; 33 appels au solveur, 8485 modeles
+fin SG_E      ~G ; 33 appels au solveur, 8485 modeles
+fin Nch       ~G ; 33 appels au solveur, 8485 modeles
+fin PontBV    ~G ; 53 appels au solveur, 8505 modeles
+fin Bvm       ~G ; 48 appels au solveur, 8520 modeles
+fin VMb       ~G ; 39 appels au solveur, 8526 modeles
+fin Pem       ~G ; 36 appels au solveur, 8529 modeles
+KMp       -> ~G avec Grt, H3_C, nonH3_K
+KMp       -> ~G avec Grt, H4_C, nonH3_K
+KMp       -> ~G avec Grt, ChNr, nonH3_K
+KMp       -> ~G avec Grt, H3_F, nonH3_K
+KMp       -> ~G avec Nat, H3_C, nonH3_K
+KMp       -> ~G avec Nat, H4_C, nonH3_K
+KMp       -> ~G avec Nat, ChNr, nonH3_K
+KMp       -> ~G avec Nat, H3_F, nonH3_K
+KMp       -> ~G avec Exm, H3_C, nonH3_K
+KMp       -> ~G avec Exm, H4_C, nonH3_K
+KMp       -> ~G avec Exm, ChNr, nonH3_K
+KMp       -> ~G avec Exm, H3_F, nonH3_K
+KMp       -> ~G avec Cm, H3_C, nonH3_K
+KMp       -> ~G avec Cm, H4_C, nonH3_K
+KMp       -> ~G avec Cm, ChNr, nonH3_K
+KMp       -> ~G avec Cm, H3_F, nonH3_K
+fin KMp       ~G ; 85 appels au solveur, 8565 modeles
+fin PMp       ~G ; 59 appels au solveur, 8591 modeles
+fin VMp       ~G ; 46 appels au solveur, 8604 modeles
+fin SGp       ~G ; 34 appels au solveur, 8605 modeles
+Nats      -> ~G avec KM, nonH3_K
+fin Nats      ~G ; 60 appels au solveur, 8639 modeles
+Grtm      -> ~G avec KM, nonH3_K
+Grtm      -> ~G avec Lib, Om_A, Cnst
+Grtm      -> ~G avec Lib, Om_C, Cnst
+fin Grtm      ~G ; 95 appels au solveur, 8706 modeles
+GrtK      -> ~G avec KM, nonH3_K
+GrtK      -> ~G avec Lib, Om_A, Cnst
+GrtK      -> ~G avec Lib, Om_C, Cnst
+fin GrtK      ~G ; 33 appels au solveur, 8711 modeles
+PMMc      -> ~G avec Ign, Cnst, H2s
+PMMc      -> ~G avec Savc, Cnst, H2s
+PMMc      -> ~G avec Cm, Cnst, H2s
+PMMc      -> ~G avec ExCont, Cnst, H2s
+PMMc      -> ~G avec Cnst, H2s, Exch
+fin PMMc      ~G ; 231 appels au solveur, 8904 modeles
+fin Mmc       ~G ; 33 appels au solveur, 8904 modeles
+fin Mxr       ~G ; 33 appels au solveur, 8904 modeles
+fin Nmx       ~G ; 33 appels au solveur, 8904 modeles
+Exch      -> ~G avec Om_A, Cnst
+Exch      -> ~G avec Om_C, Cnst
+Exch      -> ~G avec Kall, Imm_K, LimK1o
+fin Exch      ~G ; 86 appels au solveur, 8964 modeles
+fin Exlo      ~G ; 35 appels au solveur, 8966 modeles
+fin Nlo       ~G ; 33 appels au solveur, 8966 modeles
+fin Exj       ~G ; 59 appels au solveur, 8992 modeles
+fin Njo       ~G ; 33 appels au solveur, 8992 modeles
+fin IrrSans   ~G ; 33 appels au solveur, 8992 modeles
+fin GrtSans   ~G ; 33 appels au solveur, 8992 modeles
+fin LimVe     ~G ; 33 appels au solveur, 8992 modeles
+fin LimRe     ~G ; 33 appels au solveur, 8992 modeles
+fin ImmF      ~G ; 67 appels au solveur, 9026 modeles
+fin LimF2     ~G ; 34 appels au solveur, 9027 modeles
+fin KallP     ~G ; 33 appels au solveur, 9027 modeles
+Ignc      -> ~G avec Om_A, Cnst
+Ignc      -> ~G avec Om_C, Cnst
+Ignc      -> ~G avec Kall, Imm_K, LimK1o
+fin Ignc      ~G ; 43 appels au solveur, 9044 modeles
+Cpe       -> ~G avec KM, nonH3_K
+Cpe       -> ~G avec Lib, Om_A, Cnst
+Cpe       -> ~G avec Lib, Om_C, Cnst
+fin Cpe       ~G ; 147 appels au solveur, 9163 modeles
+Dme       -> ~G avec KM, nonH3_K
+Dme       -> ~G avec Lib, Om_A, Cnst
+Dme       -> ~G avec Lib, Om_C, Cnst
+fin Dme       ~G ; 159 appels au solveur, 9294 modeles
+fin Cmp       ~G ; 33 appels au solveur, 9294 modeles
+fin SansE     ~G ; 33 appels au solveur, 9294 modeles
+fin NVs       ~G ; 33 appels au solveur, 9294 modeles
+ExBK      -> ~G avec KM, nonH3_K
+ExBK      -> ~G avec Lib, Om_A, Cnst
+ExBK      -> ~G avec Lib, Om_C, Cnst
+fin ExBK      ~G ; 29 appels au solveur, 9295 modeles
+code 0
+[partie 2/8]
+fin SG_S      GPers ; 28 appels au solveur, 8401 modeles
+fin SG_T      GPers ; 45 appels au solveur, 8406 modeles
+fin SG_E      GPers ; 15 appels au solveur, 8407 modeles
+Nch       -> GPers avec Grt, Lib, Kall
+Nch       -> GPers avec Lib, Kall, Exm
+Nch       -> GPers avec Lib, Kall, Cm
+Nch       -> GPers avec Kall, Cm, F:Lib
+fin Nch       GPers ; 61 appels au solveur, 8414 modeles
+fin PontBV    GPers ; 15 appels au solveur, 8415 modeles
+fin Bvm       GPers ; 14 appels au solveur, 8415 modeles
+fin VMb       GPers ; 14 appels au solveur, 8415 modeles
+fin Pem       GPers ; 14 appels au solveur, 8415 modeles
+fin KMp       GPers ; 15 appels au solveur, 8416 modeles
+fin PMp       GPers ; 14 appels au solveur, 8416 modeles
+fin VMp       GPers ; 14 appels au solveur, 8416 modeles
+fin SGp       GPers ; 95 appels au solveur, 8417 modeles
+fin Nats      GPers ; 41 appels au solveur, 8424 modeles
+Grtm      -> GPers avec Lib, Kall, Nch
+fin Grtm      GPers ; 47 appels au solveur, 8447 modeles
+GrtK      -> GPers avec Lib, Kall, Nch
+fin GrtK      GPers ; 31 appels au solveur, 8452 modeles
+fin PMMc      GPers ; 48 appels au solveur, 8481 modeles
+fin Mmc       GPers ; 14 appels au solveur, 8481 modeles
+fin Mxr       GPers ; 38 appels au solveur, 8482 modeles
+fin Nmx       GPers ; 25 appels au solveur, 8482 modeles
+fin Exch      GPers ; 64 appels au solveur, 8489 modeles
+fin Exlo      GPers ; 25 appels au solveur, 8490 modeles
+fin Nlo       GPers ; 24 appels au solveur, 8490 modeles
+fin Exj       GPers ; 25 appels au solveur, 8491 modeles
+fin Njo       GPers ; 24 appels au solveur, 8491 modeles
+fin IrrSans   GPers ; 41 appels au solveur, 8491 modeles
+GrtSans   -> GPers avec Bpg, KM, Cm
+fin GrtSans   GPers ; 60 appels au solveur, 8493 modeles
+fin LimVe     GPers ; 14 appels au solveur, 8493 modeles
+fin LimRe     GPers ; 14 appels au solveur, 8493 modeles
+fin ImmF      GPers ; 18 appels au solveur, 8493 modeles
+fin LimF2     GPers ; 15 appels au solveur, 8493 modeles
+fin KallP     GPers ; 17 appels au solveur, 8493 modeles
+Ignc      -> GPers avec Nk, Kall
+fin Ignc      GPers ; 54 appels au solveur, 8496 modeles
+Cpe       -> GPers avec Lib, Kall, Nch
+Cpe       -> GPers avec Lib, H4_C, Nch
+fin Cpe       GPers ; 65 appels au solveur, 8523 modeles
+Dme       -> GPers avec Lib, Kall, Nch
+fin Dme       GPers ; 46 appels au solveur, 8541 modeles
+fin Cmp       GPers ; 14 appels au solveur, 8541 modeles
+fin SansE     GPers ; 14 appels au solveur, 8541 modeles
+fin NVs       GPers ; 14 appels au solveur, 8541 modeles
+ExBK      -> GPers avec Lib, Kall, Nch
+fin ExBK      GPers ; 29 appels au solveur, 8543 modeles
+code 0
+[partie 3/8]
+fin SG_S      NonPers ; 26 appels au solveur, 8403 modeles
+fin SG_T      NonPers ; 40 appels au solveur, 8411 modeles
+fin SG_E      NonPers ; 15 appels au solveur, 8414 modeles
+fin Nch       NonPers ; 32 appels au solveur, 8424 modeles
+fin PontBV    NonPers ; 14 appels au solveur, 8426 modeles
+fin Bvm       NonPers ; 13 appels au solveur, 8427 modeles
+fin VMb       NonPers ; 12 appels au solveur, 8427 modeles
+fin Pem       NonPers ; 12 appels au solveur, 8427 modeles
+fin KMp       NonPers ; 15 appels au solveur, 8430 modeles
+fin PMp       NonPers ; 15 appels au solveur, 8433 modeles
+fin VMp       NonPers ; 15 appels au solveur, 8436 modeles
+fin SGp       NonPers ; 73 appels au solveur, 8450 modeles
+fin Nats      NonPers ; 41 appels au solveur, 8465 modeles
+fin Grtm      NonPers ; 71 appels au solveur, 8517 modeles
+fin GrtK      NonPers ; 19 appels au solveur, 8517 modeles
+fin PMMc      NonPers ; 47 appels au solveur, 8552 modeles
+fin Mmc       NonPers ; 12 appels au solveur, 8552 modeles
+fin Mxr       NonPers ; 28 appels au solveur, 8552 modeles
+fin Nmx       NonPers ; 20 appels au solveur, 8552 modeles
+fin Exch      NonPers ; 53 appels au solveur, 8583 modeles
+fin Exlo      NonPers ; 21 appels au solveur, 8584 modeles
+fin Nlo       NonPers ; 20 appels au solveur, 8584 modeles
+fin Exj       NonPers ; 21 appels au solveur, 8585 modeles
+fin Njo       NonPers ; 20 appels au solveur, 8585 modeles
+fin IrrSans   NonPers ; 33 appels au solveur, 8585 modeles
+fin GrtSans   NonPers ; 44 appels au solveur, 8585 modeles
+fin LimVe     NonPers ; 12 appels au solveur, 8585 modeles
+fin LimRe     NonPers ; 12 appels au solveur, 8585 modeles
+fin ImmF      NonPers ; 12 appels au solveur, 8585 modeles
+fin LimF2     NonPers ; 12 appels au solveur, 8585 modeles
+fin KallP     NonPers ; 12 appels au solveur, 8585 modeles
+fin Ignc      NonPers ; 34 appels au solveur, 8598 modeles
+fin Cpe       NonPers ; 98 appels au solveur, 8679 modeles
+fin Dme       NonPers ; 35 appels au solveur, 8697 modeles
+fin Cmp       NonPers ; 12 appels au solveur, 8697 modeles
+fin SansE     NonPers ; 12 appels au solveur, 8697 modeles
+fin NVs       NonPers ; 12 appels au solveur, 8697 modeles
+fin ExBK      NonPers ; 18 appels au solveur, 8698 modeles
+code 0
+[partie 4/8]
+~PontBV   -> G  avec SG
+~PontBV   -> G  avec Lib, Nch
+~PontBV   -> G  avec Nch, F:Lib
+fin ~PontBV   G  ; 65 appels au solveur, 8434 modeles
+~Bvm      -> G  avec SG
+~Bvm      -> G  avec Lib, Nch
+~Bvm      -> G  avec Nch, F:Lib
+fin ~Bvm      G  ; 58 appels au solveur, 8464 modeles
+~VMb      -> G  SEUL
+~Pem      -> G  avec SG
+~Pem      -> G  avec Lib, Nch
+~Pem      -> G  avec Nch, F:Lib
+fin ~Pem      G  ; 83 appels au solveur, 8519 modeles
+~KMp      -> G  SEUL
+~PMp      -> G  SEUL
+~VMp      -> G  SEUL
+~SGp      -> G  avec SG
+~SGp      -> G  avec Lib, Nch
+~SGp      -> G  avec Nch, F:Lib
+fin ~SGp      G  ; 28 appels au solveur, 8519 modeles
+~Nats     -> G  avec Grt, Nch
+~Nats     -> G  avec Nat, Nch
+~Nats     -> G  avec Exm, Nch
+~Nats     -> G  avec Cm, Nch
+~Nats     -> G  avec Nch, GrtSans
+~Nats     -> G  avec Exs, Sm, Nch
+fin ~Nats     G  ; 53 appels au solveur, 8530 modeles
+~Grtm     -> G  avec GrtSans
+fin ~Grtm     G  ; 35 appels au solveur, 8531 modeles
+fin ~GrtK     G  ; 71 appels au solveur, 8558 modeles
+fin ~PMMc     G  ; 44 appels au solveur, 8558 modeles
+~Mmc      -> G  SEUL
+fin ~Mxr      G  ; 42 appels au solveur, 8559 modeles
+~Exch     -> G  avec Grt, F:Lib
+~Exch     -> G  avec Lib, GrtSans
+~Exch     -> G  avec Exm, F:Lib
+~Exch     -> G  avec Cm, F:Lib
+~Exch     -> G  avec GrtSans, F:Lib
+~Exch     -> G  avec Exs, Sm, F:Lib
+fin ~Exch     G  ; 45 appels au solveur, 8559 modeles
+fin ~Exlo     G  ; 43 appels au solveur, 8559 modeles
+fin ~Exj      G  ; 43 appels au solveur, 8559 modeles
+fin ~LimVe    G  ; 48 appels au solveur, 8563 modeles
+fin ~LimRe    G  ; 59 appels au solveur, 8578 modeles
+~ImmF     -> G  SEUL
+fin ~LimF2    G  ; 64 appels au solveur, 8598 modeles
+~KallP    -> G  SEUL
+fin ~Ignc     G  ; 45 appels au solveur, 8599 modeles
+fin ~Cpe      G  ; 44 appels au solveur, 8599 modeles
+fin ~Dme      G  ; 44 appels au solveur, 8599 modeles
+~Cmp      -> G  avec SG
+~Cmp      -> G  avec Lib, Nch
+~Cmp      -> G  avec Nch, F:Lib
+fin ~Cmp      G  ; 146 appels au solveur, 8717 modeles
+fin ~ExBK     G  ; 44 appels au solveur, 8717 modeles
+code 0
+[partie 5/8]
+~SG_S     -> ~G SEUL
+~SG_T     -> ~G SEUL
+~SG_E     -> ~G SEUL
+~Nch      -> ~G SEUL
+~PontBV   -> ~G avec KM, nonH3_K
+~PontBV   -> ~G avec Lib, Om_A, Cnst
+~PontBV   -> ~G avec Lib, Om_C, Cnst
+fin ~PontBV   ~G ; 238 appels au solveur, 8607 modeles
+~Bvm      -> ~G avec KM, nonH3_K
+~Bvm      -> ~G avec Lib, Om_A, Cnst
+~Bvm      -> ~G avec Lib, Om_C, Cnst
+fin ~Bvm      ~G ; 182 appels au solveur, 8761 modeles
+~Pem      -> ~G avec KM, nonH3_K
+~Pem      -> ~G avec Lib, Om_A, Cnst
+~Pem      -> ~G avec Lib, Om_C, Cnst
+fin ~Pem      ~G ; 219 appels au solveur, 8952 modeles
+~SGp      -> ~G avec KM
+~SGp      -> ~G avec Kall
+~SGp      -> ~G avec H3_C
+~SGp      -> ~G avec H3_K
+~SGp      -> ~G avec H4_C
+~SGp      -> ~G avec ChNr
+~SGp      -> ~G avec H3_F
+~SGp      -> ~G avec Lib, Om_A, Cnst
+~SGp      -> ~G avec Lib, Om_C, Cnst
+fin ~SGp      ~G ; 105 appels au solveur, 9029 modeles
+~Nats     -> ~G avec Grt, Om_A, Cnst
+~Nats     -> ~G avec Grt, Om_C, Cnst
+~Nats     -> ~G avec Nat, Om_A, Cnst
+~Nats     -> ~G avec Nat, Om_C, Cnst
+~Nats     -> ~G avec Om_A, Exm, Cnst
+~Nats     -> ~G avec Om_C, Exm, Cnst
+fin ~Nats     ~G ; 128 appels au solveur, 9118 modeles
+~Grtm     -> ~G avec Cm, Cnst, H2s
+fin ~Grtm     ~G ; 75 appels au solveur, 9161 modeles
+~GrtK     -> ~G avec Grt, Om_A, Cnst
+~GrtK     -> ~G avec Grt, Om_C, Cnst
+~GrtK     -> ~G avec Grt, H4_I, H2s
+fin ~GrtK     ~G ; 96 appels au solveur, 9221 modeles
+~PMMc     -> ~G avec Om_A, Cnst
+~PMMc     -> ~G avec Om_C, Cnst
+~PMMc     -> ~G avec Kall, Imm_K, LimK1o
+fin ~PMMc     ~G ; 38 appels au solveur, 9233 modeles
+~Mxr      -> ~G avec Mm, H3_C, LimC1c
+~Mxr      -> ~G avec Mm, LimC1c, H4_C
+~Mxr      -> ~G avec Mm, LimC1c, ChNr
+fin ~Mxr      ~G ; 51 appels au solveur, 9249 modeles
+~Nmx      -> ~G SEUL
+fin ~Exch     ~G ; 37 appels au solveur, 9251 modeles
+~Exlo     -> ~G avec Lou
+fin ~Exlo     ~G ; 41 appels au solveur, 9259 modeles
+~Nlo      -> ~G SEUL
+fin ~Exj      ~G ; 33 appels au solveur, 9259 modeles
+~Njo      -> ~G SEUL
+~IrrSans  -> ~G SEUL
+~GrtSans  -> ~G SEUL
+fin ~LimVe    ~G ; 82 appels au solveur, 9308 modeles
+fin ~LimRe    ~G ; 154 appels au solveur, 9429 modeles
+fin ~LimF2    ~G ; 100 appels au solveur, 9496 modeles
+fin ~Ignc     ~G ; 64 appels au solveur, 9527 modeles
+~Cpe      -> ~G avec Grt, KM, PM
+~Cpe      -> ~G avec Grt, PM, Kall
+~Cpe      -> ~G avec Nat, KM, PM
+~Cpe      -> ~G avec Nat, PM, Kall
+~Cpe      -> ~G avec KM, PM, Exm
+~Cpe      -> ~G avec KM, PM, Cm
+~Cpe      -> ~G avec KM, Om_E, Cm
+~Cpe      -> ~G avec PM, Kall, Exm
+~Cpe      -> ~G avec PM, Kall, Cm
+~Cpe      -> ~G avec Om_E, Kall, Cm
+fin ~Cpe      ~G ; 43 appels au solveur, 9527 modeles
+fin ~Dme      ~G ; 33 appels au solveur, 9527 modeles
+~Cmp      -> ~G avec KM, nonH3_K
+~Cmp      -> ~G avec Lib, Om_A, Cnst
+~Cmp      -> ~G avec Lib, Om_C, Cnst
+fin ~Cmp      ~G ; 195 appels au solveur, 9694 modeles
+~SansE    -> ~G SEUL
+~NVs      -> ~G SEUL
+~ExBK     -> ~G avec Grt, KM, Bn
+~ExBK     -> ~G avec Grt, KM, BNr
+~ExBK     -> ~G avec Grt, Kall, Bn
+~ExBK     -> ~G avec Grt, Kall, BNr
+~ExBK     -> ~G avec Nat, KM, Bn
+~ExBK     -> ~G avec Nat, KM, BNr
+~ExBK     -> ~G avec Nat, Kall, Bn
+~ExBK     -> ~G avec Nat, Kall, BNr
+~ExBK     -> ~G avec KM, Bn, Exm
+~ExBK     -> ~G avec KM, Bn, Cm
+~ExBK     -> ~G avec KM, Exm, BNr
+~ExBK     -> ~G avec KM, Cm, BNr
+~ExBK     -> ~G avec Kall, Bn, Exm
+~ExBK     -> ~G avec Kall, Bn, Cm
+~ExBK     -> ~G avec Kall, Exm, BNr
+~ExBK     -> ~G avec Kall, Cm, BNr
+fin ~ExBK     ~G ; 51 appels au solveur, 9696 modeles
+code 0
+[partie 6/8]
+~PontBV   -> GPers avec Lib, Kall, Nch
+fin ~PontBV   GPers ; 65 appels au solveur, 8425 modeles
+~Bvm      -> GPers avec Lib, Kall, Nch
+fin ~Bvm      GPers ; 41 appels au solveur, 8438 modeles
+~VMb      -> GPers SEUL
+~Pem      -> GPers avec Lib, Kall, Nch
+~Pem      -> GPers avec Lib, H4_C, Nch
+fin ~Pem      GPers ; 74 appels au solveur, 8472 modeles
+~KMp      -> GPers SEUL
+~PMp      -> GPers SEUL
+~VMp      -> GPers SEUL
+~Nats     -> GPers avec Grt, Kall, Nch
+~Nats     -> GPers avec Nat, KM, Nch
+~Nats     -> GPers avec Nat, Kall, Nch
+~Nats     -> GPers avec Nat, H4_C, Nch
+~Nats     -> GPers avec Kall, Exm, Nch
+~Nats     -> GPers avec Kall, Cm, Nch
+fin ~Nats     GPers ; 46 appels au solveur, 8489 modeles
+~Grtm     -> GPers avec KM, Cm, GrtSans
+fin ~Grtm     GPers ; 43 appels au solveur, 8497 modeles
+fin ~GrtK     GPers ; 42 appels au solveur, 8514 modeles
+fin ~PMMc     GPers ; 15 appels au solveur, 8515 modeles
+~Mmc      -> GPers SEUL
+fin ~Mxr      GPers ; 13 appels au solveur, 8515 modeles
+~Exch     -> GPers avec Kall, Cm, F:Lib
+fin ~Exch     GPers ; 19 appels au solveur, 8515 modeles
+fin ~Exlo     GPers ; 37 appels au solveur, 8515 modeles
+fin ~Exj      GPers ; 15 appels au solveur, 8515 modeles
+fin ~LimVe    GPers ; 37 appels au solveur, 8525 modeles
+fin ~LimRe    GPers ; 49 appels au solveur, 8538 modeles
+~ImmF     -> GPers SEUL
+fin ~LimF2    GPers ; 30 appels au solveur, 8554 modeles
+~KallP    -> GPers SEUL
+fin ~Ignc     GPers ; 15 appels au solveur, 8555 modeles
+fin ~Cpe      GPers ; 14 appels au solveur, 8555 modeles
+fin ~Dme      GPers ; 14 appels au solveur, 8555 modeles
+~Cmp      -> GPers avec Lib, KM, Nch
+~Cmp      -> GPers avec Lib, Kall, Nch
+~Cmp      -> GPers avec Lib, H4_C, Nch
+~Cmp      -> GPers avec Lib, ChNr, Nch
+~Cmp      -> GPers avec Lib, H3_F, Nch
+~Cmp      -> GPers avec Ign, KM, Nk
+~Cmp      -> GPers avec KM, Exch, Nch
+fin ~Cmp      GPers ; 128 appels au solveur, 8600 modeles
+fin ~ExBK     GPers ; 14 appels au solveur, 8600 modeles
+code 0
+[partie 7/8]
+~SG_S     -> NonPers SEUL
+~SG_T     -> NonPers SEUL
+~SG_E     -> NonPers SEUL
+~Nch      -> NonPers SEUL
+fin ~PontBV   NonPers ; 63 appels au solveur, 8442 modeles
+fin ~Bvm      NonPers ; 79 appels au solveur, 8504 modeles
+fin ~Pem      NonPers ; 131 appels au solveur, 8600 modeles
+~SGp      -> NonPers SEUL
+fin ~Nats     NonPers ; 26 appels au solveur, 8614 modeles
+fin ~Grtm     NonPers ; 23 appels au solveur, 8618 modeles
+fin ~GrtK     NonPers ; 58 appels au solveur, 8662 modeles
+fin ~PMMc     NonPers ; 12 appels au solveur, 8662 modeles
+fin ~Mxr      NonPers ; 16 appels au solveur, 8667 modeles
+~Nmx      -> NonPers SEUL
+fin ~Exch     NonPers ; 16 appels au solveur, 8667 modeles
+fin ~Exlo     NonPers ; 35 appels au solveur, 8667 modeles
+~Nlo      -> NonPers SEUL
+fin ~Exj      NonPers ; 12 appels au solveur, 8667 modeles
+~Njo      -> NonPers SEUL
+~IrrSans  -> NonPers SEUL
+~GrtSans  -> NonPers SEUL
+fin ~LimVe    NonPers ; 20 appels au solveur, 8675 modeles
+fin ~LimRe    NonPers ; 29 appels au solveur, 8692 modeles
+fin ~LimF2    NonPers ; 25 appels au solveur, 8705 modeles
+fin ~Ignc     NonPers ; 14 appels au solveur, 8707 modeles
+fin ~Cpe      NonPers ; 12 appels au solveur, 8707 modeles
+fin ~Dme      NonPers ; 12 appels au solveur, 8707 modeles
+fin ~Cmp      NonPers ; 75 appels au solveur, 8759 modeles
+~SansE    -> NonPers SEUL
+~NVs      -> NonPers SEUL
+fin ~ExBK     NonPers ; 12 appels au solveur, 8759 modeles
+code 0
+````
