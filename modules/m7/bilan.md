@@ -13,7 +13,7 @@ updated: 2026-12-24
 
 ## État
 
-**Brouillon corrigé (2026-12-24).** Attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) dans sa forme antérieure aux corrections D-1 à D-30, reportées ensuite par le formalisateur. Ce qui a été retouché depuis n'est pas contrôlé. Les décisions M7-2 à M7-12 sont arbitrées à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M7) ; M7-1 et M7-13 ne le sont pas, et (a) de M7-1 sert de lecture de travail. Rien n'est au registre ni au lexique.
+**Brouillon corrigé (2026-12-24).** Attaqué par les cinq membres et contrôlé par le vérificateur ([débat](debat.md)) dans sa forme antérieure aux corrections D-1 à D-30, reportées ensuite par le formalisateur et contrôlées dans la borne du [recontrôle](tour2/verificateur-recontrole.md). Le report des corrections que celui-ci demande n'est pas recontrôlé. Les décisions M7-2 à M7-12 sont arbitrées à titre provisoire ([décisions provisoires](../../methode/decisions-provisoires.md), section M7) ; M7-1 et M7-13 ne le sont pas, et (a) de M7-1 sert de lecture de travail. Rien n'est au registre ni au lexique.
 
 ## Validité
 
@@ -88,7 +88,7 @@ Le nombre des routes dépend du découpage, et celui des prémisses que la concl
 
 Toute route qui part d'un constat `P` est un cas de L21, sa conditionnelle étant tirée des autres prémisses. Ce que T90 à T93 ajoutent n'est pas une route de plus : c'est un motif pour le « si », que l'on peut discuter. Toute route vers `G` a une prémisse fausse dans la situation unique et vide, et toute route vers `¬G` en a une fausse dans le modèle 1, comme de toute route valide.
 
-Aut_n, Ac_D, Prov, Fdn, Ov_e, Ov_F et Par_n, vers `G`, et Ch_D et Lim_F1c, vers `¬G`, *telles qu'écrites*, disent plus que leur conclusion n'en demande. Toute route se récrit sans cet excès ; il est à la charge de qui garde la forme forte. D'autres prémisses, à l'inverse, sont rendues vraies par la conclusion même : qui les emploie a à leur donner un appui pris hors d'elle. L'excès charge un côté, le cercle charge l'autre ; l'écriture fait passer de l'un à l'autre, et ni l'un ni l'autre ne mesure une force.
+Aut_n, Ac_D, Prov, Fdn, Ov_e, Ov_F et Par_n, vers `G`, et Ch_D et Lim_F1c, vers `¬G`, *telles qu'écrites*, disent plus que leur conclusion n'en demande. De même en T96 : vers `G`, Ac_N, Np, Cc et « ce qui a un but donné n'en prend aucun » (route R-6) ; vers `¬G`, Ac_D, le pont, Lim_F1c, Lim_C1c, Np, Cc et Lim_Dit. Toute route se récrit sans cet excès ; il est à la charge de qui garde la forme forte. D'autres prémisses, à l'inverse, sont rendues vraies par la conclusion même : qui les emploie a à leur donner un appui pris hors d'elle. L'excès charge un côté, le cercle charge l'autre ; l'écriture fait passer de l'un à l'autre, et ni l'un ni l'autre ne mesure une force.
 
 Telle qu'écrite, T90 (b′) a des prémisses équivalentes à sa conclusion ; (a′) le devient dès qu'on y borne Aut_n à `¬G`.
 
@@ -104,7 +104,7 @@ Telle qu'écrite, T90 (b′) a des prémisses équivalentes à sa conclusion ; (
 | T92 (a), avec Ov_e : on est tenu en vertu d'une chose qui existe, et seul le nécessaire oblige | T92 (b) : on est tenu, rien de nécessaire n'oblige, or il le devrait | qui oblige ? |
 | T93 (a) : quelqu'un a dit un but, et seul du nécessaire le peut | T93 (b) : quelqu'un n'a rien reçu de lui, or il l'aurait dû | la parole, ou le silence |
 
-Seules T89 (a) et (b), (c) et (d) sont des miroirs exacts ; les autres paires se répondent sans l'être. Sœurs inscrites en T96 : R-1 pour T91 (a), R-2 pour T93 (a), R-3 pour T90 (e), R-4 pour T91 (b), R-5 pour T93 (b), R-6 pour T90 (f), R-7 pour T90 (b″) ; T96 dit lesquelles sont à la même mesure. R-9 et R-10 n'ont pas de sœur écrite, et elle n'a pas été cherchée. Aut_d et Aut_0 équivalent ensemble à Avec_D, Ov_d et Ov_0 à Avec_O ; Aut_n est strictement plus forte que Sans_D, et Ov_e avec Ov_F que Sans_O.
+Seules T89 (a) et (b), (c) et (d) sont des miroirs exacts ; les autres paires se répondent sans l'être. Sœurs inscrites en T96 : R-1 pour T91 (a), R-2 pour T93 (a), R-3 pour T90 (e), R-4 pour T91 (b), R-5 pour T93 (b), R-6 pour T90 (f), R-7 pour T90 (b″) ; T96 dit lesquelles sont à la même mesure. R-9 et R-10 ont chacune la leur, à la même mesure. Aut_d et Aut_0 équivalent ensemble à Avec_D, Ov_d et Ov_0 à Avec_O ; Aut_n est strictement plus forte que Sans_D, et Ov_e avec Ov_F que Sans_O.
 
 **Où le but ne travaille pas** : T90 (c) et (d), où il ne sert qu'à dire « causé » ou « contingent », par Lim_F1c ou Prov. Les autres ont besoin du mot.
 
@@ -128,7 +128,7 @@ Seules T89 (a) et (b), (c) et (d) sont des miroirs exacts ; les autres paires se
 | M7-12 | **« Un Dieu bon et personnel ».** (a) `G` seul, H3_F et H4_V nommés là où ils travaillent ; (b) `G` avec H3_F et H4_V partout ; (c) une autre lecture de H3 ou de H4 | (a) aucun. (b) `¬G` plus facile ; à part. (c) selon la lecture | (b) : D1, M4-4, M5-4 | (a) aucun. (b) : toutes les formes « s'il existe un être nécessaire ». (c) : T94 | (a), avec trois cas |
 | M7-13 | **Le cinquième philosophe**, « centré sur la morale et le sens ». (a) il reste ; (b) il reste, et prend position sur le but ; (c) il se retire | aucun camp | (c) : journal, l. 80 | (a), (b) : sa fiche. (c) : population, et Np n'a plus de tenant | non arbitrée, réservée à l'utilisateur |
 
-**M7-1 (c′), option écrite, non adoptée.** Critère : « est admis comme observation, sous réserve, ce dont la négation est démentie par l'acte de l'affirmer. » Argument contre (a) : qui écrit « rien n'affirme » l'affirme. Il ne porte que sur `Affirme`, ni sur Exa_c, ni sur Eb_O, ni sur Eb_A ; il atteint peut-être « juger », donc M6-2. Colonne « sert » : « non cherché ». Effet sur M6-2 : « non examiné ». Si elle était adoptée : Exa serait établie sous réserve, T92 (c), (d) changeraient de statut, T12 (e) et L7 seraient à contrôler, M6-2 à refaire.
+**M7-1 (c′), option écrite, non adoptée.** Critère : « est admis comme observation, sous réserve, ce dont la négation est démentie par l'acte de l'affirmer. » Argument contre (a) : qui écrit « rien n'affirme » l'affirme. Il ne porte que sur `Affirme`, ni sur Exa_c, ni sur Eb_O, ni sur Eb_A ; il atteint peut-être « juger », donc M6-2. Limite : le critère donne « une chose affirme », énoncé existentiel, alors qu'une observation est un énoncé atomique ou sa négation (journal, l. 74) ; il y faudrait une chose nommée, que le critère ne donne pas. « Juger », mot de même espèce, n'est pas examiné. Colonne « sert » : « non cherché ». Effet sur M6-2 : « non examiné ». Si une observation `Affirme(a)` était admise : Exa serait établie sous réserve, et T92 (c) sous Np_f seule ; Exa_d et Exa_cd ne le seraient pas ; T12 (e) et L7 ne seraient pas touchés, par lecture de leurs dépendances, non contrôlée par script ; M6-2 serait à refaire.
 
 **M7-3 (c), `Tend(y, z)`, option écrite, non inscrite.** « Ce que fait `y`, par ce qu'il est, va vers ce que `z` existe ou dure, que quelque chose l'ait visé ou non ; `z` peut être `y`. » Proposée par le nécessitariste, puis retirée par lui. Aucun axiome ; aucun camp trouvé par son auteur. C'est une lecture de plus, donc T86 et T89 à étendre. Son refus ne fait aucune contradiction ; coût épistémique : dire ce que fait un vivant qui se maintient.
 
@@ -153,10 +153,11 @@ Aucune réponse n'admet rien d'office. À la fin de chacune, ce qu'elle décide,
 13. « Rien n'affirme » : peux-tu l'écrire sans l'affirmer ? Si tu juges que non : M7-1 (c′) a son appui, et une chose au moins affirme, sous réserve ; demande-toi alors si « rien ne juge » est dans le même cas. Si tu juges que oui, ou que cela ne prouve rien : (a) tient, et Exa reste une hypothèse.
 14. Le but du tout : la question a-t-elle un sens ? Si oui : tu comptes le tout parmi ce qui peut avoir un but, et M7-6 reste ouverte. Si non : dis laquelle des deux raisons est la tienne. « Le tout n'est pas une chose » engage le refus de Mo (M4) ; « il n'a pas de but, et cela ne lui manque pas » n'engage rien sur `G`.
 15. Peut-on te devoir un état de choses, et non une chose ? Si oui : `Doit` prend M7-8 (b), et « tu devrais prouver ce que tu dis » s'écrit sans détour. Si non : l'obligation porte sur ce que quelqu'un doit à quelqu'un, et Np demande un pont.
+16. Quand tu demandes si la vie a un but selon que Dieu existe ou non, veux-tu dire un être nécessaire, ou un être nécessaire qui veut quelque chose ? (M7-12.) Les deux se séparent : le premier peut exister sans rien viser. Aucun camp n'y gagne sur `G` ; la réponse dit laquelle des deux questions est posée.
 
 ## Points ouverts
 
-- Un appui, pris hors de leur conclusion, pour Aut_n, Fdn, Ov_F, Par_n d'un côté, Aut_d, Tb_N, Fdt, Ov_d, Par_d, Inc_N de l'autre ; pour les prémisses que les deux camps emploient, Eb_L, Rb_L, Np, Ob_D, Ob_A.
+- Un appui, pris hors de leur conclusion, pour Aut_n, Par_n d'un côté, Aut_d, Tb_N, Fdt, Ov_d, Par_d, Inc_N de l'autre ; pour les prémisses que les deux camps emploient, Eb_L, Rb_L, Np, Ob_D, Ob_A, Nob, Ac_N, Fdn, Fdm, Ov_e, Ov_F, Lim_Dit, Lim_Af.
 - L'origine de Np : le moraliste dit ne pas la savoir.
 - Qu'un but dure, ou cesse avec celui qui l'a : aucun temps n'est écrit.
 - Un degré : un but plus important qu'un autre, une vie plus réussie.
@@ -165,13 +166,12 @@ Aucune réponse n'admet rien d'office. À la fin de chacune, ce qu'elle décide,
 - D-13 : le texte du débat fait suivre GP_F de T91 (a), T92 (a), T93 (a) ; le vérificateur (E-10) dit le contraire. Le texte du vérificateur est reporté.
 - D-18 : la table existentielle était dans les hypothèses ; elle est ici, et les hypothèses y renvoient.
 - D-29 : les quatre extensions non valides ne sont écrites que comme NON VALIDES, avec leur contre-modèle.
-- D-19 : routes complètes du naturaliste, trois dans les bases du vérificateur, deux dans sa réplique.
+- D-19 : routes complètes du naturaliste, trois suivent de ses thèses (contrôlé dans la borne du recontrôle), sa réplique en nommait deux.
 
 ## Reste à contrôler
 
-- Tout ce que les corrections ont ajouté ou retouché : T88, les modèles par Fo, T92 avec la demande et `EnVertu` à trois places, T94 (a), (a′), (f), T95, T96 et les routes par Fo, les nouvelles entrées des tables A à D, les encodages des [prémisses](premisses.md).
-- La ligne « Ch_D, Aut_n et E1 » de la table B, et l'effet de Lim_Af sur R-13 : à contrôler au recontrôle.
-- La forme générale de T88 (b), pour toute chose sans cause.
+- Le report des corrections demandées par le [recontrôle](tour2/verificateur-recontrole.md) : les textes demandés sont contrôlés dans leur forme encodée, leur report ne l'est pas.
+- NON CONTRÔLÉ au recontrôle : les chaînes infinies, les choix successifs, L20, D55 et la lecture du tout hors des modèles de T87, T12 (e), L7 et M6-2 sous M7-1 (c′), les camps au-delà de trois énoncés inscrits en plus de l'énoncé cherché, les coûts et leur type.
 - La table des positions de T94, par chacun des cinq membres.
 - Les provenances : Np n'est pas au registre ; la formule « sans Dieu, tout est permis » est sans source vérifiée.
 - Les noms Don_L, Don_N, Exa, Par_n, choisis libres au registre, à relire avec les notations existantes.
@@ -189,33 +189,66 @@ Aucun fait hors de ce dossier : registre, lexique, sommaire, journal et fiches s
 
 | N° | Fichiers | Fait | Reste |
 |---|---|---|---|
-| D-1 | définitions, hypothèses, prémisses, résultats, bilan | textes V-1 à V-5, V-7 à V-14 ; V-6 sans objet | recontrôle |
+| D-1 | définitions, hypothèses, prémisses, résultats, bilan | textes V-1 à V-5, V-7 à V-14 ; V-6 sans objet | contrôlé dans la borne du recontrôle |
 | D-2 | définitions | D51 : convention, fin de qui vise, trois cas | rien |
 | D-3 | définitions, bilan | D52 : coïncider n'est pas adhérer ; « faire sien » non écrit | rien |
-| D-4 | définitions, hypothèses, résultats, prémisses | D53, Cc, modèles de remplacement pour Fo | recontrôle |
+| D-4 | définitions, hypothèses, résultats, prémisses | D53, Cc, modèles de remplacement pour Fo | contrôlé dans la borne du recontrôle |
 | D-5 | définitions, bilan | but bon, fin présente, « est bonne » | comparaison renvoyée à M8 |
 | D-6 | définitions | D55 : quatre exceptions, négation et manque, portée « contingente » | M7-6 (d) non adoptée |
 | D-7 | définitions | D56 : `EnVertu` à trois places, pont dû et interdit | rien |
-| D-8 | définitions, hypothèses, résultats | D57 : clause « autre que lui-même », refus et témoins refaits | recontrôle |
+| D-8 | définitions, hypothèses, résultats | D57 : clause « autre que lui-même », refus et témoins refaits | contrôlé dans la borne du recontrôle |
 | D-9 | définitions, résultats | « dit », texte de V-9 | Th-13, point 2, transmis à M8 |
-| D-10 | définitions, hypothèses, résultats, index | trois cas, GP_F, formes en `_P` | lecture « exercée dans `r` » non écrite ; recontrôle |
+| D-10 | définitions, hypothèses, résultats, index | trois cas, GP_F, formes en `_P` | lecture « exercée dans `r` » non écrite ; reste contrôlé dans la borne du recontrôle |
 | D-11 | résultats | « n'excluent la présence ni l'absence » ; Acyc en T87 (c) | rien |
-| D-12 | résultats, index | T88 récrit, (e) et (f) | forme générale de (b) à contrôler |
+| D-12 | résultats, index | T88 récrit, (e) et (f) | forme générale de (b) contrôlée dans la borne du recontrôle |
 | D-13 | résultats, bilan | (a′) et (b′), GP_F (texte d'E-10), Aut_n simplifiée | voir Points ouverts |
 | D-14 | hypothèses, prémisses, résultats, index, bilan | Np dans le texte de son auteur, Np_f, Np_fd, pont | `Tenu` non élargi, `Affirme(x, φ)` non écrit |
-| D-15 | hypothèses, résultats | R-1 à R-18, hypothèses avec refus et coûts ; Rép non écrite | recontrôle |
-| D-16 | hypothèses | tables A à D complétées | ligne « Ch_D, Aut_n et E1 » à contrôler |
+| D-15 | hypothèses, résultats | R-1 à R-18, hypothèses avec refus et coûts ; Rép non écrite | contrôlé dans la borne du recontrôle |
+| D-16 | hypothèses | tables A à D complétées | ligne « Ch_D, Aut_n et E1 » contrôlée dans la borne du recontrôle |
 | D-17 | hypothèses | critère d'existence, types, cas ordinaires | rien |
 | D-18 | bilan, hypothèses | table à quatre colonnes | à relire par les membres |
-| D-19 | résultats | T94 (a), (a′), positions de la partie 6 | bases du vérificateur à refaire |
+| D-19 | résultats | T94 (a), (a′), positions de la partie 6 | bases refaites au recontrôle |
 | D-20 | résultats | T95 par prédicat, ponts en mention, L20 borné | rien |
 | D-21 | résultats, bilan, index | nombres retirés, excès et cercle, paires | rien |
 | D-22 | bilan, index | questions et table des décisions | rien |
 | D-23 | hypothèses, résultats | provenances et positions ; Rép à personne | rien |
 | D-24 | résultats | remarque sous T90 | généralisation à la main |
-| D-25 | hypothèses, prémisses | Lim_Af inscrite | effet sur R-13 à contrôler |
+| D-25 | hypothèses, prémisses | Lim_Af inscrite | effet sur R-13 contrôlé dans la borne du recontrôle |
 | D-26 | hypothèses, prémisses | pont de l'agir, deux portées ; Chv_r et sa forme affaiblie | rien |
 | D-27 | bilan | M7-1 (c′) écrite, non adoptée | effet sur M6-2 non examiné |
 | D-28 | bilan | M7-6 (d), deux thèses, « non cherché » | non adoptée |
 | D-29 | résultats | quatre extensions en NON VALIDE | rien |
 | D-30 | résultats, bilan | renvoi aux scripts versés seuls | rien |
+
+## Corrections du recontrôle reportées (2026-12-24)
+
+Ici, « R-n » en première colonne désigne un point du [recontrôle](tour2/verificateur-recontrole.md) ; les routes de T96 sont écrites « route R-n ». Le report n'est pas recontrôlé.
+
+| N° | Fichiers | Fait | Reste |
+|---|---|---|---|
+| R-1 | prémisses | `Fin` accordé à D57 | rien |
+| R-2 | résultats | quatre témoins en `{a} / ∅` | rien |
+| R-3 | hypothèses | Lim_Dit des deux camps ; ligne Par_e et entrée reprises | rien |
+| R-4 | hypothèses, bilan | Lim_Af des deux camps ; effet sur la route R-13 écrit | rien |
+| R-5 | hypothèses, bilan | Nob, Ac_N, Fdn, Fdm, Ov_e, Ov_F des deux camps, tables et entrées ; Points ouverts reclassés | rien |
+| R-6 | hypothèses | prémisse de la route R-5 récrite comme en T96 | rien |
+| R-7 | résultats, hypothèses | Lim_F1e ajoutée | rien |
+| R-8 | résultats, hypothèses | sœurs des routes R-9 et R-10, statut ; pont et Ac_D reclassés ; trois « si » avec leur refus | report non recontrôlé |
+| R-9 | hypothèses | trois phrases de refus corrigées | rien |
+| R-10 | bilan | limite de M7-1 (c′), « juger » non examiné ; effet d'une adoption repris | `Juge` et M6-2 non examinés |
+| R-11 | hypothèses | sœur « Ch_D, Aut_d, Aut_0 » ; mentions à contrôler levées | rien |
+| R-12 | résultats | rôle de Lim_C1c dans la route R-17 | rien |
+| R-13 | hypothèses | table D et formes en `_P` complétées | rien |
+| R-14 | bilan | excès de T96 | rien |
+| R-15 | hypothèses | deux phrases sur le théiste | rien |
+| R-16 | résultats | T94 : Ac_N niée, conjonctions, bases | routes des positions vers GP_F, dites au recontrôle, non écrites au module |
+| R-17 | résultats | `b` absent : lire `u` | rien |
+| R-18 | résultats | témoin de T88 (f) sans Pr_c | rien |
+| R-19 | résultats, prémisses, bilan, index | mentions levées | report du recontrôle non recontrôlé |
+| R-20 | bilan | seizième question | réponse de l'utilisateur |
+| D-8 | prémisses | écart levé par R-1 | rien |
+| D-10 | hypothèses | écart levé par R-9 | rien |
+| D-15 | résultats, hypothèses | écart levé par R-2 et R-6 | rien |
+| D-16 | hypothèses | écart levé par R-3, R-4 et R-5 | recherche des camps bornée à trois énoncés |
+| D-19 | résultats | écart levé par R-16 | rien |
+| D-23 | hypothèses | écart levé par R-15 | rien |

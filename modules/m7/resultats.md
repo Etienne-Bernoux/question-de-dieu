@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Résultats de M7
 
-Écrits par le formalisateur ; attaqués au [débat](debat.md) et contrôlés par le vérificateur dans leur forme antérieure aux corrections D-1 à D-30. Ce qui est marqué « à contrôler au recontrôle » n'a pas été contrôlé. Chaque résultat repose sur D51 à D58 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L19 et de T85.
+Écrits par le formalisateur ; attaqués au [débat](debat.md) et contrôlés par le vérificateur dans leur forme antérieure aux corrections D-1 à D-30, dont le report est contrôlé dans la borne du [recontrôle](tour2/verificateur-recontrole.md). Le report des corrections que ce recontrôle demande (R-1 à R-20 de ses points, à ne pas confondre avec les routes) n'est pas recontrôlé. Chaque résultat repose sur D51 à D58 ([définitions](definitions.md)), proposées : son statut s'entend « si elles sont admises ». Numérotation à la suite de L19 et de T85.
 
 Niveaux : « dérivation », « RC », « modèle », comme en M0. Sans autre mention, le statut est DÉMONTRÉ, sans observation. « DÉMONTRÉ SOUS HYPOTHÈSES … » nomme toutes les hypothèses qu'une preuve emploie ; énoncés et refus aux [hypothèses](hypotheses.md), encodage aux [prémisses](premisses.md). « Dans `r` » : dans la situation réelle ; « partout » : dans toute situation possible.
 
@@ -57,7 +57,7 @@ Preuve. (a) 1. Pour `G`, prendre `{g, c, d} / {g}`, `g → c`, `g → d` ; pour 
 
 3. Chaque atome rend vraie sa lecture et n'entre dans la définition d'aucune autre. 4. Lim_F1c, Lim_F1e, Pc, Pn_i, (b_L4) et H2_s sont vraies dans les soixante-quatre modèles : la séparation ne vient pas de leur absence. (b) Lecture de (a) : pour deux lectures, les quatre cas ont un modèle de chaque côté.
 
-Niveau : modèle. Statut : DÉMONTRÉ, sans hypothèse ; avec `G`, pour D SOUS la lecture M4-2 (a). Sous Cc ([hypothèses](hypotheses.md)), et les modèles gardant Lim_F1c, 24 choix restent et 8 tombent, par camp : D présente et Fo absente. La séparation de (b) tient à ce que la glose de `Concourt` n'est pas prise au mot. Conséquence. La question « que devient le but selon chaque option ? » n'a pas de réponse tirée de la seule option : elle demande une lecture, et une prémisse de pont. **Coûte à** qui dit « sans Dieu, pas de but », ou « avec Dieu, pas de but à soi », comme si le mot le disait.
+Niveau : modèle. Statut : DÉMONTRÉ, sans hypothèse ; avec `G`, pour D SOUS la lecture M4-2 (a). Sous Cc ([hypothèses](hypotheses.md)), et les modèles gardant Lim_F1c et Lim_F1e, 24 choix restent et 8 tombent, par camp : D présente et Fo absente. La séparation de (b) tient à ce que la glose de `Concourt` n'est pas prise au mot. Conséquence. La question « que devient le but selon chaque option ? » n'a pas de réponse tirée de la seule option : elle demande une lecture, et une prémisse de pont. **Coûte à** qui dit « sans Dieu, pas de but », ou « avec Dieu, pas de but à soi », comme si le mot le disait.
 
 ## T87. De quoi on demande le but
 
@@ -89,7 +89,9 @@ Preuve. (a) Un donneur nécessaire existerait partout, donc `G`, et il viserait.
 |---|---|---|
 | (e) | ℭ | E1 : la situation vide ; Pc : `{a} / ∅`, `u → a`, `Vise(u, a, a)` ; (b) : `{a, c} / ∅`, `a → c`, `c → a`, `Vise(a, c, c)`, `Vise(c, a, a)` ; Lim_F1c : modèle 1, `Vise(a, a, a)` |
 
-Niveau : RC ; modèle. Statut : (a) DÉMONTRÉ ; (b) DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1c (et `G` pour Nd) ; (c), (d) DÉMONTRÉ ; (e), (f) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ([vérificateur, tour 2](tour2/verificateur-controles.md), E-2). La forme générale de (b), pour toute chose sans cause, est à contrôler au recontrôle. L4 et « une chose causée existe » donnent déjà `G` (E1 suffit) : (f) ne vise donc que des positions qui tiennent `G`. Témoin de (b) sans Lim_F1c : modèle 1, `Vise(a, a, a)`.
+Témoin de (f) sans Pr_c : `{g, b, c} / {g}`, `b → c`, `Vise(b, c, c)`.
+
+Niveau : RC ; modèle. Statut : (a) DÉMONTRÉ ; (b) DÉMONTRÉ SOUS HYPOTHÈSES Lim_F1c (et `G` pour Nd) ; (c), (d) DÉMONTRÉ ; (e), (f) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ([vérificateur, tour 2](tour2/verificateur-controles.md), E-2). La forme générale de (b), pour toute chose sans cause, est contrôlée dans la borne du recontrôle : valide sous Lim_F1c seule ; Nd demande `G` en plus. L4 et « une chose causée existe » donnent déjà `G` (E1 suffit) : (f) ne vise donc que des positions qui tiennent `G`. Témoin de (b) sans Lim_F1c : modèle 1, `Vise(a, a, a)`.
 
 Conséquence. Ce qui ôte un donneur est qu'aucun être nécessaire ne vise : `¬G` n'en est qu'un cas, GI_F en est un autre. `G`, ou (b), ôte un receveur. Ni l'un ni l'autre, sur une chose causée, ne donne ni n'ôte : deux mesures, deux cases à remplir des deux côtés. À côté de (a), T94 (b) : ce qu'ajoute un être nécessaire qui vise. **Coûte à** qui tient `G`, Lim_F1c et « tout a un but donné ».
 
@@ -232,7 +234,7 @@ Preuve. (a) `{g, c, d} / {g}`, `g → c`, `g → d`, `Choisit(g, c)`, `Connaît(
 | (d) | modèle 2 | `¬G` : 𝔑, `Vise(g, c, c)` |
 | (e) | 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` | `G` : modèle 2 ; H3_C : modèle 1 ; Chv : 𝔑, `Choisit(g, c)` |
 
-Niveau : RC ; modèle. Statut : (b) à (e) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (a′), (f) DÉMONTRÉ ; le modèle de (f), dans son atome Fo, à contrôler au recontrôle.
+Niveau : RC ; modèle. Statut : (b) à (e) DÉMONTRÉ SOUS HYPOTHÈSES celles de la ligne ; (a), (a′), (f) DÉMONTRÉ ; le modèle de (f), son atome Fo compris, est contrôlé dans la borne du recontrôle.
 
 Positions au 2026-12-24, [débat](debat.md), partie 6 ; révisions déclarées comprises.
 
@@ -244,11 +246,11 @@ Positions au 2026-12-24, [débat](debat.md), partie 6 ; révisions déclarées c
 | [Sceptique](../../population/ph-sceptique.md) | suspend ; suspend | suspend | suspend | suspend | suspend | suspend ; garde Np_r, une règle | rien ; il ne sait pas s'il est là en vue de quelque chose |
 | [Moraliste](../../population/ph-moraliste.md) | suspend ; écarte, et sa négation | écarte, et sa négation | assume | écarte | écarte | tient dans son texte (Np) ; la forme encodée demande un pont qu'il n'assume pas | l'origine de ce devoir, qu'il dit ne pas savoir |
 
-**Autres prises.** Théiste : Ac_D et Ac_N niées, ce qui lui ferme T90 (e) et R-8. Nécessitariste : sans Eb_D, sa thèse sur `G` et non-H3_F écartent Don_N ; avec Eb_D, aussi Aut_n, Aut_d et Avec_D ; il tient Aut_0 par non-H3_F, assume Lim_A, Lim_Dit et Lim_Af. Naturaliste : Ac_N niée ; Eb_D et Lim_F1c abandonnées comme prémisses. Sceptique : ne nie rien.
+**Autres prises.** Théiste : Ac_D et Ac_N niées, ce qui lui ferme T90 (e) et R-8. Nécessitariste : sans Eb_D, sa thèse sur `G` et non-H3_F écartent Don_N ; avec Eb_D, aussi Aut_n, Aut_d et Avec_D ; il tient Aut_0 par non-H3_F, assume Lim_A, Lim_Dit et Lim_Af ; Ac_N niée, par Eb_A et non-H3_F. Naturaliste : Ac_N niée ; Eb_D et Lim_F1c abandonnées comme prémisses. Sceptique : ne nie rien.
 
-**Conjonctions niées.** Naturaliste : Eb_D avec Aut_n ; Ch_D avec Aut_n ; Ac_D avec Aut_n ; Fde avec Fdn ; Eb_O, Ov_e et Ov_F ; Par_e avec Par_n ; Eb_L avec Sans_L ; Rb_L avec Reste_L ; les constats de R-4 à R-7, R-12 et R-14 avec leur « si ». Nécessitariste : Ch_D avec Lim_F1c ; Fdm avec Fdt ; Eb_O, Ov_d et Ov_0 ; Par_e avec Par_n ; Eb_V avec Avec_V ; Rb_V avec Don_V (de même pour O) ; les prémisses de R-1 ; de R-2 ; `¬`Ov_e avec Ov_d. Moraliste : Ov_e, Ov_F, Ov_d, Ov_0 ensemble ; Sans_O avec Avec_O ; Sans_A avec Avec_A. Théiste, par `G` : Tb_N avec Nob ; Fdm avec Fdt ; Par_s avec Par_d.
+**Conjonctions niées.** Naturaliste : Eb_D avec Aut_n ; Ch_D avec Aut_n ; Ac_D avec Aut_n ; Fde avec Fdn ; Eb_O, Ov_e et Ov_F ; Par_e avec Par_n ; Eb_L avec Sans_L ; Rb_L avec Reste_L ; les prémisses de chacune des routes R-4 à R-7, R-12 et R-14, prises ensemble (pour R-6 et R-14, le constat et le « si » seuls ne contredisent pas `¬G`). Nécessitariste : Ch_D avec Lim_F1c ; Fdm avec Fdt ; Eb_O, Ov_d et Ov_0 ; Par_e avec Par_n ; Eb_V avec Avec_V ; Rb_V avec Don_V (de même pour O) ; les prémisses de R-1 ; de R-2 ; `¬`Ov_e avec Ov_d. Moraliste : Ov_e, Ov_F, Ov_d, Ov_0 ensemble ; Sans_O avec Avec_O ; Sans_A avec Avec_A. Théiste, par `G` : Tb_N avec Nob ; Fdm avec Fdt ; Par_s avec Par_d.
 
-**Routes dont toutes les prémisses suivent d'une position** (bases du [vérificateur, tour 2](tour2/verificateur-controles.md), provisoires et à refaire) : théiste, T89 (a) pour D, A, V ; nécessitariste, T89 (a) pour D, A, Fo ; naturaliste, T89 (b) pour A, T90 (b′), la sœur de R-8 ; sceptique et moraliste, aucune. Chacune passe par la thèse du membre sur `G`. La réplique du naturaliste n'en nomme que deux : à régler au recontrôle.
+**Routes dont toutes les prémisses suivent d'une position** (bases du [vérificateur, tour 2](tour2/verificateur-controles.md), refaites au recontrôle) : théiste, T89 (a) pour D, A, V ; nécessitariste, T89 (a) pour D, A, Fo ; naturaliste, T89 (b) pour A, T90 (b′), la sœur de R-8 ; sceptique et moraliste, aucune. Chacune passe par la thèse du membre sur `G`. La réplique du naturaliste n'en nomme que deux ; trois suivent de ses thèses.
 
 La table lit des positions ; c'est une lecture, non un résultat. « Ouvert » : ni donné, ni exclu par ses thèses. **Coûte à** qui prête au théiste un but donné sans Chv_r ni parole, ou au naturaliste l'absence de tout but : ni l'un ni l'autre ne suit.
 
@@ -287,15 +289,15 @@ Les routes R-1 à R-18 et les routes par Fo sont en T96. Aucune route n'a ses pr
 | R-6 | Eb_Ac ; ce qui a un but donné n'en prend aucun ; si `¬G`, tout contingent a un but donné | `G` | sous `¬G`, la chose d'Eb_Ac a un but donné, donc n'en prend aucun | T90 (f) ; non |
 | R-7 | une chose contingente n'a pas de but donné ; si `¬G`, tout contingent en a un | `G` | de même | T90 (b″) ; oui |
 | R-8 | Eb_A, Ac_N | GP_F, donc `G` | la chose qui prend un but en a un d'un être nécessaire, qui donc vise | ci-dessous ; non |
-| R-9 | Ac_D, le pont dans `r`, Lim_F1c dans `r`, « H3_F exercée dans `r` » | `¬G` | sous `G`, l'être nécessaire vise dans `r`, prend cette fin (pont), a donc un but donné (Ac_D), donc une cause (Lim_F1c), contre D2 | aucune écrite, non cherchée |
-| R-10 | tout être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c, Aut_0 | `¬G` | sous `G`, l'être choisit `y`, le vise (Chv_r), le cause (Lim_C1c) : `y` a un but donné par lui | aucune écrite ; R-17 |
+| R-9 | Ac_D, le pont dans `r`, Lim_F1c dans `r`, « H3_F exercée dans `r` » | `¬G` | sous `G`, l'être nécessaire vise dans `r`, prend cette fin (pont), a donc un but donné (Ac_D), donc une cause (Lim_F1c), contre D2 | ci-dessous ; oui |
+| R-10 | tout être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c, Aut_0 | `¬G` | sous `G`, l'être choisit `y`, le vise (Chv_r), le cause (Lim_C1c) : `y` a un but donné par lui | ci-dessous ; oui |
 | R-11 | `¬`Ov_e, Ov_d | `¬G` | sous `G`, le devoir sans appui d'une chose existante viendrait d'un être nécessaire | R-12 ; oui |
 | R-12 | `¬`Ov_e ; si `¬G`, toute obligation l'est en vertu d'une chose qui existe | `G` | sous `¬G`, contre `¬`Ov_e | R-11 ; oui |
 | R-13 | Np ; si `G`, un être nécessaire affirme, et on l'interroge ; aucun être nécessaire n'est tenu à rien | `¬G` | sous `G`, l'être interrogé serait tenu | R-14 ; oui |
 | R-14 | Np ; si `¬G`, une chose affirme, et on l'interroge ; Sans_O | `G` | sous `¬G`, une chose est tenue, contre Sans_O | R-13 ; oui |
 | R-15 | Eb_L, Sans_LP ; ou Rb_L, Reste_LP | GP_F, donc `G` | contraposée de la forme en `_P` | R-16, qui n'atteint pas `¬G` ; non |
 | R-16 | Eb_L, Avec_LP ; ou Rb_L, Don_LP | non-H3_F, aucun camp | de même | R-15 |
-| R-17 | un être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c | `¬`Aut_0, et GP_F | comme R-10 ; avec Lim_C2 et Pn_i, la chose choisie est contingente | R-10 |
+| R-17 | un être nécessaire choisit une chose dans `r`, Chv_r, Lim_C1c | `¬`Aut_0, et GP_F | comme R-10 ; avec Lim_C2 et Pn_i, la chose choisie est contingente. Lim_C1c n'est requise que pour `¬`Aut_0 ; sans elle, GP_F suit déjà | R-10 |
 | R-18 | Par_e, Par_n, Lim_Dit | un être nécessaire connaît, choisit ou vise, donc `G` | ce qui dit est nécessaire (Par_n), donc exerce l'une des trois (Lim_Dit) | ci-dessous |
 
 Np se prend dans sa forme encodée : Np_fd, avec `Demande`, ou Np_f, sans elle ; R-13 et R-14 valent avec les deux (E-8). La première prémisse de R-17 contient déjà `G`.
@@ -305,10 +307,10 @@ Np se prend dans sa forme encodée : Np_fd, avec `Demande`, ou Np_f, sans elle ;
 | R-1 | ℭ, `Vise(a, c, a)` | Fde : modèle 1 ; le « si » : `{g, b, c} / {g}`, `b → c`, `Vise(b, c, b)` ; la négation : 𝔑, `Vise(g, c, g)` |
 | R-2 | ℭ, `Dit(a, c, c)` | Par_e : modèle 1 ; le « si » : `{g, b, c} / {g}`, `b → c`, `Dit(b, c, c)` ; la négation : 𝔑, `Dit(g, c, c)` |
 | R-3 | ℭ, `Vise(a, c, c)`, `Adopte(c, c)` | Eb_A : modèle 1 ; Ac_D : modèle 1, `Adopte(a, a)` ; Aut_d : `{g, b, c} / {g}`, `b → c`, `Vise(b, c, c)`, `Adopte(c, c)` ; Aut_0 : 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` |
-| R-4 | 𝔑 | Fdm : `{a}`, `Vise(a, a, a)` ; le « si » : modèle 2 |
+| R-4 | 𝔑 | Fdm : `{a} / ∅`, `Vise(a, a, a)` ; le « si » : modèle 2 |
 | R-5 | 𝔑, `Adopte(c, c)` | le constat : modèle 2 ; le « si » : modèle 2, `Adopte(a, a)` |
-| R-6 | 𝔑, `Adopte(c, c)` | Eb_Ac : `{a}`, `Vise(a, a, a)` ; la deuxième : `{a}`, `Vise(a, a, a)`, `Adopte(a, a)` ; le « si » : modèle 2, `Adopte(a, a)` |
-| R-7 | 𝔑 | le constat : `{a}`, `Vise(a, a, a)` ; le « si » : modèle 2 |
+| R-6 | 𝔑, `Adopte(c, c)` | Eb_Ac : `{a} / ∅`, `Vise(a, a, a)` ; la deuxième : `{a} / ∅`, `Vise(a, a, a)`, `Adopte(a, a)` ; le « si » : modèle 2, `Adopte(a, a)` |
+| R-7 | 𝔑 | le constat : `{a} / ∅`, `Vise(a, a, a)` ; le « si » : modèle 2 |
 | R-8 | 𝔑, `Vise(g, c, c)`, `Adopte(c, c)` | Eb_A : modèle 2 ; Ac_N : modèle 2, `Adopte(a, a)` |
 | R-9 | modèle 2 | Ac_D : 𝔑, `Vise(g, c, c)`, `Adopte(g, c)` ; le pont : 𝔑, `Vise(g, c, c)` ; Lim_F1c : modèle 1, `Vise(a, a, a)`, `Adopte(a, a)` ; H3_F dans `r` : modèle 1 |
 | R-10 | modèle 2 | le choix : modèle 1 ; Chv_r : 𝔑, `Choisit(g, c)` ; Lim_C1c : modèle 1, `Choisit(a, u)`, `Vise(a, u, u)` ; Aut_0 : 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` |
@@ -323,11 +325,15 @@ Np se prend dans sa forme encodée : Np_fd, avec `Demande`, ou Np_f, sans elle ;
 | R-17 | 𝔑, `Choisit(g, c)`, `Vise(g, c, c)` | le choix : 𝔑 ; Chv_r : 𝔑, `Choisit(g, c)` ; Lim_C1c : modèle 1, `Choisit(a, u)`, `Vise(a, u, u)` |
 | R-18 | 𝔑, `Dit(g, c, c)`, `Connaît(g, c)` | Par_e : modèle 1 ; Par_n : ℭ, `Dit(a, c, c)`, `Connaît(a, c)` ; Lim_Dit : 𝔑, `Dit(g, c, c)` |
 
-Atomes de `L` pour R-15 et R-16, sur `c` : D, `Vise(b, c, c)` ; A, `Adopte(c, c)` ; Fo, `Concourt(c, b)` ; V, `Bon(c)` ; O, `Doit(c, c)`.
+Atomes de `L` pour R-15 et R-16, sur `c` : D, `Vise(b, c, c)` ; A, `Adopte(c, c)` ; Fo, `Concourt(c, b)` ; V, `Bon(c)` ; O, `Doit(c, c)`. Là où `b` n'existe pas, lire `u`.
 
 - **R-1 bis** : « si `G`, toute fin dernière est nécessaire » à la place des deux dernières prémisses de R-1 ; sa deuxième prémisse est strictement plus forte que celle de R-1. **R-2 bis**, de même, avec « si `G`, ce qui dit est nécessaire ».
 - **Sœur de R-8** : Eb_A ; si `G`, Ac_N ; Aut_0 : `¬G`. Modèle commun : modèle 2, `Adopte(a, a)`. Témoins : Eb_A, modèle 1 ; le « si », modèle 1, `Adopte(a, a)` ; Aut_0, 𝔑, `Vise(g, c, c)`, `Adopte(c, c)`.
 - **Sœurs de R-18** : Par_e, Lim_Dit et la négation de sa conclusion donnent `¬`Par_n ; avec « si `G`, un être nécessaire dit » à la place de Par_e, `¬G`.
+- **Sœur de R-9** : si `¬G`, une chose de `r` sans cause dans `r` y vise une fin ; Ac_D ; le pont dans `r` ; Lim_F1c dans `r` : `G`. Sous `¬G`, cette chose prend cette fin (pont), a donc un but donné (Ac_D), donc une cause (Lim_F1c) : contradiction. Même mesure. Modèle commun : modèle 1. Témoins : le « si », modèle 2 ; le pont, ℭ, `Vise(a, c, c)` ; Ac_D, le même avec `Adopte(a, c)` ; Lim_F1c, modèle 2, `Vise(a, a, a)`, `Adopte(a, a)`.
+- **Sœur de R-10** : si `¬G`, une chose de `r` y choisit une chose ; si `¬G`, ce qui choisit dans `r` vise ce qu'il choisit ; Lim_C1c ; Sans_D : `G`. Sous `¬G`, la chose choisie est visée et causée, donc a un but donné, contre Sans_D. Même mesure. Modèle commun : modèle 1. Témoins : le choix, modèle 2 ; la visée, ℭ, `Choisit(a, c)` ; Lim_C1c, modèle 2, `Choisit(a, u)`, `Vise(a, u, u)` ; Sans_D, ℭ, `Choisit(a, c)`, `Vise(a, c, c)`.
+
+Statut des sœurs de R-9 et de R-10 : DÉMONTRÉ SOUS HYPOTHÈSES leurs prémisses ; niveau RC. Écrites par le vérificateur ([recontrôle](tour2/verificateur-recontrole.md), point R-8), qui les contrôle VALIDES et minimales dans la borne du recontrôle. Personne ne les appuie ; leur report ici n'est pas recontrôlé.
 
 **Routes par Fo.** (Sans_Fo, Cc, « une chose causée existe dans `r` », Pc) : `G`. La chose causée a une cause qui existe (Pc) et y concourt (Cc) : Eb_Fo ; puis T89 (a). (Avec_Fo, les mêmes trois) : `¬G`, par T89 (b). Sœurs l'une de l'autre, même mesure.
 
@@ -336,7 +342,7 @@ Atomes de `L` pour R-15 et R-16, sur `c` : D, `Vise(b, c, c)` ; A, `Adopte(c, c)
 | Sans_Fo | 𝔑, `Concourt(g, c)` | Sans_Fo : ℭ, `Concourt(a, c)` ; Cc : ℭ ; la chose causée : modèle 2 ; Pc : `{a} / ∅`, `u → a`, `Concourt(u, a)` |
 | Avec_Fo | ℭ, `Concourt(a, c)` | Avec_Fo : 𝔑, `Concourt(g, c)` ; Cc : 𝔑 ; la chose causée : modèle 1 ; Pc : `{g, a} / {g}`, `u → a`, `Concourt(u, a)` |
 
-R-9 et R-10 vont vers `¬G` sans sœur écrite ; elle n'a pas été cherchée, et cette absence n'est pas un fait sur `G`. Les modèles où un être nécessaire porte un mot de M7 valent sous la lecture de travail M7-1.
+Les modèles où un être nécessaire porte un mot de M7 valent sous la lecture de travail M7-1.
 
 ## Ce qui ne se tire pas : quatre extensions NON VALIDES
 
@@ -358,6 +364,6 @@ R-9 et R-10 vont vers `¬G` sans sœur écrite ; elle n'a pas été cherchée, e
 
 ## Contrôle mécanique
 
-Un contrôle borné n'est pas une preuve. Les contrôles du formalisateur ne sont pas versés au dépôt et ne sont pas invoqués ici. Ceux du vérificateur le sont, aux [annexes](../../annexes/verifications.md) : `check_m7.py`, section « M7, premier tour (2026-12-24) » (1819 contrôles, 0 échec, 40 mutants sur 40 détectés) ; `check_m7_t2.py`, section « M7, contrôles du tour 2 (2026-12-24) » (2674 contrôles, 0 échec, 42 mutants sur 42 ; 33 attentes au premier passage et 9 au second ont été changées après résultats ; les répliques n'ont pas été lues). Ils portent sur le texte antérieur aux corrections D-1 à D-30 : ce qui a été retouché ou ajouté depuis est à contrôler au recontrôle.
+Un contrôle borné n'est pas une preuve. Les contrôles du formalisateur ne sont pas versés au dépôt et ne sont pas invoqués ici. Ceux du vérificateur le sont, aux [annexes](../../annexes/verifications.md) : `check_m7.py`, section « M7, premier tour (2026-12-24) » (1819 contrôles, 0 échec, 40 mutants sur 40 détectés) ; `check_m7_t2.py`, section « M7, contrôles du tour 2 (2026-12-24) » (2674 contrôles, 0 échec, 42 mutants sur 42 ; 33 attentes au premier passage et 9 au second ont été changées après résultats ; les répliques n'ont pas été lues). Ces deux-là portent sur le texte antérieur aux corrections D-1 à D-30. Ce qui a été retouché ou ajouté depuis est contrôlé dans la borne du recontrôle par `check_m7_rc.py`, section « M7, recontrôle après corrections (2026-12-24) » (dernier lancement : 3671 contrôles, 0 échec non expliqué, 6 contrôles démentis ; mutants 51 sur 51 ; [recontrôle](tour2/verificateur-recontrole.md)). Restent NON CONTRÔLÉS : les chaînes infinies, les choix successifs, L20, D55 et la lecture du tout hors des modèles de T87, les provenances, les coûts et leur type, T12 (e), L7 et M6-2 sous M7-1 (c′), les camps au-delà de trois énoncés inscrits en plus de l'énoncé cherché. Le report des corrections demandées par le recontrôle n'est pas recontrôlé.
 
 À la main seulement : L20, L21 (calcul propositionnel), T87 (c), les chaînes infinies, les choix successifs, la table des positions.

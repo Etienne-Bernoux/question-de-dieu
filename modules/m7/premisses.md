@@ -11,7 +11,7 @@ updated: 2026-12-24
 
 # Prémisses de M7
 
-Écrites par le formalisateur ; attaquées au [débat](debat.md) et contrôlées par le vérificateur dans leur forme antérieure aux corrections D-1 à D-30, dont ce qu'elles ajoutent est à contrôler au recontrôle. Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6), puis la signature à encoder. Les lignes 9 à 18 sont propres à M7 et ne sont pas au registre. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
+Écrites par le formalisateur ; attaquées au [débat](debat.md) et contrôlées par le vérificateur dans leur forme antérieure aux corrections D-1 à D-30, dont ce qu'elles ajoutent est contrôlé dans la borne du [recontrôle](tour2/verificateur-recontrole.md) ; le report des corrections que celui-ci demande n'est pas recontrôlé. Chaque prémisse employée par les [résultats](resultats.md), avec son statut et sa provenance (contrainte 6), puis la signature à encoder. Les lignes 9 à 18 sont propres à M7 et ne sont pas au registre. Aucune n'est admise ; elles n'entrent que sous la forme « si H, alors… ». Refus : [hypothèses](hypotheses.md) et [définitions](definitions.md).
 
 **Ce qui vient de l'utilisateur** (contrainte 8) : la question du module ([sommaire](../../sommaire.md), l. 66) ; « le pourquoi c'est le dessein, pas la raison » ([journal](../../methode/journal.md), l. 140), que le journal rend, hors guillemets, par « en vue de quoi existe-t-elle ? » et « une thèse, providence ou hasard », et dont D51 est la lecture la plus proche. Le journal dit aussi, hors guillemets, qu'un cinquième philosophe est « centré sur la morale et le sens » (l. 80), sans définir « le sens » ; et l'utilisateur demande qu'un philosophe assume une prémisse « sur sa vision du monde et les implications sur son mode de vie » (l. 79), ce que porte le coût existentiel. Rien d'autre : aucun de ses mots ne définit « but », « but de l'existence », « sens de la vie » ni « finalité ».
 
@@ -55,7 +55,7 @@ Un domaine `D(s)` par situation, peut-être vide ; `r` est la première. `N` : l
 | `Partie(x, m)` (D36) | 2 | aucune ; employé en T87 |
 | `HorsTemps(x)`, pour Nht et Préc_f | 1 | table A seulement |
 
-Abréviations. `Don(x, y, z)` : `y ∈ D(r)` et `Vise(x, y, z)`. `But(y)` : un `Don(x, y, z)`. `ButN(y)` : un `Don(x, y, z)` avec `x ∈ N`. `Fin(y, z)` : D57, la clôture transitive de « `z` est un but donné de `y` », `z` sans `But`. `Tenu(x)` : `x ∈ D(r)` et un `Doit(x, y)` (`x` existe et est tenu à quelque chose). `Dû(x, y)` : `x ∈ D(r)` et `Doit(x, y)`. GP_F : `∃s ∃x∈N ∃y ∃z Vise(x, y, z)` dans `s`. « H3_F exercée dans `r` » : `∀x∈N ∃y ∃z Vise(x, y, z)` dans `r`.
+Abréviations. `Don(x, y, z)` : `y ∈ D(r)` et `Vise(x, y, z)`. `But(y)` : un `Don(x, y, z)`. `ButN(y)` : un `Don(x, y, z)` avec `x ∈ N`. `Fin(y, z)` : D57, la clôture transitive de « `z` est un but donné de `y` », `z` n'ayant pas de but donné autre que lui-même. `Tenu(x)` : `x ∈ D(r)` et un `Doit(x, y)` (`x` existe et est tenu à quelque chose). `Dû(x, y)` : `x ∈ D(r)` et `Doit(x, y)`. GP_F : `∃s ∃x∈N ∃y ∃z Vise(x, y, z)` dans `s`. « H3_F exercée dans `r` » : `∀x∈N ∃y ∃z Vise(x, y, z)` dans `r`.
 
 | Énoncé | Encodage |
 |---|---|
