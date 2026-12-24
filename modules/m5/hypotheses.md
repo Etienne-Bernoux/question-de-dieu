@@ -38,6 +38,7 @@ La liste `L` de (r) se lit au commit **6de0cca**, dernier état avant le premier
 | H4_P ; non-H4_I | `¬G` | Nht, Préc_f partout | T66 (f) |
 | H4_F | `¬G` | Has, lue « `Vise` n'est vrai de rien, dans aucune situation » ; ou Fdep ; ou Nht et Pt ; ou Nht, Préc_f et Lim_F1c | T66 (g) |
 | Cb ; Cm | `¬G` | Cnst et H2_d ; ou Cnst_i et l'une de H2_s, H2_d, H2_u ; ou Nht, Préc_f et l'une de H2_s, H2_d, H2_u | la valeur n'y travaille pas : Cb et Cm y tiennent la place de « un contingent existe » (T51 (c), (d) ; T41) |
+| `¬`Or_B ; `¬`Or_M | `¬G` | Nht, Préc_f, l'une de H2_s, H2_d, H2_u, et Pn_i, Pc partout, (b_L4) | la valeur n'y travaille pas : l'énoncé nié affirme une chose qui a une cause (L4 ; T41) |
 | Exv, Exb, Exm ; Fnd, Dép ; O_T, O_F, O_D, O_N ; Var_f, Var_d ; Bdep, Mdep, Bsc ; Or_B, Or_M ; Tdep ; H4_V, H4_I, H4_S ; non-H4_V, non-H4_P, non-H4_F, non-H4_S ; les limites | aucun camp | leurs routes demandent une autre hypothèse de M5, non inscrite à cette date | table B |
 
 **Ce que ferait un mot réduit** (D43), par le seul sens du mot :
